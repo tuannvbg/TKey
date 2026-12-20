@@ -271,7 +271,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
                     frames.add(rect(W - side - fn, fn))
                 }
                 else -> {
-                    val small = lerp(43.33f, 48f); val ret = lerp(93f, 102.33f)   // 123, emoji; return
+                    val small = lerp(43.33f, 48f)
+                    // icon-only return (arrow / check) is narrow like Laban Key; a text title ("Search", "Send"...) keeps the wide key
+                    val ret = if (returnTitle == null || returnIsDone) lerp(57f, 63f) else lerp(93f, 102.33f)   // 123, emoji; return
                     var x = side
                     val fixed = row.count { it !is KeyKind.Char && it != KeyKind.Space && it != KeyKind.Return }
                     val charKeys = row.count { it is KeyKind.Char }
