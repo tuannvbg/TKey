@@ -34,7 +34,7 @@ class EmojiIndex private constructor(val all: List<Emoji>) {
             for (i in 0 until rows.length()) {
                 val r = rows.optJSONArray(i) ?: continue
                 if (r.length() < 8) continue
-                val ch = r.optString(0); if (ch.isEmpty() || !paint.hasGlyph(ch)) continue   // only what this Android can draw
+                val ch = r.optString(0); if (ch.isEmpty() || (!paint.hasGlyph(ch) && ch != "\uD83C\uDDE8\uD83C\uDDF6")) continue   // only what this Android can draw
                 val en = r.optString(3); val vi = r.optString(4)
                 val terms = ArrayList<Term>()
                 for (s in listOf(en, vi)) if (s.isNotEmpty()) terms.add(Term(s, 3))
