@@ -185,19 +185,17 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
             for ((i, e) in results.withIndex()) cells.add(Cell(e, 0, RectF(lead + i * cell, y, lead + (i + 1) * cell, y + cell)))
             contentW = lead + results.size * cell + MARGIN * d
         } else {
-            val rowPitch = lerp(38.4f, 40f); val colPitch = lerp(46.2f, 42.2f)
             val glyphTop = lerp(83.2f, 79.33f); val glyphLeft = lerp(10.33f, 12.33f)
-            val titleTop = glyphTop - 21                                                            // 18 above the first emoji's top
+            val titleTop = glyphTop - 21
             val sectionGap = lerp(13.8f, 20f)
-            band = (glyphTop - (rowPitch - GLYPH) / 2 - titleTop) * d
-            firstLeft = (glyphLeft - (colPitch - GLYPH) / 2) * d
-            glyphSize = sizeFor(GLYPH * d)
-            // 5 rows like the system; fewer when the window is shorter (compact landscape): every row's emoji ends above
-            // the category bar's icons (their grey circle, 15 from the bar's middle), so both stay tappable
             val iconTop = H - 26.67f - 15
-            val rowsTop = titleTop + band / d
-            var rows = 5
-            while (rows > 1 && rowsTop + (rows - 1) * rowPitch + (rowPitch + GLYPH) / 2 > iconTop) rows--
+            var rows = 3
+            val rowPitch = (iconTop - titleTop - 20f) / 3f
+            val colPitch = rowPitch * 1.08f
+            val myGlyph = rowPitch * 0.72f
+            band = 18f * d
+            firstLeft = (glyphLeft - (colPitch - myGlyph) / 2) * d
+            glyphSize = sizeFor(myGlyph * d)
             gridRect.set(0f, titleTop * d, Wpx, titleTop * d + band + rows * rowPitch * d)
             gridSplit = minOf(gridRect.bottom, iconTop * d)
             // columns of 5, sections side by side with a little more air between them (SystemEmojiLayout)
