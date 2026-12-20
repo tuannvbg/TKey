@@ -12,17 +12,19 @@ jobs:
       - name: Install NDK and CMake
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-35" "build-tools;35.0.0" > /dev/null
       - uses: gradle/actions/setup-gradle@v4
-      - name: Force Release build to use Debug signing
+      - name: Sign release with debug key
         working-directory: Android
         run: |
-          sed -i 's/signingConfig = signingConfigs.getByName("release")/signingConfig = signingConfigs.getByName("debug")/' app/build.gradle.kts
-      - name: Build Minified Release APK
+          sed -i 's/^ *if (rootProject.file("keystore.properties").*$/            signingConfig = signingConfigs.getByName("debug")/' app/build.gradle.kts
+          grep -n 'signingConfig' app/build.gradle.kts
+      - name: Build Release APK
         working-directory: Android
         run: ./gradlew --no-daemon assembleRelease
       - name: Copy APK
         run: |
           mkdir -p out
-          cp Android/app/build/outputs/apk/release/app-release*.apk out/Vikey-release.apk
+          ls -la Android/app/build/outputs/apk/release/
+          cp Android/app/build/outputs/apk/release/*.apk out/Vikey-release.apk
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
