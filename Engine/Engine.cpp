@@ -2373,7 +2373,7 @@ void vKeyHandleEvent(const vKeyEvent& event,
             hExt = 3; //normal key
             handleMainKey(data, _isCaps);
             //auto switch: the same tone key pressed twice undoes the tone, a strong sign of English
-            if (hCode == vRestore && asEnabled() && IS_MARK_KEY(data)) {
+            if (false) {
                 vAutoSwitchRequest = 0;
                 //Switching to English: put the whole word back to the keys typed, not just the undone tone
                 //("tomorr", not "tômrr"). The second press is added after these by the caller (vRestore).
