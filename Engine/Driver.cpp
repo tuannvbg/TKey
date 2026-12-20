@@ -47,7 +47,7 @@ void VikeyDriver::rememberFix(int corrected, Uint16 key, bool shift) {
     undoActive = true;
 }
 
-void VikeyDriver::switchTo(int lang) { vLanguage = lang; startNewSession(); vAutoSwitchForget(); autoSwitches++; }
+void VikeyDriver::switchTo(int lang) { if (!autoSwitch) return; vLanguage = lang; startNewSession(); vAutoSwitchForget(); autoSwitches++; }
 
 void VikeyDriver::updatePause(double now) {
     if (paused && now >= pauseUntil) {
