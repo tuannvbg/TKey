@@ -81,7 +81,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
     /** Off while the keyboard comes up (the saved language is set, not switched to), on once it's shown. */
     var animatesLanguage = false
     var returnTitle: String? = null      // null: the return arrow
-        set(v) { if (field != v) { field = v; invalidate() } }
+        set(v) { if (field != v) { field = v; relayout() } }
     var returnIsBlue = false
         set(v) { if (field != v) { field = v; invalidate() } }
     var haptics = false
