@@ -13,6 +13,8 @@ import app.vikey.ime.NotesStore
 
 /** Hộp "Ghi chú mới": ô nhập (tối đa 1000 ký tự), dán từ clipboard, Hủy / Lưu (và Xoá khi đang sửa). */
 class NoteEditActivity : Activity() {
+    private var exitHook: (() -> Unit)? = null
+    @Deprecated("back") override fun onBackPressed() { exitHook?.invoke() ?: super.onBackPressed() }
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val d = resources.displayMetrics.density
@@ -29,6 +31,23 @@ class NoteEditActivity : Activity() {
             minLines = 5; setText(old ?: ""); setSelection(text.length)
             filters = arrayOf(android.text.InputFilter.LengthFilter(NotesStore.MAX))
         }
+        var saved = 0   // số ghi chú đã lưu trong phiên này
+        fun confirmExit(msg: String) {
+            android.app.AlertDialog.Builder(this).setMessage(msg)
+                .setPositiveButton(s("THOÁT", "EXIT")) { _, _ -> finish() }
+                .setNegativeButton(s("Ở LẠI", "STAY"), null).show()
+        }
+        fun tryExit() {
+            val t = field.text.toString()
+            when {
+                t.isNotBlank() && t.trim() != (old ?: "") ->
+                    confirmExit(s("Ghi chú chưa được lưu. Bạn có chắc muốn thoát và không lưu?", "This note isn't saved. Exit without saving?"))
+                idx < 0 && saved == 0 ->
+                    confirmExit(s("Bạn chưa nhập ghi chú nào. Thoát và không lưu ghi chú?", "You haven't entered a note. Exit without saving?"))
+                else -> finish()
+            }
+        }
+        exitHook = { tryExit() }
         fun refresh() { head.text = s("Ghi chú", "Note") + " (${field.text.length}/${NotesStore.MAX})" }
         refresh()
         field.addTextChangedListener(object : TextWatcher {
@@ -43,16 +62,20 @@ class NoteEditActivity : Activity() {
                 field.text.insert(field.selectionStart.coerceAtLeast(0), t)
             }
         }
-        val cancel = Button(this).apply { text = if (idx >= 0) s("HỦY", "CANCEL") else s("XONG", "DONE"); setOnClickListener { finish() } }
+        val cancel = Button(this).apply { text = if (idx >= 0) s("HỦY", "CANCEL") else s("XONG", "DONE"); setOnClickListener { tryExit() } }
         val save = Button(this).apply {
             text = s("LƯU", "SAVE"); setOnClickListener {
                 val t = field.text.toString()
+                if (t.isBlank()) {
+                    Toast.makeText(applicationContext, s("Bạn chưa nhập ghi chú, chưa thể lưu", "Nothing to save yet"), Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
                 if (idx >= 0) {
                     NotesStore.update(this@NoteEditActivity, idx, t)
                     Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
                     finish()
                 } else if (t.isNotBlank()) {
-                    NotesStore.add(this@NoteEditActivity, t)
+                    NotesStore.add(this@NoteEditActivity, t); saved++
                     Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
                     field.setText("")   // ghi chú mới: ở lại để nhập tiếp, bấm XONG để thoát
                 }
