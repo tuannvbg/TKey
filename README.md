@@ -52,3 +52,10 @@ Mở [Issues](../../issues/new) trên GitHub (cần tài khoản GitHub). Hãy g
 - OpenKey, bởi Tuyen Mai.
 - TKey, mod không chính thức bởi Tuấn Nguyễn (@tuannvbg).
 - Mã nguồn theo giấy phép **GPL-3.0**; bản mod này cũng phát hành theo GPL-3.0. Xem file `LICENSE`.
+
+## Chữ ký chính thức / Official signature
+
+Mọi bản APK TKey phát hành trên GitHub Releases đều được ký bằng cùng một khóa.
+All TKey APKs published on GitHub Releases are signed with the same key.
+
+SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`
