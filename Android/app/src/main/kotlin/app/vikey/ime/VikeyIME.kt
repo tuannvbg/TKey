@@ -38,6 +38,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
      *  system keyboard and iOS Text Replacements: "omw" → "On my way!". Only the current keyboard may read them. */
     private var textReplacements: Map<String, String> = emptyMap()
     private var emojiQuery = ""
+    private var notesTyping = false   // the notes panel's search field is being typed into (the keys go to the query, not the app)
+    private var notesQuery = ""
     /** Our own copy of the text before the cursor, kept up to date from our edits (asking the app is an IPC). */
     private var lastContext: String? = null
     private var cursorPos = -1                      // where we think the cursor is (UTF-16 units)
@@ -175,7 +177,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.onNudge = { k, acted -> if (acted) { nudges.acted(k); openNudge() } else nudges.closed(k) }
         root.setBackgroundColor(keyboard.background)   // the system keyboard's background
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
-        emojiView = null; notesView = null
+        emojiView = null; notesView = null; notesTyping = false
         return root
     }
 
@@ -200,7 +202,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         if (!shown) keyboard.animatesLanguage = false   // the corner takes the saved language without unfurling it
         emojiView?.let { if (it.visibility == View.VISIBLE) emojiClose() }
         notesView?.let { if (it.visibility == View.VISIBLE) { it.load(); if (info.packageName == packageName) emojiClose() } }   // note dialog (our own app) needs the letter keys; any other app keeps the notes panel
-        if (KeyboardView.searchTop != null && emojiView?.searching != true) { KeyboardView.searchTop = null; applyHeight() }
+        if (KeyboardView.searchTop != null && emojiView?.searching != true && !notesTyping) { KeyboardView.searchTop = null; applyHeight() }
         loadSettings()
         startField(info)
         refresh()
@@ -370,6 +372,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.returnTitle = title; keyboard.returnIsBlue = blue
         emojiView?.dark = keyboard.dark
         if (emojiView?.searching == true) updateEmojiQuery()   // VI/EN changes how the query reads
+        if (notesTyping) updateNotesQuery()
     }
 
     private val hasEnterAction get() = imeOptions and EditorInfo.IME_FLAG_NO_ENTER_ACTION == 0 && inputType and InputType.TYPE_TEXT_FLAG_MULTI_LINE == 0
@@ -414,6 +417,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     override fun keyboardDidTap(kind: KeyKind) {
         if (emojiView?.searching == true && emojiSearchKey(kind)) return
+        if (notesTyping && notesSearchKey(kind)) return
         if (Diag.on) Diag.lastKind = when (kind) { is KeyKind.Char -> if (kind.c[0].isLetter()) "letter" else "symbol"; KeyKind.Space -> "space"; KeyKind.Backspace -> "delete"; KeyKind.Return -> "return"; else -> "other" }
         when (kind) {
             is KeyKind.Char -> if (kind.c.length > 1) {   // ".com"
@@ -1019,12 +1023,67 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     override fun notesEditShortcut(index: Int) {
         startActivity(Intent(this, app.vikey.ShortcutEditActivity::class.java).putExtra("index", index).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
+    /** The magnifier or the field: the letter keys come back below a short panel (like the emoji search) and type into the query. */
+    override fun notesStartSearch() {
+        val nv = notesView ?: return
+        if (!nv.searching) notesQuery = ""
+        notesTyping = true
+        KeyboardView.searchTop = NotesView.SEARCH_HEIGHT
+        keyboard.fieldType = KeyboardView.Field.DEFAULT   // plain letters, whatever the app's field is
+        keyboard.returnIsDone = true                       // Return is a green checkmark: done typing, the filter stays
+        applyHeight()
+        keyboard.visibility = View.VISIBLE
+        keyboard.layer = KeyboardView.Layer.LETTERS
+        keyboard.shift = KeyboardView.Shift.OFF
+        nv.layoutParams = nv.layoutParams.apply { height = (NotesView.SEARCH_HEIGHT * resources.displayMetrics.density).toInt() }
+        nv.bringToFront()
+        nv.setSearching(true)
+        updateNotesQuery()
+    }
+
+    /** Done typing (Return): the letters go away, the panel is full height again and keeps showing the filtered list. */
+    private fun stopNotesTyping() {
+        notesTyping = false
+        KeyboardView.searchTop = null
+        endEmojiSearchKeys()
+        applyHeight()
+        keyboard.visibility = View.INVISIBLE
+        notesView?.let { it.layoutParams = it.layoutParams.apply { height = emojiHeightPx() } }
+    }
+
+    /** ‹ in the search field: out of the search, back to the full list. */
+    override fun notesSearchBack() {
+        if (notesTyping) stopNotesTyping()
+        notesQuery = ""
+        notesView?.setSearching(false)
+    }
+
+    /** Keys while typing the notes query go to it, not the app. Returns false for keys that work as usual. */
+    private fun notesSearchKey(kind: KeyKind): Boolean {
+        when (kind) {
+            is KeyKind.Char -> notesQuery += kind.c.lowercase()
+            KeyKind.Space -> if (notesQuery.isNotEmpty() && !notesQuery.endsWith(" ")) notesQuery += " "
+            KeyKind.Backspace -> if (notesQuery.isNotEmpty()) notesQuery = notesQuery.dropLast(1)
+            KeyKind.Return, KeyKind.Emoji -> { stopNotesTyping(); return true }
+            else -> return false
+        }
+        if (keyboard.shift == KeyboardView.Shift.ON) keyboard.shift = KeyboardView.Shift.OFF
+        updateNotesQuery()
+        return true
+    }
+
+    /** The query reads as Telex in Vietnamese mode, like the emoji search; matching ignores the accents anyway. */
+    private fun updateNotesQuery() {
+        notesView?.setQuery(if (driver.language == 1) Telex.convert(notesQuery) else notesQuery)
+    }
+
     override fun notesEdit(index: Int) {
         startActivity(Intent(this, app.vikey.NoteEditActivity::class.java).putExtra("index", index).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     override fun emojiClose() {
-        notesView?.visibility = View.GONE
+        notesTyping = false; notesQuery = ""
+        notesView?.let { it.setSearching(false); it.visibility = View.GONE }
         KeyboardView.searchTop = null
         endEmojiSearchKeys()
         emojiView?.visibility = View.GONE

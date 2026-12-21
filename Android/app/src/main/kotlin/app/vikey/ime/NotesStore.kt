@@ -7,6 +7,33 @@ import org.json.JSONArray
 object NotesStore {
     const val MAX = 1000
     private const val KEY = "notes"
+    private const val PIN_KEY = "notes_pinned"   // mảng JSON các ghi chú đã ghim (theo nội dung)
+
+    private val MARKS = Regex("\\p{M}+")
+    /** Chữ thường, bỏ dấu (đ → d) để tìm "nguyen" ra "Nguyễn". */
+    fun fold(s: String): String =
+        java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(MARKS, "").replace('đ', 'd')
+
+    fun pinned(c: Context): MutableSet<String> {
+        val s = Settings.prefs(c).getString(PIN_KEY, null) ?: return linkedSetOf()
+        return try {
+            val a = JSONArray(s); val r = linkedSetOf<String>()
+            for (i in 0 until a.length()) r.add(a.getString(i))
+            r
+        } catch (e: Exception) { linkedSetOf() }
+    }
+
+    private fun savePins(c: Context, p: Set<String>) {
+        Settings.prefs(c).edit().putString(PIN_KEY, JSONArray(p.toList()).toString()).apply()
+    }
+
+    /** Ghim hoặc bỏ ghim một ghi chú; trả về true nếu giờ đã ghim. */
+    fun togglePin(c: Context, text: String): Boolean {
+        val p = pinned(c)
+        val now = if (p.contains(text)) { p.remove(text); false } else { p.add(text); true }
+        savePins(c, p)
+        return now
+    }
 
     fun all(c: Context): MutableList<String> {
         val s = Settings.prefs(c).getString(KEY, null) ?: return mutableListOf()
@@ -22,11 +49,14 @@ object NotesStore {
     /** Chỉ số gốc của các ghi chú theo thứ tự hiển thị. */
     fun order(c: Context): List<Int> {
         val l = all(c); val idx = l.indices.toList()
-        return when (sortMode(c)) {
+        val base = when (sortMode(c)) {
             1 -> idx.reversed()
             2 -> idx.sortedBy { l[it].lowercase() }
             else -> idx
         }
+        val p = pinned(c)
+        if (p.isEmpty()) return base
+        return base.filter { l[it] in p } + base.filter { l[it] !in p }   // ghim lên đầu, giữ thứ tự sắp xếp trong mỗi nhóm
     }
 
     private fun save(c: Context, l: List<String>) {
@@ -41,18 +71,34 @@ object NotesStore {
     fun update(c: Context, i: Int, t: String) {
         val l = all(c); if (i !in l.indices) return
         val x = t.trim().take(MAX)
+        val old = l[i]
         if (x.isEmpty()) l.removeAt(i) else l[i] = x
         save(c, l)
+        movePin(c, old, if (x.isEmpty()) null else x)
     }
 
     fun remove(c: Context, i: Int) {
-        val l = all(c); if (i in l.indices) { l.removeAt(i); save(c, l) }
+        val l = all(c); if (i in l.indices) { val old = l.removeAt(i); save(c, l); movePin(c, old, null) }
+    }
+
+    /** Ghi chú đổi nội dung thì ghim đi theo; bị xoá thì bỏ ghim (trừ khi còn bản trùng nội dung). */
+    private fun movePin(c: Context, old: String, new: String?) {
+        if (old == new) return
+        val p = pinned(c); if (!p.contains(old)) return
+        if (new == null && all(c).contains(old)) return
+        val r = linkedSetOf<String>()
+        for (x in p) { if (x != old) r.add(x) else if (new != null) r.add(new) }
+        savePins(c, r)
     }
 
     /** Xuất ra JSON: {"app":"vikey-notes","version":2,"notes":[...],"shortcuts":[{"k":..,"v":..}]}; chỉ gồm phần được chọn. */
     fun exportJson(c: Context, notes: Boolean = true, shortcuts: Boolean = true): String {
         val o = org.json.JSONObject().put("app", "vikey-notes").put("version", 2)
-        if (notes) o.put("notes", JSONArray(all(c)))
+        if (notes) {
+            o.put("notes", JSONArray(all(c)))
+            val p = pinned(c).filter { all(c).contains(it) }
+            if (p.isNotEmpty()) o.put("pinned", JSONArray(p))   // file cũ không có khoá này vẫn nhập được
+        }
         if (shortcuts) o.put("shortcuts", ShortcutStore.toJson(c))
         return o.toString(2)
     }
@@ -74,6 +120,15 @@ object NotesStore {
                     if (x.isNotEmpty() && have.add(x)) { cur.add(x); n++ }
                 }
                 if (n > 0) save(c, cur)
+                val pa = obj?.optJSONArray("pinned")
+                if (pa != null) {
+                    val p = pinned(c); var changed = false
+                    for (i in 0 until pa.length()) {
+                        val x = pa.optString(i, "").trim().take(MAX)
+                        if (x.isNotEmpty() && cur.contains(x) && p.add(x)) changed = true
+                    }
+                    if (changed) savePins(c, p)
+                }
             }
             val m = if (shortcuts && sc != null) ShortcutStore.importArray(c, sc) else 0
             n to m
