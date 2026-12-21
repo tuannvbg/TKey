@@ -77,7 +77,7 @@ class NoteEditActivity : Activity() {
                 } else if (t.isNotBlank()) {
                     NotesStore.add(this@NoteEditActivity, t); saved++
                     Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
-                    field.setText("")   // ghi chú mới: ở lại để nhập tiếp, bấm XONG để thoát
+                    if (app.vikey.ime.Settings.bool(this@NoteEditActivity, app.vikey.ime.Settings.NOTES_STAY)) field.setText("") else finish()   // theo cài đặt: ở lại nhập tiếp hoặc thoát về menu ghi chú
                 }
             }
         }

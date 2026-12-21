@@ -48,4 +48,23 @@ object NotesStore {
     fun remove(c: Context, i: Int) {
         val l = all(c); if (i in l.indices) { l.removeAt(i); save(c, l) }
     }
+
+    /** Xuất toàn bộ ghi chú ra JSON: {"app":"vikey-notes","version":1,"notes":[...]}. */
+    fun exportJson(c: Context): String =
+        org.json.JSONObject().put("app", "vikey-notes").put("version", 1).put("notes", JSONArray(all(c))).toString(2)
+
+    /** Nhập từ JSON (đối tượng có "notes" hoặc mảng thuần); gộp vào danh sách, bỏ mục trùng. Trả về số mục mới, -1 nếu file sai. */
+    fun importJson(c: Context, text: String): Int {
+        return try {
+            val s = text.trim().removePrefix("\uFEFF")
+            val a = if (s.startsWith("[")) JSONArray(s) else org.json.JSONObject(s).getJSONArray("notes")
+            val cur = all(c); val have = cur.toHashSet(); var n = 0
+            for (i in 0 until a.length()) {
+                val x = a.optString(i, "").trim().take(MAX)
+                if (x.isNotEmpty() && have.add(x)) { cur.add(x); n++ }
+            }
+            if (n > 0) save(c, cur)
+            n
+        } catch (e: Exception) { -1 }
+    }
 }

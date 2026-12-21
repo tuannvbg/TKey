@@ -1,6 +1,9 @@
 package app.vikey.ui
 
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import app.vikey.ime.NotesStore
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -60,6 +63,22 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
     var suggestions by remember { pref(Settings.SUGGESTIONS) }
     var autoCorrect by remember { pref(Settings.AUTO_CORRECT) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
+    var notesStay by remember { pref(Settings.NOTES_STAY) }
+    val vi = ctx.resources.configuration.locales[0].language == "vi"
+    fun toast(s: String) = android.widget.Toast.makeText(ctx, s, android.widget.Toast.LENGTH_LONG).show()
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) try {
+            ctx.contentResolver.openOutputStream(uri)?.use { it.write(NotesStore.exportJson(ctx).toByteArray()) }
+            toast(if (vi) "Đã xuất ${NotesStore.all(ctx).size} ghi chú" else "Exported ${NotesStore.all(ctx).size} notes")
+        } catch (e: Exception) { toast(if (vi) "Không xuất được file" else "Export failed") }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val text = try { ctx.contentResolver.openInputStream(uri)?.use { String(it.readBytes()) } } catch (e: Exception) { null }
+            val n = if (text == null) -1 else NotesStore.importJson(ctx, text)
+            toast(if (n < 0) (if (vi) "File không hợp lệ" else "Invalid file") else if (vi) "Đã nhập $n ghi chú mới" else "Imported $n new notes")
+        }
+    }
     var added by remember { mutableStateOf(KeyboardStatus.isAdded(ctx)) }
     var selected by remember { mutableStateOf(KeyboardStatus.isSelected(ctx)) }
     var sample by remember { mutableStateOf("") }
@@ -163,6 +182,24 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
                 ToggleRow(R.string.double_space, R.string.double_space_tip, doubleSpace, last = true) { doubleSpace = it; save(Settings.DOUBLE_SPACE_PERIOD, it) }
             }
+            Spacer(Modifier.height(16.dp))
+        }
+        item {
+            SectionTitle(if (vi) "Ghi chú" else "Notes")
+            Card {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Ở lại nhập tiếp sau khi lưu" else "Keep adding after saving")
+                        Text(if (vi) "Tắt: lưu xong thoát về menu ghi chú như Laban Key" else "Off: leave to the notes menu after saving",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(notesStay, { notesStay = it; save(Settings.NOTES_STAY, it) })
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                LinkRow(if (vi) "Xuất ghi chú ra file" else "Export notes to file") { exportLauncher.launch("vikey-notes.json") }
+                LinkRow(if (vi) "Nhập ghi chú từ file" else "Import notes from file") { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
+            }
+            Footer(if (vi) "Xuất để giữ ghi chú khi gỡ hoặc cài lại Vikey. Nhập sẽ gộp và bỏ mục trùng." else "Export keeps your notes across reinstalls. Import merges and skips duplicates.")
             Spacer(Modifier.height(16.dp))
         }
         if (debugMenu) item {
