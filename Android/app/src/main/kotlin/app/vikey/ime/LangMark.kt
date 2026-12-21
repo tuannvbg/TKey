@@ -43,7 +43,7 @@ class LangMark(private val view: View, private val d: Float) {
     private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = font(700) }
     private val letterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = font(700) }
     private val tilePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = font(900); color = Color.WHITE }
-    private val word = "Vikey"
+    private val word = "TKey"
     private val r = RectF()
 
     val animating get() = mode != Mode.REST || SystemClock.uptimeMillis() - pressedAt < 330

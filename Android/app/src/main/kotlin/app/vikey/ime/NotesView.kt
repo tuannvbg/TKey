@@ -113,7 +113,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
                 val clips = ClipStore.all(context)
                 caption.text = if (vi) "Giữ lâu để xoá một mục" else "Long-press to delete"
                 actions.addView(actionBtn(if (vi) "XOÁ HẾT" else "CLEAR", 13f, fg) { ClipStore.clear(context); load() }, LayoutParams(-2, -1))
-                if (!Settings.bool(context, Settings.CLIP_HISTORY)) empty(fg, if (vi) "Đang tắt lịch sử bảng nhớ tạm. Bật trong cài đặt Vikey." else "Clipboard history is off. Turn it on in Vikey settings.")
+                if (!Settings.bool(context, Settings.CLIP_HISTORY)) empty(fg, if (vi) "Đang tắt lịch sử bảng nhớ tạm. Bật trong cài đặt TKey." else "Clipboard history is off. Turn it on in TKey settings.")
                 else if (clips.isEmpty()) empty(fg, if (vi) "Chưa có gì. Sao chép một đoạn chữ để nó xuất hiện ở đây." else "Nothing yet. Copy some text and it will show up here.")
                 for ((i, t) in clips.withIndex()) {
                     card(fg, bg, t.replace('\n', ' '), { listener?.notesInsert(t) }, { ClipStore.remove(context, i); toast(if (vi) "Đã xoá" else "Deleted"); load() })

@@ -206,10 +206,10 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
                     Switch(clipHistory, { clipHistory = it; save(Settings.CLIP_HISTORY, it) })
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
-                LinkRow(if (vi) "Xuất ghi chú và gõ tắt ra file" else "Export notes and shortcuts to file") { exportLauncher.launch("vikey-notes.json") }
+                LinkRow(if (vi) "Xuất ghi chú và gõ tắt ra file" else "Export notes and shortcuts to file") { exportLauncher.launch("tkey-notes.json") }
                 LinkRow(if (vi) "Nhập ghi chú và gõ tắt từ file" else "Import notes and shortcuts from file") { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
             }
-            Footer(if (vi) "Xuất để giữ ghi chú và gõ tắt khi gỡ hoặc cài lại Vikey. Nhập sẽ gộp và bỏ mục trùng." else "Export keeps your notes across reinstalls. Import merges and skips duplicates.")
+            Footer(if (vi) "Xuất để giữ ghi chú và gõ tắt khi gỡ hoặc cài lại TKey. Nhập sẽ gộp và bỏ mục trùng." else "Export keeps your notes across reinstalls. Import merges and skips duplicates.")
             Spacer(Modifier.height(16.dp))
         }
         if (debugMenu) item {
@@ -218,7 +218,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
                 ToggleRow(R.string.diagnostics, R.string.diagnostics_tip, diagnostics) { diagnostics = it; save(Settings.DIAGNOSTICS, it) }
                 if (diagnostics) {
                     LinkRow(stringResource(R.string.send_log), icon = { Icon(Icons.Outlined.Share, null, tint = brand) }) {
-                        val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Vikey keyboard log").putExtra(Intent.EXTRA_TEXT, logText.ifEmpty { ctx.getString(R.string.log_empty_share) })
+                        val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "TKey keyboard log").putExtra(Intent.EXTRA_TEXT, logText.ifEmpty { ctx.getString(R.string.log_empty_share) })
                         ctx.startActivity(Intent.createChooser(i, null))
                     }
                     LinkRow(stringResource(R.string.clear_log), color = MaterialTheme.colorScheme.error) { KBLog.clear(ctx); logText = "" }
@@ -249,7 +249,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
                 LinkRow(stringResource(R.string.review_onboarding), onClick = onReviewOnboarding)
                 LinkRow(stringResource(R.string.acknowledgements), onClick = onAcknowledgements)
                 LinkRow(stringResource(R.string.send_feedback)) { openFeedback(ctx) }
-                LinkRow("vikey.app") { ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://vikey.app"))) }
+                LinkRow("GitHub") { ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(PROJECT_URL))) }
                 // version (build), like iOS; five taps show or hide the hidden menu
                 Row(Modifier.fillMaxWidth().clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {
                     versionTaps++
@@ -263,10 +263,13 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
     }
 }
 
-/** vikey.app/feedback (English page when the app is in English) with the platform and version, like iOS. */
+// Where the project lives and where feedback goes: change these two when the repo is renamed or the GitHub Pages site is up.
+private const val PROJECT_URL = "https://github.com/tuannvbg/Vikey"
+private const val FEEDBACK_URL = "https://github.com/tuannvbg/Vikey/issues/new"
+
+/** Opens the feedback page (GitHub Issues). */
 private fun openFeedback(ctx: android.content.Context) {
-    val en = ctx.getString(R.string.lang_code) != "vi"
-    ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://vikey.app${if (en) "/en" else ""}/feedback?platform=android&v=${BuildConfig.VERSION_NAME}")))
+    ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(FEEDBACK_URL)))
 }
 
 /** The language the app shows, in that language ("Tiếng Việt", "English"), like the iOS row: the strings resolve to
@@ -277,7 +280,7 @@ private fun appLanguageName(c: android.content.Context): String {
 }
 
 @Composable fun Wordmark(size: androidx.compose.ui.unit.TextUnit) {
-    Row { Text("Vi", fontSize = size, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground); Text("key", fontSize = size, fontWeight = FontWeight.Bold, color = brand) }
+    Row { Text("T", fontSize = size, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground); Text("Key", fontSize = size, fontWeight = FontWeight.Bold, color = brand) }
 }
 
 @Composable fun SectionTitle(t: String) = Text(t.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, bottom = 6.dp))

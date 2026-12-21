@@ -55,7 +55,7 @@ class NudgeView(private val view: View, private val ctx: Context, private val d:
         /** Debug builds: the copy in English or Vietnamese whatever the phone's language (narrow-screen checks). */
         var englishForTests: Boolean? = null
         fun copy(k: Nudges.Kind, english: Boolean): Pair<String, String> = when (k) {
-            Nudges.Kind.REVIEW -> if (english) "Like Vikey?" to "Rate it" else "Thích Vikey?" to "Gửi đánh giá"
+            Nudges.Kind.REVIEW -> if (english) "Like TKey?" to "Rate it" else "Thích TKey?" to "Gửi đánh giá"
         }
     }
     private val english get() = englishForTests ?: (android.content.res.Resources.getSystem().configuration.locales[0].language != "vi")
