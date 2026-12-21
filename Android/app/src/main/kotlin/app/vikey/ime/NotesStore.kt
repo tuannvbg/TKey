@@ -16,6 +16,19 @@ object NotesStore {
         } catch (e: Exception) { mutableListOf() }
     }
 
+    var sort = 0   // 0 mới nhất, 1 cũ nhất, 2 A–Z
+    fun sortMode(c: Context) = Settings.prefs(c).getInt("notes_sort", 0)
+    fun nextSort(c: Context): Int { val m = (sortMode(c) + 1) % 3; Settings.prefs(c).edit().putInt("notes_sort", m).apply(); return m }
+    /** Chỉ số gốc của các ghi chú theo thứ tự hiển thị. */
+    fun order(c: Context): List<Int> {
+        val l = all(c); val idx = l.indices.toList()
+        return when (sortMode(c)) {
+            1 -> idx.reversed()
+            2 -> idx.sortedBy { l[it].lowercase() }
+            else -> idx
+        }
+    }
+
     private fun save(c: Context, l: List<String>) {
         Settings.prefs(c).edit().putString(KEY, JSONArray(l).toString()).apply()
     }

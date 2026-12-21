@@ -43,13 +43,19 @@ class NoteEditActivity : Activity() {
                 field.text.insert(field.selectionStart.coerceAtLeast(0), t)
             }
         }
-        val cancel = Button(this).apply { text = s("HỦY", "CANCEL"); setOnClickListener { finish() } }
+        val cancel = Button(this).apply { text = if (idx >= 0) s("HỦY", "CANCEL") else s("XONG", "DONE"); setOnClickListener { finish() } }
         val save = Button(this).apply {
             text = s("LƯU", "SAVE"); setOnClickListener {
                 val t = field.text.toString()
-                if (idx >= 0) NotesStore.update(this@NoteEditActivity, idx, t) else NotesStore.add(this@NoteEditActivity, t)
-                Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
-                finish()
+                if (idx >= 0) {
+                    NotesStore.update(this@NoteEditActivity, idx, t)
+                    Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
+                    finish()
+                } else if (t.isNotBlank()) {
+                    NotesStore.add(this@NoteEditActivity, t)
+                    Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
+                    field.setText("")   // ghi chú mới: ở lại để nhập tiếp, bấm XONG để thoát
+                }
             }
         }
         val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }

@@ -21,6 +21,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
     private val d = resources.displayMetrics.density
     private val list = LinearLayout(ctx).apply { orientation = VERTICAL }
     private val title = TextView(ctx)
+    private var sortBtn: TextView? = null
 
     init {
         orientation = VERTICAL
@@ -33,6 +34,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
         bar.addView(btn("\u2039") { listener?.notesClose() }, LayoutParams(-2, (48 * d).toInt()))
         title.apply { text = if (isVi()) "Ghi chú" else "Notes"; textSize = 17f; typeface = Typeface.DEFAULT_BOLD }
         bar.addView(title, LayoutParams(0, -2, 1f).apply { gravity = Gravity.CENTER_VERTICAL })
+        bar.addView(btn("\u21C5") { NotesStore.nextSort(ctx); load() }.also { it.textSize = 20f; sortBtn = it }, LayoutParams(-2, (48 * d).toInt()))
         bar.addView(btn("+") { listener?.notesEdit(-1) }, LayoutParams(-2, (48 * d).toInt()))
         addView(bar, LayoutParams(-1, -2))
         addView(ScrollView(ctx).apply { addView(list) }, LayoutParams(-1, 0, 1f))
@@ -44,6 +46,8 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
         val fg = if (dark) Color.WHITE else Color.BLACK
         val card = if (dark) Color.argb(40, 255, 255, 255) else Color.argb(200, 255, 255, 255)
         title.setTextColor(fg)
+        val vi = isVi()
+        title.text = (if (vi) "Ghi chú" else "Notes") + " · " + when (NotesStore.sortMode(context)) { 1 -> if (vi) "cũ nhất" else "oldest"; 2 -> "A–Z"; else -> if (vi) "mới nhất" else "newest" }
         for (i in 0 until childCount) (getChildAt(i) as? LinearLayout)?.let { b ->
             for (j in 0 until b.childCount) (b.getChildAt(j) as? TextView)?.setTextColor(fg)
         }
@@ -56,7 +60,8 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
             }, LayoutParams(-1, -2))
             return
         }
-        for ((i, n) in notes.withIndex()) {
+        for (i in NotesStore.order(context)) {
+            val n = notes[i]
             val row = TextView(context).apply {
                 text = n.replace('\n', ' '); maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
                 textSize = 16f; setTextColor(fg)
