@@ -193,7 +193,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.resetTouches()   // a touch cut off when the keyboard last went away must not hold on to a key
         if (!shown) keyboard.animatesLanguage = false   // the corner takes the saved language without unfurling it
         emojiView?.let { if (it.visibility == View.VISIBLE) emojiClose() }
-        notesView?.let { if (it.visibility == View.VISIBLE) { it.load(); if (emojiView?.visibility != View.VISIBLE) emojiClose() } }
+        notesView?.let { if (it.visibility == View.VISIBLE) it.load() }   // stay on the notes panel after saving, like Laban Key
         if (KeyboardView.searchTop != null && emojiView?.searching != true) { KeyboardView.searchTop = null; applyHeight() }
         loadSettings()
         startField(info)

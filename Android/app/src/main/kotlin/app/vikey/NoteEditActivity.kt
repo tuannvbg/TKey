@@ -48,6 +48,7 @@ class NoteEditActivity : Activity() {
             text = s("LƯU", "SAVE"); setOnClickListener {
                 val t = field.text.toString()
                 if (idx >= 0) NotesStore.update(this@NoteEditActivity, idx, t) else NotesStore.add(this@NoteEditActivity, t)
+                Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
@@ -59,7 +60,8 @@ class NoteEditActivity : Activity() {
         }
         add(paste)
         if (idx >= 0) add(Button(this).apply {
-            text = s("XOÁ", "DELETE"); setOnClickListener { NotesStore.remove(this@NoteEditActivity, idx); finish() }
+            text = s("XOÁ", "DELETE"); setOnClickListener { NotesStore.remove(this@NoteEditActivity, idx)
+                Toast.makeText(applicationContext, s("Đã xoá", "Deleted"), Toast.LENGTH_SHORT).show(); finish() }
         })
         add(cancel); add(save)
 
