@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TKey - Bộ gõ tiếng Việt cho Android</title>
+<meta name="description" content="TKey là bản mod không chính thức của Vikey cho Android: thêm ghi chú, bảng nhớ tạm, gõ tắt, xuất/nhập dữ liệu. Tắt tự chuyển Anh/Việt là không bao giờ tự đổi.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:title" content="TKey - Bộ gõ tiếng Việt cho Android"><meta property="og:description" content="TKey là bản mod không chính thức của Vikey cho Android: thêm ghi chú, bảng nhớ tạm, gõ tắt, xuất/nhập dữ liệu. Tắt tự chuyển Anh/Việt là không bao giờ tự đổi."><meta property="og:image" content="assets/logo.png">
+<style>
+:root{--bg:#0b0b14;--card:#14141f;--line:#262638;--tx:#ececf5;--mut:#a0a0b8;--ind:#4f46e5;--vio:#7c3aed;--amb:#f59e0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#a5b4fc;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;background:rgba(11,11,20,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--tx)}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav nav a{margin-left:18px;color:var(--mut);font-size:15px}
+.hero{padding:64px 0 40px;text-align:center;background:radial-gradient(900px 380px at 50% -80px,rgba(124,58,237,.35),transparent)}
+.hero img.logo{width:104px;height:104px;border-radius:24px;box-shadow:0 14px 40px rgba(79,70,229,.45)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin:22px 0 12px}
+.hero p.lead{color:var(--mut);max-width:640px;margin:0 auto 26px;font-size:18px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600}
+.btn.p{background:linear-gradient(135deg,var(--ind),var(--vio));color:#fff}
+.btn.s{border:1px solid var(--line);color:var(--tx);background:var(--card)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.badge{display:inline-block;margin-top:18px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:13px}
+section{padding:42px 0}
+h2{font-size:26px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 12px;color:var(--mut)}
+.ex{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+code,.k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#1c1c2c;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:#c7d2fe}
+.arrow{color:var(--amb)}
+.note{border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.07);border-radius:16px;padding:22px}
+.note h2{font-size:22px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--mut);font-weight:600}
+ol,ul{padding-left:22px}li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+footer p{margin:6px 0}
+.legal h1{font-size:32px}.legal h2{margin-top:30px}
+</style></head><body>
+<header class="nav"><div class="wrap"><a class="brand" href="./"><img src="assets/logo.png" alt="Logo TKey"> TKey</a>
+<nav><a href="./#tinh-nang">Tính năng</a><a href="./#tai-ve">Tải về</a><a href="https://github.com/tuannvbg/TKey">GitHub</a></nav></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<img class="logo" src="assets/logo.png" alt="Logo TKey">
+<h1>Bộ gõ tiếng Việt cho Android,<br>thêm những thứ bạn dùng mỗi ngày</h1>
+<p class="lead">TKey là bản mod không chính thức của Vikey. Giữ bộ máy gõ nhanh và nhẹ của Vikey, thêm ghi chú, bảng nhớ tạm, gõ tắt và sao lưu dữ liệu ngay trên bàn phím.</p>
+<div class="btns"><a class="btn p" href="#tai-ve">Tải về</a><a class="btn s" href="https://github.com/tuannvbg/TKey">Xem mã nguồn</a></div>
+<span class="badge">Miễn phí · Mã nguồn mở GPL-3.0 · Android</span>
+</div></div>
+
+<section id="tinh-nang"><div class="wrap">
+<h2>Tính năng thêm vào</h2>
+<p class="sub">Những gì TKey bổ sung trên nền Vikey.</p>
+<div class="grid">
+<div class="card"><h3>Ghi chú</h3><p>Lưu nhanh những thứ hay phải gõ lại như số tài khoản, địa chỉ, email. Sắp xếp, nhập nhiều ghi chú liên tiếp, và cảnh báo khi thoát mà chưa lưu.</p></div>
+<div class="card"><h3>Bảng nhớ tạm</h3><p>Xem lại những gì vừa sao chép và chèn lại bằng một chạm. Nội dung nhạy cảm như mật khẩu được bỏ qua.</p></div>
+<div class="card"><h3>Gõ tắt</h3><p>Gõ viết tắt rồi bấm cách để thay bằng cụm đầy đủ.</p>
+<div class="ex"><code>vn</code><span class="arrow">→</span><strong>Việt Nam</strong></div>
+<div class="ex" style="margin-top:8px"><code>plxt</code><span class="arrow">→</span><strong>Perplexity AI</strong></div></div>
+<div class="card"><h3>Xuất và nhập</h3><p>Sao lưu ghi chú và gõ tắt ra file JSON. Bật cả hai để dùng một file chung, hoặc chỉ bật một mục để có file riêng. Nhập sẽ gộp và bỏ mục trùng.</p></div>
+<div class="card"><h3>Nút cài đặt trên bàn phím</h3><p>Mở nhanh cài đặt TKey ngay từ bàn phím, không cần thoát ứng dụng đang gõ.</p></div>
+<div class="card"><h3>Gõ Telex quen thuộc</h3><p>Giữ nguyên cách gõ của Vikey, kể cả gõ song ngữ Anh - Việt.</p>
+<div class="ex"><code>Vieetj Nam</code><span class="arrow">→</span><strong>Việt Nam</strong></div></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="note">
+<h2>Tắt tự chuyển Anh/Việt là không bao giờ tự đổi</h2>
+<p>Công tắc <strong>Tự chuyển Anh/Việt</strong> điều khiển toàn bộ việc tự đổi ngôn ngữ khi gõ. Bật thì bàn phím tự chuyển khi nhận ra từ tiếng Anh. Tắt thì bàn phím ở yên ngôn ngữ bạn đã chọn.</p>
+<table>
+<tr><th>Bạn gõ</th><th>Công tắc bật</th><th>Công tắc tắt</th></tr>
+<tr><td><code>ww</code> rồi dấu cách</td><td>Tự chuyển sang tiếng Anh, ra "ww"</td><td>Ở lại tiếng Việt, ra "w" theo Telex chuẩn</td></tr>
+<tr><td><code>www</code> rồi dấu cách</td><td>Ra "ww"</td><td>Ra "ww"</td></tr>
+</table>
+<p style="margin-bottom:0;color:var(--mut)">Mục "Tiếng Anh cho web, email" là cài đặt riêng: ô địa chỉ web và email vẫn dùng tiếng Anh nếu bạn bật nó.</p>
+</div></div></section>
+
+<section id="tai-ve"><div class="wrap">
+<h2>Tải về và cài đặt</h2>
+<p class="sub">Hiện chưa có bản phát hành chính thức.</p>
+<ol>
+<li>Mở trang <a href="https://github.com/tuannvbg/TKey/actions">Actions</a> của dự án, chọn lần chạy mới nhất của workflow <strong>android</strong>, tải gói <code>TKey-APK</code> (cần đăng nhập GitHub). Bên trong là <code>TKey-release.apk</code>.</li>
+<li>Cài file APK. Android có thể yêu cầu cho phép cài từ nguồn ngoài cửa hàng.</li>
+<li>Vào Cài đặt điện thoại, bật bàn phím <strong>TKey</strong> và chọn làm bàn phím đang dùng.</li>
+</ol>
+<p>TKey dùng mã ứng dụng riêng nên cài được song song với Vikey chính thức.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Nền tảng</h2>
+<p><strong>Android</strong> đang được phát triển và thử nghiệm thực tế. Các thư mục iOS và macOS trong kho mã là mã kế thừa từ Vikey, chưa được TKey chỉnh sửa hay kiểm thử. Nếu bạn có thiết bị và muốn giúp thử nghiệm, rất hoan nghênh.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Góp ý và báo lỗi</h2>
+<p>Mở một <a href="https://github.com/tuannvbg/TKey/issues/new">Issue trên GitHub</a> (cần tài khoản GitHub). Hãy ghi rõ phiên bản, xem ở cuối màn hình cài đặt TKey, và các bước tái hiện lỗi.</p>
+<p>Muốn dùng bản chính thức? Hãy ghé <a href="https://vikey.app">vikey.app</a>.</p>
+</div></section>
+</main><footer><div class="wrap">
+<p>TKey là bản mod <strong>không chính thức</strong> của <a href="https://vikey.app">Vikey</a> (Tony Dinh), vốn dựa trên dự án mã nguồn mở OpenKey của Tuyen Mai. Các tính năng mới do Tuấn Nguyễn (<a href="https://github.com/tuannvbg">@tuannvbg</a>) bổ sung, không phải của Tony Dinh.</p>
+<p>Mã nguồn mở theo giấy phép GPL-3.0 · Được mod với sự hỗ trợ của <a href="https://www.perplexity.ai">Perplexity AI</a> · <a href="privacy.html">Chính sách quyền riêng tư</a></p>
+</div></footer></body></html>
