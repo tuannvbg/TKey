@@ -299,8 +299,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
 }
 
 // Where the project lives and where feedback goes: change these two when the repo is renamed or the GitHub Pages site is up.
-private const val PROJECT_URL = "https://github.com/tuannvbg/Vikey"
-private const val FEEDBACK_URL = "https://github.com/tuannvbg/Vikey/issues/new"
+private const val PROJECT_URL = "https://github.com/tuannvbg/TKey"
+private const val FEEDBACK_URL = "https://github.com/tuannvbg/TKey/issues/new"
 
 /** Opens the feedback page (GitHub Issues). */
 private fun openFeedback(ctx: android.content.Context) {
