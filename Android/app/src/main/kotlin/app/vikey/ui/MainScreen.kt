@@ -65,19 +65,34 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
     var clipHistory by remember { pref(Settings.CLIP_HISTORY) }
+    var exportNotes by remember { pref(Settings.EXPORT_NOTES) }
+    var exportShortcuts by remember { pref(Settings.EXPORT_SHORTCUTS) }
     val vi = ctx.resources.configuration.locales[0].language == "vi"
     fun toast(s: String) = android.widget.Toast.makeText(ctx, s, android.widget.Toast.LENGTH_LONG).show()
+    fun whatLabel() = when {
+        exportNotes && exportShortcuts -> if (vi) "ghi chú và gõ tắt" else "notes and shortcuts"
+        exportNotes -> if (vi) "ghi chú" else "notes"
+        else -> if (vi) "gõ tắt" else "shortcuts"
+    }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) try {
-            ctx.contentResolver.openOutputStream(uri)?.use { it.write(NotesStore.exportJson(ctx).toByteArray()) }
-            toast(if (vi) "Đã xuất ${NotesStore.all(ctx).size} ghi chú" else "Exported ${NotesStore.all(ctx).size} notes")
+            ctx.contentResolver.openOutputStream(uri)?.use { it.write(NotesStore.exportJson(ctx, exportNotes, exportShortcuts).toByteArray()) }
+            val parts = listOfNotNull(
+                if (exportNotes) "${NotesStore.all(ctx).size} " + (if (vi) "ghi chú" else "notes") else null,
+                if (exportShortcuts) "${app.vikey.ime.ShortcutStore.all(ctx).size} " + (if (vi) "gõ tắt" else "shortcuts") else null)
+            toast((if (vi) "Đã xuất " else "Exported ") + parts.joinToString(", "))
         } catch (e: Exception) { toast(if (vi) "Không xuất được file" else "Export failed") }
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             val text = try { ctx.contentResolver.openInputStream(uri)?.use { String(it.readBytes()) } } catch (e: Exception) { null }
-            val n = if (text == null) -1 else NotesStore.importJson(ctx, text)
-            toast(if (n < 0) (if (vi) "File không hợp lệ" else "Invalid file") else if (vi) "Đã nhập $n mục mới" else "Imported $n new items")
+            val r = if (text == null) null else NotesStore.importCounts(ctx, text, exportNotes, exportShortcuts)
+            if (r == null) toast(if (vi) "File không hợp lệ" else "Invalid file") else {
+                val parts = listOfNotNull(
+                    if (exportNotes) "${r.first} " + (if (vi) "ghi chú" else "notes") else null,
+                    if (exportShortcuts) "${r.second} " + (if (vi) "gõ tắt" else "shortcuts") else null)
+                toast((if (vi) "Đã nhập mới: " else "Imported new: ") + parts.joinToString(", "))
+            }
         }
     }
     var added by remember { mutableStateOf(KeyboardStatus.isAdded(ctx)) }
@@ -206,10 +221,30 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
                     Switch(clipHistory, { clipHistory = it; save(Settings.CLIP_HISTORY, it) })
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
-                LinkRow(if (vi) "Xuất ghi chú và gõ tắt ra file" else "Export notes and shortcuts to file") { exportLauncher.launch("tkey-notes.json") }
-                LinkRow(if (vi) "Nhập ghi chú và gõ tắt từ file" else "Import notes and shortcuts from file") { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Xuất và nhập ghi chú" else "Export and import notes")
+                        Text(if (vi) "Bật cả hai mục: một file chung. Chỉ bật một mục: file riêng cho mục đó." else "Both on: one shared file. Only one on: a separate file for it.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(exportNotes, { if (it || exportShortcuts) { exportNotes = it; save(Settings.EXPORT_NOTES, it) } })
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Xuất và nhập gõ tắt" else "Export and import shortcuts")
+                        Text(if (vi) "Luôn phải bật ít nhất một mục." else "At least one must stay on.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(exportShortcuts, { if (it || exportNotes) { exportShortcuts = it; save(Settings.EXPORT_SHORTCUTS, it) } })
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                LinkRow((if (vi) "Xuất " else "Export ") + whatLabel() + (if (vi) " ra file" else " to file")) {
+                    exportLauncher.launch(if (exportNotes && exportShortcuts) "tkey-backup.json" else if (exportNotes) "tkey-notes.json" else "tkey-shortcuts.json")
+                }
+                LinkRow((if (vi) "Nhập " else "Import ") + whatLabel() + (if (vi) " từ file" else " from file")) { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
             }
-            Footer(if (vi) "Xuất để giữ ghi chú và gõ tắt khi gỡ hoặc cài lại TKey. Nhập sẽ gộp và bỏ mục trùng." else "Export keeps your notes across reinstalls. Import merges and skips duplicates.")
+            Footer(if (vi) "Xuất để giữ dữ liệu khi gỡ hoặc cài lại TKey. Nhập chỉ lấy mục đang bật, gộp và bỏ mục trùng." else "Export keeps your data across reinstalls. Import only takes what is switched on, merges and skips duplicates.")
             Spacer(Modifier.height(16.dp))
         }
         if (debugMenu) item {

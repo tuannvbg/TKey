@@ -23,13 +23,15 @@ object Settings {
     const val EMOJI_TONE = "emojiTone"
     const val CLIP_HISTORY = "ClipHistory"   // keep a history of what the user copies (for the clipboard tab)
     const val NOTES_STAY = "NotesStayAfterSave"   // true: after saving a new note stay in the box to add more
+    const val EXPORT_NOTES = "ExportNotes"   // export/import includes the notes
+    const val EXPORT_SHORTCUTS = "ExportShortcuts"   // export/import includes the shortcuts
     /** The app's hidden menu: "review:<time>" shows the review nudge the next time the keyboard opens. */
     const val DEBUG_NUDGE = "DebugNudge"
 
     val defaults = mapOf(
         AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
         RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
-        NOTES_STAY to true, CLIP_HISTORY to true, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true,
+        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true,
     )
 
     fun prefs(c: Context): SharedPreferences = c.getSharedPreferences("vikey", Context.MODE_PRIVATE)
