@@ -1,56 +1,54 @@
-# Vikey
+# TKey
 
-Vietnamese typing for macOS, Windows, Linux, iOS and Android that switches between Vietnamese and English for you.
+**TKey** là bộ gõ tiếng Việt cho Android, một bản mod **không chính thức** của [Vikey](https://vikey.app) do Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) thực hiện. TKey ra đời để thêm những tính năng hằng ngày mà Vikey chưa có, mà vẫn giữ nguyên bộ máy gõ nhanh và nhẹ của Vikey.
 
-Made by [Tony Dinh](https://tonydinh.com) (Đinh Quang Trung, [@trungdq88](https://github.com/trungdq88)). Free and open source under GPL-3.0; based on [OpenKey](https://github.com/tuyenvm/OpenKey) by Tuyen Mai.
+> TKey is an unofficial mod of Vikey, a Vietnamese keyboard. It adds notes, clipboard history, text shortcuts and selectable export/import. Android first; other platforms later.
 
-Type Telex as usual. When you type an English word in Vietnamese mode, or a Vietnamese word in English mode, Vikey fixes the word and switches the language. No more pressing the switch key every few words.
+## TKey và Vikey
 
-## Features
+- **Vikey** do Tony Dinh thiết kế và phát triển, dựa trên dự án mã nguồn mở **OpenKey** của Tuyen Mai.
+- **TKey** là bản mod của Tuấn Nguyễn trên nền Vikey. Mọi tính năng mới dưới đây là do TKey bổ sung, **không phải của Tony Dinh** hay Vikey gốc.
+- TKey không liên kết với tác giả Vikey và không thay thế Vikey. Hai ứng dụng cài được song song (TKey dùng mã ứng dụng riêng `io.github.tuannvbg.tkey`).
+- Nếu bạn muốn bản chính thức, hãy dùng Vikey tại [vikey.app](https://vikey.app).
 
-- **Telex** with modern or classic tone placement (hoà / hòa), spell checking, and keeping your keys as typed when a word isn't Vietnamese.
-- **Auto switch:**
-  - `more` → stays English;
-  - `treen` → `trên`;
-  - `truowfng`, `truongwf`, `truwownfg` → `trường`;
-  - `this makes sense` comes out right in Vietnamese mode, because ambiguous words are fixed once the context is clear.
-- **Programming-aware:**
-  - `var`, `const`, `git push`, `obj.dir` and `my_var` are left alone.
-- **Undo:** press Delete right after an automatic fix to undo it.
-- **Remembers the language** for each app, and for each website in Chrome, Safari, Arc, Brave, Edge, Vivaldi and Opera.
-- **Switch hotkey:** a key with modifiers, or modifiers alone (⌃⇧), with an optional beep.
-- **Works with Dvorak and other layouts:** Vikey steps aside automatically for other input languages (Japanese, Chinese…).
+## Vì sao có TKey
 
-## Build
+Mình dùng Vikey hằng ngày và muốn có thêm vài thứ ngay trên bàn phím: lưu ghi chú nhanh, xem lại những gì vừa sao chép, và gõ tắt các cụm hay dùng. TKey được làm để giải quyết đúng những nhu cầu đó, và là nơi mình thử nghiệm với sự hỗ trợ của [Perplexity AI](https://www.perplexity.ai).
 
-Requires Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+## Tính năng thêm vào
 
-```sh
-xcodegen generate
-xcodebuild -project Vikey.xcodeproj -scheme Vikey -configuration Release build
-```
+| Tính năng | Mô tả |
+|---|---|
+| Ghi chú | Lưu, sắp xếp, nhập nhiều ghi chú liên tiếp, cảnh báo khi thoát chưa lưu |
+| Bảng nhớ tạm | Lịch sử những gì đã sao chép để chèn lại; nội dung nhạy cảm (mật khẩu) được bỏ qua |
+| Gõ tắt | Gõ viết tắt rồi bấm cách để thay bằng cụm đầy đủ (ví dụ `vn` thành "Việt Nam") |
+| Xuất và nhập | Sao lưu ghi chú và gõ tắt ra file JSON; chọn chung một file hoặc riêng từng loại; nhập gộp và bỏ mục trùng |
+| Nút cài đặt | Mở nhanh cài đặt TKey ngay từ bàn phím |
 
-Vikey needs Accessibility permission (to read and rewrite keystrokes). On first launch it walks you through granting it.
+## Tự chuyển Anh/Việt
 
-## Debug typing log
+Công tắc **Tự chuyển Anh/Việt** trong cài đặt điều khiển toàn bộ việc tự đổi ngôn ngữ khi gõ:
 
-For tuning auto switch, turn on Gỡ lỗi → Ghi nhật ký gõ in the menu bar. It counts manual vs automatic switches and writes a record with the time, app bundle ID, and site host for each switch. It also (optionally) records the keys of each word to `~/Library/Application Support/Vikey/typing-log.jsonl`. Recording keys is a separate switch in the log window and is off by default, so by default the file has no key text. When on, it skips password fields, password managers and standalone terminals, but not terminals built into other apps (VS Code, Cursor, JetBrains…), where a `sudo` or `ssh` password can be recorded: leave it off, or check the file before sharing it. The log itself is off by default. Analyze with `Tools/autoswitch/analyze_log.py`.
+- **Bật:** bàn phím tự chuyển sang tiếng Anh khi bạn gõ một từ tiếng Anh (ví dụ gõ `ww` rồi dấu cách), và chuyển lại khi cần. Mục **Tạm dừng 5 giây** giúp tạm ngưng việc này sau khi bạn tự đổi ngôn ngữ bằng tay.
+- **Tắt:** bàn phím **không bao giờ** tự đổi ngôn ngữ. Mục Tạm dừng bị làm mờ vì không còn tác dụng. Khi đó, theo kiểu Telex chuẩn, `ww` ra một chữ "w" (gõ `www` để ra "ww").
+- Mục **Tiếng Anh cho web, email** là cài đặt riêng: bật thì ô địa chỉ web và email luôn dùng tiếng Anh, bất kể công tắc tự chuyển.
 
-## Engine tests
+## Nền tảng
 
-Every typing rule is locked down by tests: rule-tagged cases, golden snapshots of typing a mixed Vietnamese/English corpus, and every Vietnamese syllable.
+- **Android:** đang được phát triển và thử nghiệm thực tế.
+- **iOS và macOS:** thư mục tương ứng trong repo là mã kế thừa từ Vikey, **chưa được TKey chỉnh sửa hay kiểm thử**. Mình không có máy Mac hay Linux, nên sẽ thử trên iPhone của bạn bè khi có thể. Bạn nào có thiết bị và muốn giúp thì rất hoan nghênh.
 
-```sh
-Tools/autoswitch/check.sh
-```
+## Tải và cài đặt
 
-See [DECISIONS.md](DECISIONS.md) for every rule and why it exists.
+Hiện chưa có bản phát hành chính thức. Bản dựng thử lấy từ tab **Actions** của repo, workflow **android**, mục Artifacts (`TKey-APK`), bên trong là `TKey-release.apk`. Sau khi cài, vào Cài đặt của điện thoại, bật bàn phím TKey và chọn làm bàn phím đang dùng.
 
-## Contributing
+## Góp ý và báo lỗi
 
-Pull requests are welcome, AI-written code included. Show the problem with a screenshot or video, describe the
-before and after, and add test cases. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Mở [Issues](../../issues/new) trên GitHub (cần tài khoản GitHub). Hãy ghi rõ phiên bản (xem ở cuối màn hình cài đặt TKey) và các bước tái hiện.
 
-## License and credits
+## Ghi công và giấy phép
 
-Vikey is based on [OpenKey](https://github.com/tuyenvm/OpenKey) by Tuyen Mai, and is distributed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+- Vikey, thiết kế và phát triển bởi Tony Dinh.
+- OpenKey, bởi Tuyen Mai.
+- TKey, mod không chính thức bởi Tuấn Nguyễn (@tuannvbg).
+- Mã nguồn theo giấy phép **GPL-3.0**; bản mod này cũng phát hành theo GPL-3.0. Xem file `LICENSE`.
