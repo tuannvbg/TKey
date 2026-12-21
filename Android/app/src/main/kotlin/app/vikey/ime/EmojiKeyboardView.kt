@@ -38,6 +38,8 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
         fun emojiBack()
         /** The search field was tapped: the letter keys come back below the field and a row of results. */
         fun emojiStartSearch()
+        /** Notes button right of the search field. */
+        fun emojiNotes()
     }
     var listener: Listener? = null
     var haptics = false
@@ -82,7 +84,7 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
     private var band = 0f                  // the title strip above the cells
     private var firstLeft = 0f             // the first column's left edge
     private var glyphSize = 0f             // text size of an emoji in the grid
-    private val gridRect = RectF(); private val fieldRect = RectF(); private val backRect = RectF()
+    private val notesRect = RectF(); private val gridRect = RectF(); private val fieldRect = RectF(); private val backRect = RectF()
     /** Where the grid's touches end and the category bar's begin (px): the top of the bar's icons, or the grid's end. */
     private var gridSplit = 0f
     private val barRect = RectF(); private val abcRect = RectF(); private val delRect = RectF()
@@ -170,7 +172,8 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
         fun lerp(at402: Float, at440: Float) = at402 + (Wl - 402) * (at440 - at402) / 38
         val fieldH = 40f; val backW = 44f; val inner = 12f
         backRect.set(2 * d, 9.33f * d, (2 + backW) * d, (9.33f + fieldH) * d)                       // ‹ in the corner, the field after it
-        fieldRect.set((backW + 2) * d, 9.33f * d, (W - 10) * d, (9.33f + fieldH) * d)               // 10 from the right, 9.33 from the top
+        fieldRect.set((backW + 2) * d, 9.33f * d, (W - 54) * d, (9.33f + fieldH) * d)               // 10 from the right, 9.33 from the top
+        notesRect.set((W - 50) * d, 9.33f * d, (W - 6) * d, (9.33f + fieldH) * d)
         val alignX = fieldRect.left + inner * d                                                     // the magnifier's left edge
         cells.clear(); titles.clear(); catRects.clear()
         if (searching) {
@@ -262,6 +265,7 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
             fill.color = brand
             c.drawRect(cx, fieldRect.centerY() - 10 * d, cx + 2 * d, fieldRect.centerY() + 10 * d, fill)
         }
+        if (!searching) drawIcon(c, R.drawable.ic_notes, notesRect.centerX(), notesRect.centerY(), 22f, if (pressedButton == 5) secondary else fg)
         text.textAlign = Paint.Align.CENTER
         // grid: titles scroll with their sections
         c.save(); c.clipRect(gridRect)
@@ -335,6 +339,7 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
         tmp.set(backRect); tmp.inset(0f, -4 * d)
         if (tmp.contains(x, y)) return 1
         if (fieldRect.contains(x, y)) return 2
+        if (!searching && notesRect.contains(x, y)) return 5
         // the system's grid (measured) lets the last row's cells reach a few dp into the bar's box, above its icons: the
         // bar takes touches from its icons' top (or the grid's end, if higher), the grid above that
         if (searching || !barRect.contains(x, y) || y < gridSplit) return 0
@@ -386,6 +391,7 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
                         1 -> listener?.emojiBack()
                         2 -> if (!searching) listener?.emojiStartSearch()
                         3 -> listener?.emojiClose()
+                        5 -> listener?.emojiNotes()
                         else -> tapCategory(b - 10)
                     }
                 } else pressedCell?.let { choose(it.e.withSkin(tone), it.e) }

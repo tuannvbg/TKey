@@ -1,0 +1,71 @@
+package app.vikey
+
+import android.app.Activity
+import android.content.ClipboardManager
+import android.content.Context
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.Gravity
+import android.view.WindowManager
+import android.widget.*
+import app.vikey.ime.NotesStore
+
+/** Hộp "Ghi chú mới": ô nhập (tối đa 1000 ký tự), dán từ clipboard, Hủy / Lưu (và Xoá khi đang sửa). */
+class NoteEditActivity : Activity() {
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        val d = resources.displayMetrics.density
+        val idx = intent.getIntExtra("index", -1)
+        val old = if (idx >= 0) NotesStore.all(this).getOrNull(idx) else null
+        val vi = resources.configuration.locales[0].language == "vi"
+        fun s(v: String, e: String) = if (vi) v else e
+
+        val head = TextView(this).apply {
+            textSize = 20f
+        }
+        val field = EditText(this).apply {
+            hint = s("Nhập ghi chú…", "Enter note…"); gravity = Gravity.TOP
+            minLines = 5; setText(old ?: ""); setSelection(text.length)
+            filters = arrayOf(android.text.InputFilter.LengthFilter(NotesStore.MAX))
+        }
+        fun refresh() { head.text = s("Ghi chú", "Note") + " (${field.text.length}/${NotesStore.MAX})" }
+        refresh()
+        field.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(e: Editable?) { refresh() }
+            override fun beforeTextChanged(a: CharSequence?, x: Int, y: Int, z: Int) {}
+            override fun onTextChanged(a: CharSequence?, x: Int, y: Int, z: Int) {}
+        })
+        val paste = Button(this).apply {
+            text = s("Dán", "Paste"); setOnClickListener {
+                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                val t = cm.primaryClip?.getItemAt(0)?.coerceToText(this@NoteEditActivity)?.toString().orEmpty()
+                field.text.insert(field.selectionStart.coerceAtLeast(0), t)
+            }
+        }
+        val cancel = Button(this).apply { text = s("HỦY", "CANCEL"); setOnClickListener { finish() } }
+        val save = Button(this).apply {
+            text = s("LƯU", "SAVE"); setOnClickListener {
+                val t = field.text.toString()
+                if (idx >= 0) NotesStore.update(this@NoteEditActivity, idx, t) else NotesStore.add(this@NoteEditActivity, t)
+                finish()
+            }
+        }
+        val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        row.addView(paste)
+        row.addView(Space(this), LinearLayout.LayoutParams(0, 1, 1f))
+        if (idx >= 0) row.addView(Button(this).apply {
+            text = s("XOÁ", "DELETE"); setOnClickListener { NotesStore.remove(this@NoteEditActivity, idx); finish() }
+        })
+        row.addView(cancel); row.addView(save)
+
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; setPadding((20 * d).toInt(), (20 * d).toInt(), (20 * d).toInt(), (8 * d).toInt())
+            addView(head); addView(field); addView(row)
+        }
+        setContentView(box)
+        window.setLayout((resources.displayMetrics.widthPixels * 0.92f).toInt(), WindowManager.LayoutParams.WRAP_CONTENT)
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        field.requestFocus()
+    }
+}

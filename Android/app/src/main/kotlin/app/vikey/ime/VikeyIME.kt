@@ -28,11 +28,12 @@ import kotlin.math.min
  * The Vikey keyboard: keys go through the same engine and driver as the Mac app (Engine/Driver),
  * and its edits are applied to the text field. Port of iOS/Keyboard/KeyboardViewController.swift.
  */
-class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.Listener {
+class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.Listener, NotesView.Listener {
     private lateinit var driver: Driver
     private lateinit var root: FrameLayout
     private lateinit var keyboard: KeyboardView
     private var emojiView: EmojiKeyboardView? = null
+    private var notesView: NotesView? = null
     /** The user's personal-dictionary shortcuts (Settings › Languages & input › Personal dictionary), like the
      *  system keyboard and iOS Text Replacements: "omw" → "On my way!". Only the current keyboard may read them. */
     private var textReplacements: Map<String, String> = emptyMap()
@@ -168,7 +169,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.onNudge = { k, acted -> if (acted) { nudges.acted(k); openNudge() } else nudges.closed(k) }
         root.setBackgroundColor(keyboard.background)   // the system keyboard's background
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
-        emojiView = null
+        emojiView = null; notesView = null
         return root
     }
 
@@ -192,6 +193,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.resetTouches()   // a touch cut off when the keyboard last went away must not hold on to a key
         if (!shown) keyboard.animatesLanguage = false   // the corner takes the saved language without unfurling it
         emojiView?.let { if (it.visibility == View.VISIBLE) emojiClose() }
+        notesView?.let { if (it.visibility == View.VISIBLE) { it.load(); if (emojiView?.visibility != View.VISIBLE) emojiClose() } }
         if (KeyboardView.searchTop != null && emojiView?.searching != true) { KeyboardView.searchTop = null; applyHeight() }
         loadSettings()
         startField(info)
@@ -992,7 +994,25 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         ev.setSearching(false)
     }
 
+    override fun emojiNotes() {
+        val nv = notesView ?: NotesView(this).also { v ->
+            v.listener = this
+            root.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, emojiHeightPx()))
+            notesView = v
+        }
+        nv.dark = keyboard.dark; nv.load()
+        nv.layoutParams = nv.layoutParams.apply { height = emojiHeightPx() }
+        emojiView?.visibility = View.GONE
+        nv.visibility = View.VISIBLE
+    }
+    override fun notesClose() { notesView?.visibility = View.GONE; browseEmoji() }
+    override fun notesInsert(text: String) = emojiInsert(text)
+    override fun notesEdit(index: Int) {
+        startActivity(Intent(this, app.vikey.NoteEditActivity::class.java).putExtra("index", index).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
     override fun emojiClose() {
+        notesView?.visibility = View.GONE
         KeyboardView.searchTop = null
         endEmojiSearchKeys()
         emojiView?.visibility = View.GONE
