@@ -18,7 +18,7 @@ android {
     compileSdk = 36
     ndkVersion = "27.2.12479018"
     defaultConfig {
-        applicationId = "app.vikey"
+        applicationId = "io.github.tuannvbg.tkey"
         minSdk = 26
         targetSdk = 36
         versionCode = versionCodeFromVersion
