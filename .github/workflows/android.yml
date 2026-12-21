@@ -24,9 +24,9 @@ jobs:
         run: |
           mkdir -p out
           ls -la Android/app/build/outputs/apk/release/
-          cp Android/app/build/outputs/apk/release/*.apk out/Vikey-release.apk
+          cp Android/app/build/outputs/apk/release/*.apk out/TKey-release.apk
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
-          name: Vikey-APK
+          name: TKey-APK
           path: out/*.apk
