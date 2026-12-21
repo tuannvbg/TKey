@@ -1005,6 +1005,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         emojiView?.visibility = View.GONE
         nv.visibility = View.VISIBLE
     }
+    override fun emojiSettings() {
+        try { startActivity(Intent(this, app.vikey.MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+    }
     override fun notesClose() { notesView?.visibility = View.GONE; browseEmoji() }
     override fun notesInsert(text: String) = emojiInsert(text)
     override fun notesEdit(index: Int) {
