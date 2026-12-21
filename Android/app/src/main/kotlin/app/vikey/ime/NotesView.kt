@@ -3,74 +3,132 @@ package app.vikey.ime
 import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextUtils
+import android.text.style.StyleSpan
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 
-/** Bảng ghi chú trong bàn phím: ‹ quay lại, tiêu đề, + thêm; bấm một mục để chèn, giữ lâu để sửa. */
+/** Bảng trong bàn phím như Laban Key: ‹ quay lại và ba tab (Ghi chú, Bảng nhớ tạm, Gõ tắt). Bấm một mục để chèn, giữ lâu để sửa/xoá. */
 class NotesView(ctx: Context) : LinearLayout(ctx) {
     interface Listener {
         fun notesInsert(text: String)
         fun notesClose()
-        fun notesEdit(index: Int)   // -1 = ghi chú mới
+        fun notesEdit(index: Int)           // -1 = ghi chú mới
+        fun notesEditShortcut(index: Int)   // -1 = gõ tắt mới
     }
     var listener: Listener? = null
     var dark = false
+    var tab = 0   // 0 ghi chú, 1 bảng nhớ tạm, 2 gõ tắt
     private val d = resources.displayMetrics.density
+    private val accent = Color.parseColor("#2F6BFF")
     private val list = LinearLayout(ctx).apply { orientation = VERTICAL }
-    private val title = TextView(ctx)
-    private var sortBtn: TextView? = null
+    private val actions = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL }
+    private val caption = TextView(ctx).apply { textSize = 13f; alpha = 0.6f }
+    private val back = TextView(ctx)
+    private val tabText = ArrayList<TextView>()
+    private val tabLine = ArrayList<View>()
+
+    private fun isVi() = android.content.res.Resources.getSystem().configuration.locales[0].language == "vi"
+    private fun px(v: Int) = (v * d).toInt()
 
     init {
         orientation = VERTICAL
         val bar = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL }
-        fun btn(s: String, click: () -> Unit) = TextView(ctx).apply {
-            text = s; textSize = 26f; gravity = Gravity.CENTER
-            setPadding((16 * d).toInt(), 0, (16 * d).toInt(), 0)
-            setOnClickListener { click() }
+        back.apply { text = "\u2039"; textSize = 26f; gravity = Gravity.CENTER; setPadding(px(16), 0, px(12), 0); setOnClickListener { listener?.notesClose() } }
+        bar.addView(back, LayoutParams(-2, px(48)))
+        val names = if (isVi()) listOf("GHI CHÚ", "BẢNG NHỚ TẠM", "GÕ TẮT") else listOf("NOTES", "CLIPBOARD", "SHORTCUTS")
+        for ((i, n) in names.withIndex()) {
+            val col = LinearLayout(ctx).apply { orientation = VERTICAL; setOnClickListener { tab = i; load() } }
+            val tv = TextView(ctx).apply { text = n; textSize = 13f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; maxLines = 2 }
+            val line = View(ctx)
+            col.addView(tv, LayoutParams(-1, 0, 1f)); col.addView(line, LayoutParams(-1, px(3)))
+            tabText.add(tv); tabLine.add(line)
+            bar.addView(col, LayoutParams(0, px(48), 1f).apply { setMargins(px(2), 0, px(2), 0) })
         }
-        bar.addView(btn("\u2039") { listener?.notesClose() }, LayoutParams(-2, (48 * d).toInt()))
-        title.apply { text = if (isVi()) "Ghi chú" else "Notes"; textSize = 17f; typeface = Typeface.DEFAULT_BOLD }
-        bar.addView(title, LayoutParams(0, -2, 1f).apply { gravity = Gravity.CENTER_VERTICAL })
-        bar.addView(btn("\u21C5") { NotesStore.nextSort(ctx); load() }.also { it.textSize = 20f; sortBtn = it }, LayoutParams(-2, (48 * d).toInt()))
-        bar.addView(btn("+") { listener?.notesEdit(-1) }, LayoutParams(-2, (48 * d).toInt()))
         addView(bar, LayoutParams(-1, -2))
+        addView(actions, LayoutParams(-1, px(40)))
         addView(ScrollView(ctx).apply { addView(list) }, LayoutParams(-1, 0, 1f))
     }
 
-    private fun isVi() = android.content.res.Resources.getSystem().configuration.locales[0].language == "vi"
+    private fun actionBtn(s: String, size: Float, fg: Int, click: () -> Unit) = TextView(context).apply {
+        text = s; textSize = size; setTextColor(fg); gravity = Gravity.CENTER
+        setPadding(px(14), 0, px(14), 0); setOnClickListener { click() }
+    }
+
+    private fun toast(s: String) = Toast.makeText(context, s, Toast.LENGTH_SHORT).show()
+
+    private fun empty(fg: Int, msg: String) {
+        list.addView(TextView(context).apply {
+            text = msg; setTextColor(fg); alpha = 0.6f; gravity = Gravity.CENTER; setPadding(px(24), px(32), px(24), 0)
+        }, LayoutParams(-1, -2))
+    }
+
+    private fun card(fg: Int, bg: Int, content: CharSequence, click: () -> Unit, long: () -> Unit) {
+        val row = TextView(context).apply {
+            text = content; maxLines = 2; ellipsize = TextUtils.TruncateAt.END
+            textSize = 16f; setTextColor(fg)
+            setPadding(px(16), px(12), px(16), px(12))
+            background = GradientDrawable().apply { setColor(bg); cornerRadius = 10 * d }
+            setOnClickListener { click() }
+            setOnLongClickListener { long(); true }
+        }
+        list.addView(row, LayoutParams(-1, -2).apply { setMargins(px(8), px(3), px(8), px(3)) })
+    }
 
     fun load() {
-        val fg = if (dark) Color.WHITE else Color.BLACK
-        val card = if (dark) Color.argb(40, 255, 255, 255) else Color.argb(200, 255, 255, 255)
-        title.setTextColor(fg)
         val vi = isVi()
-        title.text = (if (vi) "Ghi chú" else "Notes") + " · " + when (NotesStore.sortMode(context)) { 1 -> if (vi) "cũ nhất" else "oldest"; 2 -> "A–Z"; else -> if (vi) "mới nhất" else "newest" }
-        for (i in 0 until childCount) (getChildAt(i) as? LinearLayout)?.let { b ->
-            for (j in 0 until b.childCount) (b.getChildAt(j) as? TextView)?.setTextColor(fg)
+        val fg = if (dark) Color.WHITE else Color.BLACK
+        val bg = if (dark) Color.argb(40, 255, 255, 255) else Color.argb(200, 255, 255, 255)
+        back.setTextColor(fg); caption.setTextColor(fg)
+        for (i in tabText.indices) {
+            tabText[i].setTextColor(if (i == tab) accent else fg)
+            tabText[i].alpha = if (i == tab) 1f else 0.7f
+            tabLine[i].setBackgroundColor(if (i == tab) accent else Color.TRANSPARENT)
         }
+        actions.removeAllViews()
+        (caption.parent as? LinearLayout)?.removeView(caption)
+        actions.addView(caption.apply { setPadding(px(16), 0, 0, 0) }, LayoutParams(0, -2, 1f))
         list.removeAllViews()
-        val notes = NotesStore.all(context)
-        if (notes.isEmpty()) {
-            list.addView(TextView(context).apply {
-                text = if (isVi()) "Chưa có ghi chú. Bấm + để thêm." else "No notes yet. Tap + to add one."
-                setTextColor(fg); alpha = 0.6f; gravity = Gravity.CENTER; setPadding(0, (32 * d).toInt(), 0, 0)
-            }, LayoutParams(-1, -2))
-            return
-        }
-        for (i in NotesStore.order(context)) {
-            val n = notes[i]
-            val row = TextView(context).apply {
-                text = n.replace('\n', ' '); maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
-                textSize = 16f; setTextColor(fg)
-                setPadding((16 * d).toInt(), (12 * d).toInt(), (16 * d).toInt(), (12 * d).toInt())
-                background = android.graphics.drawable.GradientDrawable().apply { setColor(card); cornerRadius = 10 * d }
-                setOnClickListener { listener?.notesInsert(n) }
-                setOnLongClickListener { listener?.notesEdit(i); true }
+        when (tab) {
+            0 -> {
+                caption.text = when (NotesStore.sortMode(context)) { 1 -> if (vi) "Cũ nhất" else "Oldest"; 2 -> "A–Z"; else -> if (vi) "Mới nhất" else "Newest" }
+                actions.addView(actionBtn("\u21C5", 20f, fg) { NotesStore.nextSort(context); load() }, LayoutParams(-2, -1))
+                actions.addView(actionBtn("+", 26f, fg) { listener?.notesEdit(-1) }, LayoutParams(-2, -1))
+                val notes = NotesStore.all(context)
+                if (notes.isEmpty()) empty(fg, if (vi) "Chưa có ghi chú. Bấm + để thêm." else "No notes yet. Tap + to add one.")
+                for (i in NotesStore.order(context)) {
+                    val n = notes[i]
+                    card(fg, bg, n.replace('\n', ' '), { listener?.notesInsert(n) }, { listener?.notesEdit(i) })
+                }
             }
-            list.addView(row, LayoutParams(-1, -2).apply { setMargins((8 * d).toInt(), (3 * d).toInt(), (8 * d).toInt(), (3 * d).toInt()) })
+            1 -> {
+                ClipStore.pull(context)
+                val clips = ClipStore.all(context)
+                caption.text = if (vi) "Giữ lâu để xoá một mục" else "Long-press to delete"
+                actions.addView(actionBtn(if (vi) "XOÁ HẾT" else "CLEAR", 13f, fg) { ClipStore.clear(context); load() }, LayoutParams(-2, -1))
+                if (!Settings.bool(context, Settings.CLIP_HISTORY)) empty(fg, if (vi) "Đang tắt lịch sử bảng nhớ tạm. Bật trong cài đặt Vikey." else "Clipboard history is off. Turn it on in Vikey settings.")
+                else if (clips.isEmpty()) empty(fg, if (vi) "Chưa có gì. Sao chép một đoạn chữ để nó xuất hiện ở đây." else "Nothing yet. Copy some text and it will show up here.")
+                for ((i, t) in clips.withIndex()) {
+                    card(fg, bg, t.replace('\n', ' '), { listener?.notesInsert(t) }, { ClipStore.remove(context, i); toast(if (vi) "Đã xoá" else "Deleted"); load() })
+                }
+            }
+            else -> {
+                caption.text = if (vi) "Gõ chữ viết tắt rồi bấm cách" else "Type the shortcut, then space"
+                actions.addView(actionBtn("+", 26f, fg) { listener?.notesEditShortcut(-1) }, LayoutParams(-2, -1))
+                val sc = ShortcutStore.all(context)
+                if (sc.isEmpty()) empty(fg, if (vi) "Chưa có gõ tắt. Bấm + để thêm, ví dụ stk → số tài khoản." else "No shortcuts yet. Tap + to add one, e.g. addr → your address.")
+                for ((i, p) in sc.withIndex()) {
+                    val s = SpannableStringBuilder(p.first).apply { setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); append("  \u2192  " + p.second.replace('\n', ' ')) }
+                    card(fg, bg, s, { listener?.notesInsert(p.second) }, { listener?.notesEditShortcut(i) })
+                }
+            }
         }
     }
 }

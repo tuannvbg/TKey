@@ -64,6 +64,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
     var autoCorrect by remember { pref(Settings.AUTO_CORRECT) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
+    var clipHistory by remember { pref(Settings.CLIP_HISTORY) }
     val vi = ctx.resources.configuration.locales[0].language == "vi"
     fun toast(s: String) = android.widget.Toast.makeText(ctx, s, android.widget.Toast.LENGTH_LONG).show()
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -76,7 +77,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
         if (uri != null) {
             val text = try { ctx.contentResolver.openInputStream(uri)?.use { String(it.readBytes()) } } catch (e: Exception) { null }
             val n = if (text == null) -1 else NotesStore.importJson(ctx, text)
-            toast(if (n < 0) (if (vi) "File không hợp lệ" else "Invalid file") else if (vi) "Đã nhập $n ghi chú mới" else "Imported $n new notes")
+            toast(if (n < 0) (if (vi) "File không hợp lệ" else "Invalid file") else if (vi) "Đã nhập $n mục mới" else "Imported $n new items")
         }
     }
     var added by remember { mutableStateOf(KeyboardStatus.isAdded(ctx)) }
@@ -196,10 +197,19 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
                     Switch(notesStay, { notesStay = it; save(Settings.NOTES_STAY, it) })
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
-                LinkRow(if (vi) "Xuất ghi chú ra file" else "Export notes to file") { exportLauncher.launch("vikey-notes.json") }
-                LinkRow(if (vi) "Nhập ghi chú từ file" else "Import notes from file") { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Lưu lịch sử bảng nhớ tạm" else "Keep clipboard history")
+                        Text(if (vi) "Lưu những gì bạn sao chép để chèn lại. Nội dung nhạy cảm (mật khẩu) được bỏ qua." else "Keeps what you copy so you can paste it again. Sensitive content (passwords) is skipped.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(clipHistory, { clipHistory = it; save(Settings.CLIP_HISTORY, it) })
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                LinkRow(if (vi) "Xuất ghi chú và gõ tắt ra file" else "Export notes and shortcuts to file") { exportLauncher.launch("vikey-notes.json") }
+                LinkRow(if (vi) "Nhập ghi chú và gõ tắt từ file" else "Import notes and shortcuts from file") { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
             }
-            Footer(if (vi) "Xuất để giữ ghi chú khi gỡ hoặc cài lại Vikey. Nhập sẽ gộp và bỏ mục trùng." else "Export keeps your notes across reinstalls. Import merges and skips duplicates.")
+            Footer(if (vi) "Xuất để giữ ghi chú và gõ tắt khi gỡ hoặc cài lại Vikey. Nhập sẽ gộp và bỏ mục trùng." else "Export keeps your notes across reinstalls. Import merges and skips duplicates.")
             Spacer(Modifier.height(16.dp))
         }
         if (debugMenu) item {

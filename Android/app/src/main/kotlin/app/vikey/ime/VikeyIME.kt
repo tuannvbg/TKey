@@ -81,8 +81,13 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         SuggestLM.install(this)
         Thread { EmojiIndex.get(this) }.start()   // the emoji keyboard opens instantly
         loadTextReplacements()
+        try { (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).addPrimaryClipChangedListener(clipListener) } catch (_: Exception) {}
     }
-    override fun onDestroy() { if (BuildConfig.DEBUG) unregisterReceiver(debugReceiver); driver.close(); super.onDestroy() }
+    private val clipListener = android.content.ClipboardManager.OnPrimaryClipChangedListener { ClipStore.pull(this) }
+    override fun onDestroy() {
+        try { (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).removePrimaryClipChangedListener(clipListener) } catch (_: Exception) {}
+        if (BuildConfig.DEBUG) unregisterReceiver(debugReceiver); driver.close(); super.onDestroy()
+    }
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
@@ -102,6 +107,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
                     }
                 }
             } catch (_: Exception) {}   // no dictionary provider (some OEMs): no shortcuts
+            r.putAll(ShortcutStore.map(this))   // Vikey's own shortcuts (Gõ tắt tab) win over the personal dictionary
             handler.post { textReplacements = r }
         }.start()
     }
@@ -1010,6 +1016,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     }
     override fun notesClose() { notesView?.visibility = View.GONE; browseEmoji() }
     override fun notesInsert(text: String) = emojiInsert(text)
+    override fun notesEditShortcut(index: Int) {
+        startActivity(Intent(this, app.vikey.ShortcutEditActivity::class.java).putExtra("index", index).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
     override fun notesEdit(index: Int) {
         startActivity(Intent(this, app.vikey.NoteEditActivity::class.java).putExtra("index", index).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
