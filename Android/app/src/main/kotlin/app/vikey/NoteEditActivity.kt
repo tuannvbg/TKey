@@ -52,12 +52,16 @@ class NoteEditActivity : Activity() {
             }
         }
         val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
-        row.addView(paste)
-        row.addView(Space(this), LinearLayout.LayoutParams(0, 1, 1f))
-        if (idx >= 0) row.addView(Button(this).apply {
+        fun add(b: Button) {
+            b.textSize = 13f; b.minWidth = 0; b.minimumWidth = 0
+            b.setPadding((6 * d).toInt(), 0, (6 * d).toInt(), 0)
+            row.addView(b, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        add(paste)
+        if (idx >= 0) add(Button(this).apply {
             text = s("XOÁ", "DELETE"); setOnClickListener { NotesStore.remove(this@NoteEditActivity, idx); finish() }
         })
-        row.addView(cancel); row.addView(save)
+        add(cancel); add(save)
 
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setPadding((20 * d).toInt(), (20 * d).toInt(), (20 * d).toInt(), (8 * d).toInt())
