@@ -812,7 +812,11 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             seen.add(t.lowercase()); cells.add(Suggestion(t))
         }
         pendingFix?.let { fix -> if (willCorrect && fix.first != shown && cells.drop(1).none { it.text == fix.first }) { seen.add(fix.first.lowercase()); cells.add(Suggestion(fix.first, highlighted = true)) } }   // "i" → "I" shows too
-        if (phraseOn && suggestionsOn && vi && !willCorrect && selLength == 0 && lastContext?.endsWith(shown) == true && Driver.isWord(true, typed)) {
+        // the word shown is Vietnamese: its keys read as one, or the engine's own Vietnamese candidates or the word list have it
+        // (typed "cong"+"o", the keys alone say "congo" and nothing else did)
+        val shownVi = vi && (Driver.isWord(true, typed) || (comp + candidates).any { it.vietnamese && it.text.equals(shown, ignoreCase = true) } ||
+            (SuggestLM.readyVI && !SuggestLM.vietnamese.isEmpty && SuggestLM.vietnamese.id(shown.lowercase()) != null))
+        if (phraseOn && suggestionsOn && vi && !willCorrect && selLength == 0 && lastContext?.endsWith(shown) == true && shownVi) {
             // Laban Key style: the word just typed with the one that most often follows it, before any space
             val typedWords = (lastContext ?: "").split(' ', '\n').filter { it.isNotEmpty() }.takeLast(3).map { it.lowercase() }
             val idiomStarts = HashSet<String>()
@@ -859,7 +863,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val fixes = candidates.filter { it.score > -9 }
             for (c in if (isWord) comp + fixes else fixes + comp) add(c)
         }
-        if (vi && Driver.isWord(true, typed)) {
+        if (shownVi) {
             // keys that read as a Vietnamese word ("máu") get no English completions beside them ("mausoleum"); a highlighted fix stays
             val viWords = (comp + candidates).filter { it.vietnamese }.map { it.text.lowercase() }.toSet()
             val foreign = (comp + candidates).filter { !it.vietnamese }.map { it.text.lowercase() }.toSet() - viWords
