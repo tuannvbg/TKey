@@ -22,7 +22,11 @@ class Credit(val name: String, val by: String, val license: String, val url: Str
 
 /** Credits for the code and the data Vikey is built from (same list as ACKNOWLEDGEMENTS.md and App/Model/Acknowledgements.swift). */
 object Acknowledgements {
-    val code = listOf(Credit("OpenKey", "Tuyen Mai", "GPL-3.0", "https://github.com/tuyenvm/OpenKey"))
+    val code = listOf(
+        Credit("Vikey", "Tony Dinh", "GPL-3.0", "https://vikey.app"),
+        Credit("TKey new features", "Tuấn Nguyễn (tuannvbg)", "GPL-3.0", "https://github.com/tuannvbg/TKey"),
+        Credit("Perplexity AI", "Brainstorming and vibe-coding partner", "AI assistant", "https://www.perplexity.ai"),
+        Credit("OpenKey", "Tuyen Mai", "GPL-3.0", "https://github.com/tuyenvm/OpenKey"))
     val wordData = listOf(
         Credit("FrequencyWords (OpenSubtitles 2018)", "Hermit Dave", "CC BY-SA 4.0", "https://github.com/hermitdave/FrequencyWords"),
         Credit("FineWeb-2 and FineWeb", "Hugging Face", "ODC-By 1.0", "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2"),

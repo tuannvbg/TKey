@@ -55,7 +55,7 @@
     <string name="acknowledgements">Ghi nhận</string>
     <string name="send_feedback">Gửi góp ý</string>
     <string name="version">Phiên bản</string>
-    <string name="footer">Dựa trên Vikey do Tony Dinh thiết kế và phát triển, vốn dựa trên dự án mã nguồn mở OpenKey của Tuyen Mai. TKey là bản mod không chính thức do Tuấn Nguyễn (tuannvbg) tự bổ sung các tính năng mới: ghi chú, bảng nhớ tạm, gõ tắt, xuất/nhập dữ liệu và nút cài đặt trên bàn phím. Các tính năng này không phải của Tony Dinh. Mã nguồn mở theo giấy phép GPL-3.0.</string>
+    <string name="footer">Dựa trên Vikey do Tony Dinh thiết kế và phát triển, vốn dựa trên dự án mã nguồn mở OpenKey của Tuyen Mai. TKey là bản mod không chính thức do Tuấn Nguyễn (tuannvbg) thực hiện. Các tính năng mới (ghi chú, bảng nhớ tạm, gõ tắt, gợi ý emoji, xuất/nhập dữ liệu, nút cài đặt trên bàn phím) được làm bằng vibe-coding cùng Perplexity AI, không phải của Tony Dinh. Mã nguồn mở theo giấy phép GPL-3.0.</string>
 
     <string name="onb_start">Bắt đầu</string>
     <string name="onb_continue">Tiếp tục</string>
