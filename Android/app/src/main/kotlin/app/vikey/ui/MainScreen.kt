@@ -69,6 +69,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var emojiReplace by remember { pref(Settings.EMOJI_REPLACE) }
     var emojiSearch by remember { pref(Settings.EMOJI_SEARCH) }
     var learnWords by remember { pref(Settings.LEARN_WORDS) }
+    var suggestInWeb by remember { pref(Settings.SUGGEST_IN_WEB) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
     var clipHistory by remember { pref(Settings.CLIP_HISTORY) }
@@ -241,6 +242,14 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(learnWords, { learnWords = it; save(Settings.LEARN_WORDS, it) })
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Gợi ý ở ô web và trình duyệt" else "Suggestions in web and browser fields")
+                        Text(if (vi) "Bật: gợi ý, sửa chữ và học từ cả ở ô mà trang web yêu cầu không gợi ý (như Gemini, ô tìm kiếm). Ô mật khẩu, địa chỉ web và email vẫn bị bỏ qua." else "On: suggestions, auto-correct and learning also work in fields where a page asks for none (such as Gemini or search boxes). Password, web-address and email fields are still skipped.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(suggestInWeb, { suggestInWeb = it; save(Settings.SUGGEST_IN_WEB, it) })
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(if (vi) "Xóa các từ đã học" else "Forget the learned words", Modifier.weight(1f))

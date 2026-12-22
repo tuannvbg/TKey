@@ -56,7 +56,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var pendingFix: Pair<String, Boolean>? = null       // text, vietnamese
     private var lastCorrection: Pair<String, String>? = null    // typed, inserted
     private var keepWord: String? = null
-    private var webFieldsEnglish = true; private var autoCapitalize = true; private var doubleSpacePeriod = true; private var haptics = true
+    private var webFieldsEnglish = true; private var suggestInWeb = false; private var autoCapitalize = true; private var doubleSpacePeriod = true; private var haptics = true
     private var suggestionsOn = true; private var autoCorrectOn = true
     private var learnOn = true   // learn the words typed (UserWords)
     private var emojiSuggestOn = true; private var emojiReplaceOn = false; private var emojiSearchOn = true
@@ -274,6 +274,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.restoreIfInvalid = b(Settings.RESTORE_IF_INVALID)
         driver.applySettings()
         webFieldsEnglish = b(Settings.ENGLISH_FOR_WEB_FIELDS)
+        suggestInWeb = b(Settings.SUGGEST_IN_WEB)
         autoCapitalize = b(Settings.AUTO_CAPITALIZE)
         doubleSpacePeriod = b(Settings.DOUBLE_SPACE_PERIOD)
         haptics = b(Settings.HAPTICS)
@@ -372,7 +373,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     /** Auto-correct and suggestions only where the system keyboard offers them. */
     private val correctsHere: Boolean get() {
-        if (inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0) return false
+        if (inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS != 0 && !suggestInWeb) return false   // the switch overrides a page that asks for none
         val cls = inputType and InputType.TYPE_MASK_CLASS
         if (cls != InputType.TYPE_CLASS_TEXT) return false
         return !(isWebField || isPasswordField)

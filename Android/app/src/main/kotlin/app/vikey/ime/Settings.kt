@@ -12,6 +12,7 @@ object Settings {
     const val SPELLING = "Spelling"
     const val RESTORE_IF_INVALID = "RestoreIfInvalidWord"
     const val ENGLISH_FOR_WEB_FIELDS = "EnglishForWebFields"
+    const val SUGGEST_IN_WEB = "SuggestInWebFields"   // true: suggestions, auto-correct and learning also work in fields that ask the keyboard not to (browsers, web pages); off by default
     const val AUTO_CAPITALIZE = "AutoCapitalize"
     const val DOUBLE_SPACE_PERIOD = "DoubleSpacePeriod"
     const val HAPTICS = "Haptics"
@@ -37,7 +38,7 @@ object Settings {
 
     val defaults = mapOf(
         AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
-        RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
+        RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, SUGGEST_IN_WEB to false, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
         NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, EXPORT_LEARNED to true,
     )
 
