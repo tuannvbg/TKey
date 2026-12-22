@@ -82,6 +82,18 @@ object Idioms {
         save(c)
     }
 
+    /** Changes a phrase: the user's own one is rewritten in place; a built-in one is hidden and the new text becomes the user's own. */
+    fun replace(c: Context, old: String, text: String): Boolean {
+        val t = norm(text)
+        if (!valid(t)) return false
+        load(c)
+        if (t == old) return true
+        if (old in mine) mine = mine.map { if (it == old) t else it }.distinct() else { hidden = hidden + old; mine = listOf(t) + mine.filter { it != t } }
+        hidden = hidden - t
+        save(c)
+        return true
+    }
+
     fun restoreHidden(c: Context) { load(c); hidden = emptySet(); save(c) }
 
     fun toJson(): JSONArray = JSONArray(mine)

@@ -19,6 +19,7 @@ fun IdiomsDialog(vi: Boolean, onDismiss: () -> Unit) {
     remember { Idioms.load(ctx) }
     var query by remember { mutableStateOf("") }
     var newText by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf<String?>(null) }
     var version by remember { mutableIntStateOf(0) }
     val rows = remember(query, version) { Idioms.entries(query).take(300) }
     val canAdd = Idioms.valid(Idioms.norm(newText))
@@ -30,8 +31,13 @@ fun IdiomsDialog(vi: Boolean, onDismiss: () -> Unit) {
                 OutlinedTextField(newText, { newText = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                     label = { Text(if (vi) "Cụm mới, từ 2 đến 12 từ" else "New phrase, 2 to 12 words") })
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (vi) "Gõ cả cụm, ví dụ: mưa dầm thấm lâu" else "Type the whole phrase", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                    Button({ if (Idioms.add(ctx, newText)) { newText = ""; version++ } }, enabled = canAdd) { Text(if (vi) "Thêm" else "Add") }
+                    Text(if (editing != null) (if (vi) "Đang sửa một cụm" else "Editing a phrase") else (if (vi) "Gõ cả cụm, ví dụ: mưa dầm thấm lâu" else "Type the whole phrase"),
+                        Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    if (editing != null) TextButton({ editing = null; newText = "" }) { Text(if (vi) "Hủy" else "Cancel") }
+                    Button({
+                        val old = editing
+                        if (if (old != null) Idioms.replace(ctx, old, newText) else Idioms.add(ctx, newText)) { newText = ""; editing = null; version++ }
+                    }, enabled = canAdd) { Text(if (editing != null) (if (vi) "Lưu" else "Save") else (if (vi) "Thêm" else "Add")) }
                 }
                 HorizontalDivider(Modifier.padding(vertical = 6.dp))
                 OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
@@ -48,7 +54,8 @@ fun IdiomsDialog(vi: Boolean, onDismiss: () -> Unit) {
                                     if (own) Text(if (vi) "của anh" else "yours", style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                TextButton({ Idioms.remove(ctx, text); version++ }) { Text(if (own) (if (vi) "Xóa" else "Delete") else (if (vi) "Ẩn" else "Hide")) }
+                                TextButton({ newText = text; editing = text }) { Text(if (vi) "Sửa" else "Edit") }
+                                TextButton({ Idioms.remove(ctx, text); if (editing == text) { editing = null; newText = "" }; version++ }) { Text(if (own) (if (vi) "Xóa" else "Delete") else (if (vi) "Ẩn" else "Hide")) }
                             }
                         }
                     }
