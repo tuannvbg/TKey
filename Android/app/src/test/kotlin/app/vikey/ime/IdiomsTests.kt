@@ -1,0 +1,36 @@
+package app.vikey.ime
+
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class IdiomsTests {
+    private fun phrases(vararg p: String) = Idioms.set(p.map { it.split(' ') })
+    @After fun reset() = Idioms.set(emptyList())
+
+    @Test fun restOfAPhraseAfterItsFirstWord() {
+        phrases("mưa dầm thấm lâu", "mưa thuận gió hòa")
+        assertEquals(listOf("dầm thấm lâu", "thuận gió hòa"), Idioms.rest(listOf("mưa"), 2))
+        assertEquals(listOf("dầm thấm lâu"), Idioms.rest(listOf("mưa"), 1))
+    }
+    @Test fun twoWordsTypedNarrowTheMatch() {
+        phrases("mưa dầm thấm lâu", "mưa thuận gió hòa")
+        assertEquals(listOf("thấm lâu"), Idioms.rest(listOf("trời", "mưa", "dầm"), 2))
+    }
+    @Test fun aTooCommonFirstWordOffersNothingUnlessTwoWordsMatch() {
+        phrases("ăn a b", "ăn c d", "ăn e f", "ăn g h", "ăn i j", "ăn k l")
+        assertTrue(Idioms.rest(listOf("ăn"), 1).isEmpty())
+        assertEquals(listOf("b"), Idioms.rest(listOf("ăn", "a"), 1))
+    }
+    @Test fun aFinishedPhraseOffersNothing() {
+        phrases("mưa dầm")
+        assertTrue(Idioms.rest(listOf("mưa", "dầm"), 1).isEmpty())
+    }
+    @Test fun secondWordsThatOnlyJoinOthersAreSkipped() {
+        assertFalse(Idioms.goodSecond("làm"))
+        assertFalse(Idioms.goodSecond("a"))
+        assertTrue(Idioms.goodSecond("gió"))
+    }
+}

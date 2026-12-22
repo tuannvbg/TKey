@@ -267,6 +267,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private fun loadSettings() {
         val p = Settings.prefs(this)
         UserEmoji.load(this)   // the user's own emoji for words
+        Idioms.load(this)   // idioms for the phrase cells
         fun b(k: String) = p.getBoolean(k, Settings.defaults[k] ?: false)
         driver.autoSwitch = b(Settings.AUTO_SWITCH)
         driver.pauseAfterManual = if (b(Settings.PAUSE_AFTER_MANUAL)) 5.0 else 0.0
@@ -811,7 +812,15 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         pendingFix?.let { fix -> if (willCorrect && fix.first != shown && cells.drop(1).none { it.text == fix.first }) { seen.add(fix.first.lowercase()); cells.add(Suggestion(fix.first, highlighted = true)) } }   // "i" → "I" shows too
         if (phraseOn && suggestionsOn && vi && !willCorrect && selLength == 0 && lastContext?.endsWith(shown) == true && Driver.isWord(true, typed)) {
             // Laban Key style: the word just typed with the one that most often follows it, before any space
-            for (w in nextWords((lastContext ?: "") + " ")) {
+            val typedWords = (lastContext ?: "").split(' ', '\n').filter { it.isNotEmpty() }.takeLast(3).map { it.lowercase() }
+            val idiomStarts = HashSet<String>()
+            for (r in Idioms.rest(typedWords, 1)) {   // an idiom first, then what often follows
+                if (cells.size >= 3) break
+                val t = "$shown $r"
+                seen.add(t.lowercase()); cells.add(Suggestion(t, kind = Suggestion.Kind.PHRASE, dim = shown.length))
+                idiomStarts.add(r.substringBefore(' '))
+            }
+            for (w in nextWords((lastContext ?: "") + " ").filter { Idioms.goodSecond(it) && Driver.isWord(true, it.lowercase()) && it.lowercase() !in idiomStarts }) {
                 if (cells.size >= 3) break
                 val t = "$shown $w"
                 if (t.lowercase() in seen) continue
