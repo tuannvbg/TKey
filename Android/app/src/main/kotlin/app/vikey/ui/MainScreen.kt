@@ -73,6 +73,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var learnWords by remember { pref(Settings.LEARN_WORDS) }
     var suggestInWeb by remember { pref(Settings.SUGGEST_IN_WEB) }
     var phraseSuggest by remember { pref(Settings.PHRASE_SUGGEST) }
+    var stripSettings by remember { pref(Settings.STRIP_SETTINGS) }
     var emojiSize by remember { mutableStateOf(prefs.getInt(Settings.EMOJI_SIZE, 0)) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
@@ -285,6 +286,14 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(phraseSuggest, { phraseSuggest = it; save(Settings.PHRASE_SUGGEST, it) })
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Nút cài đặt trên dải gợi ý" else "Settings button on the strip")
+                        Text(if (vi) "Bật: có biểu tượng bánh răng ở đầu phải dải gợi ý, chạm vào là mở thẳng cài đặt TKey." else "On: a gear at the right end of the strip opens TKey's settings in one tap.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(stripSettings, { stripSettings = it; save(Settings.STRIP_SETTINGS, it) })
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(if (vi) "Xóa các từ đã học" else "Forget the learned words", Modifier.weight(1f))

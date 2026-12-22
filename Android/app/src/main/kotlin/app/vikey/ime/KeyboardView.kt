@@ -52,6 +52,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
         fun keyboardCursorModeEnded()
         fun keyboardPickSuggestion(index: Int)
         fun keyboardGlobeHold()
+        /** The gear at the strip's right end. */
+        fun keyboardOpenSettings() {}
     }
 
     var listener: Listener? = null
@@ -329,6 +331,11 @@ class KeyboardView(ctx: Context) : View(ctx) {
 
     val sideInset get() = 6.67f * d
     private val barVisible get() = barOn && searchTop == null && layer != Layer.NUMPAD
+    /** A gear at the strip's right end: the settings one tap away, without going through the emoji panel. */
+    var settingsButton = true
+        set(v) { if (field != v) { field = v; invalidate() } }
+    private val btnW get() = 34 * d
+    private fun cellsW(b: RectF) = if (settingsButton) b.width() - btnW else b.width()
     /** The strip: right of the corner element, centred on it (px). */
     private fun barRect(): RectF {
         val dh = diagH(compact); val side = 6.67f
@@ -436,7 +443,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
     private fun drawBar(c: Canvas) {
         val b = barRect()
         if (nudge.visible && suggestions.isEmpty()) { tmp.set(b); tmp.inset(2 * d, 2 * d); nudge.draw(c, tmp); return }
-        val w = b.width() / 3
+        val w = cellsW(b) / 3
         val items = suggestions
         for (i in 0 until 3) {
             val it = items.getOrNull(i) ?: continue
@@ -470,6 +477,11 @@ class KeyboardView(ctx: Context) : View(ctx) {
         for (i in 0 until 2) {
             val hidden = items.size < 2 || (items.getOrNull(i)?.highlighted == true) || (items.getOrNull(i + 1)?.highlighted == true)
             if (!hidden) c.drawRect(b.left + (i + 1) * w - 0.5f * d, b.top + b.height() * 0.28f, b.left + (i + 1) * w + 0.5f * d, b.top + b.height() * 0.72f, fill)
+        }
+        if (settingsButton) ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.let { g ->
+            g.setTint((fg and 0xFFFFFF) or (0xA0 shl 24))
+            val cx = (b.right - btnW / 2).toInt(); val cy = b.centerY().toInt(); val h = (10 * d).toInt()
+            g.setBounds(cx - h, cy - h, cx + h, cy + h); g.draw(c)
         }
     }
 
@@ -608,6 +620,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         Diag.touchStart = SystemClock.uptimeMillis()
         Diag.delayMs = max(Diag.delayMs, (Diag.touchStart - eventTime).toDouble())
         if (barVisible && barRect().contains(x, y) && touchKey == null) {   // the strip: picks on lift, like a UIButton
+            if (settingsButton && x >= barRect().right - btnW && !(nudge.visible && suggestions.isEmpty())) { barPointer = id; barTarget = -4; return }
             if (nudge.interactive && suggestions.isEmpty()) {
                 barTarget = when { nudge.closeRect.contains(x, y) -> -2; nudge.buttonRect.contains(x, y) -> -3; else -> -1 }
                 if (barTarget == -3) nudge.press(true)
@@ -642,7 +655,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
     }
 
     private var barPointer = -1; private var barTarget = -1   // a cell, or -2 the nudge's ✕, -3 its button
-    private fun barCell(x: Float): Int { val b = barRect(); return ((x - b.left) / (b.width() / 3)).toInt().coerceIn(0, 2) }
+    private fun barCell(x: Float): Int { val b = barRect(); return ((x - b.left) / (cellsW(b) / 3)).toInt().coerceIn(0, 2) }
     private fun cancelBar() { barPointer = -1; barTarget = -1; nudge.press(false) }
     /** Lift on the strip: pick the cell the finger went down on if it is still over it (sliding off cancels). */
     private fun barUp(x: Float, y: Float) {
@@ -652,6 +665,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             // the ✕ or the button, if that nudge is still there to take it: recorded now, the fold is only the look
             i == -2 && nudge.interactive && nudge.closeRect.contains(x, y) -> { onNudge?.invoke(nudge.kind, false); nudge.fold() }
             i == -3 && nudge.interactive && nudge.buttonRect.contains(x, y) -> { onNudge?.invoke(nudge.kind, true); nudge.fold() }
+            i == -4 && b.contains(x, y) && x >= barRect().right - btnW -> listener?.keyboardOpenSettings()
             i >= 0 && b.contains(x, y) && barCell(x) == i && i < suggestions.size -> listener?.keyboardPickSuggestion(i)
         }
     }

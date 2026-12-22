@@ -286,6 +286,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         autoCorrectOn = b(Settings.AUTO_CORRECT)
         learnOn = b(Settings.LEARN_WORDS)
         phraseOn = b(Settings.PHRASE_SUGGEST)
+        if (::keyboard.isInitialized) keyboard.settingsButton = b(Settings.STRIP_SETTINGS)
         emojiSuggestOn = b(Settings.EMOJI_SUGGEST)
         emojiReplaceOn = b(Settings.EMOJI_REPLACE)
         emojiSearchOn = b(Settings.EMOJI_SEARCH)
@@ -1024,6 +1025,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         afterEdit(c.second.length, c.first)
         return true
     }
+
+    override fun keyboardOpenSettings() = emojiSettings()
 
     override fun keyboardPickSuggestion(index: Int) {
         val cells = keyboard.suggestions
