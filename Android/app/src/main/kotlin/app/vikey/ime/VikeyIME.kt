@@ -766,6 +766,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         // never auto-correct acronyms / names typed with capitals inside, or a word put back by backspace
         willCorrect = autoCorrectOn && wordCaps < 2 && keepWord != typed && wordPrefix.length >= 3 && Driver.shouldCorrect(typed, candidates)
         pendingFix = if (willCorrect) candidates.firstOrNull()?.let { cased(it.text) to it.vietnamese } else null
+        var spellFix = willCorrect   // the engine's own spelling fix (not a slip, a contraction or the user's shortcut)
         // English: ways to finish the word, ranked by the words before it (SuggestLM). In Vietnamese mode too, for
         // letters that can't be Vietnamese ("peop", "resi"; not "the", which can)
         val lm = if (SuggestLM.readyEN && !SuggestLM.shared.isEmpty && isEnglish(typed, driver.language == 0)) SuggestLM.shared else null
@@ -775,7 +776,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         // English slips onto neighbouring keys, read back with the words before: fixes the engine's one-key edits miss
         // ("rhonk" → think) or that the sentence makes clear (D63)
         if (autoCorrectOn && lm != null && touched && wordCaps < 2 && keepWord != typed && typed.length >= (if (SLIP_STRICT) 3 else 2)) {
-            slipFix(lm, typed, beforeWord, rects)?.let { pendingFix = cased(it) to false; willCorrect = true }
+            slipFix(lm, typed, beforeWord, rects)?.let { pendingFix = cased(it) to false; willCorrect = true; spellFix = false }
         }
         // "dont" → "don't" from the keys typed (in Vietnamese mode "thats" shows as "thát" until the end of the word);
         // a common Vietnamese word in Vietnamese mode stays ("im")
@@ -783,10 +784,16 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val typedCased = if (wordCaps == wordPrefix.length && wordPrefix.length > 1) typed.uppercase()
             else if (shownNow.firstOrNull()?.isUpperCase() == true) typed.substring(0, 1).uppercase() + typed.substring(1) else typed
         if (autoCorrectOn && keepWord != typed) Contractions.fix(typedCased)?.let { c ->
-            if (driver.language == 0 || Driver.wordScore(true, typed) < 10) { pendingFix = c to false; willCorrect = true }
+            if (driver.language == 0 || Driver.wordScore(true, typed) < 10) { pendingFix = c to false; willCorrect = true; spellFix = false }
         }
         if (autoCorrectOn && keepWord != typed) textReplacements[typed]?.let { r ->   // the user's own shortcuts win
-            pendingFix = r to (driver.language == 1); willCorrect = true
+            pendingFix = r to (driver.language == 1); willCorrect = true; spellFix = false
+        }
+        // a Vietnamese word on screen ("Máu") is never swapped for an English spelling fix ("Maui") on the space key
+        if (spellFix && willCorrect && vi && pendingFix?.second == false && shownNow.isNotEmpty() &&
+            (candidates.any { it.vietnamese && it.text.equals(shownNow, ignoreCase = true) } ||
+                (SuggestLM.readyVI && !SuggestLM.vietnamese.isEmpty && SuggestLM.vietnamese.id(shownNow.lowercase()) != null))) {
+            willCorrect = false; pendingFix = null
         }
         if (correctionOnly) return
         // Vietnamese: the engine's ways to finish the keys (Telex-aware), its Vietnamese ones re-ranked by the words
