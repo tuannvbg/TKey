@@ -38,4 +38,10 @@ class UserEmojiTests {
         UserEmoji.set(mapOf("trời bão" to "\uD83C\uDF00"))
         assertEquals("\uD83C\uDF00", EmojiHints.lookup("troi bao"))
     }
+    @Test fun listSearchesWordsWithoutAccents() {
+        UserEmoji.set(mapOf("bão" to "\uD83C\uDF00", "mèo" to "\uD83D\uDC31", "điện thoại" to "\uD83D\uDCF1"))
+        assertEquals(listOf("bão"), UserEmoji.list("bao").map { it.first })
+        assertEquals(listOf("điện thoại"), UserEmoji.list("dien").map { it.first })
+        assertEquals(3, UserEmoji.list().size)
+    }
 }

@@ -43,6 +43,32 @@ object UserEmoji {
 
     fun toJson(): JSONObject = JSONObject().also { o -> exact.toSortedMap().forEach { (k, v) -> o.put(k, v) } }
 
+    private fun save(c: Context, m: Map<String, String>) {
+        set(m)
+        Settings.prefs(c).edit().putString(KEY, toJson().toString()).apply()
+    }
+
+    /** The pairs whose word or emoji contains the query (accents ignored), by word. */
+    fun list(query: String = ""): List<Pair<String, String>> {
+        val q = EmojiIndex.fold(query.trim())
+        return exact.toSortedMap().entries.filter { q.isEmpty() || EmojiIndex.fold(it.key).contains(q) || it.value == query.trim() }
+            .map { it.key to it.value }
+    }
+
+    /** Adds or changes one pair from the screen; false when the word or the emoji is not valid. */
+    fun put(c: Context, word: String, emoji: String): Boolean {
+        val k = norm(word); val v = emoji.trim()
+        if (!validKey(k) || !validValue(v)) return false
+        load(c)
+        save(c, LinkedHashMap(exact).also { it[k] = v })
+        return true
+    }
+
+    fun remove(c: Context, word: String) {
+        load(c)
+        save(c, LinkedHashMap(exact).also { it.remove(norm(word)) })
+    }
+
     /** Adds the valid pairs of an import file (a key already there takes the new emoji); returns how many keys were new. */
     fun merge(c: Context, o: JSONObject): Int {
         load(c)
@@ -53,8 +79,7 @@ object UserEmoji {
             if (!validKey(k) || !validValue(v)) continue
             if (m.put(k, v) == null) added++
         }
-        set(m)
-        Settings.prefs(c).edit().putString(KEY, toJson().toString()).apply()
+        save(c, m)
         return added
     }
 }

@@ -52,6 +52,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     fun pref(key: String): MutableState<Boolean> = mutableStateOf(prefs.getBoolean(key, Settings.defaults[key] ?: false))
     var autoSwitch by remember { pref(Settings.AUTO_SWITCH) }
     var showLearned by remember { mutableStateOf(false) }
+    var showEmoji by remember { mutableStateOf(false) }
     var pause by remember { pref(Settings.PAUSE_AFTER_MANUAL) }
     var webEnglish by remember { pref(Settings.ENGLISH_FOR_WEB_FIELDS) }
     var modern by remember { pref(Settings.MODERN_ORTHOGRAPHY) }
@@ -286,6 +287,11 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     TextButton({ showLearned = true }) { Text(if (vi) "Mở" else "Open") }
                 }
                 if (showLearned) LearnedWordsDialog(vi) { showLearned = false }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (vi) "Emoji riêng cho từ" else "My emoji for words", Modifier.weight(1f))
+                    TextButton({ showEmoji = true }) { Text(if (vi) "Mở" else "Open") }
+                }
+                if (showEmoji) UserEmojiDialog(vi) { showEmoji = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
