@@ -37,11 +37,13 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
     var tab = 0   // 0 ghi chú, 1 bảng nhớ tạm, 2 gõ tắt
     var searching = false; private set
     private var query = ""
+    private var confirmTab = -1   // tab đang chờ bấm lần hai để "xoá hết"
+    private val resetConfirm = Runnable { confirmTab = -1; load() }
     private val d = resources.displayMetrics.density
     private val accent = Color.parseColor("#2F6BFF")
     private val list = LinearLayout(ctx).apply { orientation = VERTICAL }
     private val actions = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL }
-    private val caption = TextView(ctx).apply { textSize = 13f; alpha = 0.6f }
+    private val caption = TextView(ctx).apply { textSize = 13f; alpha = 0.6f; maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
     private val back = TextView(ctx)
     private val bar = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL }
     private val searchBar = LinearLayout(ctx).apply { gravity = Gravity.CENTER_VERTICAL; visibility = View.GONE }
@@ -59,7 +61,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
         bar.addView(back, LayoutParams(-2, px(48)))
         val names = if (isVi()) listOf("GHI CHÚ", "BẢNG NHỚ TẠM", "GÕ TẮT") else listOf("NOTES", "CLIPBOARD", "SHORTCUTS")
         for ((i, n) in names.withIndex()) {
-            val col = LinearLayout(ctx).apply { orientation = VERTICAL; setOnClickListener { tab = i; load() } }
+            val col = LinearLayout(ctx).apply { orientation = VERTICAL; setOnClickListener { tab = i; confirmTab = -1; load() } }
             val tv = TextView(ctx).apply { text = n; textSize = 13f; typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER; maxLines = 2 }
             val line = View(ctx)
             col.addView(tv, LayoutParams(-1, 0, 1f)); col.addView(line, LayoutParams(-1, px(3)))
@@ -159,6 +161,18 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
         }
         val q = NotesStore.fold(query.trim())
         fun hit(s: String) = q.isEmpty() || NotesStore.fold(s).contains(q)
+        // "Xoá hết" cần bấm hai lần (lần hai trong 4 giây); mục đã ghim được giữ lại
+        fun clearButton(count: Int, noun: String, nounEn: String, doClear: () -> Unit) {
+            val armed = confirmTab == tab && count > 0
+            if (armed) caption.text = if (vi) "Xoá $count $noun (giữ mục đã ghim)" else "Delete $count $nounEn (pinned kept)"
+            val label = if (armed) (if (vi) "BẤM LẠI ĐỂ XOÁ" else "TAP AGAIN") else (if (vi) "XOÁ HẾT" else "CLEAR ALL")
+            actions.addView(actionBtn(label, 13f, if (armed) Color.parseColor("#E5484D") else fg) {
+                removeCallbacks(resetConfirm)
+                if (count == 0) { confirmTab = -1; toast(if (vi) "Không có gì để xoá" else "Nothing to delete") }
+                else if (armed) { confirmTab = -1; doClear(); toast(if (vi) "Đã xoá" else "Deleted"); load() }
+                else { confirmTab = tab; postDelayed(resetConfirm, 4000); load() }
+            }, LayoutParams(-2, -1))
+        }
         actions.removeAllViews()
         (caption.parent as? LinearLayout)?.removeView(caption)
         actions.addView(caption.apply { setPadding(px(16), 0, 0, 0) }, LayoutParams(0, -2, 1f))
@@ -168,9 +182,10 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
                 caption.text = when (NotesStore.sortMode(context)) { 1 -> if (vi) "Cũ nhất" else "Oldest"; 2 -> "A–Z"; else -> if (vi) "Mới nhất" else "Newest" }
                 actions.addView(iconBtn(R.drawable.ic_search, fg) { listener?.notesStartSearch() }, LayoutParams(px(48), -1))
                 actions.addView(actionBtn("\u21C5", 20f, fg) { NotesStore.nextSort(context); load() }, LayoutParams(-2, -1))
-                actions.addView(actionBtn("+", 26f, fg) { listener?.notesEdit(-1) }, LayoutParams(-2, -1))
                 val notes = NotesStore.all(context)
                 val pins = NotesStore.pinned(context)
+                clearButton(notes.count { it !in pins }, "ghi chú", "notes") { NotesStore.clearUnpinned(context) }
+                actions.addView(actionBtn("+", 26f, fg) { listener?.notesEdit(-1) }, LayoutParams(-2, -1))
                 if (!searching && notes.isEmpty()) empty(fg, if (vi) "Chưa có ghi chú. Bấm + để thêm." else "No notes yet. Tap + to add one.")
                 for (i in NotesStore.order(context)) {
                     val n = notes[i]
@@ -184,7 +199,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
                 val rows = pins.map { it to true } + ClipStore.all(context).filter { it !in pins }.map { it to false }
                 caption.text = if (vi) "★ để ghim · giữ lâu để xoá" else "★ to pin · long-press to delete"
                 actions.addView(iconBtn(R.drawable.ic_search, fg) { listener?.notesStartSearch() }, LayoutParams(px(48), -1))
-                actions.addView(actionBtn(if (vi) "XOÁ HẾT" else "CLEAR", 13f, fg) { ClipStore.clear(context); load() }, LayoutParams(-2, -1))
+                clearButton(rows.count { !it.second }, "mục", "items") { ClipStore.clear(context) }
                 if (!searching) {
                     if (rows.isEmpty() && !Settings.bool(context, Settings.CLIP_HISTORY)) empty(fg, if (vi) "Đang tắt lịch sử bảng nhớ tạm. Bật trong cài đặt TKey." else "Clipboard history is off. Turn it on in TKey settings.")
                     else if (rows.isEmpty()) empty(fg, if (vi) "Chưa có gì. Sao chép một đoạn chữ để nó xuất hiện ở đây." else "Nothing yet. Copy some text and it will show up here.")
@@ -198,15 +213,19 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
                 }
             }
             else -> {
-                caption.text = if (vi) "Gõ chữ viết tắt rồi bấm cách" else "Type the shortcut, then space"
+                caption.text = when (ShortcutStore.sortMode(context)) { 1 -> if (vi) "Cũ nhất" else "Oldest"; 2 -> "A–Z"; else -> if (vi) "Mới nhất" else "Newest" }
                 actions.addView(iconBtn(R.drawable.ic_search, fg) { listener?.notesStartSearch() }, LayoutParams(px(48), -1))
-                actions.addView(actionBtn("+", 26f, fg) { listener?.notesEditShortcut(-1) }, LayoutParams(-2, -1))
+                actions.addView(actionBtn("\u21C5", 20f, fg) { ShortcutStore.nextSort(context); load() }, LayoutParams(-2, -1))
                 val sc = ShortcutStore.all(context)
-                if (!searching && sc.isEmpty()) empty(fg, if (vi) "Chưa có gõ tắt. Bấm + để thêm, ví dụ stk → số tài khoản." else "No shortcuts yet. Tap + to add one, e.g. addr → your address.")
-                for ((i, p) in sc.withIndex()) {
+                val pins = ShortcutStore.pinned(context)
+                clearButton(sc.count { it.first !in pins }, "gõ tắt", "shortcuts") { ShortcutStore.clearUnpinned(context) }
+                actions.addView(actionBtn("+", 26f, fg) { listener?.notesEditShortcut(-1) }, LayoutParams(-2, -1))
+                if (!searching && sc.isEmpty()) empty(fg, if (vi) "Chưa có gõ tắt. Bấm + để thêm, ví dụ stk → số tài khoản. Gõ chữ viết tắt rồi bấm cách để thay." else "No shortcuts yet. Tap + to add one, e.g. addr → your address. Type it, then space, to expand.")
+                for (i in ShortcutStore.order(context)) {
+                    val p = sc[i]
                     if (!hit(p.first) && !hit(p.second)) continue
                     val s = SpannableStringBuilder(p.first).apply { setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); append("  \u2192  " + p.second.replace('\n', ' ')) }
-                    card(fg, bg, s, null, {}, { listener?.notesInsert(p.second) }, { listener?.notesEditShortcut(i) })
+                    card(fg, bg, s, p.first in pins, { ShortcutStore.togglePin(context, p.first); load() }, { listener?.notesInsert(p.second) }, { listener?.notesEditShortcut(i) })
                 }
             }
         }

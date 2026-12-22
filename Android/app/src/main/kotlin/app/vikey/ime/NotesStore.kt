@@ -81,6 +81,15 @@ object NotesStore {
         val l = all(c); if (i in l.indices) { val old = l.removeAt(i); save(c, l); movePin(c, old, null) }
     }
 
+    /** Xoá mọi ghi chú chưa ghim (ghi chú đã ghim được giữ); trả về số ghi chú đã xoá. */
+    fun clearUnpinned(c: Context): Int {
+        val l = all(c); val p = pinned(c)
+        val keep = l.filter { it in p }
+        val n = l.size - keep.size
+        if (n > 0) save(c, keep)
+        return n
+    }
+
     /** Ghi chú đổi nội dung thì ghim đi theo; bị xoá thì bỏ ghim (trừ khi còn bản trùng nội dung). */
     private fun movePin(c: Context, old: String, new: String?) {
         if (old == new) return
@@ -99,7 +108,12 @@ object NotesStore {
             val p = pinned(c).filter { all(c).contains(it) }
             if (p.isNotEmpty()) o.put("pinned", JSONArray(p))   // file cũ không có khoá này vẫn nhập được
         }
-        if (shortcuts) o.put("shortcuts", ShortcutStore.toJson(c))
+        if (shortcuts) {
+            o.put("shortcuts", ShortcutStore.toJson(c))
+            val have = ShortcutStore.all(c).map { it.first }.toHashSet()
+            val sp = ShortcutStore.pinned(c).filter { it in have }
+            if (sp.isNotEmpty()) o.put("shortcutsPinned", JSONArray(sp))
+        }
         return o.toString(2)
     }
 
@@ -131,6 +145,7 @@ object NotesStore {
                 }
             }
             val m = if (shortcuts && sc != null) ShortcutStore.importArray(c, sc) else 0
+            if (shortcuts && sc != null) obj?.optJSONArray("shortcutsPinned")?.let { ShortcutStore.mergePins(c, it) }
             n to m
         } catch (e: Exception) { null }
     }
