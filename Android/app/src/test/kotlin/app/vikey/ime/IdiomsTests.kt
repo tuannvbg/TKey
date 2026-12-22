@@ -45,4 +45,10 @@ class IdiomsTests {
         assertEquals(listOf("gieo gió gặt bão"), Idioms.entries("gat bao").map { it.first })
         assertEquals(2, Idioms.entries().size)
     }
+    @Test fun matchSaysHowManyTypedWordsMatched() {
+        phrases("có chí thì nên", "có làm mới có ăn")
+        assertEquals(2 to listOf("thì nên"), Idioms.match(listOf("có", "chí"), 1))
+        assertEquals(1, Idioms.match(listOf("có"), 2).first)
+        assertEquals(0 to emptyList<String>(), Idioms.match(listOf("xin"), 1))
+    }
 }

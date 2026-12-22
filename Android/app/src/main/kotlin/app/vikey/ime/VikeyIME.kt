@@ -814,13 +814,15 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             // Laban Key style: the word just typed with the one that most often follows it, before any space
             val typedWords = (lastContext ?: "").split(' ', '\n').filter { it.isNotEmpty() }.takeLast(3).map { it.lowercase() }
             val idiomStarts = HashSet<String>()
-            for (r in Idioms.rest(typedWords, 1)) {   // an idiom first, then what often follows
+            val (matched, rests) = Idioms.match(typedWords, 1)
+            for (r in rests) {   // an idiom first, then what often follows
                 if (cells.size >= 3) break
                 val t = "$shown $r"
                 seen.add(t.lowercase()); cells.add(Suggestion(t, kind = Suggestion.Kind.PHRASE, dim = shown.length))
                 idiomStarts.add(r.substringBefore(' '))
             }
-            for (w in nextWords((lastContext ?: "") + " ").filter { Idioms.goodSecond(it) && Driver.isWord(true, it.lowercase()) && it.lowercase() !in idiomStarts }) {
+            // two typed words that already begin an idiom ("có chí") are answered by it: no guess from the last word alone
+            if (matched < 2) for (w in nextWords((lastContext ?: "") + " ").filter { Idioms.goodSecond(it) && Driver.isWord(true, it.lowercase()) && it.lowercase() !in idiomStarts }) {
                 if (cells.size >= 3) break
                 val t = "$shown $w"
                 if (t.lowercase() in seen) continue

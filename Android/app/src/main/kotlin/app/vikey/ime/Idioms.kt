@@ -115,15 +115,18 @@ object Idioms {
     }
 
     /** The rest of up to `limit` phrases that begin with the last words typed (the longest match of up to 3 words first). */
-    fun rest(typed: List<String>, limit: Int): List<String> {
+    fun rest(typed: List<String>, limit: Int): List<String> = match(typed, limit).second
+
+    /** Like rest, with how many of the typed words the phrases matched (0 when none); two or more is a sure match. */
+    fun match(typed: List<String>, limit: Int): Pair<Int, List<String>> {
         for (k in minOf(3, typed.size) downTo 1) {
             val tail = typed.takeLast(k)
             val hits = list.filter { it.size > k && it.subList(0, k) == tail }
             if (hits.isEmpty()) continue
-            if (k == 1 && hits.size > COMMON_START) return emptyList()
-            return hits.map { it.drop(k).joinToString(" ") }.distinct().take(limit)
+            if (k == 1 && hits.size > COMMON_START) return 0 to emptyList()
+            return k to hits.map { it.drop(k).joinToString(" ") }.distinct().take(limit)
         }
-        return emptyList()
+        return 0 to emptyList()
     }
 
     private val FUNCTION_WORDS = setOf("là", "và", "của", "với", "thì", "mà", "để", "cho", "có", "được", "bị", "này", "đó", "ở", "trong",
