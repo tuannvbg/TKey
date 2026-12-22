@@ -814,7 +814,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             // Laban Key style: the word just typed with the one that most often follows it, before any space
             val typedWords = (lastContext ?: "").split(' ', '\n').filter { it.isNotEmpty() }.takeLast(3).map { it.lowercase() }
             val idiomStarts = HashSet<String>()
-            val (matched, rests) = Idioms.match(typedWords, 1)
+            val (matched, allRests) = Idioms.match(typedWords, 8)
+            // after one typed word only a short idiom (3 words at most, like Laban Key's two-word cells); after two, the idiom itself
+            val rests = if (matched >= 2) allRests.take(1) else allRests.filter { it.count { ch -> ch == ' ' } < 2 }.take(1)
             for (r in rests) {   // an idiom first, then what often follows
                 if (cells.size >= 3) break
                 val t = "$shown $r"
@@ -858,6 +860,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         if (cells.any { it.kind == Suggestion.Kind.PHRASE }) {
             // like Laban Key: with phrases to offer the typed word's own cell goes (the space key keeps it as typed)
             cells.removeAt(0)
+            // no stray foreign word beside phrases ("mausoleum" for "máu"): only Vietnamese words, or a highlighted fix
+            cells.removeAll { it.kind != Suggestion.Kind.PHRASE && !it.highlighted && !Driver.isWord(true, it.text.lowercase()) }
             val ordered = cells.sortedBy { if (it.kind == Suggestion.Kind.PHRASE) 0 else 1 }.take(2)
             cells.clear(); cells.addAll(ordered)
         }
