@@ -85,6 +85,8 @@
     <string name="hide_menu">Ẩn menu này</string>
     <string name="hidden_menu_footer">Chạm 5 lần vào Phiên bản để ẩn hoặc hiện menu này.</string>
     <string name="nudge_sent_review">Mở bàn phím TKey: lời mời đánh giá hiện sau khi logo chạy xong.</string>
+    <string name="number_row">Hàng phím số</string>
+    <string name="number_row_tip">Thêm một hàng 1 2 3 … 0 phía trên các phím chữ, như Laban Key. Bàn phím sẽ cao hơn một hàng, các trang 123 và ký hiệu cũng giữ hàng số ở trên. Không áp dụng khi xoay ngang điện thoại.</string>
     <string name="theme_title">Chủ đề bàn phím</string>
     <string name="theme_auto">Tự động</string>
     <string name="theme_light">Sáng</string>

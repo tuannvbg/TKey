@@ -116,6 +116,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
     companion object {
         /** The strip is shown when suggestions or auto-correct are on; without it the keys start right away. */
         var barOn = false
+        /** Settings › number row: a row of digits above the letters. Not on landscape phones (no room) nor under the emoji search. */
+        var numberRowOn = false
+        fun numberRowShown(compact: Boolean) = numberRowOn && !compact && searchTop == null
         const val BAR_H = 44f
         const val PILL_H = 38f
         const val LANG_TOP_W = 50f
@@ -139,7 +142,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             return Metrics(11f + extra - (if (barOn) 3f else 0f), keyH, pitch, 3f)
         }
         /** Keyboard height in dp. */
-        fun keyboardHeight(compact: Boolean): Float { val m = metrics(compact); return m.top + 3 * m.pitch + m.keyH + m.bottom }
+        fun keyboardHeight(compact: Boolean): Float { val m = metrics(compact); return m.top + (if (numberRowShown(compact)) 4 else 3) * m.pitch + m.keyH + m.bottom }
         /** The height with the strip on, whatever the setting: the emoji keyboard's grid needs that room. */
         fun keyboardHeightWithStrip(compact: Boolean): Float { val on = barOn; barOn = true; return try { keyboardHeight(compact) } finally { barOn = on } }
 
@@ -213,11 +216,19 @@ class KeyboardView(ctx: Context) : View(ctx) {
                 val left: KeyKind? = when (fieldType) { Field.DECIMAL_PAD -> KeyKind.Char(decimalSeparator); Field.PHONE_PAD -> KeyKind.Char("+"); else -> null }
                 listOf(chars("123") + (if (numpadReturn) listOf(KeyKind.Return) else emptyList()), chars("456"), chars("789"), listOfNotNull(left) + listOf(KeyKind.Char("0"), KeyKind.Backspace))
             }
-            Layer.LETTERS -> listOf(chars("qwertyuiop"), chars("asdfghjkl"), listOf(KeyKind.Shift) + chars("zxcvbnm") + listOf(KeyKind.Backspace), bottom)
-            Layer.NUMBERS -> listOf(chars("1234567890"), chars("-/:;()$&@\""), listOf<KeyKind>(KeyKind.Layer(Layer.SYMBOLS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
-            Layer.SYMBOLS -> listOf(chars("[]{}#%^*+="), chars("_\\|~<>€£¥•"), listOf<KeyKind>(KeyKind.Layer(Layer.NUMBERS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
+            Layer.LETTERS -> listOfNotNull(if (numberRowShown(compact)) chars("1234567890") else null) +
+                listOf(chars("qwertyuiop"), chars("asdfghjkl"), listOf(KeyKind.Shift) + chars("zxcvbnm") + listOf(KeyKind.Backspace), bottom)
+            // with the number row on, the 123 pages keep the digits on top and take a row more of symbols, so every page
+            // is as tall as the letters (Laban Key); the two symbol pages share the symbols of the old three
+            Layer.NUMBERS -> if (numberRowShown(compact)) listOf(chars("1234567890"), chars("-/:;()$&@\""), chars("[]{}#%^*+="), listOf<KeyKind>(KeyKind.Layer(Layer.SYMBOLS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
+                else listOf(chars("1234567890"), chars("-/:;()$&@\""), listOf<KeyKind>(KeyKind.Layer(Layer.SYMBOLS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
+            Layer.SYMBOLS -> if (numberRowShown(compact)) listOf(chars("1234567890"), chars("_\\|~<>€£¥•"), chars("`√π÷×¶∆°±≠"), listOf<KeyKind>(KeyKind.Layer(Layer.NUMBERS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
+                else listOf(chars("[]{}#%^*+="), chars("_\\|~<>€£¥•"), listOf<KeyKind>(KeyKind.Layer(Layer.NUMBERS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
         }
     }
+
+    /** The number row was turned on or off. */
+    fun rebuildKeys() = rebuild()
 
     private fun rebuild() {
         keys = rowKinds().flatten().map { Key(it) }
@@ -233,6 +244,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
     private fun layoutKeys() {
         if (width <= 0) return
         val W = width / d
+        // a number row adds a row above the letters and the 123 and symbol pages: the rows below it keep their layout
+        val numRow = layer != Layer.NUMPAD && numberRowShown(compact)
         val m = metrics(compact)
         // measured on the iOS 26.5 system keyboard at 402 and 440 pt: the side margin and the gaps don't scale, the
         // letter keys take the rest; function keys grow with the width
@@ -241,6 +254,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         val key = (W - 2 * side - 9 * gap) / 10
         fun lerp(at402: Float, at440: Float) = at402 + (W - 402) * (at440 - at402) / 38
         val rows = rowKinds()
+        if (rows.sumOf { it.size } != keys.size) { keys = rows.flatten().map { Key(it) }; touchKey = null; popupKey = null; alternatesFor = null }   // the number row came or went
         val frames = ArrayList<RectF>()
         val dh = diagH(compact)
         if (layer == Layer.NUMPAD) {   // 3 × 4, the whole height, like the system number pad
@@ -257,8 +271,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
         } else for ((r, row) in rows.withIndex()) {
             val y = m.top + r * m.pitch
             fun rect(x: Float, w: Float) = RectF(x, y, x + w, y + m.keyH)
-            when (r) {
-                0 -> for (i in row.indices) frames.add(rect(side + i * (key + gap), key))
+            when (if (numRow) r - 1 else r) {
+                -1, 0 -> for (i in row.indices) frames.add(rect(side + i * (key + gap), key))
                 1 -> if (row.size == 9) { val x0 = side + (key + gap) / 2; for (i in 0 until 9) frames.add(rect(x0 + i * (key + gap), key)) }
                      else for (i in row.indices) frames.add(rect(side + i * (key + gap), key))
                 2 -> {
@@ -522,7 +536,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         }
         // between the bottom letters and the space bar, after a finished word that no word goes on with this letter:
         // space, as on Apple's keyboard (Tony: "thank you" came out "thanknyou")
-        if (layer == Layer.LETTERS && k is KeyKind.Char && k.c.length == 1 && y > c.frame.bottom) {
+        if (layer == Layer.LETTERS && k is KeyKind.Char && k.c.length == 1 && k.c[0].isLetter() && y > c.frame.bottom) {
             val sp = keys.firstOrNull { it.kind == KeyKind.Space }
             if (sp != null && y < sp.frame.top && x >= sp.frame.left && x <= sp.frame.right && wordEnds?.invoke(k.c) == true) return sp
         }

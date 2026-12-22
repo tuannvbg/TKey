@@ -25,6 +25,7 @@ object Settings {
     const val NOTES_STAY = "NotesStayAfterSave"   // true: after saving a new note stay in the box to add more
     const val EXPORT_NOTES = "ExportNotes"   // export/import includes the notes
     const val EXPORT_SHORTCUTS = "ExportShortcuts"   // export/import includes the shortcuts
+    const val NUMBER_ROW = "NumberRow"   // a row of digits above the letters
     const val KEYBOARD_THEME = "KeyboardTheme"   // a KeyboardThemes id, or "auto" (follow the system)
     const val EMOJI_SUGGEST = "EmojiSuggest"   // the strip's third cell offers an emoji for the word just typed
     const val EMOJI_SEARCH = "EmojiBySearch"   // true: any word brings up the emoji the emoji search finds for it (Laban Key); false: only chat words and whole emoji names

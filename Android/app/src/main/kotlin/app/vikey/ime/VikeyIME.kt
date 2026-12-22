@@ -284,6 +284,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val app = applicationContext
             Thread { try { EmojiIndex.get(app).let { it.suggest("ok"); it.prepareSearch() } } catch (_: Exception) {} }.start()
         }
+        val numberRow = b(Settings.NUMBER_ROW)
+        if (KeyboardView.numberRowOn != numberRow) { KeyboardView.numberRowOn = numberRow; if (::keyboard.isInitialized) keyboard.rebuildKeys() }
         KeyboardView.barOn = suggestionsOn || autoCorrectOn
         Diag.on = b(Settings.DIAGNOSTICS)
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null

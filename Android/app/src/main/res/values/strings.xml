@@ -87,6 +87,8 @@
     <string name="hide_menu">Hide this menu</string>
     <string name="hidden_menu_footer">Tap Version 5 times to hide or show this menu.</string>
     <string name="nudge_sent_review">Open the TKey keyboard: the review invite shows after the logo has played.</string>
+    <string name="number_row">Number row</string>
+    <string name="number_row_tip">Adds a row of 1 2 3 … 0 above the letter keys, like Laban Key. The keyboard gets one row taller, and the 123 pages keep the digits on top. Not used when the phone is turned sideways.</string>
     <string name="theme_title">Keyboard theme</string>
     <string name="theme_auto">Automatic</string>
     <string name="theme_light">Light</string>
