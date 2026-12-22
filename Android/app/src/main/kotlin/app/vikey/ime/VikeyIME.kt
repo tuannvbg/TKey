@@ -1087,7 +1087,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     /** Browsing the emoji (not searching): the grid is taller than the letters, like the system emoji keyboard. */
     private val browsingEmoji get() = emojiView.let { it != null && it.visibility == View.VISIBLE && !it.searching }
     /** The letters' height with the strip, whatever the strip setting (the grid's five rows need it), plus the extra. */
-    private fun emojiHeightPx() = ((KeyboardView.keyboardHeightWithStrip(compact) + EmojiKeyboardView.extraHeight(resources)) * resources.displayMetrics.density).toInt()
+    private fun emojiHeightPx() =
+        if (!EmojiKeyboardView.bigGlyph && !compact) heightPx()   // Vikey's own grid: the emoji panel keeps the letters' frame
+        else ((KeyboardView.keyboardHeightWithStrip(compact) + EmojiKeyboardView.extraHeight(resources)) * resources.displayMetrics.density).toInt()
     private fun showEmoji() {
         clearWord()
         driver.resetContext()
