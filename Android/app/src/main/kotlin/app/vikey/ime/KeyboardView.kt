@@ -28,7 +28,7 @@ sealed class KeyKind {
 }
 
 /** One cell of the suggestion strip: a word for the one being typed, or a next word after a space. */
-data class Suggestion(val text: String, val quoted: Boolean = false, val highlighted: Boolean = false, val kind: Kind = Kind.WORD) {
+data class Suggestion(val text: String, val quoted: Boolean = false, val highlighted: Boolean = false, val kind: Kind = Kind.WORD, val dim: Int = 0) {   // dim: characters at the start drawn lighter (the word already typed, in a phrase)
     enum class Kind { WORD, NEXT, EMOJI, PHRASE }   // PHRASE: the word being typed and the one that often follows it ("bão táp")
 }
 
@@ -443,6 +443,17 @@ class KeyboardView(ctx: Context) : View(ctx) {
             tmp.set(b.left + i * w + 2 * d, b.top + 2 * d, b.left + (i + 1) * w - 2 * d, b.bottom - 2 * d)
             if (it.highlighted) { fill.color = raisedColor; c.drawRoundRect(tmp, 8 * d, 8 * d, fill) }
             text.color = fg; text.typeface = Typeface.DEFAULT; text.textSize = (if (it.kind == Suggestion.Kind.EMOJI) 22 else 17) * d
+            if (it.kind == Suggestion.Kind.PHRASE && it.dim in 1 until it.text.length && text.measureText(it.text) <= tmp.width() - 8 * d) {
+                val head = it.text.substring(0, it.dim); val tail = it.text.substring(it.dim)
+                val hw = text.measureText(head); val total = text.measureText(it.text)
+                val y = tmp.centerY() - (text.descent() + text.ascent()) / 2
+                val x = tmp.centerX() - total / 2
+                text.textAlign = Paint.Align.LEFT
+                text.color = (fg and 0xFFFFFF) or (0x80 shl 24); c.drawText(head, x, y, text)   // the typed part, lighter
+                text.color = fg; c.drawText(tail, x + hw, y, text)
+                text.textAlign = Paint.Align.CENTER
+                continue
+            }
             var s = if (it.quoted) "“${it.text}”" else it.text
             while (text.measureText(s) > tmp.width() - 8 * d && s.length > 3) s = s.substring(0, s.length / 2 - 1) + "…" + s.substring(s.length / 2 + 1)
             c.drawText(s, tmp.centerX(), tmp.centerY() - (text.descent() + text.ascent()) / 2, text)

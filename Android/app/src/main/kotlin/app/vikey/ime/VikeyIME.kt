@@ -815,7 +815,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
                 if (cells.size >= 3) break
                 val t = "$shown $w"
                 if (t.lowercase() in seen) continue
-                seen.add(t.lowercase()); cells.add(Suggestion(t, kind = Suggestion.Kind.PHRASE))
+                seen.add(t.lowercase()); cells.add(Suggestion(t, kind = Suggestion.Kind.PHRASE, dim = shown.length))
             }
         }
         if (suggestionsOn && learnOn) {   // the words this user types most come first (UserWords)
@@ -843,6 +843,12 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val isWord = candidates.any { it.letters == typed }
             val fixes = candidates.filter { it.score > -9 }
             for (c in if (isWord) comp + fixes else fixes + comp) add(c)
+        }
+        if (cells.any { it.kind == Suggestion.Kind.PHRASE }) {
+            // like Laban Key: with phrases to offer the typed word's own cell goes (the space key keeps it as typed)
+            cells.removeAt(0)
+            val ordered = cells.sortedBy { if (it.kind == Suggestion.Kind.PHRASE) 0 else 1 }.take(2)
+            cells.clear(); cells.addAll(ordered)
         }
         addEmojiCell(cells, afterSpace = false)
         if (cells.size == 1) cells[0] = cells[0].copy(quoted = false)
