@@ -85,4 +85,28 @@ class UserWordsTests {
         assertEquals(2, b.wordCount)
         assertEquals(0, b.importLines(listOf("u\tabc123\t5\t1", "u\tok\tx\ty", "nonsense")))
     }
+
+    @Test fun aNameTypedWithACapitalInsideSentencesIsOfferedWithIt() {
+        val s = UserWordStore(null)
+        repeat(3) { s.learn("lạng", "Thương", 100) }
+        assertEquals(listOf("Thương"), s.completions("th", null, 3, 100))
+        assertEquals(listOf("Thương"), s.next("lạng", 3, 100))
+    }
+
+    @Test fun aCapitalOnlyAtTheStartOfASentenceDoesNotMakeAWordAName() {
+        val s = UserWordStore(null)
+        repeat(3) { s.learn(null, "Chào", 100) }
+        s.learn("à", "chào", 100)
+        assertEquals(listOf("chào"), s.completions("ch", null, 3, 100))
+    }
+
+    @Test fun theCapitalSurvivesExportAndImport() {
+        val a = UserWordStore(null)
+        repeat(3) { a.learn("lạng", "Thương", 100) }
+        val b = UserWordStore(null)
+        b.importLines(a.exportLines())
+        assertEquals(listOf("Thương"), b.completions("th", null, 3, 100))
+        b.importLines(listOf("u\tthương\t5\t100"))   // a file from before capitals were kept
+        assertEquals(listOf("Thương"), b.completions("th", null, 3, 100))
+    }
 }

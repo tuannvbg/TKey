@@ -655,7 +655,16 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         if (imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0) return
         val w = NextWords.lastWords(c)
         if (w.isEmpty()) return
-        UserWords.shared.learn(w.getOrNull(w.size - 2), w.last())
+        UserWords.shared.learn(w.getOrNull(w.size - 2), rawLastWord(c, w.last()))
+    }
+
+    /** The word before the trailing space as it was typed (capitals kept), given its lowercase form. */
+    private fun rawLastWord(c: String, lower: String): String {
+        val t = c.trimEnd(' ')
+        var i = t.length
+        while (i > 0 && (t[i - 1].isLetter() || t[i - 1] == '\'' || t[i - 1] == '’' || Character.getType(t[i - 1]) == Character.NON_SPACING_MARK.toInt())) i--
+        val raw = t.substring(i)
+        return if (raw.lowercase() == lower) raw else lower
     }
 
     private fun clearWord() {
@@ -894,7 +903,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         if (out.isEmpty() && SuggestLM.readyTable) out = NextWords.shared.predict(before)   // the table is a model file too: paged in once the keyboard is up
         if (learnOn) {   // what this user typed after the word goes first, one place kept for the models
             val mine = UserWords.shared.next(NextWords.lastWords(before).lastOrNull() ?: "", 2)
-            if (mine.isNotEmpty()) out = (mine + out).distinct().take(3)
+            if (mine.isNotEmpty()) out = (mine + out).distinctBy { it.lowercase() }.take(3)
         }
         if (keyboard.shift == KeyboardView.Shift.ON) out = out.map { it.substring(0, 1).uppercase() + it.substring(1) }   // a sentence start
         return out.take(3)

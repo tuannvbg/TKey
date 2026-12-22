@@ -9,11 +9,12 @@ import kotlin.math.pow
  * The words this user types, learned on the device: how often each word was typed (and when last) and which word
  * follows which. The suggestion strip puts them before the built-in models' guesses (VikeyIME). Only words are kept,
  * never sentences; nothing leaves the phone. One text file: "u<TAB>word<TAB>count<TAB>day" and
- * "b<TAB>previous<TAB>word<TAB>count<TAB>day". Old, rarely used words weigh less (half-life 90 days) and the
+ * "b<TAB>previous<TAB>word<TAB>count<TAB>day"; a word line may end with two more numbers (capital / lower case counts). Old, rarely used words weigh less (half-life 90 days) and the
  * least weighty are dropped when the lists grow too long.
  */
 class UserWordStore(private val file: File?) {
-    class Entry(var count: Int, var day: Int)
+    /** cap / low: times the word was typed in the middle of a sentence with a capital (a name) or in lower case. */
+    class Entry(var count: Int, var day: Int, var cap: Int = 0, var low: Int = 0)
 
     private val lock = Any()
     private val words = HashMap<String, Entry>()
@@ -47,18 +48,29 @@ class UserWordStore(private val file: File?) {
 
     private fun weight(e: Entry, day: Int): Double = e.count * 0.5.pow(maxOf(0, day - e.day) / HALF_LIFE_DAYS)
 
-    private fun bump(m: HashMap<String, Entry>, key: String, day: Int) {
+    private fun bump(m: HashMap<String, Entry>, key: String, day: Int, cap: Int = 0, low: Int = 0) {
         val e = m[key]
-        if (e == null) m[key] = Entry(1, day) else { if (e.count < 60_000) e.count++; e.day = day }
+        if (e == null) { m[key] = Entry(1, day, cap, low); return }
+        if (e.count < 60_000) e.count++
+        e.day = day
+        if (e.cap < 60_000) e.cap += cap
+        if (e.low < 60_000) e.low += low
     }
+
+    /** The word as the strip shows it: with its capital when, inside sentences, it was typed with one more often than
+     *  without (names, places: "Thương"); a capital at the start of a sentence says nothing (the keyboard puts it there). */
+    private fun shown(w: String, e: Entry): String = if (e.cap > e.low) w.substring(0, 1).uppercase() + w.substring(1) else w
 
     /** `word` was typed after `prev` (null at the start of a sentence). */
     fun learn(prev: String?, word: String, day: Int = dayNumber()) {
         val w = norm(word)
         if (!valid(w)) return
+        val raw = Normalizer.normalize(word, Normalizer.Form.NFC)
+        val title = raw.length >= 2 && raw[0].isUpperCase() && raw.substring(1).none { it.isUpperCase() }
+        val lower = raw.none { it.isUpperCase() }
         var flushNow = false
         synchronized(lock) {
-            bump(words, w, day)
+            bump(words, w, day, if (prev != null && title) 1 else 0, if (prev != null && lower) 1 else 0)
             val p = prev?.let { norm(it) }
             if (p != null && valid(p)) bump(pairs.getOrPut(p) { HashMap() }, w, day)
             unsaved++
@@ -79,7 +91,7 @@ class UserWordStore(private val file: File?) {
                 var s = weight(e, day)
                 val pe = after?.get(w)
                 if (pe != null) s += 3 * weight(pe, day)
-                scored.add(Pair(w, s))
+                scored.add(Pair(shown(w, e), s))
             }
             scored.sortWith(compareByDescending<Pair<String, Double>> { it.second }.thenBy { it.first })
             scored.take(limit).map { it.first }
@@ -94,7 +106,7 @@ class UserWordStore(private val file: File?) {
             val m = pairs[p]
             if (m == null) emptyList<String>() else {
                 val scored = ArrayList<Pair<String, Double>>()
-                for ((w, e) in m) if (e.count >= MIN_USES) scored.add(Pair(w, weight(e, day)))
+                for ((w, e) in m) if (e.count >= MIN_USES) scored.add(Pair(words[w]?.let { shown(w, it) } ?: w, weight(e, day)))
                 scored.sortWith(compareByDescending<Pair<String, Double>> { it.second }.thenBy { it.first })
                 scored.take(limit).map { it.first }
             }
@@ -104,7 +116,7 @@ class UserWordStore(private val file: File?) {
     /** Everything learned, one line each (as in the file), for the export. */
     fun exportLines(): List<String> = synchronized(lock) {
         val out = ArrayList<String>(words.size + 16)
-        for ((w, e) in words) out.add("u\t$w\t${e.count}\t${e.day}")
+        for ((w, e) in words) out.add("u\t$w\t${e.count}\t${e.day}\t${e.cap}\t${e.low}")
         for ((p, m) in pairs) for ((w, e) in m) out.add("b\t$p\t$w\t${e.count}\t${e.day}")
         out
     }
@@ -117,9 +129,9 @@ class UserWordStore(private val file: File?) {
             for (line in lines) {
                 val t = line.split('\t')
                 try {
-                    if (t.size == 4 && t[0] == "u") {
+                    if ((t.size == 4 || t.size == 6) && t[0] == "u") {
                         val w = norm(t[1])
-                        if (valid(w) && merge(words, w, t[2], t[3])) added++
+                        if (valid(w) && merge(words, w, t[2], t[3], t.getOrNull(4) ?: "0", t.getOrNull(5) ?: "0")) added++
                     } else if (t.size == 5 && t[0] == "b") {
                         val p = norm(t[1]); val w = norm(t[2])
                         if (valid(p) && valid(w)) merge(pairs.getOrPut(p) { HashMap() }, w, t[3], t[4])
@@ -132,13 +144,17 @@ class UserWordStore(private val file: File?) {
         return added
     }
 
-    private fun merge(m: HashMap<String, Entry>, key: String, count: String, day: String): Boolean {
+    private fun merge(m: HashMap<String, Entry>, key: String, count: String, day: String, cap: String = "0", low: String = "0"): Boolean {
         val c = count.toInt().coerceIn(1, 60_000)
         val d = day.toInt().coerceAtLeast(0)
+        val cp = cap.toInt().coerceIn(0, 60_000)
+        val lw = low.toInt().coerceIn(0, 60_000)
         val e = m[key]
-        if (e == null) { m[key] = Entry(c, d); return true }
+        if (e == null) { m[key] = Entry(c, d, cp, lw); return true }
         if (c > e.count) e.count = c
         if (d > e.day) e.day = d
+        if (cp > e.cap) e.cap = cp
+        if (lw > e.low) e.low = lw
         return false
     }
 
@@ -160,9 +176,9 @@ class UserWordStore(private val file: File?) {
                 f.forEachLine { line ->
                     val t = line.split('\t')
                     try {
-                        if (t.size == 4 && t[0] == "u") {
+                        if ((t.size == 4 || t.size == 6) && t[0] == "u") {
                             val w = norm(t[1])
-                            if (valid(w)) words[w] = Entry(t[2].toInt(), t[3].toInt())
+                            if (valid(w)) words[w] = Entry(t[2].toInt(), t[3].toInt(), t.getOrNull(4)?.toInt() ?: 0, t.getOrNull(5)?.toInt() ?: 0)
                         } else if (t.size == 5 && t[0] == "b") {
                             val p = norm(t[1]); val w = norm(t[2])
                             if (valid(p) && valid(w)) pairs.getOrPut(p) { HashMap() }[w] = Entry(t[3].toInt(), t[4].toInt())
@@ -181,7 +197,7 @@ class UserWordStore(private val file: File?) {
             unsaved = 0
             prune(dayNumber())
             val sb = StringBuilder()
-            for ((w, e) in words) sb.append("u\t").append(w).append('\t').append(e.count).append('\t').append(e.day).append('\n')
+            for ((w, e) in words) sb.append("u\t").append(w).append('\t').append(e.count).append('\t').append(e.day).append('\t').append(e.cap).append('\t').append(e.low).append('\n')
             for ((p, m) in pairs) for ((w, e) in m) sb.append("b\t").append(p).append('\t').append(w).append('\t').append(e.count).append('\t').append(e.day).append('\n')
             try {
                 val tmp = File(f.parentFile, f.name + ".tmp")
