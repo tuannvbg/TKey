@@ -824,7 +824,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
                 idiomStarts.add(r.substringBefore(' '))
             }
             // two typed words that already begin an idiom ("có chí") are answered by it: no guess from the last word alone
-            if (matched < 2) for (w in nextWords((lastContext ?: "") + " ").filter { Idioms.goodSecond(it) && Driver.isWord(true, it.lowercase()) && it.lowercase() !in idiomStarts }) {
+            if (matched < 2) for (w in nextWords((lastContext ?: "") + " ").filter { Idioms.goodSecond(it) && it.lowercase() !in idiomStarts }) {   // Driver.isWord reads keys, not accented words: it dropped every "táp"
                 if (cells.size >= 3) break
                 val t = "$shown $w"
                 if (t.lowercase() in seen) continue
@@ -857,13 +857,15 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val fixes = candidates.filter { it.score > -9 }
             for (c in if (isWord) comp + fixes else fixes + comp) add(c)
         }
+        if (vi && Driver.isWord(true, typed)) {
+            // keys that read as a Vietnamese word ("máu") get no English completions beside them ("mausoleum"); a highlighted fix stays
+            val viWords = (comp + candidates).filter { it.vietnamese }.map { it.text.lowercase() }.toSet()
+            val foreign = (comp + candidates).filter { !it.vietnamese }.map { it.text.lowercase() }.toSet() - viWords
+            cells.removeAll { !it.quoted && it.kind != Suggestion.Kind.PHRASE && !it.highlighted && it.text.lowercase() in foreign }
+        }
         if (cells.any { it.kind == Suggestion.Kind.PHRASE }) {
             // like Laban Key: with phrases to offer the typed word's own cell goes (the space key keeps it as typed)
             cells.removeAt(0)
-            // no stray foreign word beside phrases ("mausoleum" for "máu"): only Vietnamese words, or a highlighted fix
-            val viWords = (comp + candidates).filter { it.vietnamese }.map { it.text.lowercase() }.toSet()
-            val foreign = (comp + candidates).filter { !it.vietnamese }.map { it.text.lowercase() }.toSet() - viWords
-            cells.removeAll { it.kind != Suggestion.Kind.PHRASE && !it.highlighted && it.text.lowercase() in foreign }
             val ordered = cells.sortedBy { if (it.kind == Suggestion.Kind.PHRASE) 0 else 1 }.take(2)
             cells.clear(); cells.addAll(ordered)
         }
