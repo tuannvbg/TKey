@@ -47,6 +47,20 @@ The **Auto English/Vietnamese** switch in settings controls all automatic langua
 
 Download the APK from the Assets of the latest release on [Releases](../../releases). After installing, open your phone's Settings, enable the TKey keyboard and select it as your active keyboard.
 
+## 🛡️ Play Protect warnings
+
+TKey is not on Google Play yet, so the first time you install it, Google Play Protect may show the screens below (shown here in Vietnamese). This is normal for a new app that Play Protect has not seen before:
+
+1. **Scan app** ("Nên quét ứng dụng"): Play Protect offers to send the APK to Google for a security scan. Tap **Scan app**.
+2. **This app looks safe** ("Ứng dụng này có vẻ an toàn"): after the scan, tap **Install**.
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect asks to scan TKey">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play Protect: this app looks safe">
+</p>
+
+You can also check for yourself: the source code is public in this repository, the APKs on Releases are built by GitHub Actions from it, and each one is signed with the key whose SHA-256 is listed below.
+
 ## 🐞 Feedback and bug reports
 
 Open [Issues](../../issues/new) on GitHub (a GitHub account is needed). Please include the version (shown at the bottom of the TKey settings screen) and the steps to reproduce.

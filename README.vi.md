@@ -47,6 +47,20 @@ Công tắc **Tự chuyển Anh/Việt** trong cài đặt điều khiển toàn
 
 Tải file APK trong mục Assets của bản phát hành mới nhất tại [Releases](../../releases). Sau khi cài, vào Cài đặt của điện thoại, bật bàn phím TKey và chọn làm bàn phím đang dùng.
 
+## 🛡️ Cảnh báo của Play Protect
+
+TKey chưa có trên Google Play, nên lần cài đầu tiên Google Play Protect có thể hiện các màn hình dưới đây. Với ứng dụng mới mà Play Protect chưa từng thấy thì đây là chuyện bình thường:
+
+1. **Nên quét ứng dụng:** Play Protect đề nghị gửi file APK cho Google quét bảo mật. Bấm **Quét ứng dụng**.
+2. **Ứng dụng này có vẻ an toàn:** sau khi quét xong, bấm **Cài đặt**.
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect đề nghị quét TKey">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play Protect: ứng dụng này có vẻ an toàn">
+</p>
+
+Bạn cũng có thể tự kiểm tra: mã nguồn công khai ngay trong repo này, các file APK trong Releases được GitHub Actions dựng từ chính mã nguồn đó, và đều được ký bằng khóa có SHA-256 ghi bên dưới.
+
 ## 🐞 Góp ý và báo lỗi
 
 Mở [Issues](../../issues/new) trên GitHub (cần tài khoản GitHub). Hãy ghi rõ phiên bản (xem ở cuối màn hình cài đặt TKey) và các bước tái hiện.

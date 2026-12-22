@@ -47,6 +47,20 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 
 在 [Releases](../../releases) 页面最新版本的 Assets 中下载 APK。安装后,打开手机的"设置",启用 TKey 键盘并将其选为当前键盘。
 
+## 🛡️ Play Protect 提示
+
+TKey 目前不在 Google Play 上,所以首次安装时 Google Play Protect 可能会显示下面的画面(截图为越南语界面)。对于 Play Protect 没见过的新应用,这是正常现象:
+
+1. **扫描应用**(截图中为"Nên quét ứng dụng"):Play Protect 建议把 APK 发送给 Google 做安全扫描,点击**扫描应用**。
+2. **此应用看起来很安全**(截图中为"Ứng dụng này có vẻ an toàn"):扫描后点击**安装**。
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect 建议扫描 TKey">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play Protect:此应用看起来很安全">
+</p>
+
+你也可以自行核实:源代码在本仓库公开,Releases 里的 APK 由 GitHub Actions 根据本仓库构建,并用下方 SHA-256 对应的密钥签名。
+
 ## 🐞 反馈和报告问题
 
 在 GitHub 上提交 [Issues](../../issues/new)(需要 GitHub 账号)。请注明版本号(位于 TKey 设置界面底部)和复现步骤。
