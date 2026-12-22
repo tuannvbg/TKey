@@ -42,6 +42,7 @@ import app.vikey.KeyboardStatus
 import app.vikey.R
 import app.vikey.ime.KBLog
 import app.vikey.ime.Settings
+import app.vikey.ime.UserWords
 
 /** Settings (shared with the keyboard), a place to try it, and the keyboard's status. Port of iOS/App/MainView.swift. */
 @Composable
@@ -66,35 +67,42 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var emojiSuggest by remember { pref(Settings.EMOJI_SUGGEST) }
     var emojiReplace by remember { pref(Settings.EMOJI_REPLACE) }
     var emojiSearch by remember { pref(Settings.EMOJI_SEARCH) }
+    var learnWords by remember { pref(Settings.LEARN_WORDS) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
     var clipHistory by remember { pref(Settings.CLIP_HISTORY) }
     var exportNotes by remember { pref(Settings.EXPORT_NOTES) }
     var exportShortcuts by remember { pref(Settings.EXPORT_SHORTCUTS) }
+    var exportLearned by remember { pref(Settings.EXPORT_LEARNED) }
+    remember { UserWords.install(ctx) }   // the learned words are read from their file before an export
     val vi = ctx.resources.configuration.locales[0].language == "vi"
     fun toast(s: String) = android.widget.Toast.makeText(ctx, s, android.widget.Toast.LENGTH_LONG).show()
-    fun whatLabel() = when {
-        exportNotes && exportShortcuts -> if (vi) "ghi chú và gõ tắt" else "notes and shortcuts"
-        exportNotes -> if (vi) "ghi chú" else "notes"
-        else -> if (vi) "gõ tắt" else "shortcuts"
+    fun whatLabel(): String {
+        val p = listOfNotNull(
+            if (exportNotes) (if (vi) "ghi chú" else "notes") else null,
+            if (exportShortcuts) (if (vi) "gõ tắt" else "shortcuts") else null,
+            if (exportLearned) (if (vi) "từ đã học" else "learned words") else null)
+        return if (p.size == 3) (if (vi) "ghi chú, gõ tắt và từ đã học" else "notes, shortcuts and learned words") else p.joinToString(if (vi) " và " else " and ")
     }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) try {
-            ctx.contentResolver.openOutputStream(uri)?.use { it.write(NotesStore.exportJson(ctx, exportNotes, exportShortcuts).toByteArray()) }
+            ctx.contentResolver.openOutputStream(uri)?.use { it.write(NotesStore.exportJson(ctx, exportNotes, exportShortcuts, exportLearned).toByteArray()) }
             val parts = listOfNotNull(
                 if (exportNotes) "${NotesStore.all(ctx).size} " + (if (vi) "ghi chú" else "notes") else null,
-                if (exportShortcuts) "${app.vikey.ime.ShortcutStore.all(ctx).size} " + (if (vi) "gõ tắt" else "shortcuts") else null)
+                if (exportShortcuts) "${app.vikey.ime.ShortcutStore.all(ctx).size} " + (if (vi) "gõ tắt" else "shortcuts") else null,
+                if (exportLearned) "${UserWords.shared.wordCount} " + (if (vi) "từ đã học" else "learned words") else null)
             toast((if (vi) "Đã xuất " else "Exported ") + parts.joinToString(", "))
         } catch (e: Exception) { toast(if (vi) "Không xuất được file" else "Export failed") }
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             val text = try { ctx.contentResolver.openInputStream(uri)?.use { String(it.readBytes()) } } catch (e: Exception) { null }
-            val r = if (text == null) null else NotesStore.importCounts(ctx, text, exportNotes, exportShortcuts)
+            val r = if (text == null) null else NotesStore.importAll(ctx, text, exportNotes, exportShortcuts, exportLearned)
             if (r == null) toast(if (vi) "File không hợp lệ" else "Invalid file") else {
                 val parts = listOfNotNull(
                     if (exportNotes) "${r.first} " + (if (vi) "ghi chú" else "notes") else null,
-                    if (exportShortcuts) "${r.second} " + (if (vi) "gõ tắt" else "shortcuts") else null)
+                    if (exportShortcuts) "${r.second} " + (if (vi) "gõ tắt" else "shortcuts") else null,
+                    if (exportLearned) "${r.third} " + (if (vi) "từ đã học" else "learned words") else null)
                 toast((if (vi) "Đã nhập mới: " else "Imported new: ") + parts.joinToString(", "))
             }
         }
@@ -225,6 +233,22 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     Switch(emojiReplace, { emojiReplace = it; save(Settings.EMOJI_REPLACE, it) }, enabled = emojiSuggest)
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Học từ bạn hay gõ" else "Learn the words you type")
+                        Text(if (vi) "Gợi ý ưu tiên những từ và cụm từ bạn hay dùng. Chỉ lưu từ, ngay trên máy; bỏ qua ô mật khẩu, web, email." else "Suggestions favour the words and phrases you use most. Only words are kept, on this device; password, web and email fields are skipped.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(learnWords, { learnWords = it; save(Settings.LEARN_WORDS, it) })
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (vi) "Xóa các từ đã học" else "Forget the learned words", Modifier.weight(1f))
+                    TextButton({
+                        UserWords.install(ctx); UserWords.shared.clear()
+                        android.widget.Toast.makeText(ctx, if (vi) "Đã xóa các từ đã học" else "Learned words cleared", android.widget.Toast.LENGTH_SHORT).show()
+                    }) { Text(if (vi) "Xóa" else "Clear") }
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
                 ToggleRow(R.string.number_row, R.string.number_row_tip, numberRow) { numberRow = it; save(Settings.NUMBER_ROW, it) }
@@ -256,10 +280,10 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(if (vi) "Xuất và nhập ghi chú" else "Export and import notes")
-                        Text(if (vi) "Bật cả hai mục: một file chung. Chỉ bật một mục: file riêng cho mục đó." else "Both on: one shared file. Only one on: a separate file for it.",
+                        Text(if (vi) "Bật nhiều mục: một file chung. Chỉ bật một mục: file riêng cho mục đó." else "Several on: one shared file. Only one on: a separate file for it.",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Switch(exportNotes, { if (it || exportShortcuts) { exportNotes = it; save(Settings.EXPORT_NOTES, it) } })
+                    Switch(exportNotes, { if (it || exportShortcuts || exportLearned) { exportNotes = it; save(Settings.EXPORT_NOTES, it) } })
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -268,11 +292,20 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         Text(if (vi) "Luôn phải bật ít nhất một mục." else "At least one must stay on.",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Switch(exportShortcuts, { if (it || exportNotes) { exportShortcuts = it; save(Settings.EXPORT_SHORTCUTS, it) } })
+                    Switch(exportShortcuts, { if (it || exportNotes || exportLearned) { exportShortcuts = it; save(Settings.EXPORT_SHORTCUTS, it) } })
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Xuất và nhập từ đã học" else "Export and import learned words")
+                        Text(if (vi) "Các từ và cụm từ bạn hay gõ; nhập gộp vào, không nhân đôi." else "The words and phrases you type most; importing merges them, never doubling.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(exportLearned, { if (it || exportNotes || exportShortcuts) { exportLearned = it; save(Settings.EXPORT_LEARNED, it) } })
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 LinkRow((if (vi) "Xuất " else "Export ") + whatLabel() + (if (vi) " ra file" else " to file")) {
-                    exportLauncher.launch(if (exportNotes && exportShortcuts) "tkey-backup.json" else if (exportNotes) "tkey-notes.json" else "tkey-shortcuts.json")
+                    exportLauncher.launch(if (listOf(exportNotes, exportShortcuts, exportLearned).count { it } > 1) "tkey-backup.json" else if (exportNotes) "tkey-notes.json" else if (exportShortcuts) "tkey-shortcuts.json" else "tkey-learned.json")
                 }
                 LinkRow((if (vi) "Nhập " else "Import ") + whatLabel() + (if (vi) " từ file" else " from file")) { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
             }

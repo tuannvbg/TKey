@@ -101,7 +101,7 @@ object NotesStore {
     }
 
     /** Xuất ra JSON: {"app":"vikey-notes","version":2,"notes":[...],"shortcuts":[{"k":..,"v":..}]}; chỉ gồm phần được chọn. */
-    fun exportJson(c: Context, notes: Boolean = true, shortcuts: Boolean = true): String {
+    fun exportJson(c: Context, notes: Boolean = true, shortcuts: Boolean = true, learned: Boolean = false): String {
         val o = org.json.JSONObject().put("app", "vikey-notes").put("version", 2)
         if (notes) {
             o.put("notes", JSONArray(all(c)))
@@ -114,6 +114,7 @@ object NotesStore {
             val sp = ShortcutStore.pinned(c).filter { it in have }
             if (sp.isNotEmpty()) o.put("shortcutsPinned", JSONArray(sp))
         }
+        if (learned) o.put("learned", JSONArray(UserWords.shared.exportLines()))   // the words typed most, as lines of UserWords' file
         return o.toString(2)
     }
 
@@ -148,6 +149,17 @@ object NotesStore {
             if (shortcuts && sc != null) obj?.optJSONArray("shortcutsPinned")?.let { ShortcutStore.mergePins(c, it) }
             n to m
         } catch (e: Exception) { null }
+    }
+
+    /** Like importCounts, and the learned words too ("learned"); (notes, shortcuts, learned words) new, null if the
+     *  file is none of these. */
+    fun importAll(c: Context, text: String, notes: Boolean, shortcuts: Boolean, learned: Boolean): Triple<Int, Int, Int>? {
+        val s = text.trim().removePrefix("\uFEFF")
+        val la = if (s.startsWith("[")) null else try { org.json.JSONObject(s).optJSONArray("learned") } catch (e: Exception) { null }
+        val base = importCounts(c, text, notes, shortcuts)
+        if (base == null && la == null) return null
+        val l = if (learned && la != null) UserWords.shared.importLines((0 until la.length()).map { la.optString(it, "") }) else 0
+        return Triple(base?.first ?: 0, base?.second ?: 0, l)
     }
 
     fun importJson(c: Context, text: String, notes: Boolean = true, shortcuts: Boolean = true): Int =

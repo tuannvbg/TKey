@@ -27,6 +27,8 @@ object Settings {
     const val EXPORT_SHORTCUTS = "ExportShortcuts"   // export/import includes the shortcuts
     const val NUMBER_ROW = "NumberRow"   // a row of digits above the letters
     const val KEYBOARD_THEME = "KeyboardTheme"   // a KeyboardThemes id, or "auto" (follow the system)
+    const val LEARN_WORDS = "LearnWords"   // learn the words typed, for the strip (UserWords); stays on the device
+    const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
     const val EMOJI_SUGGEST = "EmojiSuggest"   // the strip's third cell offers an emoji for the word just typed
     const val EMOJI_SEARCH = "EmojiBySearch"   // true: any word brings up the emoji the emoji search finds for it (Laban Key); false: only chat words and whole emoji names
     const val EMOJI_REPLACE = "EmojiReplaceWord"   // true: a tap swaps the word for the emoji; false: the emoji goes in after the word
@@ -36,7 +38,7 @@ object Settings {
     val defaults = mapOf(
         AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
         RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
-        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true,
+        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, EXPORT_LEARNED to true,
     )
 
     fun prefs(c: Context): SharedPreferences = c.getSharedPreferences("vikey", Context.MODE_PRIVATE)

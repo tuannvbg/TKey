@@ -58,6 +58,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var keepWord: String? = null
     private var webFieldsEnglish = true; private var autoCapitalize = true; private var doubleSpacePeriod = true; private var haptics = true
     private var suggestionsOn = true; private var autoCorrectOn = true
+    private var learnOn = true   // learn the words typed (UserWords)
     private var emojiSuggestOn = true; private var emojiReplaceOn = false; private var emojiSearchOn = true
     /** The emoji the strip's third cell offers, and how many characters before the cursor a tap on it is for (the word, or two words, and any spaces after). */
     private class EmojiPick(val emoji: Emoji, val delete: Int)
@@ -86,6 +87,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         nudges = Nudges(NudgePrefs(Settings.prefs(this)))
         // the suggestion models: only remembered here; nothing is read until the keyboard is up (SuggestLM.warmUp, D64)
         SuggestLM.install(this)
+        UserWords.install(this)   // the words this user types, learned on the device
         Thread { EmojiIndex.get(this) }.start()   // the emoji keyboard opens instantly
         loadTextReplacements()
         try { (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).addPrimaryClipChangedListener(clipListener) } catch (_: Exception) {}
@@ -237,6 +239,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         super.onWindowHidden()
         shown = false
         SuggestLM.coolDown()
+        Thread { UserWords.shared.flush() }.start()
     }
 
     /** Debug log only: any main-thread freeze over 50 ms, and the key it followed (port of the iOS CADisplayLink watch). */
@@ -276,6 +279,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         haptics = b(Settings.HAPTICS)
         suggestionsOn = b(Settings.SUGGESTIONS)
         autoCorrectOn = b(Settings.AUTO_CORRECT)
+        learnOn = b(Settings.LEARN_WORDS)
         emojiSuggestOn = b(Settings.EMOJI_SUGGEST)
         emojiReplaceOn = b(Settings.EMOJI_REPLACE)
         emojiSearchOn = b(Settings.EMOJI_SEARCH)
@@ -628,6 +632,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         c = c.dropLast(minOf(deleted, c.length)) + inserted
         if (c.length > 4000) c = c.takeLast(2000)
         lastContext = c
+        if (inserted.endsWith(" ")) learnWords(c)   // a word just ended: space, a tapped suggestion
         if (cursorPos >= 0) { cursorPos = maxOf(0, cursorPos - deleted) + inserted.length; recentPositions.add(cursorPos); if (recentPositions.size > 12) recentPositions.removeAt(0) }
         updateAutoShift(c)
         scheduleSuggestions()
@@ -641,6 +646,17 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     }
 
     // MARK: suggestions and auto-correct
+
+    /** The word just ended at the end of `c` and the one before it (none after a sentence end) go into UserWords. Not
+     *  in password, web, email or no-suggestion fields, nor where the app asks for no personalised learning, nor in
+     *  the notes and emoji searches. */
+    private fun learnWords(c: String) {
+        if (!learnOn || !correctsHere || notesTyping || emojiView?.searching == true) return
+        if (imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0) return
+        val w = NextWords.lastWords(c)
+        if (w.isEmpty()) return
+        UserWords.shared.learn(w.getOrNull(w.size - 2), w.last())
+    }
 
     private fun clearWord() {
         wordPrefix.setLength(0); wordXs.clear(); wordYs.clear(); wordCaps = 0
@@ -779,6 +795,14 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             seen.add(t.lowercase()); cells.add(Suggestion(t))
         }
         pendingFix?.let { fix -> if (willCorrect && fix.first != shown && cells.drop(1).none { it.text == fix.first }) { seen.add(fix.first.lowercase()); cells.add(Suggestion(fix.first, highlighted = true)) } }   // "i" → "I" shows too
+        if (suggestionsOn && learnOn) {   // the words this user types most come first (UserWords)
+            for (f in UserWords.shared.completions(shownWord, NextWords.lastWords(beforeWord).lastOrNull(), 2)) {
+                if (cells.size >= 3) break
+                val t = cased(f)
+                if (t.lowercase() in seen) continue
+                seen.add(t.lowercase()); cells.add(Suggestion(t))
+            }
+        }
         if (suggestionsOn && lm != null) {
             // the system keyboard's way: while the letters start a word, ways to finish it come first
             val finishes = ArrayList(lm.completions(typed, beforeWord, 3))
@@ -868,6 +892,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             SuggestLM.shared.nextWords(before, 3) else emptyList()
         if (out.isEmpty() && driver.language == 1 && SuggestLM.readyVI && !SuggestLM.vietnamese.isEmpty) out = SuggestLM.vietnamese.nextWords(before, 3)
         if (out.isEmpty() && SuggestLM.readyTable) out = NextWords.shared.predict(before)   // the table is a model file too: paged in once the keyboard is up
+        if (learnOn) {   // what this user typed after the word goes first, one place kept for the models
+            val mine = UserWords.shared.next(NextWords.lastWords(before).lastOrNull() ?: "", 2)
+            if (mine.isNotEmpty()) out = (mine + out).distinct().take(3)
+        }
         if (keyboard.shift == KeyboardView.Shift.ON) out = out.map { it.substring(0, 1).uppercase() + it.substring(1) }   // a sentence start
         return out.take(3)
     }
