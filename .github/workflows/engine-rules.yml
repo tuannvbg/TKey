@@ -3,7 +3,9 @@ name: Engine rules
 # plus golden snapshots of typing a mixed Vietnamese/English corpus and every syllable.
 on:
   push:
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
+    paths-ignore: ["**.md", "docs/**"]
 jobs:
   check:
     runs-on: macos-latest
