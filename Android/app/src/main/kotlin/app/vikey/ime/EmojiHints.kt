@@ -41,5 +41,6 @@ object EmojiHints {
     // without accents only for phrases of several words ("cam on"): a single word like "nha" or "mua" must not bring up the house or the rain
     private val folded: Map<String, String> by lazy { table.entries.filter { it.key.contains(' ') }.associate { EmojiIndex.fold(it.key) to it.value } }
 
-    fun lookup(phrase: String): String? = exact[phrase] ?: folded[EmojiIndex.fold(phrase)]
+    /** The user's own emoji (UserEmoji, from an import file) first, then the built-in ones. */
+    fun lookup(phrase: String): String? = UserEmoji.lookup(phrase) ?: exact[phrase] ?: folded[EmojiIndex.fold(phrase)]
 }

@@ -265,6 +265,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     private fun loadSettings() {
         val p = Settings.prefs(this)
+        UserEmoji.load(this)   // the user's own emoji for words
         fun b(k: String) = p.getBoolean(k, Settings.defaults[k] ?: false)
         driver.autoSwitch = b(Settings.AUTO_SWITCH)
         driver.pauseAfterManual = if (b(Settings.PAUSE_AFTER_MANUAL)) 5.0 else 0.0

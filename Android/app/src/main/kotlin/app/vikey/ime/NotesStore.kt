@@ -114,7 +114,10 @@ object NotesStore {
             val sp = ShortcutStore.pinned(c).filter { it in have }
             if (sp.isNotEmpty()) o.put("shortcutsPinned", JSONArray(sp))
         }
-        if (learned) o.put("learned", JSONArray(UserWords.shared.exportLines()))   // the words typed most, as lines of UserWords' file
+        if (learned) {
+            o.put("learned", JSONArray(UserWords.shared.exportLines()))   // the words typed most, as lines of UserWords' file
+            UserEmoji.load(c); if (UserEmoji.count > 0) o.put("emoji", UserEmoji.toJson())   // the user's own emoji for words
+        }
         return o.toString(2)
     }
 
@@ -151,16 +154,22 @@ object NotesStore {
         } catch (e: Exception) { null }
     }
 
-    /** Like importCounts, and the learned words too ("learned"); (notes, shortcuts, learned words) new, null if the
+    /** Like importCounts, and the learned words ("learned") and the emoji for words ("emoji") too; null if the
      *  file is none of these. */
-    fun importAll(c: Context, text: String, notes: Boolean, shortcuts: Boolean, learned: Boolean): Triple<Int, Int, Int>? {
+    fun importAll(c: Context, text: String, notes: Boolean, shortcuts: Boolean, learned: Boolean): ImportResult? {
         val s = text.trim().removePrefix("\uFEFF")
-        val la = if (s.startsWith("[")) null else try { org.json.JSONObject(s).optJSONArray("learned") } catch (e: Exception) { null }
+        val obj = if (s.startsWith("[")) null else try { org.json.JSONObject(s) } catch (e: Exception) { null }
+        val la = obj?.optJSONArray("learned")
+        val eo = obj?.optJSONObject("emoji")
         val base = importCounts(c, text, notes, shortcuts)
-        if (base == null && la == null) return null
+        if (base == null && la == null && eo == null) return null
         val l = if (learned && la != null) UserWords.shared.importLines((0 until la.length()).map { la.optString(it, "") }) else 0
-        return Triple(base?.first ?: 0, base?.second ?: 0, l)
+        val e = if (learned && eo != null) UserEmoji.merge(c, eo) else 0
+        return ImportResult(base?.first ?: 0, base?.second ?: 0, l, e)
     }
+
+    /** What an import added that was new: notes, shortcuts, learned words, the user's emoji for words. */
+    data class ImportResult(val notes: Int, val shortcuts: Int, val learned: Int, val emoji: Int)
 
     fun importJson(c: Context, text: String, notes: Boolean = true, shortcuts: Boolean = true): Int =
         importCounts(c, text, notes, shortcuts)?.let { it.first + it.second } ?: -1

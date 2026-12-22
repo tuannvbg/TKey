@@ -103,9 +103,10 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
             val r = if (text == null) null else NotesStore.importAll(ctx, text, exportNotes, exportShortcuts, exportLearned)
             if (r == null) toast(if (vi) "File không hợp lệ" else "Invalid file") else {
                 val parts = listOfNotNull(
-                    if (exportNotes) "${r.first} " + (if (vi) "ghi chú" else "notes") else null,
-                    if (exportShortcuts) "${r.second} " + (if (vi) "gõ tắt" else "shortcuts") else null,
-                    if (exportLearned) "${r.third} " + (if (vi) "từ đã học" else "learned words") else null)
+                    if (exportNotes) "${r.notes} " + (if (vi) "ghi chú" else "notes") else null,
+                    if (exportShortcuts) "${r.shortcuts} " + (if (vi) "gõ tắt" else "shortcuts") else null,
+                    if (exportLearned) "${r.learned} " + (if (vi) "từ đã học" else "learned words") else null,
+                    if (exportLearned && r.emoji > 0) "${r.emoji} " + (if (vi) "gợi ý emoji" else "emoji hints") else null)
                 toast((if (vi) "Đã nhập mới: " else "Imported new: ") + parts.joinToString(", "))
             }
         }
@@ -335,7 +336,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(if (vi) "Xuất và nhập từ đã học" else "Export and import learned words")
-                        Text(if (vi) "Các từ và cụm từ bạn hay gõ; nhập gộp vào, không nhân đôi." else "The words and phrases you type most; importing merges them, never doubling.",
+                        Text(if (vi) "Các từ và cụm từ bạn hay gõ, cùng emoji riêng cho từ (khoá \"emoji\" trong file); nhập gộp vào, không nhân đôi." else "The words and phrases you type most, and your own emoji for words (the \"emoji\" key in the file); importing merges them, never doubling.",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(exportLearned, { if (it || exportNotes || exportShortcuts) { exportLearned = it; save(Settings.EXPORT_LEARNED, it) } })
