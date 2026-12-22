@@ -29,7 +29,7 @@ sealed class KeyKind {
 
 /** One cell of the suggestion strip: a word for the one being typed, or a next word after a space. */
 data class Suggestion(val text: String, val quoted: Boolean = false, val highlighted: Boolean = false, val kind: Kind = Kind.WORD) {
-    enum class Kind { WORD, NEXT, EMOJI }
+    enum class Kind { WORD, NEXT, EMOJI, PHRASE }   // PHRASE: the word being typed and the one that often follows it ("bão táp")
 }
 
 /**
@@ -288,7 +288,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
                     frames.add(rect(W - side - fn, fn))
                 }
                 else -> {
-                    val small = lerp(43.33f, 48f)
+                    val small = lerp(38.5f, 42.7f)   // 123, emoji, globe: a little narrower than the system keyboard's, the space bar takes the room (Tony and Tuấn: missed the space bar)
                     // icon-only return (arrow / check) is narrow like Laban Key; a text title ("Search", "Send"...) keeps the wide key
                     val ret = if (returnTitle == null || returnIsDone) lerp(57f, 63f) else lerp(93f, 102.33f)   // 123, emoji; return
                     var x = side
@@ -509,6 +509,12 @@ class KeyboardView(ctx: Context) : View(ctx) {
     // MARK: touches
 
     private fun capAt(x: Float, y: Float): Key? {
+        // the space bar's touch area reaches further than its look (up into the gap, down to the keyboard's edge, a bit
+        // to the sides) and wins there: a tap that just misses it still types a space
+        keys.firstOrNull { it.kind == KeyKind.Space }?.let { sp ->
+            tmp.set(sp.frame); tmp.left -= 3 * d; tmp.right += 3 * d; tmp.top -= 8 * d; tmp.bottom += 14 * d
+            if (tmp.contains(x, y)) return sp
+        }
         for (k in keys) { tmp.set(k.frame); tmp.inset(-3 * d, -5.5f * d); if (tmp.contains(x, y)) return k }
         // the strip is not a key: a tap on an empty strip must never type the letter below
         if (barVisible && y < barRect().bottom) return null

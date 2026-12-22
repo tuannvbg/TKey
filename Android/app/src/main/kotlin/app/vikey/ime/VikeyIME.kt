@@ -58,6 +58,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var keepWord: String? = null
     private var webFieldsEnglish = true; private var suggestInWeb = false; private var autoCapitalize = true; private var doubleSpacePeriod = true; private var haptics = true
     private var suggestionsOn = true; private var autoCorrectOn = true
+    private var phraseOn = false   // phrase cells (Settings.PHRASE_SUGGEST)
     private var learnOn = true   // learn the words typed (UserWords)
     private var emojiSuggestOn = true; private var emojiReplaceOn = false; private var emojiSearchOn = true
     /** The emoji the strip's third cell offers, and how many characters before the cursor a tap on it is for (the word, or two words, and any spaces after). */
@@ -283,6 +284,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         suggestionsOn = b(Settings.SUGGESTIONS)
         autoCorrectOn = b(Settings.AUTO_CORRECT)
         learnOn = b(Settings.LEARN_WORDS)
+        phraseOn = b(Settings.PHRASE_SUGGEST)
         emojiSuggestOn = b(Settings.EMOJI_SUGGEST)
         emojiReplaceOn = b(Settings.EMOJI_REPLACE)
         emojiSearchOn = b(Settings.EMOJI_SEARCH)
@@ -807,6 +809,15 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             seen.add(t.lowercase()); cells.add(Suggestion(t))
         }
         pendingFix?.let { fix -> if (willCorrect && fix.first != shown && cells.drop(1).none { it.text == fix.first }) { seen.add(fix.first.lowercase()); cells.add(Suggestion(fix.first, highlighted = true)) } }   // "i" → "I" shows too
+        if (phraseOn && suggestionsOn && vi && !willCorrect && selLength == 0 && lastContext?.endsWith(shown) == true && Driver.isWord(true, typed)) {
+            // Laban Key style: the word just typed with the one that most often follows it, before any space
+            for (w in nextWords((lastContext ?: "") + " ")) {
+                if (cells.size >= 3) break
+                val t = "$shown $w"
+                if (t.lowercase() in seen) continue
+                seen.add(t.lowercase()); cells.add(Suggestion(t, kind = Suggestion.Kind.PHRASE))
+            }
+        }
         if (suggestionsOn && learnOn) {   // the words this user types most come first (UserWords)
             for (f in UserWords.shared.completions(shownWord, NextWords.lastWords(beforeWord).lastOrNull(), 2)) {
                 if (cells.size >= 3) break
@@ -981,6 +992,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val cell = cells.getOrNull(index) ?: return
         if (cell.kind == Suggestion.Kind.EMOJI) { pickEmoji(cell); return }
         if (cell.kind == Suggestion.Kind.NEXT) { insertNextWord(cell.text); return }
+        if (cell.kind == Suggestion.Kind.PHRASE) {   // the word is already in the field: add the second word and a space
+            if (cell.text.startsWith(shownWord) && cell.text.length > shownWord.length) { lastCorrection = null; insertNextWord(cell.text.substring(shownWord.length)) }
+            return
+        }
         lastCorrection = null
         if (cell.quoted || cell.text == shownWord) {
             // keep what was typed: a space, and don't correct it

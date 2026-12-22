@@ -71,6 +71,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var emojiSearch by remember { pref(Settings.EMOJI_SEARCH) }
     var learnWords by remember { pref(Settings.LEARN_WORDS) }
     var suggestInWeb by remember { pref(Settings.SUGGEST_IN_WEB) }
+    var phraseSuggest by remember { pref(Settings.PHRASE_SUGGEST) }
     var emojiSize by remember { mutableStateOf(prefs.getInt(Settings.EMOJI_SIZE, 0)) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
@@ -274,6 +275,14 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(suggestInWeb, { suggestInWeb = it; save(Settings.SUGGEST_IN_WEB, it) })
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Gợi ý cụm từ khi đang gõ" else "Phrase suggestions while typing")
+                        Text(if (vi) "Bật: gõ xong \"bão\" là dải gợi ý hiện luôn \"bão táp\", \"bão lũ\"… (từ hay đi sau, kèm từ bạn hay gõ). Chạm vào để chèn từ thứ hai và dấu cách." else "On: right after a word, the strip offers it with the word that often follows (\"bão táp\"). Tap to add the second word and a space.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(phraseSuggest, { phraseSuggest = it; save(Settings.PHRASE_SUGGEST, it) })
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(if (vi) "Xóa các từ đã học" else "Forget the learned words", Modifier.weight(1f))
