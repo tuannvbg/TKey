@@ -51,6 +51,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     val prefs = remember { Settings.prefs(ctx) }
     fun pref(key: String): MutableState<Boolean> = mutableStateOf(prefs.getBoolean(key, Settings.defaults[key] ?: false))
     var autoSwitch by remember { pref(Settings.AUTO_SWITCH) }
+    var showLearned by remember { mutableStateOf(false) }
     var pause by remember { pref(Settings.PAUSE_AFTER_MANUAL) }
     var webEnglish by remember { pref(Settings.ENGLISH_FOR_WEB_FIELDS) }
     var modern by remember { pref(Settings.MODERN_ORTHOGRAPHY) }
@@ -248,6 +249,11 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         android.widget.Toast.makeText(ctx, if (vi) "Đã xóa các từ đã học" else "Learned words cleared", android.widget.Toast.LENGTH_SHORT).show()
                     }) { Text(if (vi) "Xóa" else "Clear") }
                 }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (vi) "Xem và xóa từng từ" else "Browse and forget single words", Modifier.weight(1f))
+                    TextButton({ showLearned = true }) { Text(if (vi) "Mở" else "Open") }
+                }
+                if (showLearned) LearnedWordsDialog(vi) { showLearned = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }

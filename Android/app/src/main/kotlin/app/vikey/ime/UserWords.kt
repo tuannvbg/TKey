@@ -158,6 +158,33 @@ class UserWordStore(private val file: File?) {
         return false
     }
 
+    /** Learned words for a manager screen: those containing `query` (empty = all), the ones weighing most first, as
+     *  the strip would show them with how often each was typed. */
+    fun list(query: String, limit: Int, day: Int = dayNumber()): List<Pair<String, Int>> {
+        val q = norm(query.trim())
+        return synchronized(lock) {
+            val out = ArrayList<Triple<String, Int, Double>>()
+            for ((w, e) in words) if (q.isEmpty() || w.contains(q)) out.add(Triple(shown(w, e), e.count, weight(e, day)))
+            out.sortWith(compareByDescending<Triple<String, Int, Double>> { it.third }.thenBy { it.first })
+            out.take(limit).map { Pair(it.first, it.second) }
+        }
+    }
+
+    /** Forget one word: it and every pair it is in, either side. Returns whether it was known. */
+    fun remove(word: String): Boolean {
+        val w = norm(word)
+        var known: Boolean
+        synchronized(lock) {
+            known = words.remove(w) != null
+            if (pairs.remove(w) != null) known = true
+            for (m in pairs.values) if (m.remove(w) != null) known = true
+            pairs.values.removeAll { it.isEmpty() }
+            if (known) unsaved++
+        }
+        if (known) flushAsync()
+        return known
+    }
+
     val wordCount: Int get() = synchronized(lock) { words.size }
 
     /** Forget everything learned, in memory and on disk. */

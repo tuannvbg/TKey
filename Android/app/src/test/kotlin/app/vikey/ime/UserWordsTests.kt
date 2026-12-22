@@ -109,4 +109,26 @@ class UserWordsTests {
         b.importLines(listOf("u\tthương\t5\t100"))   // a file from before capitals were kept
         assertEquals(listOf("Thương"), b.completions("th", null, 3, 100))
     }
+
+    @Test fun listShowsTheMostTypedFirstAndFiltersByWhatWasTyped() {
+        val s = UserWordStore(null)
+        repeat(5) { s.learn(null, "chào", 100) }
+        repeat(2) { s.learn(null, "chạy", 100) }
+        s.learn(null, "banana", 100)
+        assertEquals(listOf("chào", "chạy", "banana"), s.list("", 10, 100).map { it.first })
+        assertEquals(listOf("chào" to 5), s.list("CHÀO", 10, 100))
+        assertEquals(listOf("banana"), s.list("an", 1, 100).map { it.first })
+    }
+
+    @Test fun removeForgetsTheWordAndEveryPairItIsIn() {
+        val s = UserWordStore(null)
+        repeat(3) { s.learn("xin", "chào", 100) }
+        repeat(3) { s.learn("chào", "bạn", 100) }
+        assertTrue(s.remove("Chào"))
+        assertTrue(s.completions("ch", "xin", 3, 100).isEmpty())
+        assertTrue(s.next("xin", 3, 100).isEmpty())
+        assertTrue(s.next("chào", 3, 100).isEmpty())
+        assertEquals(listOf("bạn"), s.list("", 10, 100).map { it.first })
+        assertTrue(!s.remove("chào"))
+    }
 }
