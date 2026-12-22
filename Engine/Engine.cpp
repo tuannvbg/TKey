@@ -1442,6 +1442,8 @@ static bool asRawWord(const Uint32* keys, const int& count, char* out) {
     return true;
 }
 
+//a platform may set this to 0: pressing a tone key twice then never switches to English (TKey Android)
+int vAutoSwitchOnToneKey = 1;
 static inline bool asEnabled() {
     return vAutoSwitchByTyping;
 }
@@ -2373,7 +2375,7 @@ void vKeyHandleEvent(const vKeyEvent& event,
             hExt = 3; //normal key
             handleMainKey(data, _isCaps);
             //auto switch: the same tone key pressed twice undoes the tone, a strong sign of English
-            if (false) {
+            if (vAutoSwitchOnToneKey && hCode == vRestore && asEnabled() && IS_MARK_KEY(data)) {
                 vAutoSwitchRequest = 0;
                 //Switching to English: put the whole word back to the keys typed, not just the undone tone
                 //("tomorr", not "tômrr"). The second press is added after these by the caller (vRestore).

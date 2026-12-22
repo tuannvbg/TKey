@@ -8,6 +8,7 @@
 
 int vLanguage = 1, vSwitchKeyStatus = 0, vCheckSpelling = 1, vUseModernOrthography = 1, vRestoreIfWrongSpelling = 1,
     vFixRecommendBrowser = 1, vUseSmartSwitchKey = 0, vOtherLanguage = 0, vAutoSwitchByTyping = 1;
+extern int vAutoSwitchOnToneKey;   // Engine.cpp: 0 = a doubled tone key never switches to English
 
 static bool keyFor(jchar c, Uint16& key, bool& shift) {
     static const Uint16 letters[26] = {KEY_A,KEY_B,KEY_C,KEY_D,KEY_E,KEY_F,KEY_G,KEY_H,KEY_I,KEY_J,KEY_K,KEY_L,KEY_M,KEY_N,KEY_O,KEY_P,KEY_Q,KEY_R,KEY_S,KEY_T,KEY_U,KEY_V,KEY_W,KEY_X,KEY_Y,KEY_Z};
@@ -56,7 +57,7 @@ JNIEXPORT void JNICALL Java_app_vikey_ime_VikeyDriver_destroy(JNIEnv*, jclass, j
 JNIEXPORT jint JNICALL Java_app_vikey_ime_VikeyDriver_language(JNIEnv*, jclass, jlong) { return vLanguage; }
 JNIEXPORT void JNICALL Java_app_vikey_ime_VikeyDriver_setLanguage(JNIEnv*, jclass, jlong h, jint l) { D(h)->setLanguage(l); }
 JNIEXPORT void JNICALL Java_app_vikey_ime_VikeyDriver_configure(JNIEnv*, jclass, jlong h, jboolean autoSwitch, jdouble pause, jboolean spelling, jboolean restore, jboolean modern) {
-    D(h)->autoSwitch = autoSwitch; D(h)->pauseAfterManual = pause;   // not vAutoSwitchByTyping: the driver sets it on the next key, so a pause after a manual switch stays
+    vAutoSwitchOnToneKey = 0; D(h)->autoSwitch = autoSwitch; D(h)->pauseAfterManual = pause;   // not vAutoSwitchByTyping: the driver sets it on the next key, so a pause after a manual switch stays
     vCheckSpelling = spelling; vSetCheckSpelling(); vRestoreIfWrongSpelling = restore; vUseModernOrthography = modern;
 }
 JNIEXPORT void JNICALL Java_app_vikey_ime_VikeyDriver_setTelexStyle(JNIEnv*, jclass, jint style) { vTelexStyle = style < 0 ? 0 : style > 2 ? 2 : style; }   // D56
