@@ -804,9 +804,11 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val shown = shownWord
         val cells = arrayListOf(Suggestion(shown, quoted = true))
         val seen = hashSetOf(shown.lowercase())
+        // with phrases in the strip the typed word's own cell goes, so there is room for one more
+        fun cap() = if (cells.any { it.kind == Suggestion.Kind.PHRASE }) 4 else 3
         fun add(c: Candidate) {
             val t = cased(c.text)
-            if (cells.size >= 3 || t.lowercase() in seen) return
+            if (cells.size >= cap() || t.lowercase() in seen) return
             seen.add(t.lowercase()); cells.add(Suggestion(t))
         }
         pendingFix?.let { fix -> if (willCorrect && fix.first != shown && cells.drop(1).none { it.text == fix.first }) { seen.add(fix.first.lowercase()); cells.add(Suggestion(fix.first, highlighted = true)) } }   // "i" → "I" shows too
@@ -818,14 +820,14 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             // after one typed word only a short idiom (3 words at most, like Laban Key's two-word cells); after two, the idiom itself
             val rests = if (matched >= 2) allRests.take(1) else allRests.filter { it.count { ch -> ch == ' ' } < 2 }.take(1)
             for (r in rests) {   // an idiom first, then what often follows
-                if (cells.size >= 3) break
+                if (cells.size >= 4) break
                 val t = "$shown $r"
                 seen.add(t.lowercase()); cells.add(Suggestion(t, kind = Suggestion.Kind.PHRASE, dim = shown.length))
                 idiomStarts.add(r.substringBefore(' '))
             }
             // two typed words that already begin an idiom ("có chí") are answered by it: no guess from the last word alone
             if (matched < 2) for (w in nextWords((lastContext ?: "") + " ").filter { Idioms.goodSecond(it) && it.lowercase() !in idiomStarts }) {   // Driver.isWord reads keys, not accented words: it dropped every "táp"
-                if (cells.size >= 3) break
+                if (cells.size >= 4) break
                 val t = "$shown $w"
                 if (t.lowercase() in seen) continue
                 seen.add(t.lowercase()); cells.add(Suggestion(t, kind = Suggestion.Kind.PHRASE, dim = shown.length))
@@ -833,7 +835,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         }
         if (suggestionsOn && learnOn) {   // the words this user types most come first (UserWords)
             for (f in UserWords.shared.completions(shownWord, NextWords.lastWords(beforeWord).lastOrNull(), 2)) {
-                if (cells.size >= 3) break
+                if (cells.size >= cap()) break
                 val t = cased(f)
                 if (t.lowercase() in seen) continue
                 seen.add(t.lowercase()); cells.add(Suggestion(t))
@@ -845,7 +847,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             // a whole word with little to finish it: its possessive, as the system keyboard offers ("darkness's")
             if (finishes.size < 2 && lm.id(typed) != null && !typed.endsWith("'s")) finishes.add("$typed's")
             for (f in finishes) {
-                if (cells.size >= 3) break
+                if (cells.size >= cap()) break
                 val t = cased(f)
                 if (t.lowercase() in seen) continue   // already shown (the highlighted fix, say)
                 seen.add(t.lowercase()); cells.add(Suggestion(t))
@@ -866,7 +868,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         if (cells.any { it.kind == Suggestion.Kind.PHRASE }) {
             // like Laban Key: with phrases to offer the typed word's own cell goes (the space key keeps it as typed)
             cells.removeAt(0)
-            val ordered = cells.sortedBy { if (it.kind == Suggestion.Kind.PHRASE) 0 else 1 }.take(2)
+            val ordered = cells.sortedBy { if (it.kind == Suggestion.Kind.PHRASE) 0 else 1 }.take(3)   // the emoji cell, if there is one, takes the third place
             cells.clear(); cells.addAll(ordered)
         }
         addEmojiCell(cells, afterSpace = false)
