@@ -87,4 +87,17 @@
     <string name="hide_menu">Hide this menu</string>
     <string name="hidden_menu_footer">Tap Version 5 times to hide or show this menu.</string>
     <string name="nudge_sent_review">Open the TKey keyboard: the review invite shows after the logo has played.</string>
+    <string name="theme_title">Keyboard theme</string>
+    <string name="theme_auto">Automatic</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_black">Black</string>
+    <string name="theme_blue">Blue</string>
+    <string name="theme_green">Green</string>
+    <string name="theme_pink">Pink</string>
+    <string name="theme_purple">Purple</string>
+    <string name="theme_midnight">Midnight</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_plum">Plum</string>
+    <string name="theme_note">Automatic follows the phone\'s light or dark mode. A new theme applies the next time the keyboard opens.</string>
 </resources>

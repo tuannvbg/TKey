@@ -61,6 +61,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
         set(v) { if (field != v) { field = v; invalidate() } }
     var dark = false
         set(v) { if (field != v) { field = v; mark.dark = v; nudge.dark = v; mark.keyFill = keyColor; invalidate() } }
+    /** The chosen colour theme; null follows the system's light or dark mode with the stock colours. */
+    var theme: KeyboardTheme? = null
+        set(v) { if (field !== v) { field = v; mark.keyFill = keyColor; invalidate() } }
     var showsGlobe = false
         set(v) { if (field != v) { field = v; rebuild() } }
     var fieldType = Field.DEFAULT
@@ -341,11 +344,11 @@ class KeyboardView(ctx: Context) : View(ctx) {
 
     /** The system keys, measured on iOS 26.5 over the keyboard's glass: light (253,255,255) on (217,221,233), dark
      *  ≈ 16.5% white on (23,24,31); Android has no glass, so the same colours, solid. */
-    val background get() = if (dark) Color.rgb(23, 24, 31) else Color.rgb(217, 221, 233)
+    val background get() = theme?.background ?: if (dark) Color.rgb(23, 24, 31) else Color.rgb(217, 221, 233)
     private val brand get() = if (dark) Color.rgb(158, 153, 255) else Color.rgb(79, 69, 229)
-    private val keyColor get() = if (dark) Color.rgb(61, 62, 68) else Color.rgb(253, 255, 255)
-    private val pressedColor get() = if (dark) Color.rgb(97, 98, 103) else Color.rgb(238, 240, 245)
-    private val raisedColor get() = if (dark) Color.rgb(107, 107, 107) else Color.WHITE   // popups, the strip's highlighted cell
+    private val keyColor get() = theme?.key ?: if (dark) Color.rgb(61, 62, 68) else Color.rgb(253, 255, 255)
+    private val pressedColor get() = theme?.pressed ?: if (dark) Color.rgb(97, 98, 103) else Color.rgb(238, 240, 245)
+    private val raisedColor get() = theme?.raised ?: if (dark) Color.rgb(107, 107, 107) else Color.WHITE   // popups, the strip's highlighted cell
     private val fg get() = if (dark) Color.WHITE else Color.BLACK
     private val secondary get() = if (dark) Color.argb(153, 255, 255, 255) else Color.argb(153, 60, 60, 67)
 

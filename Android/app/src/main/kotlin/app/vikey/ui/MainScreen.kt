@@ -45,7 +45,7 @@ import app.vikey.ime.Settings
 
 /** Settings (shared with the keyboard), a place to try it, and the keyboard's status. Port of iOS/App/MainView.swift. */
 @Composable
-fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
+fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, onThemes: () -> Unit) {
     val ctx = LocalContext.current
     val prefs = remember { Settings.prefs(ctx) }
     fun pref(key: String): MutableState<Boolean> = mutableStateOf(prefs.getBoolean(key, Settings.defaults[key] ?: false))
@@ -311,6 +311,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
                     }
                     HorizontalDivider(Modifier.padding(start = 16.dp))
                 }
+                LinkRow(stringResource(R.string.theme_title), onClick = onThemes)
                 LinkRow(stringResource(R.string.review_onboarding), onClick = onReviewOnboarding)
                 LinkRow(stringResource(R.string.acknowledgements), onClick = onAcknowledgements)
                 LinkRow(stringResource(R.string.send_feedback)) { openFeedback(ctx) }

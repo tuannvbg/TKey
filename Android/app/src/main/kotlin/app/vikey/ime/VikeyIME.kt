@@ -376,7 +376,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     private val isDark get() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
     private fun refresh() {
-        keyboard.dark = isDark
+        val theme = KeyboardThemes.byId(Settings.prefs(this).getString(Settings.KEYBOARD_THEME, KeyboardThemes.AUTO))
+        keyboard.theme = theme
+        keyboard.dark = theme?.dark ?: isDark
         root.setBackgroundColor(keyboard.background)
         emojiView?.let { it.setBackgroundColor(keyboard.background) }
         keyboard.languageTitle = if (driver.language == 1) "Tiếng Việt" else "English"
@@ -1079,6 +1081,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         nv.layoutParams = nv.layoutParams.apply { height = emojiHeightPx() }
         emojiView?.visibility = View.GONE
         nv.visibility = View.VISIBLE
+    }
+    override fun emojiTheme() {
+        try { startActivity(Intent(this, app.vikey.MainActivity::class.java).putExtra("screen", "theme").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)) } catch (_: Exception) {}
     }
     override fun emojiSettings() {
         try { startActivity(Intent(this, app.vikey.MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
