@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.md) · [🇬🇧 English](README.en.md) · [🇨🇳 中文](README.zh.md) · 🇷🇺 **Русский**
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · 🇷🇺 **Русский**
 
 **TKey** — вьетнамская клавиатура для Android, **неофициальный** мод [Vikey](https://vikey.app), созданный Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)). TKey добавляет повседневные функции, которых пока нет в Vikey, сохраняя быстрый и лёгкий движок набора Vikey.
 

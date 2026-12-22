@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.md) · [🇬🇧 English](README.en.md) · 🇨🇳 **中文** · [🇷🇺 Русский](README.ru.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · 🇨🇳 **中文** · [🇷🇺 Русский](README.ru.md)
 
 **TKey** 是一款 Android 越南语输入法,是由 Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))制作的 [Vikey](https://vikey.app) 的**非官方**修改版。TKey 添加了 Vikey 目前还没有的日常功能,同时保留 Vikey 快速轻量的输入引擎。
 

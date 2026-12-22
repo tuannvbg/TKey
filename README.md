@@ -1,66 +1,65 @@
 # TKey
 
-🇻🇳 **Tiếng Việt** · [🇬🇧 English](README.en.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · 🇬🇧 **English** · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md)
 
-**TKey** là bộ gõ tiếng Việt cho Android, một bản mod **không chính thức** của [Vikey](https://vikey.app) do Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) thực hiện. TKey ra đời để thêm những tính năng hằng ngày mà Vikey chưa có, mà vẫn giữ nguyên bộ máy gõ nhanh và nhẹ của Vikey.
+**TKey** is a Vietnamese keyboard for Android, an **unofficial** mod of [Vikey](https://vikey.app) made by Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)). TKey adds everyday features Vikey does not have yet, while keeping Vikey's fast and light typing engine.
 
-## 🤝 TKey và Vikey
+## 🤝 TKey and Vikey
 
-- **Vikey** do Tony Dinh thiết kế và phát triển, dựa trên dự án mã nguồn mở **OpenKey** của Tuyen Mai.
-- **TKey** là bản mod của Tuấn Nguyễn trên nền Vikey. Mọi tính năng mới dưới đây là do TKey bổ sung, **không phải của Tony Dinh** hay Vikey gốc.
-- TKey không liên kết với tác giả Vikey và không thay thế Vikey. Hai ứng dụng cài được song song (TKey dùng mã ứng dụng riêng `io.github.tuannvbg.tkey`).
-- Nếu bạn muốn bản chính thức, hãy dùng Vikey tại [vikey.app](https://vikey.app).
+- **Vikey** is designed and built by Tony Dinh, based on the open-source **OpenKey** project by Tuyen Mai.
+- **TKey** is a mod by Tuấn Nguyễn on top of Vikey. All the new features below were added by TKey and are **not by Tony Dinh** or the original Vikey.
+- TKey is not affiliated with the Vikey authors and does not replace Vikey. The two apps install side by side (TKey uses its own application ID, `io.github.tuannvbg.tkey`).
+- If you want the official app, use Vikey at [vikey.app](https://vikey.app).
 
-## 💡 Vì sao có TKey
+## 💡 Why TKey
 
-Mình dùng Vikey hằng ngày và muốn có thêm vài thứ ngay trên bàn phím: lưu ghi chú nhanh, xem lại những gì vừa sao chép, gõ tắt các cụm hay dùng và gợi ý emoji. TKey được làm để giải quyết đúng những nhu cầu đó.
+I use Vikey every day and wanted a few more things right on the keyboard: quick notes, a look back at what I just copied, text shortcuts for phrases I use often, and emoji suggestions. TKey was made to meet exactly those needs.
 
-## 🤖 Làm bằng vibe-coding
+## 🤖 Made by vibe-coding
 
-TKey được làm bằng vibe-coding: một người từng làm lập trình viên nhưng chưa quen Kotlin mô tả ý tưởng và logic, thử trên máy thật, tự gỡ lỗi, còn [Perplexity AI](https://www.perplexity.ai) viết code, trên nền Vikey của Tony Dinh. Mình khuyến khích mọi người thử vibe-coding, vì nó cho thấy AI ngày càng hoàn thiện, nhưng người làm vẫn cần thử và chịu trách nhiệm về kết quả.
+TKey is vibe-coded: a former professional programmer who is new to Kotlin described the ideas and logic, tested on a real device and debugged, while [Perplexity AI](https://www.perplexity.ai) wrote the code, on top of Vikey by Tony Dinh. I encourage everyone to try vibe-coding, because it shows how much AI is improving, but the person building still has to test and take responsibility for the result.
 
-## ✨ Tính năng thêm vào
+## ✨ Added features
 
-| Tính năng | Mô tả |
+| Feature | Description |
 |---|---|
-| 😀 Gợi ý emoji | Gợi ý emoji ngay trên dải gợi ý khi gõ từ (ví dụ "mưa" ra 🌧, "xe hơi" ra 🚗); chạm để chèn sau chữ, hoặc bật "Thay chữ bằng emoji" để thay luôn chữ |
-| 📝 Ghi chú | Lưu, ghim, tìm kiếm, sắp xếp, nhập nhiều ghi chú liên tiếp, cảnh báo khi thoát chưa lưu |
-| 📋 Bảng nhớ tạm | Lịch sử những gì đã sao chép để chèn lại; nội dung nhạy cảm (mật khẩu) được bỏ qua |
-| ⚡ Gõ tắt | Gõ viết tắt rồi bấm cách để thay bằng cụm đầy đủ (ví dụ `vn` thành "Việt Nam"); có ghim, tìm kiếm, sắp xếp, xóa có xác nhận |
-| 💾 Xuất và nhập | Sao lưu ghi chú và gõ tắt ra file JSON; chọn chung một file hoặc riêng từng loại; nhập gộp và bỏ mục trùng |
-| ⚙️ Nút cài đặt | Mở nhanh cài đặt TKey ngay từ bàn phím |
+| 😀 Emoji suggestions | Emoji suggested in the suggestion strip as you type a word (for example "mưa" gives 🌧, "xe hơi" gives 🚗); tap to insert after the word, or turn on "Replace word with emoji" to swap the word itself |
+| 📝 Notes | Save, pin, search, sort, enter several notes in a row, warning when you leave unsaved |
+| 📋 Clipboard history | History of what you copied so you can paste it again; sensitive content (passwords) is skipped |
+| ⚡ Shortcuts | Type an abbreviation and press space to replace it with the full phrase (for example `vn` becomes "Việt Nam"); with pin, search, sort and delete with confirmation |
+| 💾 Export and import | Back up notes and shortcuts to a JSON file; one shared file or one per kind; import merges and skips duplicates |
+| ⚙️ Settings button | Open TKey settings quickly from the keyboard |
 
-## 🔄 Tự chuyển Anh/Việt
+## 🔄 Auto English/Vietnamese switching
 
-Công tắc **Tự chuyển Anh/Việt** trong cài đặt điều khiển toàn bộ việc tự đổi ngôn ngữ khi gõ:
+The **Auto English/Vietnamese** switch in settings controls all automatic language switching while typing:
 
-- **Bật:** bàn phím tự chuyển sang tiếng Anh khi bạn gõ một từ tiếng Anh (ví dụ gõ `ww` rồi dấu cách), và chuyển lại khi cần. Mục **Tạm dừng 5 giây** giúp tạm ngưng việc này sau khi bạn tự đổi ngôn ngữ bằng tay.
-- **Tắt:** bàn phím **không bao giờ** tự đổi ngôn ngữ. Mục Tạm dừng bị làm mờ vì không còn tác dụng. Khi đó, theo kiểu Telex chuẩn, `ww` ra một chữ "w" (gõ `www` để ra "ww").
-- Mục **Tiếng Anh cho web, email** là cài đặt riêng: bật thì ô địa chỉ web và email luôn dùng tiếng Anh, bất kể công tắc tự chuyển.
+- **On:** the keyboard switches to English when you type an English word (for example type `ww` then a space) and switches back when needed. **Pause for 5 seconds** temporarily stops this after you change language by hand.
+- **Off:** the keyboard **never** changes language by itself. The Pause option is dimmed because it no longer does anything. In standard Telex style, `ww` then gives a single "w" (type `www` to get "ww").
+- **English for web, email** is a separate setting: when on, web address and email fields always use English, regardless of the auto-switch switch.
 
-## 📱 Nền tảng
+## 📱 Platforms
 
-- **Android:** đang được phát triển và thử nghiệm thực tế.
-- **iOS và macOS:** thư mục tương ứng trong repo là mã kế thừa từ Vikey, **chưa được TKey chỉnh sửa hay kiểm thử**. Mình không có máy Mac hay Linux, nên sẽ thử trên iPhone của bạn bè khi có thể. Bạn nào có thiết bị và muốn giúp thì rất hoan nghênh.
+- **Android:** under development and tested in real use.
+- **iOS and macOS:** the matching folders in the repo are code inherited from Vikey and have **not been changed or tested by TKey**. I do not have a Mac or Linux machine, so I will try on friends' iPhones when I can. Anyone with a device who wants to help is very welcome.
 
-## 📥 Tải và cài đặt
+## 📥 Download and install
 
-Tải file APK trong mục Assets của bản phát hành mới nhất tại [Releases](../../releases). Sau khi cài, vào Cài đặt của điện thoại, bật bàn phím TKey và chọn làm bàn phím đang dùng.
+Download the APK from the Assets of the latest release on [Releases](../../releases). After installing, open your phone's Settings, enable the TKey keyboard and select it as your active keyboard.
 
-## 🐞 Góp ý và báo lỗi
+## 🐞 Feedback and bug reports
 
-Mở [Issues](../../issues/new) trên GitHub (cần tài khoản GitHub). Hãy ghi rõ phiên bản (xem ở cuối màn hình cài đặt TKey) và các bước tái hiện.
+Open [Issues](../../issues/new) on GitHub (a GitHub account is needed). Please include the version (shown at the bottom of the TKey settings screen) and the steps to reproduce.
 
-## 🙏 Ghi công và giấy phép
+## 🙏 Credits and license
 
-- Vikey, thiết kế và phát triển bởi Tony Dinh.
-- OpenKey, bởi Tuyen Mai.
-- TKey, mod không chính thức bởi Tuấn Nguyễn (@tuannvbg), làm bằng vibe-coding cùng Perplexity AI.
-- Mã nguồn theo giấy phép **GPL-3.0**; bản mod này cũng phát hành theo GPL-3.0. Xem file `LICENSE`.
+- Vikey, designed and built by Tony Dinh.
+- OpenKey, by Tuyen Mai.
+- TKey, an unofficial mod by Tuấn Nguyễn (@tuannvbg), vibe-coded with Perplexity AI.
+- The source is under the **GPL-3.0** license; this mod is also released under GPL-3.0. See the `LICENSE` file.
 
-## 🔐 Chữ ký chính thức / Official signature
+## 🔐 Official signature
 
-Mọi bản APK TKey phát hành trên GitHub Releases đều được ký bằng cùng một khóa.
 All TKey APKs published on GitHub Releases are signed with the same key.
 
 SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`
