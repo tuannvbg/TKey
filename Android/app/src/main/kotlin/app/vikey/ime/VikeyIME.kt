@@ -861,7 +861,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             // like Laban Key: with phrases to offer the typed word's own cell goes (the space key keeps it as typed)
             cells.removeAt(0)
             // no stray foreign word beside phrases ("mausoleum" for "máu"): only Vietnamese words, or a highlighted fix
-            cells.removeAll { it.kind != Suggestion.Kind.PHRASE && !it.highlighted && !Driver.isWord(true, it.text.lowercase()) }
+            val viWords = (comp + candidates).filter { it.vietnamese }.map { it.text.lowercase() }.toSet()
+            val foreign = (comp + candidates).filter { !it.vietnamese }.map { it.text.lowercase() }.toSet() - viWords
+            cells.removeAll { it.kind != Suggestion.Kind.PHRASE && !it.highlighted && it.text.lowercase() in foreign }
             val ordered = cells.sortedBy { if (it.kind == Suggestion.Kind.PHRASE) 0 else 1 }.take(2)
             cells.clear(); cells.addAll(ordered)
         }
