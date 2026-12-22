@@ -117,6 +117,9 @@ object NotesStore {
         if (learned) {
             o.put("learned", JSONArray(UserWords.shared.exportLines()))   // the words typed most, as lines of UserWords' file
             UserEmoji.load(c); if (UserEmoji.count > 0) o.put("emoji", UserEmoji.toJson())   // the user's own emoji for words
+            Idioms.load(c)   // the user's own idioms, and the built-in ones they hid
+            if (Idioms.mineCount > 0) o.put("idioms", Idioms.toJson())
+            if (Idioms.hiddenCount > 0) o.put("idiomsHidden", Idioms.hiddenJson())
         }
         return o.toString(2)
     }
@@ -161,15 +164,17 @@ object NotesStore {
         val obj = if (s.startsWith("[")) null else try { org.json.JSONObject(s) } catch (e: Exception) { null }
         val la = obj?.optJSONArray("learned")
         val eo = obj?.optJSONObject("emoji")
+        val ia = obj?.optJSONArray("idioms"); val ha = obj?.optJSONArray("idiomsHidden")
         val base = importCounts(c, text, notes, shortcuts)
-        if (base == null && la == null && eo == null) return null
+        if (base == null && la == null && eo == null && ia == null && ha == null) return null
         val l = if (learned && la != null) UserWords.shared.importLines((0 until la.length()).map { la.optString(it, "") }) else 0
         val e = if (learned && eo != null) UserEmoji.merge(c, eo) else 0
-        return ImportResult(base?.first ?: 0, base?.second ?: 0, l, e)
+        val i = if (learned && (ia != null || ha != null)) Idioms.merge(c, ia, ha) else 0
+        return ImportResult(base?.first ?: 0, base?.second ?: 0, l, e, i)
     }
 
-    /** What an import added that was new: notes, shortcuts, learned words, the user's emoji for words. */
-    data class ImportResult(val notes: Int, val shortcuts: Int, val learned: Int, val emoji: Int)
+    /** What an import added that was new: notes, shortcuts, learned words, the user's emoji for words, the user's idioms. */
+    data class ImportResult(val notes: Int, val shortcuts: Int, val learned: Int, val emoji: Int, val idioms: Int = 0)
 
     fun importJson(c: Context, text: String, notes: Boolean = true, shortcuts: Boolean = true): Int =
         importCounts(c, text, notes, shortcuts)?.let { it.first + it.second } ?: -1

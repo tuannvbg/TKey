@@ -33,4 +33,16 @@ class IdiomsTests {
         assertFalse(Idioms.goodSecond("a"))
         assertTrue(Idioms.goodSecond("gió"))
     }
+    @Test fun phrasesNeedTwoToTwelveWords() {
+        assertTrue(Idioms.valid("mưa dầm"))
+        assertFalse(Idioms.valid("mưa"))
+        assertFalse(Idioms.valid("mưa, gió"))
+        assertFalse(Idioms.valid((1..13).joinToString(" ") { "a" }))
+        assertEquals("mưa dầm thấm lâu", Idioms.norm("  Mưa  DẦM thấm lâu "))
+    }
+    @Test fun searchIgnoresAccentsAndWorksOnTheBuiltInList() {
+        phrases("mưa dầm thấm lâu", "gieo gió gặt bão")
+        assertEquals(listOf("gieo gió gặt bão"), Idioms.entries("gat bao").map { it.first })
+        assertEquals(2, Idioms.entries().size)
+    }
 }

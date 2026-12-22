@@ -53,6 +53,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var autoSwitch by remember { pref(Settings.AUTO_SWITCH) }
     var showLearned by remember { mutableStateOf(false) }
     var showEmoji by remember { mutableStateOf(false) }
+    var showIdioms by remember { mutableStateOf(false) }
     var pause by remember { pref(Settings.PAUSE_AFTER_MANUAL) }
     var webEnglish by remember { pref(Settings.ENGLISH_FOR_WEB_FIELDS) }
     var modern by remember { pref(Settings.MODERN_ORTHOGRAPHY) }
@@ -108,7 +109,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     if (exportNotes) "${r.notes} " + (if (vi) "ghi chú" else "notes") else null,
                     if (exportShortcuts) "${r.shortcuts} " + (if (vi) "gõ tắt" else "shortcuts") else null,
                     if (exportLearned) "${r.learned} " + (if (vi) "từ đã học" else "learned words") else null,
-                    if (exportLearned && r.emoji > 0) "${r.emoji} " + (if (vi) "gợi ý emoji" else "emoji hints") else null)
+                    if (exportLearned && r.emoji > 0) "${r.emoji} " + (if (vi) "gợi ý emoji" else "emoji hints") else null,
+                    if (exportLearned && r.idioms > 0) "${r.idioms} " + (if (vi) "thành ngữ" else "idioms") else null)
                 toast((if (vi) "Đã nhập mới: " else "Imported new: ") + parts.joinToString(", "))
             }
         }
@@ -301,6 +303,11 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     TextButton({ showEmoji = true }) { Text(if (vi) "Mở" else "Open") }
                 }
                 if (showEmoji) UserEmojiDialog(vi) { showEmoji = false }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (vi) "Thành ngữ và cụm từ riêng" else "My idioms and phrases", Modifier.weight(1f))
+                    TextButton({ showIdioms = true }) { Text(if (vi) "Mở" else "Open") }
+                }
+                if (showIdioms) IdiomsDialog(vi) { showIdioms = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
@@ -351,7 +358,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(if (vi) "Xuất và nhập từ đã học" else "Export and import learned words")
-                        Text(if (vi) "Các từ và cụm từ bạn hay gõ, cùng emoji riêng cho từ (khoá \"emoji\" trong file); nhập gộp vào, không nhân đôi." else "The words and phrases you type most, and your own emoji for words (the \"emoji\" key in the file); importing merges them, never doubling.",
+                        Text(if (vi) "Các từ và cụm từ bạn hay gõ, cùng emoji riêng cho từ (khoá \"emoji\") và thành ngữ riêng (khoá \"idioms\"); nhập gộp vào, không nhân đôi." else "The words and phrases you type most, your own emoji for words (the \"emoji\" key) and your own idioms (the \"idioms\" key); importing merges them, never doubling.",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(exportLearned, { if (it || exportNotes || exportShortcuts) { exportLearned = it; save(Settings.EXPORT_LEARNED, it) } })
