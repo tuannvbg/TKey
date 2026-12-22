@@ -13,7 +13,7 @@ class Emoji(val char: String, val group: Int, val version: Double, val nameEN: S
     override fun hashCode() = char.hashCode()
 }
 
-class Term(text: String, val weight: Int) {   // weight: name 3, keyword 2
+class Term(val text: String, val weight: Int) {   // weight: name 3, keyword 2
     val folded = EmojiIndex.fold(text)
     val words = folded.split(" ").filter { it.isNotEmpty() }
     val exactWords = text.lowercase().split(" ").filter { it.isNotEmpty() }.toSet()
@@ -26,6 +26,8 @@ class EmojiIndex private constructor(val all: List<Emoji>) {
     companion object {
         @Volatile private var shared: EmojiIndex? = null
         fun get(c: Context): EmojiIndex = shared ?: synchronized(this) { shared ?: load(c).also { shared = it } }
+        /** The index if it is already loaded, never loading it (the suggestion strip must not wait for the asset). */
+        fun peek(): EmojiIndex? = shared
 
         private fun load(c: Context): EmojiIndex {
             val rows = try { JSONArray(c.assets.open("Emoji.json").bufferedReader().readText()) } catch (e: Exception) { return EmojiIndex(emptyList()) }
@@ -47,9 +49,92 @@ class EmojiIndex private constructor(val all: List<Emoji>) {
             return EmojiIndex(out)
         }
 
+        /** Function words that never bring up an emoji ("và", "the"): the search would hang one on them by their keywords. */
+        private val STOP = hashSetOf(
+            "và", "là", "có", "không", "tôi", "bạn", "anh", "em", "chị", "ông", "bà", "mình", "chúng", "đã", "sẽ", "đang", "của", "cho", "với",
+            "này", "kia", "đó", "thì", "mà", "cũng", "ở", "trong", "ngoài", "trên", "dưới", "khi", "nếu", "vì", "nên", "để", "từ", "đến", "được",
+            "bị", "các", "những", "một", "hai", "ba", "nhưng", "hay", "hoặc", "lại", "vẫn", "còn", "như", "sao", "đi", "ra", "vào", "rồi", "nào", "gì", "biển", "cây",
+            "the", "an", "and", "or", "but", "if", "of", "to", "in", "on", "at", "for", "with", "from", "by", "is", "are", "was", "were", "be", "been",
+            "am", "you", "he", "she", "it", "we", "they", "me", "my", "your", "his", "her", "our", "their", "this", "that", "these", "those", "what",
+            "who", "when", "where", "why", "how", "do", "does", "did", "have", "has", "had", "will", "would", "can", "could", "not", "no", "so", "as",
+            "up", "out", "about", "all", "just", "there", "here", "then", "than", "too", "very", "one", "two",
+        )
+
         /** Lowercase, no accents, đ → d. */
         fun fold(s: String): String = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").replace('đ', 'd')
     }
+
+    /** Whole names (English and Vietnamese, and the part after "flag: " / "cờ: ") of the emoji people use, keyed as typed
+     *  (accents kept) and, for names without accents or of several words, without accents too. Only whole names: a
+     *  keyword such as "you" or "time" would hang an emoji on ordinary words. */
+    private val byName: Map<String, Emoji> by lazy {
+        val best = HashMap<String, Emoji>()
+        for (e in all) {
+            if (e.popularity < 1) continue
+            for (nm in listOf(e.nameEN, e.nameVI)) {
+                val low = nm.lowercase().trim()
+                val parts = if (low.contains(": ")) listOf(low, low.substringAfter(": ")) else listOf(low)
+                for (p in parts) {
+                    if (p.length < 2 || !p.all { it.isLetterOrDigit() || it == ' ' }) continue
+                    val keys = if (fold(p) == p || p.contains(' ')) setOf(p, fold(p)) else setOf(p)
+                    for (k in keys) { val cur = best[k]; if (cur == null || e.popularity > cur.popularity) best[k] = e }
+                }
+            }
+        }
+        best
+    }
+
+    /** The emoji to offer for a word or two just typed: the hand-picked ones for chat words (EmojiHints), else the one
+     *  whose whole name it is ("Việt Nam" → the flag). */
+    fun suggest(phrase: String): Emoji? {
+        val q = phrase.lowercase().trim()
+        if (q.length < 2) return null
+        EmojiHints.lookup(q)?.let { ch -> byChar[ch]?.let { return it } }
+        return byName[q]
+    }
+
+    @Volatile private var searchTable: Map<String, Emoji>? = null
+
+    /** Builds, once and off the typing path, the answer of the emoji search for every word and phrase that has one, so a
+     *  lookup while typing is a single map read (instant, like the word suggestions). For each emoji, the whole names and
+     *  keywords and the words in them are scored with the panel's own search scoring against that emoji's terms; a key
+     *  keeps the emoji that scores best. Whole words only (55 is a keyword equal to a word, 70 a name's); popular emoji
+     *  and short names win ties; nothing for function words. No word list of its own. */
+    fun prepareSearch() {
+        if (searchTable != null) return
+        val best = HashMap<String, Emoji>(32768)
+        val bestV = HashMap<String, Double>(32768)
+        for ((i, e) in all.withIndex()) {
+            val keys = HashSet<String>()
+            for (t in e.terms) {
+                val low = t.text.lowercase().trim()
+                if (low.isEmpty() || low.length > 40) continue
+                val bases = if (low.contains(": ")) listOf(low, low.substringAfter(": ")) else listOf(low)   // "cờ: Việt Nam" is also "việt nam"
+                for (base in bases) {
+                    keys.add(base)
+                    val ws = base.split(" ").filter { it.isNotEmpty() }
+                    if (ws.size in 2..4) keys.addAll(ws)
+                }
+            }
+            val variants = HashSet<String>()
+            for (k in keys) { variants.add(k); variants.add(fold(k)) }   // as typed with accents, and without
+            for (k in variants) {
+                if (k.length < 2 || k in STOP || !k.all { it.isLetterOrDigit() || it == ' ' }) continue
+                val words = k.split(" ").filter { it.isNotEmpty() }.map { it to fold(it) }
+                val s = score(words, e.terms)
+                if (s < 55) continue
+                val v = s + 3.0 * e.popularity - 2.0 * e.nameEN.split(' ').size - i * 0.0005
+                if (v > (bestV[k] ?: -1e9)) { bestV[k] = v; best[k] = e }
+            }
+        }
+        searchTable = best
+    }
+
+    /** The emoji EmojiHints names for the word, if any: it goes before what the search finds. */
+    fun hint(phrase: String): Emoji? = EmojiHints.lookup(phrase.lowercase().trim())?.let { byChar[it] }
+
+    /** Laban Key style: the emoji the search finds for the word (or two words) just typed. Nothing until the table is built. */
+    fun searchSuggest(phrase: String): Emoji? = searchTable?.get(phrase.lowercase().trim())
 
     /** Best matches first. `raw` is the keys as typed; the Telex reading of the same keys is searched too. */
     fun search(raw: String, limit: Int = 200, among: List<Emoji>? = null): List<Emoji> {

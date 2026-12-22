@@ -25,13 +25,16 @@ object Settings {
     const val NOTES_STAY = "NotesStayAfterSave"   // true: after saving a new note stay in the box to add more
     const val EXPORT_NOTES = "ExportNotes"   // export/import includes the notes
     const val EXPORT_SHORTCUTS = "ExportShortcuts"   // export/import includes the shortcuts
+    const val EMOJI_SUGGEST = "EmojiSuggest"   // the strip's third cell offers an emoji for the word just typed
+    const val EMOJI_SEARCH = "EmojiBySearch"   // true: any word brings up the emoji the emoji search finds for it (Laban Key); false: only chat words and whole emoji names
+    const val EMOJI_REPLACE = "EmojiReplaceWord"   // true: a tap swaps the word for the emoji; false: the emoji goes in after the word
     /** The app's hidden menu: "review:<time>" shows the review nudge the next time the keyboard opens. */
     const val DEBUG_NUDGE = "DebugNudge"
 
     val defaults = mapOf(
         AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
         RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
-        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true,
+        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true,
     )
 
     fun prefs(c: Context): SharedPreferences = c.getSharedPreferences("vikey", Context.MODE_PRIVATE)

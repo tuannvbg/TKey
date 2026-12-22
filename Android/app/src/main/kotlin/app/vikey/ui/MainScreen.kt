@@ -62,6 +62,9 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
     var diagnostics by remember { pref(Settings.DIAGNOSTICS) }
     var suggestions by remember { pref(Settings.SUGGESTIONS) }
     var autoCorrect by remember { pref(Settings.AUTO_CORRECT) }
+    var emojiSuggest by remember { pref(Settings.EMOJI_SUGGEST) }
+    var emojiReplace by remember { pref(Settings.EMOJI_REPLACE) }
+    var emojiSearch by remember { pref(Settings.EMOJI_SEARCH) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
     var clipHistory by remember { pref(Settings.CLIP_HISTORY) }
@@ -194,6 +197,33 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit) {
             Card {
                 ToggleRow(R.string.suggestions, R.string.suggestions_tip, suggestions) { suggestions = it; save(Settings.SUGGESTIONS, it) }
                 ToggleRow(R.string.autocorrect, R.string.autocorrect_tip, autoCorrect) { autoCorrect = it; save(Settings.AUTO_CORRECT, it) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Gợi ý emoji" else "Emoji suggestions")
+                        Text(if (vi) "Hiện emoji hợp với từ vừa gõ ở ô thứ ba của dải gợi ý, ví dụ ok → 👌, Việt Nam → 🇻🇳." else "Shows an emoji for the word you just typed in the strip's third cell, e.g. ok → 👌, Việt Nam → 🇻🇳.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(emojiSuggest, { emojiSuggest = it; save(Settings.EMOJI_SUGGEST, it) })
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Gợi ý emoji theo từ (như Laban Key)" else "Emoji for any word (like Laban Key)")
+                        Text(if (vi) "Bật: dùng chính công cụ tìm emoji cho mọi từ, ví dụ mưa → 🌧, lửa → 🔥. Tắt: chỉ vài từ chat phổ biến và tên emoji đầy đủ, ít gợi ý hơn." else "On: uses the emoji search for any word, e.g. mưa → 🌧, lửa → 🔥. Off: only a few chat words and whole emoji names, so fewer suggestions.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(emojiSearch, { emojiSearch = it; save(Settings.EMOJI_SEARCH, it) }, enabled = emojiSuggest)
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Thay chữ bằng emoji" else "Replace the word with the emoji")
+                        Text(if (vi) "Bật: chạm emoji gợi ý sẽ thay cho chữ vừa gõ. Tắt: chèn emoji ngay sau chữ." else "On: tapping the suggested emoji replaces the word. Off: the emoji goes in right after the word.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(emojiReplace, { emojiReplace = it; save(Settings.EMOJI_REPLACE, it) }, enabled = emojiSuggest)
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
                 ToggleRow(R.string.double_space, R.string.double_space_tip, doubleSpace, last = true) { doubleSpace = it; save(Settings.DOUBLE_SPACE_PERIOD, it) }

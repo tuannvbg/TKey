@@ -58,6 +58,11 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var keepWord: String? = null
     private var webFieldsEnglish = true; private var autoCapitalize = true; private var doubleSpacePeriod = true; private var haptics = true
     private var suggestionsOn = true; private var autoCorrectOn = true
+    private var emojiSuggestOn = true; private var emojiReplaceOn = false; private var emojiSearchOn = true
+    /** The emoji the strip's third cell offers, and how many characters before the cursor a tap on it is for (the word, or two words, and any spaces after). */
+    private class EmojiPick(val emoji: Emoji, val delete: Int)
+    private var emojiPick: EmojiPick? = null
+    private var emojiWarmed = false
     private var inputType = 0; private var imeOptions = 0
     private var fieldKind = KeyboardView.Field.DEFAULT
     private val handler = Handler(Looper.getMainLooper())
@@ -271,6 +276,14 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         haptics = b(Settings.HAPTICS)
         suggestionsOn = b(Settings.SUGGESTIONS)
         autoCorrectOn = b(Settings.AUTO_CORRECT)
+        emojiSuggestOn = b(Settings.EMOJI_SUGGEST)
+        emojiReplaceOn = b(Settings.EMOJI_REPLACE)
+        emojiSearchOn = b(Settings.EMOJI_SEARCH)
+        if (emojiSuggestOn && !emojiWarmed) {   // the emoji list loads off the typing path, so the strip never waits for it
+            emojiWarmed = true
+            val app = applicationContext
+            Thread { try { EmojiIndex.get(app).let { it.suggest("ok"); it.prepareSearch() } } catch (_: Exception) {} }.start()
+        }
         KeyboardView.barOn = suggestionsOn || autoCorrectOn
         Diag.on = b(Settings.DIAGNOSTICS)
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null
@@ -703,6 +716,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
      *  pendingFix), for a word ended before its strip came: the strip itself is about to give way to next words. */
     private fun updateSuggestions(correctionOnly: Boolean = false) {
         suggestionsDirty = false
+        emojiPick = null
         if (KeyboardView.barOn && correctsHere && !correctionOnly && showNextWords()) return
         if (!KeyboardView.barOn || !correctsHere || wordPrefix.isEmpty() || shownWord.isEmpty()) {
             if (candidates.isNotEmpty() || keyboard.suggestions.isNotEmpty()) { candidates = emptyList(); willCorrect = false; pendingFix = null; keyboard.suggestions = emptyList() }
@@ -779,6 +793,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val fixes = candidates.filter { it.score > -9 }
             for (c in if (isWord) comp + fixes else fixes + comp) add(c)
         }
+        addEmojiCell(cells, afterSpace = false)
         if (cells.size == 1) cells[0] = cells[0].copy(quoted = false)
         keyboard.suggestions = if (!suggestionsOn && !willCorrect) emptyList() else cells
     }
@@ -788,8 +803,57 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private fun showNextWords(): Boolean {
         val before = lastContext ?: return false
         if (!suggestionsOn || selLength != 0 || wordPrefix.isNotEmpty() || !before.endsWith(" ")) return false
-        keyboard.suggestions = nextWords(before).map { Suggestion(it, kind = Suggestion.Kind.NEXT) }
+        val cells = ArrayList<Suggestion>(nextWords(before).map { Suggestion(it, kind = Suggestion.Kind.NEXT) })
+        emojiPick = null
+        addEmojiCell(cells, afterSpace = true)
+        keyboard.suggestions = cells
         return true
+    }
+
+    /** Like Laban Key: an emoji for the word (or the two words) just typed takes the strip's third cell, as the word is
+     *  typed or right after its space. By the emoji search (Laban Key style),
+     *  or, with that off, only the emoji of EmojiHints and the ones whose whole name it is. */
+    private fun addEmojiCell(cells: MutableList<Suggestion>, afterSpace: Boolean) {
+        emojiPick = null
+        if (!emojiSuggestOn || !suggestionsOn || isPasswordField) return
+        val index = EmojiIndex.peek() ?: return
+        val before = lastContext ?: return
+        val text = if (afterSpace) before.trimEnd() else before
+        val tail = text.takeLast(60)
+        val last = tail.takeLastWhile { !it.isWhitespace() }
+        if (last.isEmpty() || !last.all { it.isLetterOrDigit() }) return
+        val head = tail.dropLast(last.length)
+        var found: Emoji? = null
+        var del = last.length
+        if (head.endsWith(" ")) {   // two words first ("Việt Nam"), then the last one
+            val prev = head.dropLast(1).takeLastWhile { !it.isWhitespace() }
+            if (prev.isNotEmpty() && prev.all { it.isLetterOrDigit() }) {
+                found = if (emojiSearchOn) (index.hint("$prev $last") ?: index.searchSuggest("$prev $last")) else index.suggest("$prev $last")
+                if (found != null) del = prev.length + 1 + last.length
+            }
+        }
+        if (found == null) { found = if (emojiSearchOn) (index.hint(last) ?: index.searchSuggest(last)) else index.suggest(last); del = last.length }
+        val e = found ?: return
+        emojiPick = EmojiPick(e, del + (before.length - text.length))
+        val tone = Settings.prefs(this).getInt(Settings.EMOJI_TONE, 0)
+        val cell = Suggestion(e.withSkin(tone), kind = Suggestion.Kind.EMOJI)
+        if (cells.size >= 3) cells[2] = cell else cells.add(cell)
+    }
+
+    /** A tap on the emoji cell: swap the word for it, or put it in after the word, as the setting says. */
+    private fun pickEmoji(cell: Suggestion) {
+        val p = emojiPick ?: return
+        emojiPick = null
+        lastCorrection = null
+        EmojiUsage.record(p.emoji.char, PrefsStore(Settings.prefs(this)))
+        val spaceAfter = (lastContext ?: "").endsWith(" ")
+        if (emojiReplaceOn) {
+            val c = ic
+            val insert = cell.text + " "
+            c?.beginBatchEdit(); if (p.delete > 0) c?.deleteSurroundingText(p.delete, 0); c?.commitText(insert, 1); c?.endBatchEdit()
+            driver.resetContext(); clearWord(); lastSpace = now
+            afterEdit(p.delete, insert)
+        } else emojiInsert(if (spaceAfter) cell.text + " " else " " + cell.text + " ")
     }
 
     /** The next words: English after an English word (in Vietnamese mode: one that can't be Vietnamese), else
@@ -871,6 +935,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     override fun keyboardPickSuggestion(index: Int) {
         val cells = keyboard.suggestions
         val cell = cells.getOrNull(index) ?: return
+        if (cell.kind == Suggestion.Kind.EMOJI) { pickEmoji(cell); return }
         if (cell.kind == Suggestion.Kind.NEXT) { insertNextWord(cell.text); return }
         lastCorrection = null
         if (cell.quoted || cell.text == shownWord) {
