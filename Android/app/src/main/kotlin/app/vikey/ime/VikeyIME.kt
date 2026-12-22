@@ -200,7 +200,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private fun heightPx() = (KeyboardView.keyboardHeight(compact) * resources.displayMetrics.density).toInt()
     private fun applyHeight() {
         keyboard.layoutParams = keyboard.layoutParams.apply { height = heightPx() }
-        emojiView?.let { if (browsingEmoji) it.layoutParams = it.layoutParams.apply { height = emojiHeightPx() } }
+        emojiView?.let { if (browsingEmoji) it.layoutParams = it.layoutParams.apply { height = emojiGridHeightPx() } }
         keyboard.relayout(); root.requestLayout()
     }
 
@@ -1144,6 +1144,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private fun emojiHeightPx() =
         if (!EmojiKeyboardView.bigGlyph && !compact) heightPx()   // Vikey's own grid: the emoji panel keeps the letters' frame
         else ((KeyboardView.keyboardHeightWithStrip(compact) + EmojiKeyboardView.extraHeight(resources)) * resources.displayMetrics.density).toInt()
+    /** The emoji grid: Vikey's own look is a shorter panel than the letters (the letters give way while browsing); TKey's is taller. */
+    private fun vikeyShortPanel() = !EmojiKeyboardView.bigGlyph && !compact
+    private fun emojiGridHeightPx() =
+        if (vikeyShortPanel()) minOf(heightPx(), (EmojiKeyboardView.VIKEY_PANEL * resources.displayMetrics.density).toInt()) else emojiHeightPx()
     private fun showEmoji() {
         clearWord()
         driver.resetContext()
@@ -1162,9 +1166,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         KeyboardView.searchTop = null
         endEmojiSearchKeys()
         applyHeight()
-        keyboard.visibility = View.INVISIBLE
+        keyboard.visibility = if (vikeyShortPanel()) View.GONE else View.INVISIBLE
         ev.visibility = View.VISIBLE
-        ev.layoutParams = ev.layoutParams.apply { height = emojiHeightPx() }
+        ev.layoutParams = ev.layoutParams.apply { height = emojiGridHeightPx() }
         ev.setSearching(false)
     }
 

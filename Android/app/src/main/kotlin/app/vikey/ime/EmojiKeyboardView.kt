@@ -58,6 +58,11 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
         private const val MARGIN = 8f
         /** An emoji in the grid, as tall as on the system emoji keyboard (Tony: same as the default keyboard). */
         private const val GLYPH = 29.5f
+        /** The Vikey grid as the original Vikey draws it on Android: a 31 dp emoji font (the art is ~28 dp), 7 columns starting
+         *  17 dp in, and a panel about 270 dp tall (shorter than the letters), so the three rows sit close together. */
+        private const val VIKEY_TEXT = 31f
+        private const val VIKEY_LEFT = 17f
+        const val VIKEY_PANEL = 270f
         /** Settings.EMOJI_SIZE = 1 (TKey): big emoji that grow with the keyboard height. 0 (default) is the original Vikey grid. */
         var bigGlyph = false
         /** How much of a search result's cell the emoji fills (Tony picked 84%). */
@@ -210,8 +215,8 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
             val myGlyph = if (bigGlyph) rowPitch - rowGap else GLYPH   // TKey: big, grows with the height (about 4 columns); Vikey: the original 29.5 (6-7 columns)
             val colPitch = myGlyph + colGap
             band = 18f * d
-            firstLeft = (glyphLeft - (colPitch - myGlyph) / 2) * d
-            glyphSize = sizeFor(myGlyph * d)
+            firstLeft = if (bigGlyph) (glyphLeft - (colPitch - myGlyph) / 2) * d else VIKEY_LEFT * d
+            glyphSize = if (bigGlyph) sizeFor(myGlyph * d) else VIKEY_TEXT * d
             gridRect.set(0f, titleTop * d, Wpx, titleTop * d + band + rows * rowPitch * d)
             gridSplit = minOf(gridRect.bottom, iconTop * d)
             // columns of 5, sections side by side with a little more air between them (SystemEmojiLayout)
