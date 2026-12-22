@@ -13,6 +13,7 @@ object Settings {
     const val RESTORE_IF_INVALID = "RestoreIfInvalidWord"
     const val ENGLISH_FOR_WEB_FIELDS = "EnglishForWebFields"
     const val SUGGEST_IN_WEB = "SuggestInWebFields"   // true: suggestions, auto-correct and learning also work in fields that ask the keyboard not to (browsers, web pages); off by default
+    const val EMOJI_SIZE = "EmojiGridSize"   // Int: 0 Vikey (original grid: 6-7 columns), 1 TKey (big emoji that grow with the keyboard height)
     const val AUTO_CAPITALIZE = "AutoCapitalize"
     const val DOUBLE_SPACE_PERIOD = "DoubleSpacePeriod"
     const val HAPTICS = "Haptics"

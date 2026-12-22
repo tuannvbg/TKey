@@ -275,6 +275,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.applySettings()
         webFieldsEnglish = b(Settings.ENGLISH_FOR_WEB_FIELDS)
         suggestInWeb = b(Settings.SUGGEST_IN_WEB)
+        (p.getInt(Settings.EMOJI_SIZE, 0) == 1).let { cap -> if (EmojiKeyboardView.bigGlyph != cap) { EmojiKeyboardView.bigGlyph = cap; emojiView?.relayout() } }
         autoCapitalize = b(Settings.AUTO_CAPITALIZE)
         doubleSpacePeriod = b(Settings.DOUBLE_SPACE_PERIOD)
         haptics = b(Settings.HAPTICS)

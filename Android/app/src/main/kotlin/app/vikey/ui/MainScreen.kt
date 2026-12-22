@@ -70,6 +70,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var emojiSearch by remember { pref(Settings.EMOJI_SEARCH) }
     var learnWords by remember { pref(Settings.LEARN_WORDS) }
     var suggestInWeb by remember { pref(Settings.SUGGEST_IN_WEB) }
+    var emojiSize by remember { mutableStateOf(prefs.getInt(Settings.EMOJI_SIZE, 0)) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
     var notesStay by remember { pref(Settings.NOTES_STAY) }
     var clipHistory by remember { pref(Settings.CLIP_HISTORY) }
@@ -233,6 +234,27 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(emojiReplace, { emojiReplace = it; save(Settings.EMOJI_REPLACE, it) }, enabled = emojiSuggest)
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(if (vi) "Cỡ emoji trong bảng" else "Emoji size in the grid")
+                        Text(if (vi) "Vikey: kiểu gốc, 3 hàng và khoảng 6–7 cột. TKey: emoji to, tăng theo chiều cao bàn phím." else "Vikey: the original grid, 3 rows and about 6–7 columns. TKey: big emoji that grow with the keyboard height.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    var open by remember { mutableStateOf(false) }
+                    val names = listOf("Vikey", "TKey")
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(names[emojiSize.coerceIn(0, 1)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(open, { open = false }) {
+                            names.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { emojiSize = i; prefs.edit().putInt(Settings.EMOJI_SIZE, i).apply(); open = false }, leadingIcon = { if (emojiSize == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {

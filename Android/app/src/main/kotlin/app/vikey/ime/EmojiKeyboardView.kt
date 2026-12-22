@@ -58,6 +58,8 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
         private const val MARGIN = 8f
         /** An emoji in the grid, as tall as on the system emoji keyboard (Tony: same as the default keyboard). */
         private const val GLYPH = 29.5f
+        /** Settings.EMOJI_SIZE = 1 (TKey): big emoji that grow with the keyboard height. 0 (default) is the original Vikey grid. */
+        var bigGlyph = false
         /** How much of a search result's cell the emoji fills (Tony picked 84%). */
         private const val FILL = 0.84f
         /** Pro Max-size phones (portrait width 428 dp and up) get taller keys, like the iOS keyboard. */
@@ -163,6 +165,9 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { layoutGrid() }
 
+    /** The emoji size setting changed: lay the grid out again. */
+    fun relayout() { layoutGrid(); invalidate() }
+
     /** The text size that draws an emoji `glyph` px wide. Android's emoji font draws a wider glyph than Apple's at the
      *  same size, so the size comes from the glyph (iOS: a 31 pt font draws a 29.5 pt emoji). */
     private fun sizeFor(glyph: Float): Float { text.textSize = 100f; val w = text.measureText("😀"); return if (w > 0) 100f * glyph / w else glyph }
@@ -202,7 +207,7 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
             val rowPitch = (iconTop - titleTop - 20f) / 3f
             val rowGap = lerp(38.4f, 40f) - GLYPH     // khoảng hở dọc của code gốc
             val colGap = lerp(46.2f, 42.2f) - GLYPH   // khoảng hở ngang của code gốc
-            val myGlyph = rowPitch - rowGap
+            val myGlyph = if (bigGlyph) rowPitch - rowGap else GLYPH   // TKey: big, grows with the height (about 4 columns); Vikey: the original 29.5 (6-7 columns)
             val colPitch = myGlyph + colGap
             band = 18f * d
             firstLeft = (glyphLeft - (colPitch - myGlyph) / 2) * d
