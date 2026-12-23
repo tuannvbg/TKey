@@ -838,6 +838,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         suggestionsDirty = false
         emojiPick = null
         if (KeyboardView.barOn && !correctionOnly && selLength != 0 && !isPasswordField && showTextTools()) return   // selected text: case and accent buttons
+        if (KeyboardView.barOn && !correctionOnly && selLength == 0 && showCalc()) return   // a sum ending in =: the answer
         if (KeyboardView.barOn && correctsHere && !correctionOnly && showNextWords()) return
         if (!KeyboardView.barOn || !correctsHere || wordPrefix.isEmpty() || shownWord.isEmpty()) {
             if (candidates.isNotEmpty() || keyboard.suggestions.isNotEmpty()) { candidates = emptyList(); willCorrect = false; pendingFix = null; keyboard.suggestions = emptyList() }
@@ -1232,6 +1233,18 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         if (start >= 0) c.setSelection(start, start + result.length)
         c.endBatchEdit()
         driver.resetContext(); clearWord(); lastCorrection = null; keepWord = null
+    }
+
+    /** Text ending in "=" after a sum (150000*3+25000=): the strip offers the answer (Calc); a tap puts it in after the "=". */
+    private fun showCalc(): Boolean {
+        if (!suggestionsOn || notesTyping || emojiView?.searching == true || isPasswordField) return false
+        val before = lastContext ?: return false
+        if (!before.endsWith("=")) return false
+        val cells = Calc.results(before.takeLast(120), driver.language == 1).map { Suggestion(it, kind = Suggestion.Kind.TOOL) }
+        if (cells.isEmpty()) return false
+        candidates = emptyList(); willCorrect = false; pendingFix = null
+        keyboard.suggestions = cells
+        return true
     }
 
     private companion object {
