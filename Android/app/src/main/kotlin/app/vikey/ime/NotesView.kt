@@ -166,7 +166,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
         // "Xoá hết" cần bấm hai lần (lần hai trong 4 giây); mục đã ghim được giữ lại
         fun clearButton(count: Int, captionRes: Int, doClear: () -> Unit) {
             val armed = confirmTab == tab && count > 0
-            if (armed) caption.text = t(captionRes, count)
+            if (armed) caption.text = tr(captionRes, count)
             val label = if (armed) (tr(R.string.n_tap_again)) else (tr(R.string.n_clear_all))
             actions.addView(actionBtn(label, 13f, if (armed) Color.parseColor("#E5484D") else fg) {
                 removeCallbacks(resetConfirm)
