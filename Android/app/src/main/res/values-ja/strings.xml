@@ -251,4 +251,6 @@
     <string name="side_settings">TKey の設定</string>
     <string name="side_notes">メモ</string>
     <string name="bn_side_key">スペースキーの横のキーを選べます:キーボード切り替え、ピリオド、設定、メモ</string>
+    <string name="sc_full_text_vars">全文…({date} {time} {clip} が使えます)</string>
+    <string name="bn_macros">ショートカットが {date}、{time}、{clip}(コピーしたばかりの内容)に対応</string>
 </resources>

@@ -251,4 +251,6 @@
     <string name="side_settings">ការកំណត់ TKey</string>
     <string name="side_notes">កំណត់ចំណាំ</string>
     <string name="bn_side_key">ជ្រើសគ្រាប់ចុចក្បែរគ្រាប់ចុចដកឃ្លា៖ ប្តូរក្តារចុច ចំណុច ការកំណត់ ឬកំណត់ចំណាំ</string>
+    <string name="sc_full_text_vars">អត្ថបទពេញ… (ប្រើបាន {date} {time} {clip})</string>
+    <string name="bn_macros">ផ្លូវកាត់យល់ {date} {time} និង {clip} (អ្វីដែលទើបចម្លង)</string>
 </resources>

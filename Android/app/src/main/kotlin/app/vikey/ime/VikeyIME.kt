@@ -791,7 +791,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             if (driver.language == 0 || Driver.wordScore(true, typed) < 10) { pendingFix = c to false; willCorrect = true; spellFix = false }
         }
         if (autoCorrectOn && keepWord != typed) textReplacements[typed]?.let { r ->   // the user's own shortcuts win
-            pendingFix = r to (driver.language == 1); willCorrect = true; spellFix = false
+            pendingFix = Macros.expand(this, r) to (driver.language == 1); willCorrect = true; spellFix = false
         }
         // a Vietnamese word on screen ("Máu") is never swapped for an English spelling fix ("Maui") on the space key
         if (spellFix && willCorrect && vi && pendingFix?.second == false && shownNow.isNotEmpty() &&

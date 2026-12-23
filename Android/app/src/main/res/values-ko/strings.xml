@@ -251,4 +251,6 @@
     <string name="side_settings">TKey 설정</string>
     <string name="side_notes">메모</string>
     <string name="bn_side_key">스페이스바 옆 키 선택: 키보드 전환, 마침표, 설정 또는 메모</string>
+    <string name="sc_full_text_vars">전체 내용… ({date} {time} {clip} 사용 가능)</string>
+    <string name="bn_macros">단축어가 {date}, {time}, {clip}(방금 복사한 내용)을 지원합니다</string>
 </resources>

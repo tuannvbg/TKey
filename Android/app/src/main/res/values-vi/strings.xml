@@ -255,4 +255,6 @@
     <string name="side_settings">Cài đặt TKey</string>
     <string name="side_notes">Ghi chú</string>
     <string name="bn_side_key">Chọn phím cạnh dấu cách: chuyển bàn phím, dấu chấm, cài đặt hoặc ghi chú</string>
+    <string name="sc_full_text_vars">Nội dung đầy đủ… (dùng được {date} {time} {clip})</string>
+    <string name="bn_macros">Gõ tắt hiểu {date}, {time} và {clip} (nội dung vừa sao chép)</string>
 </resources>

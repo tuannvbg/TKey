@@ -251,4 +251,6 @@
     <string name="side_settings">TKey-Einstellungen</string>
     <string name="side_notes">Notizen</string>
     <string name="bn_side_key">Taste neben der Leertaste wählbar: Tastatur wechseln, Punkt, Einstellungen oder Notizen</string>
+    <string name="sc_full_text_vars">Vollständiger Text … ({date} {time} {clip} möglich)</string>
+    <string name="bn_macros">Kürzel verstehen {date}, {time} und {clip} (das zuletzt Kopierte)</string>
 </resources>

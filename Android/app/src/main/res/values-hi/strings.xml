@@ -249,4 +249,6 @@
     <string name="side_settings">TKey सेटिंग्स</string>
     <string name="side_notes">नोट्स</string>
     <string name="bn_side_key">स्पेस बार के पास की कुंजी चुनें: कीबोर्ड बदलें, पूर्णविराम, सेटिंग्स या नोट्स</string>
+    <string name="sc_full_text_vars">पूरा पाठ… ({date} {time} {clip} काम करते हैं)</string>
+    <string name="bn_macros">शॉर्टकट {date}, {time} और {clip} (अभी कॉपी की हुई चीज़) समझते हैं</string>
 </resources>

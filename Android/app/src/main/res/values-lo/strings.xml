@@ -251,4 +251,6 @@
     <string name="side_settings">ການຕັ້ງຄ່າ TKey</string>
     <string name="side_notes">ບັນທຶກ</string>
     <string name="bn_side_key">ເລືອກປຸ່ມຂ້າງປຸ່ມຍະຫວ່າງ: ປ່ຽນແປ້ນພິມ, ຈຸດ, ການຕັ້ງຄ່າ ຫຼືບັນທຶກ</string>
+    <string name="sc_full_text_vars">ຂໍ້ຄວາມເຕັມ… (ໃຊ້ {date} {time} {clip} ໄດ້)</string>
+    <string name="bn_macros">ທາງລັດຮອງຮັບ {date}, {time} ແລະ {clip} (ສິ່ງທີ່ຫາກໍ່ສຳເນົາ)</string>
 </resources>

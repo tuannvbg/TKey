@@ -249,4 +249,6 @@
     <string name="side_settings">TKey அமைப்புகள்</string>
     <string name="side_notes">குறிப்புகள்</string>
     <string name="bn_side_key">இடைவெளிப் பட்டைக்கு அருகிலுள்ள விசையைத் தேர்ந்தெடுக்கலாம்: விசைப்பலகை மாற்றம், முற்றுப்புள்ளி, அமைப்புகள் அல்லது குறிப்புகள்</string>
+    <string name="sc_full_text_vars">முழு உரை… ({date} {time} {clip} பயன்படுத்தலாம்)</string>
+    <string name="bn_macros">குறுக்குவழிகள் {date}, {time}, {clip} (இப்போது நகலெடுத்தது) ஆகியவற்றைப் புரிந்துகொள்ளும்</string>
 </resources>

@@ -251,4 +251,6 @@
     <string name="side_settings">Nastavení TKey</string>
     <string name="side_notes">Poznámky</string>
     <string name="bn_side_key">Volba klávesy vedle mezerníku: přepnutí klávesnice, tečka, nastavení nebo poznámky</string>
+    <string name="sc_full_text_vars">Celý text… (lze použít {date} {time} {clip})</string>
+    <string name="bn_macros">Zkratky rozumí {date}, {time} a {clip} (právě zkopírované)</string>
 </resources>

@@ -34,7 +34,7 @@ class ShortcutEditActivity : Activity() {
             setText(old?.first ?: "")
         }
         val full = EditText(this).apply {
-            hint = s(R.string.sc_full_text); gravity = Gravity.TOP; minLines = 4
+            hint = s(R.string.sc_full_text_vars); gravity = Gravity.TOP; minLines = 4
             filters = arrayOf(InputFilter.LengthFilter(NotesStore.MAX)); setText(old?.second ?: "")
         }
         var saved = 0

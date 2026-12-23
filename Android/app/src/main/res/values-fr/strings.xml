@@ -251,4 +251,6 @@
     <string name="side_settings">Réglages de TKey</string>
     <string name="side_notes">Notes</string>
     <string name="bn_side_key">Choix de la touche à côté de la barre d’espace : changer de clavier, point, réglages ou notes</string>
+    <string name="sc_full_text_vars">Texte complet… ({date} {time} {clip} possibles)</string>
+    <string name="bn_macros">Les raccourcis comprennent {date}, {time} et {clip} (ce que vous venez de copier)</string>
 </resources>
