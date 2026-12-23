@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">計算式のエラーを知らせる</string>
+    <string name="calc_hints_tip">=のあとに計算できない式（例：5= や 1/0=）があると、候補バーが理由を表示します。オフ：何も表示しません。</string>
+</resources>

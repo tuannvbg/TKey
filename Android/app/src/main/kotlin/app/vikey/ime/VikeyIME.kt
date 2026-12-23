@@ -58,6 +58,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var pendingFix: Pair<String, Boolean>? = null       // text, vietnamese
     private var lastCorrection: Pair<String, String>? = null    // typed, inserted
     private var keepWord: String? = null
+    private var calcHintsOn = false   // Settings.CALC_HINTS: say what is wrong with a sum
     private var webFieldsEnglish = true; private var suggestInWeb = false; private var autoCapitalize = true; private var doubleSpacePeriod = true; private var haptics = true
     private var suggestionsOn = true; private var autoCorrectOn = true
     private var excludedApp = false   // the app in front is on the user's list (ExcludedApps): TKey types exactly what is pressed
@@ -327,6 +328,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.applySettings()
         webFieldsEnglish = b(Settings.ENGLISH_FOR_WEB_FIELDS)
         suggestInWeb = b(Settings.SUGGEST_IN_WEB)
+        calcHintsOn = b(Settings.CALC_HINTS)
         (p.getInt(Settings.EMOJI_SIZE, 0) == 1).let { cap -> if (EmojiKeyboardView.bigGlyph != cap) { EmojiKeyboardView.bigGlyph = cap; emojiView?.relayout() } }
         autoCapitalize = b(Settings.AUTO_CAPITALIZE)
         doubleSpacePeriod = b(Settings.DOUBLE_SPACE_PERIOD)
@@ -1242,6 +1244,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val before = lastContext ?: return false
         if (!before.endsWith("=")) return false
         val o = Calc.outcome(before.takeLast(120), driver.language == 1) ?: return false
+        if (o.problem != null && !calcHintsOn) return false   // the message is an option; the answer always shows
         val cells = if (o.problem == null) o.answers.map { Suggestion(it, kind = Suggestion.Kind.TOOL) }
             else listOf(Suggestion(str(when (o.problem) {   // what is wrong with the sum, in the keyboard's language
                 Calc.Problem.ONE_NUMBER -> R.string.calc_err_one

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">ແຈ້ງເມື່ອການຄິດໄລ່ຜິດ</string>
+    <string name="calc_hints_tip">ຫຼັງ = ຖ້າຄິດໄລ່ບໍ່ໄດ້ (ເຊັ່ນ 5= ຫຼື 1/0=) ແຖບຈະບອກເຫດຜົນ. ປິດ: ບໍ່ບອກຫຍັງ.</string>
+</resources>

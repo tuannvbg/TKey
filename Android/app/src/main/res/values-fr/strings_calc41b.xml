@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">Signaler un calcul erroné</string>
+    <string name="calc_hints_tip">Si un calcul ne peut pas être résolu après = (par ex. 5= ou 1/0=), la barre en donne la raison. Désactivé : elle reste muette.</string>
+</resources>

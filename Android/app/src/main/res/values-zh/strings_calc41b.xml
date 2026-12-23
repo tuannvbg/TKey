@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">提示算式错误</string>
+    <string name="calc_hints_tip">输入 = 后若算式无法计算（如 5= 或 1/0=），建议栏会说明原因。关闭：不作任何提示。</string>
+</resources>

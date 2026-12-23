@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">Fehler in der Rechnung melden</string>
+    <string name="calc_hints_tip">Wenn sich eine Rechnung nach = nicht lösen lässt (z. B. 5= oder 1/0=), nennt die Leiste den Grund. Aus: sie bleibt still.</string>
+</resources>

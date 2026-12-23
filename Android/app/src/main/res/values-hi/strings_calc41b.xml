@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">गलत गणना बताएँ</string>
+    <string name="calc_hints_tip">= के बाद गणना न हो सके (जैसे 5= या 1/0=) तो सुझाव पट्टी कारण बताती है। बंद: कुछ नहीं बताती।</string>
+</resources>

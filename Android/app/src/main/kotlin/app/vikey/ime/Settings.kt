@@ -44,6 +44,7 @@ object Settings {
     const val SPACE_SIDE_KEY = "SpaceSideKey"   // Int: the key left of the space bar. 0 switch keyboard (default), 1 period, 2 TKey's settings, 3 notes
     const val EMOJI_REPLACE = "EmojiReplaceWord"   // true: a tap swaps the word for the emoji; false: the emoji goes in after the word
     const val APP_LANGUAGE = "AppLanguage"   // String: TKey's own language on Android 12 and older (a language tag; empty: the phone's). Android 13+ has the system per-app language.
+    const val CALC_HINTS = "CalcHints"   // true: a sum that cannot be worked out (5=, 1/0=) gets a message on the strip saying why; off by default (no message)
     /** The app's hidden menu: "review:<time>" shows the review nudge the next time the keyboard opens. */
     const val DEBUG_NUDGE = "DebugNudge"
 

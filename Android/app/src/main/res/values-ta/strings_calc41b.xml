@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">தவறான கணக்கைத் தெரிவி</string>
+    <string name="calc_hints_tip">= க்குப் பிறகு கணக்கைச் செய்ய முடியாவிட்டால் (எ.கா. 5= அல்லது 1/0=) பரிந்துரைப் பட்டி காரணம் சொல்லும். அணைத்தால்: அமைதியாக இருக்கும்.</string>
+</resources>

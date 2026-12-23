@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">Hlásit chybný příklad</string>
+    <string name="calc_hints_tip">Když po = nejde příklad spočítat (např. 5= nebo 1/0=), lišta řekne proč. Vypnuto: lišta mlčí.</string>
+</resources>

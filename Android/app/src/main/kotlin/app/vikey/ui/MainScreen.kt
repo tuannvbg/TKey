@@ -86,6 +86,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var respectIncognito by remember { pref(Settings.RESPECT_INCOGNITO) }
     var suggestInWeb by remember { pref(Settings.SUGGEST_IN_WEB) }
     var phraseSuggest by remember { pref(Settings.PHRASE_SUGGEST) }
+    var calcHints by remember { pref(Settings.CALC_HINTS) }
     var stripSettings by remember { pref(Settings.STRIP_SETTINGS) }
     var emojiSize by remember { mutableStateOf(prefs.getInt(Settings.EMOJI_SIZE, 0)) }
     fun save(key: String, v: Boolean) = prefs.edit().putBoolean(key, v).apply()
@@ -229,6 +230,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
             Card {
                 ToggleRow(R.string.suggestions, R.string.suggestions_tip, suggestions) { suggestions = it; save(Settings.SUGGESTIONS, it) }
                 ToggleRow(R.string.autocorrect, R.string.autocorrect_tip, autoCorrect) { autoCorrect = it; save(Settings.AUTO_CORRECT, it) }
+                ToggleRow(R.string.calc_hints, R.string.calc_hints_tip, calcHints, enabled = suggestions) { calcHints = it; save(Settings.CALC_HINTS, it) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(ctx.getString(R.string.m_emoji_suggestions))

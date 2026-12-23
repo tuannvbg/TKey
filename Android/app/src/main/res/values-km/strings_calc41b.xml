@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">ប្រាប់នៅពេលប្រមាណវិធីខុស</string>
+    <string name="calc_hints_tip">បន្ទាប់ពី = បើមិនអាចគណនាបាន (ឧ. 5= ឬ 1/0=) របារនឹងប្រាប់មូលហេតុ។ បិទ៖ មិនប្រាប់អ្វីទេ។</string>
+</resources>

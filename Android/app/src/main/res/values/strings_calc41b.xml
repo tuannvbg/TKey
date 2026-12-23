@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">Say what’s wrong with a sum</string>
+    <string name="calc_hints_tip">After you type = and the sum can’t be worked out (like 5= or 1/0=), the strip tells you why. Off: it stays silent.</string>
+</resources>

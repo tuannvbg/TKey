@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">Сообщать об ошибке в примере</string>
+    <string name="calc_hints_tip">Если после = пример нельзя вычислить (например, 5= или 1/0=), панель скажет почему. Выключено: панель молчит.</string>
+</resources>

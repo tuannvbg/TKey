@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_hints">Báo khi phép tính sai</string>
+    <string name="calc_hints_tip">Gõ dấu = sau một phép tính không tính được (ví dụ 5=, 1/0=) thì dải gợi ý báo lý do. Tắt: không báo gì.</string>
+</resources>
