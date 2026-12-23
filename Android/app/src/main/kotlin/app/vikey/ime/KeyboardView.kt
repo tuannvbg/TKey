@@ -472,6 +472,44 @@ class KeyboardView(ctx: Context) : View(ctx) {
         while (t.length > 1 && text.measureText("$t…") > avail) t = t.dropLast(1)
         return t.trimEnd() + "…"
     }
+    /** A phrase cell longer than its cell: the whole phrase slides like drawLong; at rest it is cut with an ellipsis, the typed part lighter. */
+    private fun drawLongPhrase(c: Canvas, head: String, tail: String, cell: RectF, avail: Float) {
+        val tw = text.measureText(head + tail)
+        val hw = text.measureText(head)
+        val y = cell.centerY() - (text.descent() + text.ascent()) / 2
+        val over = tw - avail
+        val travel = over / (45f * d) * 1000f
+        val pause = 1000f
+        val cycle = 2 * (travel + pause)
+        val el = (SystemClock.uptimeMillis() - marqueeT0).toFloat()
+        val align = text.textAlign
+        text.textAlign = Paint.Align.LEFT
+        if (el > cycle * 4) {
+            var t = tail
+            while (t.isNotEmpty() && text.measureText("$head$t…") > avail) t = t.dropLast(1)
+            t = t.trimEnd() + "…"
+            val x = cell.centerX() - text.measureText(head + t) / 2
+            text.color = (fg and 0xFFFFFF) or (0x80 shl 24); c.drawText(head, x, y, text)
+            text.color = fg; c.drawText(t, x + hw, y, text)
+        } else {
+            val k = el % cycle
+            val off = when {
+                k < pause -> 0f
+                k < pause + travel -> (k - pause) / travel * over
+                k < 2 * pause + travel -> over
+                else -> over - (k - 2 * pause - travel) / travel * over
+            }
+            val x = cell.left + 4 * d - off
+            c.save()
+            c.clipRect(cell.left + 4 * d, cell.top, cell.right - 4 * d, cell.bottom)
+            text.color = (fg and 0xFFFFFF) or (0x80 shl 24); c.drawText(head, x, y, text)
+            text.color = fg; c.drawText(tail, x + hw, y, text)
+            c.restore()
+            marqueeLive = true
+        }
+        text.textAlign = align
+    }
+
     private fun drawLong(c: Canvas, s: String, cell: RectF, tw: Float, avail: Float, y: Float) {
         val over = tw - avail
         val travel = over / (45f * d) * 1000f   // ms for one way, 45 dp a second
@@ -519,9 +557,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
                 val avail = tmp.width() - 8 * d
                 val head = it.text.substring(0, it.dim)
                 var tail = it.text.substring(it.dim)
-                if (text.measureText(head + tail) > avail && text.measureText("$head…") <= avail) {   // too long: keep the start, cut the end
-                    while (tail.isNotEmpty() && text.measureText("$head$tail…") > avail) tail = tail.dropLast(1)
-                    tail = tail.trimEnd() + "…"
+                if (text.measureText(head + tail) > avail && text.measureText("$head…") <= avail) {   // too long: it slides to its end and back
+                    drawLongPhrase(c, head, tail, tmp, avail)
+                    continue
                 }
                 if (text.measureText(head + tail) <= avail) {
                     val hw = text.measureText(head); val total = text.measureText(head + tail)
