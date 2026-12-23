@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import app.vikey.ime.Settings
+import app.vikey.ime.UiLocale
 import app.vikey.ui.AcknowledgementsScreen
 import app.vikey.ui.MainScreen
 import app.vikey.ui.OnboardingScreen
@@ -33,6 +34,9 @@ object KeyboardStatus {
 }
 
 class MainActivity : ComponentActivity() {
+    /** Android 12 and older: the language chosen inside TKey (Android 13+ has the system per-app language). */
+    override fun attachBaseContext(base: Context) { super.attachBaseContext(UiLocale.wrap(base)) }
+
     /** The keyboard's shirt button opens the app straight on the theme picker. */
     private val showTheme = mutableStateOf(false)
 

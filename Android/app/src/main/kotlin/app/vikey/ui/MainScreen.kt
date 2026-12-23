@@ -513,6 +513,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     }
                     HorizontalDivider(Modifier.padding(start = 16.dp))
                 }
+                AppLanguageRow(prefs)
                 LinkRow(stringResource(R.string.theme_title), onClick = onThemes)
                 LinkRow(stringResource(R.string.review_onboarding), onClick = onReviewOnboarding)
                 LinkRow(stringResource(R.string.acknowledgements), onClick = onAcknowledgements)

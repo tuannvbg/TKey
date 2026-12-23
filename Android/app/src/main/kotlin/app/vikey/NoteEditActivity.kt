@@ -10,9 +10,13 @@ import android.view.Gravity
 import android.view.WindowManager
 import android.widget.*
 import app.vikey.ime.NotesStore
+import app.vikey.ime.UiLocale
 
 /** Hộp "Ghi chú mới": ô nhập (tối đa 1000 ký tự), dán từ clipboard, Hủy / Lưu (và Xoá khi đang sửa). */
 class NoteEditActivity : Activity() {
+    /** Android 12 and older: the language chosen inside TKey. */
+    override fun attachBaseContext(base: Context) { super.attachBaseContext(UiLocale.wrap(base)) }
+
     private var exitHook: (() -> Unit)? = null
     @Deprecated("back") override fun onBackPressed() { exitHook?.invoke() ?: super.onBackPressed() }
     override fun onCreate(b: Bundle?) {

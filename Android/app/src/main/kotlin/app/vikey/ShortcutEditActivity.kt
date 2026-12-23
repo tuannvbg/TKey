@@ -12,9 +12,13 @@ import android.widget.*
 import app.vikey.ime.NotesStore
 import app.vikey.ime.Settings
 import app.vikey.ime.ShortcutStore
+import app.vikey.ime.UiLocale
 
-/** Hộp \"Gõ tắt\": chữ viết tắt (a–z) và nội dung đầy đủ; Dán, Xoá (khi sửa), Hủy/Xong, Lưu. */
+/** Hộp "Gõ tắt": chữ viết tắt (a–z) và nội dung đầy đủ; Dán, Xoá (khi sửa), Hủy/Xong, Lưu. */
 class ShortcutEditActivity : Activity() {
+    /** Android 12 and older: the language chosen inside TKey. */
+    override fun attachBaseContext(base: Context) { super.attachBaseContext(UiLocale.wrap(base)) }
+
     private var exitHook: (() -> Unit)? = null
     @Deprecated("back") override fun onBackPressed() { exitHook?.invoke() ?: super.onBackPressed() }
 
