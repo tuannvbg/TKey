@@ -444,8 +444,10 @@ class KeyboardView(ctx: Context) : View(ctx) {
         val b = barRect()
         if (nudge.visible && suggestions.isEmpty()) { tmp.set(b); tmp.inset(2 * d, 2 * d); nudge.draw(c, tmp); return }
         val ed = edges(b)
-        val items = shown()
+        val items = suggestions
+        val vis = visible()
         for (i in 0 until 3) {
+            if (!vis[i]) continue
             val it = items.getOrNull(i) ?: continue
             tmp.set(ed[i] + 2 * d, b.top + 2 * d, ed[i + 1] - 2 * d, b.bottom - 2 * d)
             if (it.highlighted) { fill.color = raisedColor; c.drawRoundRect(tmp, 8 * d, 8 * d, fill) }
@@ -474,9 +476,11 @@ class KeyboardView(ctx: Context) : View(ctx) {
             c.drawText(s, tmp.centerX(), tmp.centerY() - (text.descent() + text.ascent()) / 2, text)
         }
         fill.color = (fg and 0xFFFFFF) or (0x2E shl 24)   // 0.18, no line next to a highlighted cell, like the system strip
-        for (i in 0 until 2) {
-            val hidden = items.size < 2 || i + 1 >= items.size || (items.getOrNull(i)?.highlighted == true) || (items.getOrNull(i + 1)?.highlighted == true)
-            if (!hidden) c.drawRect(ed[i + 1] - 0.5f * d, b.top + b.height() * 0.28f, ed[i + 1] + 0.5f * d, b.top + b.height() * 0.72f, fill)
+        val shownCells = (0 until 3).filter { vis[it] }
+        for (k in 1 until shownCells.size) {   // a line between neighbours, none next to a highlighted cell
+            val a = shownCells[k - 1]; val n = shownCells[k]
+            if (items[a].highlighted || items[n].highlighted) continue
+            c.drawRect(ed[n] - 0.5f * d, b.top + b.height() * 0.28f, ed[n] + 0.5f * d, b.top + b.height() * 0.72f, fill)
         }
         if (settingsButton) ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.let { g ->
             g.setTint((fg and 0xFFFFFF) or (0xA0 shl 24))
@@ -625,7 +629,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
                 barTarget = when { nudge.closeRect.contains(x, y) -> -2; nudge.buttonRect.contains(x, y) -> -3; else -> -1 }
                 if (barTarget == -3) nudge.press(true)
                 if (barTarget != -1) barPointer = id
-            } else if (suggestions.isNotEmpty()) { val i = barCell(x); if (i < shown().size) { barPointer = id; barTarget = i } }
+            } else if (suggestions.isNotEmpty()) { val i = barCell(x); if (visible()[i]) { barPointer = id; barTarget = i } }
             return
         }
         // a new touch while another is down: the earlier key is typed now (fast two-thumb typing). First, as it may
@@ -656,29 +660,53 @@ class KeyboardView(ctx: Context) : View(ctx) {
 
     private var barPointer = -1; private var barTarget = -1   // a cell, or -2 the nudge's ✕, -3 its button
     private val measure = Paint(Paint.ANTI_ALIAS_FLAG)
-    /** What the strip shows. A long word to finish ("feedback"): when one of its two completions would be cut in a third
-     *  of the strip ("fee…ack", "fee…cks"), only the first is shown, with the room of two cells. Emoji, phrases and next
-     *  words keep their three cells. The cells keep their numbers, so a pick still means the same suggestion. */
-    private fun shown(): List<Suggestion> {
+    private val ew get() = 54 * d   // an emoji cell only needs a narrow one
+
+    /** The cells' widths (px), 0 for one not shown. Equal thirds of the room left of the gear; the emoji takes a narrow
+     *  cell and the words share the rest; two words with no emoji: a third, then two thirds, so the first (the word
+     *  being typed) stays where it is. A single word keeps its third. */
+    private fun cellWidths(cw: Float, vis: BooleanArray): FloatArray {
+        val s = suggestions.take(3)
+        val j = s.indexOfFirst { it.kind == Suggestion.Kind.EMOJI }
+        val w = FloatArray(3)
+        if (j >= 0 && vis[j]) w[j] = ew
+        val words = (0 until 3).filter { vis[it] && it != j }
+        val room = if (j >= 0 && vis[j]) cw - ew else cw
+        when {
+            words.size == 3 -> words.forEach { w[it] = cw / 3 }
+            s.size == 1 -> if (words.isNotEmpty()) w[words[0]] = cw / 3
+            words.size == 2 && j < 0 -> { w[words[0]] = room / 3; w[words[1]] = room * 2 / 3 }
+            words.isNotEmpty() -> words.forEach { w[it] = room / words.size }
+        }
+        return w
+    }
+
+    /** Which of the (up to three) cells the strip shows. A word cut in its cell is useless ("fee…ack" and "fee…cks", or
+     *  "nghiêng…" twice): the later one is left out and the first takes its room. Cells keep their numbers, so a pick
+     *  still means the same suggestion. */
+    private fun visible(): BooleanArray {
         val s = suggestions
-        if (s.size != 3 || width == 0 || s.any { it.kind != Suggestion.Kind.WORD }) return s
+        val v = BooleanArray(3) { it < s.size }
+        if (width == 0 || s.size < 2) return v
         measure.typeface = Typeface.DEFAULT; measure.textSize = 17 * d
-        val avail = cellsW(barRect()) / 3 - 12 * d   // the cell less its insets and the 8 dp the text keeps from the edge
-        val cut = (1..2).any { i -> measure.measureText(if (s[i].quoted) "“${s[i].text}”" else s[i].text) > avail }
-        return if (cut) s.take(2) else s
+        val cw = cellsW(barRect())
+        fun label(i: Int) = if (s[i].quoted) "“${s[i].text}”" else s[i].text
+        fun cut(i: Int, w: Float) = measure.measureText(label(i)) > w - 12 * d   // less its insets and the 8 dp the text keeps from the edge
+        if (s.size == 3 && s.all { it.kind == Suggestion.Kind.WORD }) {   // a long word to finish: one completion, with the room of two cells
+            if ((1..2).any { cut(it, cw / 3) }) v[2] = false
+            return v
+        }
+        for (i in 2 downTo 1) {   // a phrase that would be cut where it stands
+            if (i < s.size && v[i] && s[i].kind == Suggestion.Kind.PHRASE && cut(i, cellWidths(cw, v)[i])) v[i] = false
+        }
+        return v
     }
     private fun barCell(x: Float): Int { val ed = edges(barRect()); return if (x < ed[1]) 0 else if (x < ed[2]) 1 else 2 }
-    /** The three cells' edges (x, px): equal thirds of the room left of the gear (two cells and no emoji: a third, then two
-     *  thirds); an emoji cell only needs a narrow one, the
-     *  others share the rest, so the gear costs the phrases nothing. */
+    /** The three cells' edges (x, px), from their widths. */
     private fun edges(b: RectF): FloatArray {
-        val cw = cellsW(b)
-        val sg = shown()
-        val j = sg.take(3).indexOfFirst { it.kind == Suggestion.Kind.EMOJI }
-        val ew = 54 * d
+        val w = cellWidths(cellsW(b), visible())
         val e = FloatArray(4); e[0] = b.left
-        val twoPlain = j < 0 && sg.size == 2   // no emoji and no third cell: the second takes its room, so a long word shows whole
-        for (i in 0 until 3) e[i + 1] = e[i] + (if (twoPlain) (if (i == 0) cw / 3 else if (i == 1) cw * 2 / 3 else 0f) else if (j < 0) cw / 3 else if (i == j) ew else (cw - ew) / 2)
+        for (i in 0 until 3) e[i + 1] = e[i] + w[i]
         return e
     }
     private fun cancelBar() { barPointer = -1; barTarget = -1; nudge.press(false) }
@@ -691,7 +719,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             i == -2 && nudge.interactive && nudge.closeRect.contains(x, y) -> { onNudge?.invoke(nudge.kind, false); nudge.fold() }
             i == -3 && nudge.interactive && nudge.buttonRect.contains(x, y) -> { onNudge?.invoke(nudge.kind, true); nudge.fold() }
             i == -4 && b.contains(x, y) && x >= barRect().right - btnW -> listener?.keyboardOpenSettings()
-            i >= 0 && b.contains(x, y) && barCell(x) == i && i < shown().size -> listener?.keyboardPickSuggestion(i)
+            i >= 0 && b.contains(x, y) && barCell(x) == i && visible()[i] -> listener?.keyboardPickSuggestion(i)
         }
     }
 
