@@ -475,7 +475,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         }
         fill.color = (fg and 0xFFFFFF) or (0x2E shl 24)   // 0.18, no line next to a highlighted cell, like the system strip
         for (i in 0 until 2) {
-            val hidden = items.size < 2 || (items.getOrNull(i)?.highlighted == true) || (items.getOrNull(i + 1)?.highlighted == true)
+            val hidden = items.size < 2 || i + 1 >= items.size || (items.getOrNull(i)?.highlighted == true) || (items.getOrNull(i + 1)?.highlighted == true)
             if (!hidden) c.drawRect(ed[i + 1] - 0.5f * d, b.top + b.height() * 0.28f, ed[i + 1] + 0.5f * d, b.top + b.height() * 0.72f, fill)
         }
         if (settingsButton) ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.let { g ->
@@ -656,14 +656,16 @@ class KeyboardView(ctx: Context) : View(ctx) {
 
     private var barPointer = -1; private var barTarget = -1   // a cell, or -2 the nudge's ✕, -3 its button
     private fun barCell(x: Float): Int { val ed = edges(barRect()); return if (x < ed[1]) 0 else if (x < ed[2]) 1 else 2 }
-    /** The three cells' edges (x, px): equal thirds of the room left of the gear; an emoji cell only needs a narrow one, the
+    /** The three cells' edges (x, px): equal thirds of the room left of the gear (two cells and no emoji: a third, then two
+     *  thirds); an emoji cell only needs a narrow one, the
      *  others share the rest, so the gear costs the phrases nothing. */
     private fun edges(b: RectF): FloatArray {
         val cw = cellsW(b)
         val j = suggestions.take(3).indexOfFirst { it.kind == Suggestion.Kind.EMOJI }
         val ew = 54 * d
         val e = FloatArray(4); e[0] = b.left
-        for (i in 0 until 3) e[i + 1] = e[i] + (if (j < 0) cw / 3 else if (i == j) ew else (cw - ew) / 2)
+        val twoPlain = j < 0 && suggestions.size == 2   // no emoji and no third cell: the second takes its room, so a long word shows whole
+        for (i in 0 until 3) e[i + 1] = e[i] + (if (twoPlain) (if (i == 0) cw / 3 else if (i == 1) cw * 2 / 3 else 0f) else if (j < 0) cw / 3 else if (i == j) ew else (cw - ew) / 2)
         return e
     }
     private fun cancelBar() { barPointer = -1; barTarget = -1; nudge.press(false) }
