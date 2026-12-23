@@ -28,4 +28,10 @@ object BuildNotes {
         "1.0.40" to R.string.bn_phrase_default,
     )
     fun text(c: Context): String = lines.joinToString("\n") { (version, id) -> "• $version · ${c.getString(id)}" }
+
+    /** Only the lines of the newest version: what the settings show until the list is opened. */
+    fun latest(c: Context): String {
+        val v = lines.last().first
+        return lines.filter { it.first == v }.joinToString("\n") { (version, id) -> "• $version · ${c.getString(id)}" }
+    }
 }

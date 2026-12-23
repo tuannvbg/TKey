@@ -528,7 +528,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 }
             }
             Footer(stringResource(R.string.footer))
-            Footer(BuildNotes.text(ctx))   // which build is running: one line per update
+            BuildNotesFooter()   // which build is running: one line per update
         }
     }
 }
