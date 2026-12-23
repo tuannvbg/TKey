@@ -9,6 +9,8 @@ object BuildNotes {
         "1.0.38 · Dải gợi ý: ô thứ hai rộng ra khi trống ô thứ ba",
         "1.0.38 · Dải gợi ý: từ dài chỉ một gợi ý",
         "1.0.38 · Dải gợi ý: bỏ dần cụm bị cắt đến khi ô đầu hiện đủ",
+        "1.0.38 · Lời ghi công mới: nhánh độc lập, 12 ngôn ngữ",
+        "1.0.38 · Bàn phím nói đúng ngôn ngữ đã chọn cho TKey",
     )
     val text: String get() = lines.joinToString("\n") { "• $it" }
 }

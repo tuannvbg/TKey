@@ -58,7 +58,7 @@ class NudgeView(private val view: View, private val ctx: Context, private val d:
             Nudges.Kind.REVIEW -> if (english) "Like TKey?" to "Rate it" else "Thích TKey?" to "Gửi đánh giá"
         }
     }
-    private val english get() = englishForTests ?: (android.content.res.Resources.getSystem().configuration.locales[0].language != "vi")
+    private val english get() = englishForTests ?: (UiLocale.language(ctx) != "vi")
 
     fun show(k: Nudges.Kind) { kind = k; visible = true; folding = false; start = SystemClock.uptimeMillis(); view.postInvalidateOnAnimation() }
     /** Folds away: the words drop right to left, the button spins out, the capsule closes. */

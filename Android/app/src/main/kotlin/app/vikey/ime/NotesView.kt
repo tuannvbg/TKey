@@ -52,10 +52,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
     private val tabText = ArrayList<TextView>()
     private val tabLine = ArrayList<View>()
 
-    private fun tr(id: Int, vararg a: Any): String {   // the keyboard speaks the phone's language (see VikeyIME.str)
-        val cfg = android.content.res.Configuration(resources.configuration); cfg.setLocales(android.content.res.Resources.getSystem().configuration.locales)
-        return context.createConfigurationContext(cfg).getString(id, *a)
-    }
+    private fun tr(id: Int, vararg a: Any): String = UiLocale.string(context, id, *a)   // the keyboard's language (see UiLocale)
     private fun px(v: Int) = (v * d).toInt()
 
     init {
@@ -152,6 +149,7 @@ class NotesView(ctx: Context) : LinearLayout(ctx) {
     }
 
     fun load() {
+        listOf(R.string.tab_notes, R.string.tab_clipboard, R.string.tab_shortcuts).forEachIndexed { i, id -> tabText.getOrNull(i)?.text = tr(id) }   // the language may have changed since the panel was built
         val fg = if (dark) Color.WHITE else Color.BLACK
         val bg = if (dark) Color.argb(40, 255, 255, 255) else Color.argb(200, 255, 255, 255)
         back.setTextColor(fg); caption.setTextColor(fg); searchBack.setTextColor(fg); field.setTextColor(fg)

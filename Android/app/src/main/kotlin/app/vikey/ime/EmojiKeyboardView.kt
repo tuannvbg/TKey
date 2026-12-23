@@ -81,11 +81,9 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
     private var results: List<Emoji> = emptyList()
     private var queryShown = ""
     private val d = resources.displayMetrics.density
-    private fun sys(id: Int): String {   // the phone's language, like the iOS keyboard
-        val cfg = android.content.res.Configuration(resources.configuration); cfg.setLocales(Resources.getSystem().configuration.locales)
-        return context.createConfigurationContext(cfg).getString(id)
-    }
-    private val vietnameseUI = Resources.getSystem().configuration.locales[0].language == "vi"   // the phone's language, like the iOS keyboard
+    private fun sys(id: Int): String = UiLocale.string(context, id)   // the keyboard's language (see UiLocale)
+    private var builtLanguage = ""
+    private val vietnameseUI get() = UiLocale.language(context) == "vi"
     private val prefs get() = Settings.prefs(context)
     /** Frequently Used lives in the keyboard's own preferences (D68). */
     private val usage get() = PrefsStore(prefs)
@@ -131,7 +129,9 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
 
     /** Builds the categories (the index loads in the background when the keyboard opens, so this is quick). */
     fun load() {
-        if (categories.isNotEmpty()) { reloadRecents(); return }
+        val language = UiLocale.language(context)
+        if (categories.isNotEmpty() && language == builtLanguage) { reloadRecents(); return }   // another language: the titles are made again
+        builtLanguage = language
         EmojiUsage.migrate(usage)   // Android's fading scores from before D68, once
         val all = EmojiIndex.get(context).all
         fun g(vararg ids: Int) = all.filter { it.group in ids }

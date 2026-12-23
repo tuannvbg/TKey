@@ -73,12 +73,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     /** When the strip's nudges show (Nudges.kt). */
     private lateinit var nudges: Nudges
 
-    /** The keyboard speaks the phone's language, not the app's per-app language (Android 13+), like the iOS keyboard
-     *  extension, which a per-app language never reaches (otherwise it would depend on whether this process restarted). */
-    private fun str(id: Int): String {
-        val cfg = Configuration(resources.configuration); cfg.setLocales(android.content.res.Resources.getSystem().configuration.locales)
-        return createConfigurationContext(cfg).getString(id)
-    }
+    /** The keyboard speaks the language chosen for TKey (per-app language, Android 13+), else the phone's: see UiLocale. */
+    private fun str(id: Int): String = UiLocale.string(this, id)
 
     override fun onCreate() {
         super.onCreate()
