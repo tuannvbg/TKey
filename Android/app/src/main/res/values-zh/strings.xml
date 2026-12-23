@@ -263,4 +263,9 @@
     <string name="one_hand_left">左</string>
     <string name="one_hand_right">右</string>
     <string name="bn_one_hand">单手模式:长按表情键,再把键盘移到左边或右边</string>
+    <string name="key_size">键盘大小</string>
+    <string name="key_size_tip">按键高度,从 1(最小)到 5(最大)。默认为 3。</string>
+    <string name="key_sound">按键声音</string>
+    <string name="key_sound_tip">按键时在振动之外播放 Android 的按键音,音量遵循系统的触摸音设置。关闭振动后,按键音始终播放。</string>
+    <string name="bn_size_sound">键盘大小分 5 档,另有可选的按键音</string>
 </resources>

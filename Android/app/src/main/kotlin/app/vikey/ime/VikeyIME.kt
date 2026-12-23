@@ -347,6 +347,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         Diag.on = b(Settings.DIAGNOSTICS)
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null
         keyboard.haptics = haptics
+        keyboard.keySound = b(Settings.KEY_SOUND)
+        KeyboardView.heightScale = floatArrayOf(0.88f, 0.94f, 1f, 1.06f, 1.12f)[p.getInt(Settings.KEY_SIZE, 2).coerceIn(0, 4)]
         keyboard.showsGlobe = if (Build.VERSION.SDK_INT >= 28) shouldOfferSwitchingToNextInputMethod() else true
         keyboard.sideKey = p.getInt(Settings.SPACE_SIDE_KEY, 0).coerceIn(0, 3)
         oneHand = p.getInt(Settings.ONE_HAND, 0).coerceIn(0, 2)

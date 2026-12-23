@@ -65,6 +65,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
     var numberRow by remember { pref(Settings.NUMBER_ROW) }
+    var keySize by remember { mutableStateOf(prefs.getInt(Settings.KEY_SIZE, 2)) }
+    var keySound by remember { pref(Settings.KEY_SOUND) }
     var oneHand by remember { mutableStateOf(prefs.getInt(Settings.ONE_HAND, 0)) }
     var sideKey by remember { mutableStateOf(prefs.getInt(Settings.SPACE_SIDE_KEY, 0)) }
     var diagnostics by remember { pref(Settings.DIAGNOSTICS) }
@@ -338,7 +340,24 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
+                ToggleRow(R.string.key_sound, R.string.key_sound_tip, keySound) { keySound = it; save(Settings.KEY_SOUND, it) }
                 ToggleRow(R.string.number_row, R.string.number_row_tip, numberRow) { numberRow = it; save(Settings.NUMBER_ROW, it) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.key_size, R.string.key_size_tip, Modifier.weight(1f))
+                    var open by remember { mutableStateOf(false) }
+                    val names = listOf("1", "2", "3", "4", "5")
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(names[keySize.coerceIn(0, 4)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(open, { open = false }) {
+                            names.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { keySize = i; prefs.edit().putInt(Settings.KEY_SIZE, i).apply(); open = false }, leadingIcon = { if (keySize == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.side_key, R.string.side_key_tip, Modifier.weight(1f))
                     var open by remember { mutableStateOf(false) }

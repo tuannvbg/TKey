@@ -97,6 +97,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
     var returnIsBlue = false
         set(v) { if (field != v) { field = v; invalidate() } }
     var haptics = false
+    var keySound = false   // the key click as well as the vibration
     var diagnostics: String? = null
         set(v) { field = v; invalidate() }
     var suggestions: List<Suggestion> = emptyList()
@@ -138,11 +139,13 @@ class KeyboardView(ctx: Context) : View(ctx) {
         var searchTop: Float? = null
         /** The phone's width in portrait (dp): Pro Max-size phones (428 dp and up) get taller keys, as on iOS. */
         var portraitWidth = 400f
+        /** Settings › keyboard size: the keys' height against the measured one (1 at the middle step). */
+        var heightScale = 1f
         val tallKeys get() = portraitWidth >= 428
         fun diagH(compact: Boolean) = if (Diag.on) (if (compact) 30f else 40f) else 0f
         data class Metrics(val top: Float, val keyH: Float, val pitch: Float, val bottom: Float)
         fun metrics(compact: Boolean): Metrics {
-            val keyH = if (tallKeys) 45f else 43f; val pitch = if (tallKeys) 56f else 54f
+            val keyH = (if (tallKeys) 45f else 43f) * heightScale; val pitch = (if (tallKeys) 56f else 54f) * heightScale
             searchTop?.let { t -> return if (compact) Metrics(t, 34f, 40f, 4f) else Metrics(t, keyH, pitch, 3f) }
             val extra = diagH(compact) + (if (barOn) BAR_H else 0f)
             if (compact) return Metrics(8f + extra, 34f, 40f, 4f)
@@ -617,7 +620,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
         k.pressed = true
         if (k.kind == KeyKind.Language && langTop) mark.pressed()
         if (late) { Diag.late++; return }
-        if (haptics) tick() else feedback.click()
+        if (haptics) tick()
+        if (keySound || !haptics) feedback.click()
     }
     private fun release(k: Key) { k.pressed = false }
 

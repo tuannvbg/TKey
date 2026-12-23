@@ -33,6 +33,8 @@ object Settings {
     const val RESPECT_INCOGNITO = "RespectIncognito"   // where an app asks keyboards not to learn (a private browser tab), TKey stops learning there; off by default
     const val ONE_HAND = "OneHand"   // Int: the keyboard shrunk to one side for one hand. 0 off (default), 1 left, 2 right
     const val ONE_HAND_SIDE = "OneHandSide"   // Int: the side it takes when turned on by holding the emoji key (1 left, default; 2 right)
+    const val KEY_SIZE = "KeyboardSize"   // Int 0..4: the keys' height, 2 (the middle) is the default
+    const val KEY_SOUND = "KeySound"   // the system key click with each key, as well as the vibration (with vibration off it always plays)
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
     const val PHRASE_SUGGEST = "PhraseSuggest"   // while a word is typed, the strip offers it with the word that often follows (\"bão táp\"); off by default
     const val STRIP_SETTINGS = "StripSettingsButton"   // a gear at the strip's right end opens TKey's settings; on by default
@@ -46,7 +48,7 @@ object Settings {
     val defaults = mapOf(
         AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
         RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, SUGGEST_IN_WEB to false, PHRASE_SUGGEST to false, STRIP_SETTINGS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
-        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, RESPECT_INCOGNITO to false, EXPORT_LEARNED to true,
+        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, RESPECT_INCOGNITO to false, KEY_SOUND to false, EXPORT_LEARNED to true,
     )
 
     fun prefs(c: Context): SharedPreferences = c.getSharedPreferences("vikey", Context.MODE_PRIVATE)

@@ -263,4 +263,9 @@
     <string name="one_hand_left">左</string>
     <string name="one_hand_right">右</string>
     <string name="bn_one_hand">片手モード:絵文字キーを長押しして、キーボードを左右に寄せられます</string>
+    <string name="key_size">キーボードのサイズ</string>
+    <string name="key_size_tip">キーの高さを1(最小)〜5(最大)で選びます。初期値は3です。</string>
+    <string name="key_sound">キー操作音</string>
+    <string name="key_sound_tip">振動に加えて Android のキー操作音を鳴らします。音はシステムのタッチ操作音の設定に従います。振動をオフにすると、操作音は常に鳴ります。</string>
+    <string name="bn_size_sound">キーボードのサイズを5段階で調整、キー操作音も選べます</string>
 </resources>

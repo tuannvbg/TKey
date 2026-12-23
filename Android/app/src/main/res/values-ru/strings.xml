@@ -263,4 +263,9 @@
     <string name="one_hand_left">Слева</string>
     <string name="one_hand_right">Справа</string>
     <string name="bn_one_hand">Режим одной руки: удерживайте клавишу эмодзи, затем сдвиньте клавиатуру влево или вправо</string>
+    <string name="key_size">Размер клавиатуры</string>
+    <string name="key_size_tip">Высота клавиш: от 1 (самые маленькие) до 5 (самые большие). По умолчанию 3.</string>
+    <string name="key_sound">Звук клавиш</string>
+    <string name="key_sound_tip">Воспроизводит системный звук нажатия клавиш Android вместе с вибрацией. Следует настройке системных звуков касания. При выключенной вибрации звук воспроизводится всегда.</string>
+    <string name="bn_size_sound">Размер клавиатуры в 5 ступенях и дополнительный звук клавиш</string>
 </resources>

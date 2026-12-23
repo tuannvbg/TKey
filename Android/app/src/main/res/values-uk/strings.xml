@@ -263,4 +263,9 @@
     <string name="one_hand_left">Ліворуч</string>
     <string name="one_hand_right">Праворуч</string>
     <string name="bn_one_hand">Режим однією рукою: утримуйте клавішу емодзі, потім перемістіть клавіатуру ліворуч або праворуч</string>
+    <string name="key_size">Розмір клавіатури</string>
+    <string name="key_size_tip">Висота клавіш: від 1 (найменші) до 5 (найбільші). За замовчуванням 3.</string>
+    <string name="key_sound">Звук клавіш</string>
+    <string name="key_sound_tip">Відтворює системний звук натискання клавіш Android разом із вібрацією. Дотримується налаштування системних звуків дотику. Коли вібрацію вимкнено, звук відтворюється завжди.</string>
+    <string name="bn_size_sound">Розмір клавіатури в 5 кроків і додатковий звук клавіш</string>
 </resources>

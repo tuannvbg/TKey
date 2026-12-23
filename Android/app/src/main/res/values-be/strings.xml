@@ -261,4 +261,9 @@
     <string name="one_hand_left">Злева</string>
     <string name="one_hand_right">Справа</string>
     <string name="bn_one_hand">Рэжым адной рукі: утрымлівайце клавішу эмодзі, потым перасуньце клавіятуру ўлева або ўправа</string>
+    <string name="key_size">Памер клавіятуры</string>
+    <string name="key_size_tip">Вышыня клавіш: ад 1 (найменшыя) да 5 (найбольшыя). Па змаўчанні 3.</string>
+    <string name="key_sound">Гук клавіш</string>
+    <string name="key_sound_tip">Прайгравае сістэмны гук націску клавіш Android разам з вібрацыяй. Ідзе па наладзе сістэмных гукаў дотыку. Калі вібрацыя выключана, гук прайграваецца заўсёды.</string>
+    <string name="bn_size_sound">Памер клавіятуры ў 5 ступенях і дадатковы гук клавіш</string>
 </resources>

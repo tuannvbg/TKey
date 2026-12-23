@@ -263,4 +263,9 @@
     <string name="one_hand_left">ຊ້າຍ</string>
     <string name="one_hand_right">ຂວາ</string>
     <string name="bn_one_hand">ໂໝດມືດຽວ: ກົດປຸ່ມອີໂມຈິຄ້າງ ແລ້ວຍ້າຍແປ້ນພິມໄປຊ້າຍ ຫຼື ຂວາ</string>
+    <string name="key_size">ຂະໜາດແປ້ນພິມ</string>
+    <string name="key_size_tip">ຄວາມສູງຂອງປຸ່ມ ຈາກ 1 (ນ້ອຍສຸດ) ຫາ 5 (ໃຫຍ່ສຸດ). ຄ່າເລີ່ມຕົ້ນແມ່ນ 3.</string>
+    <string name="key_sound">ສຽງປຸ່ມ</string>
+    <string name="key_sound_tip">ຫຼິ້ນສຽງຄລິກປຸ່ມຂອງ Android ພ້ອມກັບການສັ່ນ. ສຽງຕາມການຕັ້ງຄ່າສຽງສຳຜັດຂອງລະບົບ. ເມື່ອປິດການສັ່ນ ສຽງຄລິກຈະຫຼິ້ນສະເໝີ.</string>
+    <string name="bn_size_sound">ຂະໜາດແປ້ນພິມ 5 ລະດັບ ແລະສຽງປຸ່ມທາງເລືອກ</string>
 </resources>

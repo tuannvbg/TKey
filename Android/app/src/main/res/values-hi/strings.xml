@@ -261,4 +261,9 @@
     <string name="one_hand_left">बाएँ</string>
     <string name="one_hand_right">दाएँ</string>
     <string name="bn_one_hand">एक हाथ मोड: इमोजी कुंजी को देर तक दबाएँ, फिर कीबोर्ड को बाएँ या दाएँ ले जाएँ</string>
+    <string name="key_size">कीबोर्ड का आकार</string>
+    <string name="key_size_tip">कुंजियों की ऊँचाई, 1 (सबसे छोटी) से 5 (सबसे बड़ी) तक। डिफ़ॉल्ट 3 है।</string>
+    <string name="key_sound">कुंजी की आवाज़</string>
+    <string name="key_sound_tip">वाइब्रेशन के साथ Android की कुंजी-क्लिक ध्वनि बजाता है। यह सिस्टम की टच ध्वनि सेटिंग के अनुसार चलती है। वाइब्रेशन बंद होने पर क्लिक हमेशा बजती है।</string>
+    <string name="bn_size_sound">कीबोर्ड का आकार 5 स्तरों में और वैकल्पिक कुंजी ध्वनि</string>
 </resources>

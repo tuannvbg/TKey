@@ -263,4 +263,9 @@
     <string name="one_hand_left">ឆ្វេង</string>
     <string name="one_hand_right">ស្តាំ</string>
     <string name="bn_one_hand">របៀបប្រើដៃមួយ៖ ចុចគ្រាប់ចុចអ៊ីម៉ូជីជាប់ រួចផ្លាស់ក្តារចុចទៅឆ្វេង ឬស្តាំ</string>
+    <string name="key_size">ទំហំក្តារចុច</string>
+    <string name="key_size_tip">កម្ពស់គ្រាប់ចុច ពី 1 (តូចបំផុត) ដល់ 5 (ធំបំផុត)។ លំនាំដើមគឺ 3។</string>
+    <string name="key_sound">សំឡេងគ្រាប់ចុច</string>
+    <string name="key_sound_tip">ចាក់សំឡេងចុចគ្រាប់ចុចរបស់ Android រួមជាមួយការញ័រ។ វាធ្វើតាមការកំណត់សំឡេងប៉ះរបស់ប្រព័ន្ធ។ នៅពេលបិទការញ័រ សំឡេងចុចចាក់ជានិច្ច។</string>
+    <string name="bn_size_sound">ទំហំក្តារចុច ៥ កម្រិត និងសំឡេងគ្រាប់ចុចជម្រើស</string>
 </resources>

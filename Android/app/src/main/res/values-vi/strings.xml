@@ -267,4 +267,9 @@
     <string name="one_hand_left">Trái</string>
     <string name="one_hand_right">Phải</string>
     <string name="bn_one_hand">Chế độ một tay: giữ phím emoji, rồi dời bàn phím sang trái hoặc phải</string>
+    <string name="key_size">Cỡ bàn phím</string>
+    <string name="key_size_tip">Độ cao của phím, từ 1 (nhỏ nhất) đến 5 (lớn nhất). 3 là mặc định.</string>
+    <string name="key_sound">Âm thanh phím</string>
+    <string name="key_sound_tip">Phát tiếng click phím của Android cùng với rung. Âm lượng theo cài đặt âm chạm của hệ thống. Khi tắt rung, tiếng click luôn phát.</string>
+    <string name="bn_size_sound">Cỡ bàn phím 5 mức và tiếng click phím tùy chọn</string>
 </resources>

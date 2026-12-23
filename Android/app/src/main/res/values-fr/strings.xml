@@ -263,4 +263,9 @@
     <string name="one_hand_left">Gauche</string>
     <string name="one_hand_right">Droite</string>
     <string name="bn_one_hand">Mode une main : maintenez la touche emoji, puis placez le clavier à gauche ou à droite</string>
+    <string name="key_size">Taille du clavier</string>
+    <string name="key_size_tip">Hauteur des touches, de 1 (la plus petite) à 5 (la plus grande). 3 par défaut.</string>
+    <string name="key_sound">Son des touches</string>
+    <string name="key_sound_tip">Joue le clic de touche d’Android à chaque frappe, en plus de la vibration. Il suit le réglage des sons tactiles du système. Vibration désactivée, le clic est toujours joué.</string>
+    <string name="bn_size_sound">Taille du clavier en 5 niveaux et son des touches en option</string>
 </resources>

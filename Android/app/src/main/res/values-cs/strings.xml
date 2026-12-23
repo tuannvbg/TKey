@@ -263,4 +263,9 @@
     <string name="one_hand_left">Vlevo</string>
     <string name="one_hand_right">Vpravo</string>
     <string name="bn_one_hand">Režim jedné ruky: podržte klávesu emoji a přesuňte klávesnici doleva nebo doprava</string>
+    <string name="key_size">Velikost klávesnice</string>
+    <string name="key_size_tip">Výška kláves od 1 (nejmenší) do 5 (největší). Výchozí je 3.</string>
+    <string name="key_sound">Zvuk kláves</string>
+    <string name="key_sound_tip">Přehraje systémové cvaknutí kláves Androidu spolu s vibrací. Řídí se systémovým nastavením zvuků dotyku. Když je vibrace vypnutá, cvaknutí zní vždy.</string>
+    <string name="bn_size_sound">Velikost klávesnice v 5 krocích a volitelný zvuk kláves</string>
 </resources>

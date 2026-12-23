@@ -263,4 +263,9 @@
     <string name="one_hand_left">왼쪽</string>
     <string name="one_hand_right">오른쪽</string>
     <string name="bn_one_hand">한 손 모드: 이모지 키를 길게 누른 뒤 키보드를 왼쪽이나 오른쪽으로 옮기세요</string>
+    <string name="key_size">키보드 크기</string>
+    <string name="key_size_tip">키 높이를 1(가장 작게)부터 5(가장 크게)까지 고릅니다. 기본값은 3입니다.</string>
+    <string name="key_sound">키 누름 소리</string>
+    <string name="key_sound_tip">진동과 함께 Android의 키 클릭 소리를 재생합니다. 시스템의 터치 소리 설정을 따릅니다. 진동을 끄면 클릭 소리는 항상 재생됩니다.</string>
+    <string name="bn_size_sound">키보드 크기 5단계와 선택형 키 누름 소리</string>
 </resources>
