@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">Selected text: change the case from the strip (UPPER, lower, Title)</string>
+    <string name="bn_remove_accents">Selected text: remove Vietnamese accents in one tap</string>
+</resources>

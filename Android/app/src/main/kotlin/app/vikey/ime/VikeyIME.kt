@@ -48,6 +48,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var lastShiftTap = 0.0
     private var lastSpace = 0.0
     private var fieldLanguage: Int? = null          // language to restore after a web/email field
+    private var languageBeforeLock: Int? = null   // the language to go back to when the app in front is not one with a held language (AppLangLock)
+    private var lockedApp = false   // the app in front holds a language: what is switched there is not saved as the user's own
     private var wordPrefix = StringBuilder()
     private val wordXs = ArrayList<Float>(); private val wordYs = ArrayList<Float>()
     private var wordCaps = 0
@@ -415,6 +417,16 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             if (fieldLanguage == null) fieldLanguage = driver.language
             driver.language = 0
         } else fieldLanguage?.let { driver.language = it; fieldLanguage = null }
+        // an app that holds a language (AppLangLock): it starts in it and does not switch by itself; leaving it brings back the user's
+        val lock = AppLangLock.get(this, info.packageName)
+        lockedApp = lock != null
+        if (!(isPasswordField || (isWebField && webFieldsEnglish))) {   // web, email and password fields keep their English
+            if (lock != null) {
+                if (languageBeforeLock == null) languageBeforeLock = driver.language
+                driver.language = lock
+                driver.autoSwitch = false; driver.applySettings()
+            } else languageBeforeLock?.let { driver.language = it; languageBeforeLock = null }
+        }
         readContext()
         val known = info.initialSelStart >= 0 && info.initialSelEnd >= 0   // -1 when the editor doesn't know
         cursorPos = if (known) minOf(info.initialSelStart, info.initialSelEnd) else -1
@@ -825,6 +837,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private fun updateSuggestions(correctionOnly: Boolean = false) {
         suggestionsDirty = false
         emojiPick = null
+        if (KeyboardView.barOn && !correctionOnly && selLength != 0 && !isPasswordField && showTextTools()) return   // selected text: case and accent buttons
         if (KeyboardView.barOn && correctsHere && !correctionOnly && showNextWords()) return
         if (!KeyboardView.barOn || !correctsHere || wordPrefix.isEmpty() || shownWord.isEmpty()) {
             if (candidates.isNotEmpty() || keyboard.suggestions.isNotEmpty()) { candidates = emptyList(); willCorrect = false; pendingFix = null; keyboard.suggestions = emptyList() }
@@ -1103,6 +1116,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     override fun keyboardPickSuggestion(index: Int) {
         val cells = keyboard.suggestions
         val cell = cells.getOrNull(index) ?: return
+        if (cell.kind == Suggestion.Kind.TOOL) { applyTextTool(cell.text); return }
         if (cell.kind == Suggestion.Kind.EMOJI) { pickEmoji(cell); return }
         if (cell.kind == Suggestion.Kind.NEXT) { insertNextWord(cell.text); return }
         if (cell.kind == Suggestion.Kind.PHRASE) {   // the word is already in the field: add the second word and a space
@@ -1124,7 +1138,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         replaceWord(cell.text, vi, recordUndo = false)
     }
 
-    private fun saveLanguage() { Settings.prefs(this).edit().putInt(Settings.LANGUAGE, driver.language).apply() }
+    private fun saveLanguage() { if (lockedApp) return; Settings.prefs(this).edit().putInt(Settings.LANGUAGE, driver.language).apply() }
 
     /** iOS turns smart dashes off for web, email and password fields; Android has no field flag, so the same rule. */
     private val smartDashesHere: Boolean get() = correctsHere
@@ -1195,6 +1209,29 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         try { startActivity(i) } catch (_: Exception) {
             try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$packageName")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
         }
+    }
+
+    /** Selected text: the strip offers its other letter cases and the text without accents (TextTools, 1.0.41). */
+    private fun showTextTools(): Boolean {
+        if (notesTyping || emojiView?.searching == true) return false
+        val sel = ic?.getSelectedText(0)?.toString() ?: return false
+        if (sel.length > 2000) return false
+        val cells = TextTools.options(sel).map { Suggestion(it, kind = Suggestion.Kind.TOOL) }
+        if (cells.isEmpty()) return false
+        candidates = emptyList(); willCorrect = false; pendingFix = null
+        keyboard.suggestions = cells
+        return true
+    }
+
+    /** A tap on one of them: it takes the place of the selection, and the new text stays selected so the next tap goes on from it. */
+    private fun applyTextTool(result: String) {
+        val c = ic ?: return
+        val start = if (selLength != 0) cursorPos else -1
+        c.beginBatchEdit()
+        c.commitText(result, 1)
+        if (start >= 0) c.setSelection(start, start + result.length)
+        c.endBatchEdit()
+        driver.resetContext(); clearWord(); lastCorrection = null; keepWord = null
     }
 
     private companion object {

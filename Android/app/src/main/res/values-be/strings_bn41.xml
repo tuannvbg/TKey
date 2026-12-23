@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">Вылучаны тэкст: змена рэгістра на палосе (ВЯЛІКІЯ, малыя, З Вялікай)</string>
+    <string name="bn_remove_accents">Вылучаны тэкст: прыбраць в’етнамскія дыякрытычныя знакі адным націскам</string>
+</resources>

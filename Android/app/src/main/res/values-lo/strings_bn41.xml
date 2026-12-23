@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">ຂໍ້ຄວາມທີ່ເລືອກ: ປ່ຽນຕົວພິມໃຫຍ່/ນ້ອຍຈາກແຖບ (ໃຫຍ່, ນ້ອຍ, ຫົວຂໍ້)</string>
+    <string name="bn_remove_accents">ຂໍ້ຄວາມທີ່ເລືອກ: ລົບເຄື່ອງໝາຍວັນນະຍຸດຫວຽດນາມດ້ວຍການແຕະດຽວ</string>
+</resources>

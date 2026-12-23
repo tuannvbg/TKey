@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">អត្ថបទដែលបានជ្រើស៖ ប្តូរទម្រង់អក្សរពីរបារ (អក្សរធំ, អក្សរតូច, ចំណងជើង)</string>
+    <string name="bn_remove_accents">អត្ថបទដែលបានជ្រើស៖ លុបសញ្ញាសម្លេងវៀតណាមដោយចុចតែម្តង</string>
+</resources>

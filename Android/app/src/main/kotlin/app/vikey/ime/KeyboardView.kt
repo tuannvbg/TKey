@@ -30,7 +30,7 @@ sealed class KeyKind {
 
 /** One cell of the suggestion strip: a word for the one being typed, or a next word after a space. */
 data class Suggestion(val text: String, val quoted: Boolean = false, val highlighted: Boolean = false, val kind: Kind = Kind.WORD, val dim: Int = 0) {   // dim: characters at the start drawn lighter (the word already typed, in a phrase)
-    enum class Kind { WORD, NEXT, EMOJI, PHRASE }   // PHRASE: the word being typed and the one that often follows it ("bão táp")
+    enum class Kind { WORD, NEXT, EMOJI, PHRASE, TOOL }   // PHRASE: the word being typed and the one that often follows it ("bão táp")
 }
 
 /**

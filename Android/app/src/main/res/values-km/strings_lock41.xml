@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">ភាសាតាមកម្មវិធី</string>
+    <string name="lock_hint">ចុចលើកម្មវិធី ដើម្បីឱ្យ TKey នៅភាសាវៀតណាម (VI) ឬអង់គ្លេស (EN) ក្នុងកម្មវិធីនោះ។ TKey មិនប្តូរភាសាដោយខ្លួនឯងទេ ហើយនឹងត្រឡប់ទៅភាសារបស់អ្នកវិញពេលចេញ។</string>
+    <string name="lock_search">ស្វែងរកកម្មវិធី</string>
+    <string name="lock_none">គ្មានកម្មវិធី</string>
+    <string name="bn_app_lock">ចាក់សោភាសាវៀតណាម ឬអង់គ្លេស សម្រាប់កម្មវិធីដែលបានជ្រើស</string>
+</resources>

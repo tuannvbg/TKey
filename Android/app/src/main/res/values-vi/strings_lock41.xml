@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Ngôn ngữ theo ứng dụng</string>
+    <string name="lock_hint">Chạm vào một ứng dụng để giữ TKey ở tiếng Việt (VI) hoặc tiếng Anh (EN) trong đó. TKey không tự đổi ngôn ngữ ở ứng dụng ấy và trở về ngôn ngữ đang dùng khi thoát ra.</string>
+    <string name="lock_search">Tìm ứng dụng</string>
+    <string name="lock_none">Không có ứng dụng</string>
+    <string name="bn_app_lock">Giữ tiếng Việt hoặc tiếng Anh cho từng ứng dụng đã chọn</string>
+</resources>

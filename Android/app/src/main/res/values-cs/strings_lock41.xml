@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Jazyk podle aplikace</string>
+    <string name="lock_hint">Klepnutím na aplikaci podržíte TKey ve vietnamštině (VI) nebo angličtině (EN). TKey v ní sám jazyk nepřepíná a po odchodu se vrátí k vašemu jazyku.</string>
+    <string name="lock_search">Hledat aplikace</string>
+    <string name="lock_none">Žádné aplikace</string>
+    <string name="bn_app_lock">Pevná vietnamština nebo angličtina pro vybrané aplikace</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">Markierter Text: Groß-/Kleinschreibung in der Leiste ändern (GROSS, klein, Titel)</string>
+    <string name="bn_remove_accents">Markierter Text: vietnamesische Akzente mit einem Tipp entfernen</string>
+</resources>

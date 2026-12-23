@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Langue par application</string>
+    <string name="lock_hint">Touchez une appli pour garder TKey en vietnamien (VI) ou en anglais (EN) dedans. TKey n’y change pas de langue tout seul et revient à votre langue quand vous la quittez.</string>
+    <string name="lock_search">Rechercher des applis</string>
+    <string name="lock_none">Aucune appli</string>
+    <string name="bn_app_lock">Garder le vietnamien ou l’anglais pour chaque appli choisie</string>
+</resources>

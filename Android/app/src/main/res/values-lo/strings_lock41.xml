@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">ພາສາຕາມແອັບ</string>
+    <string name="lock_hint">ແຕະແອັບເພື່ອໃຫ້ TKey ຢູ່ພາສາຫວຽດນາມ (VI) ຫຼື ອັງກິດ (EN) ໃນແອັບນັ້ນ. TKey ຈະບໍ່ປ່ຽນພາສາເອງໃນແອັບນັ້ນ ແລະ ກັບໄປພາສາຂອງທ່ານເມື່ອອອກ.</string>
+    <string name="lock_search">ຄົ້ນຫາແອັບ</string>
+    <string name="lock_none">ບໍ່ມີແອັບ</string>
+    <string name="bn_app_lock">ລັອກພາສາຫວຽດນາມ ຫຼື ອັງກິດ ສຳລັບແຕ່ລະແອັບທີ່ເລືອກ</string>
+</resources>

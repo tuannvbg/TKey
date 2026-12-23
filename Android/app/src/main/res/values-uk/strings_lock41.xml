@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Мова для кожного застосунку</string>
+    <string name="lock_hint">Торкніться застосунку, щоб TKey залишався в ньому на в’єтнамській (VI) або англійській (EN). У цьому застосунку TKey не перемикає мову сам, а після виходу повертає вашу мову.</string>
+    <string name="lock_search">Пошук застосунків</string>
+    <string name="lock_none">Немає застосунків</string>
+    <string name="bn_app_lock">Закріпити в’єтнамську або англійську для вибраних застосунків</string>
+</resources>

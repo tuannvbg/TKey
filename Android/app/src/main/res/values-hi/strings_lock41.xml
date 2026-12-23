@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">ऐप के अनुसार भाषा</string>
+    <string name="lock_hint">किसी ऐप पर टैप करें ताकि TKey वहाँ वियतनामी (VI) या अंग्रेज़ी (EN) में रहे। उस ऐप में TKey खुद भाषा नहीं बदलेगा और बाहर निकलने पर आपकी भाषा पर लौट आएगा।</string>
+    <string name="lock_search">ऐप खोजें</string>
+    <string name="lock_none">कोई ऐप नहीं</string>
+    <string name="bn_app_lock">चुने हुए हर ऐप के लिए वियतनामी या अंग्रेज़ी पर टिके रहें</string>
+</resources>

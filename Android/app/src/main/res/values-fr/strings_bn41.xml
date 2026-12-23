@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">Texte sélectionné : changer la casse depuis la barre (MAJUSCULES, minuscules, Titre)</string>
+    <string name="bn_remove_accents">Texte sélectionné : retirer les accents vietnamiens d’un seul toucher</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">Выделенный текст: смена регистра на панели (ВЕРХНИЙ, нижний, С Заглавных)</string>
+    <string name="bn_remove_accents">Выделенный текст: убрать вьетнамские диакритики одним касанием</string>
+</resources>

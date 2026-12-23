@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">按应用设置语言</string>
+    <string name="lock_hint">点按某个应用，让 TKey 在其中固定为越南语（VI）或英语（EN）。在该应用中 TKey 不会自动切换语言，离开后会恢复你的语言。</string>
+    <string name="lock_search">搜索应用</string>
+    <string name="lock_none">没有应用</string>
+    <string name="bn_app_lock">为所选应用固定越南语或英语</string>
+</resources>

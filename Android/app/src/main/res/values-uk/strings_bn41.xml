@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">Виділений текст: зміна регістру на панелі (ВЕЛИКІ, малі, З Великих)</string>
+    <string name="bn_remove_accents">Виділений текст: прибрати в’єтнамські діакритики одним дотиком</string>
+</resources>

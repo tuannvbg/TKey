@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">Bôi đen chữ: đổi HOA, thường, Hoa Đầu Từ ngay trên dải gợi ý</string>
+    <string name="bn_remove_accents">Bôi đen chữ: bỏ dấu tiếng Việt một chạm</string>
+</resources>

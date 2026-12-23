@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">アプリごとの言語</string>
+    <string name="lock_hint">アプリをタップすると、そのアプリ内でTKeyをベトナム語（VI）または英語（EN）に固定します。そのアプリでは自動で言語を切り替えず、アプリを離れると元の言語に戻ります。</string>
+    <string name="lock_search">アプリを検索</string>
+    <string name="lock_none">アプリがありません</string>
+    <string name="bn_app_lock">選んだアプリごとにベトナム語または英語を固定</string>
+</resources>

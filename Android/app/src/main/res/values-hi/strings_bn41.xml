@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">चुना हुआ टेक्स्ट: सुझाव पट्टी से अक्षर-रूप बदलें (बड़े, छोटे, शीर्षक)</string>
+    <string name="bn_remove_accents">चुना हुआ टेक्स्ट: एक टैप में वियतनामी उच्चारण चिह्न हटाएँ</string>
+</resources>

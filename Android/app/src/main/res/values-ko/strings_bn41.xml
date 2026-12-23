@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">선택한 텍스트: 추천 줄에서 대문자·소문자·제목형으로 변경</string>
+    <string name="bn_remove_accents">선택한 텍스트: 한 번 탭으로 베트남어 성조 기호 제거</string>
+</resources>

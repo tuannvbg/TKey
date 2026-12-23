@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">பயன்பாட்டுக்கேற்ற மொழி</string>
+    <string name="lock_hint">ஒரு பயன்பாட்டைத் தட்டினால், அதில் TKey வியட்நாமிய (VI) அல்லது ஆங்கிலத்தில் (EN) நிலைத்திருக்கும். அந்தப் பயன்பாட்டில் TKey தானாக மொழியை மாற்றாது; வெளியேறும்போது உங்கள் மொழிக்குத் திரும்பும்.</string>
+    <string name="lock_search">பயன்பாடுகளைத் தேடு</string>
+    <string name="lock_none">பயன்பாடுகள் இல்லை</string>
+    <string name="bn_app_lock">தேர்ந்த ஒவ்வொரு பயன்பாட்டுக்கும் வியட்நாமிய அல்லது ஆங்கிலத்தை நிலைநிறுத்து</string>
+</resources>

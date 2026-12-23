@@ -55,6 +55,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var showEmoji by remember { mutableStateOf(false) }
     var showIdioms by remember { mutableStateOf(false) }
     var showApps by remember { mutableStateOf(false) }
+    var showLock by remember { mutableStateOf(false) }
     var pause by remember { pref(Settings.PAUSE_AFTER_MANUAL) }
     var webEnglish by remember { pref(Settings.ENGLISH_FOR_WEB_FIELDS) }
     var modern by remember { pref(Settings.MODERN_ORTHOGRAPHY) }
@@ -343,6 +344,14 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     TextButton({ showApps = true }) { Text(ctx.getString(R.string.m_open)) }
                 }
                 if (showApps) ExcludedAppsDialog { showApps = false }
+                Row(
+                    Modifier.fillMaxWidth().clickable { showLock = true }.padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(ctx.getString(R.string.lock_title), Modifier.weight(1f))
+                    Text("\u203A", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (showLock) AppLangLockDialog { showLock = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }

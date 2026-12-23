@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Язык для каждого приложения</string>
+    <string name="lock_hint">Нажмите на приложение, чтобы TKey оставался в нём на вьетнамском (VI) или английском (EN). В этом приложении TKey не переключает язык сам, а при выходе возвращает ваш язык.</string>
+    <string name="lock_search">Поиск приложений</string>
+    <string name="lock_none">Нет приложений</string>
+    <string name="bn_app_lock">Закрепить вьетнамский или английский для выбранных приложений</string>
+</resources>

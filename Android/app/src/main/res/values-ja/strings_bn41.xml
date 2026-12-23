@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_case_tools">選択したテキスト：候補バーで大文字・小文字・タイトルケースに変換</string>
+    <string name="bn_remove_accents">選択したテキスト：ワンタップでベトナム語の声調記号を削除</string>
+</resources>

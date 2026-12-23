@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Мова для кожнай праграмы</string>
+    <string name="lock_hint">Націсніце праграму, каб TKey заставаўся ў ёй на в’етнамскай (VI) або англійскай (EN). TKey не пераключае мову сам у гэтай праграме, а пасля выхаду вяртае вашу мову.</string>
+    <string name="lock_search">Пошук праграм</string>
+    <string name="lock_none">Няма праграм</string>
+    <string name="bn_app_lock">Замацаваць в’етнамскую або англійскую мову для абраных праграм</string>
+</resources>
