@@ -1,15 +1,19 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · 🇨🇳 **中文** · [🇷🇺 Русский](README.ru.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · 🇨🇳 **中文** · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
 
-**TKey** 是一款 Android 越南语输入法,是由 Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))制作的 [Vikey](https://vikey.app) 的**非官方**修改版。TKey 添加了 Vikey 目前还没有的日常功能,同时保留 Vikey 快速轻量的输入引擎。
+> 🪟 在 Windows 上,国旗可能显示为字母(VN、GB)。用 [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro) 修复。
+
+**TKey** 是一款 Android 越南语输入法,由 Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))独立维护的分支,基于 Tony Dinh 的 [Vikey](https://vikey.app),而 Vikey 又基于 Tuyen Mai 的 OpenKey。TKey 添加了 Vikey 目前还没有的日常功能,同时保留 Vikey 快速轻量的输入引擎。
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 
 ## 🤝 TKey 与 Vikey
 
 - **Vikey** 由 Tony Dinh 设计和开发,基于 Tuyen Mai 的开源项目 **OpenKey**。
-- **TKey** 是 Tuấn Nguyễn 在 Vikey 基础上制作的修改版。下面列出的所有新功能均由 TKey 添加,**并非 Tony Dinh** 或原版 Vikey 所有。
+- **TKey** 是 Tuấn Nguyễn 在 Vikey 基础上建立的独立分支:Android 部分由 Tuấn Nguyễn 开发,新功能与 Perplexity AI 一起以 vibe-coding 方式完成。
 - TKey 与 Vikey 的作者没有关联,也不会取代 Vikey。两个应用可以并排安装(TKey 使用独立的应用 ID `io.github.tuannvbg.tkey`)。
-- 如果你想使用官方版本,请前往 [vikey.app](https://vikey.app) 使用 Vikey。
+- 如果你想使用原版应用,请前往 [vikey.app](https://vikey.app) 使用 Vikey。
 
 ## 💡 为什么有 TKey
 
@@ -23,12 +27,43 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 
 | 功能 | 说明 |
 |---|---|
-| 😀 表情符号建议 | 输入词语时在建议栏显示表情符号(例如 "mưa" 得到 🌧,"xe hơi" 得到 🚗);点按即可插入到词语后面,或开启"用表情符号替换文字"直接替换原词 |
-| 📝 笔记 | 保存、置顶、搜索、排序,可连续输入多条笔记,未保存退出时会提醒 |
-| 📋 剪贴板历史 | 复制过的内容历史,可再次插入;敏感内容(密码)会被忽略 |
-| ⚡ 快捷输入 | 输入缩写后按空格,替换为完整短语(例如 `vn` 变成 "Việt Nam");支持置顶、搜索、排序,删除前需确认 |
-| 💾 导出和导入 | 将笔记和快捷输入备份为 JSON 文件;可合并为一个文件或分开保存;导入时合并并跳过重复项 |
-| ⚙️ 设置按钮 | 在键盘上快速打开 TKey 设置 |
+| 😀 表情符号 | 输入词语时在建议栏显示表情符号("mưa" 得到 🌧,"xe hơi" 得到 🚗),带搜索和分类的完整表情面板,以及可自定义词语与表情配对的"我的表情"。可选 Vikey 原版网格或大尺寸表情。 |
+| 💬 短语建议 | 输入一个词后,建议栏会连同常跟在后面的词一起给出("bão" 得到 "bão táp"),点按即可一起输入。TKey 只在你的手机上学习常用词,并跳过密码、网址和邮箱输入框。你还可以添加自己的成语和短语。 |
+| 📝 笔记 | 保存、置顶、搜索、排序,可连续输入多条笔记,未保存退出时会提醒。 |
+| 📋 剪贴板历史 | 复制过的内容历史,可再次插入;敏感内容(密码)会被忽略。 |
+| ⚡ 快捷输入 | 输入缩写后按空格,替换为完整短语(例如 `vn` 变成 "Việt Nam");支持置顶、搜索、排序,删除前需确认。 |
+| 🎨 主题和数字行 | 十种彩色主题加"自动"(跟随浅色或深色模式),可选的字母上方数字行,以及建议栏上可选的齿轮按钮,一键打开 TKey 设置。 |
+| 🚫 关闭 TKey 的应用 | 在你选定的应用里,键盘按键即所得:没有 Telex、没有建议、没有自动更正。适合 Termux 或游戏。 |
+| 💾 导出和导入 | 将笔记、快捷输入、已学词语、你的表情和成语备份为 JSON 文件;导入时合并并跳过重复项。 |
+| 🌐 12 种界面语言 | 设置、键盘面板和版本说明都会跟随你为 TKey 选择的语言。 |
+
+## 🆕 1.0.38 的新内容
+
+- 12 种界面语言
+- TKey 暂停应用(直接输入)
+- 建议栏:第三格为空时第二格变宽
+- 建议栏:长词只显示一个建议
+- 建议栏:逐步去掉被截断的短语,直到第一格完整显示
+- 新的致谢:独立分支,12 种语言
+- 键盘使用为 TKey 选择的语言
+- 长标签旁的 (?) 帮助图标始终可见
+
+## 📸 截图
+
+<table>
+<tr><td align="center"><img src="docs/images/01-telex.jpg" width="170" alt="Telex 输入"><br><sub>Telex 输入</sub></td><td align="center"><img src="docs/images/02-strip-emoji.jpg" width="170" alt="建议栏中的表情"><br><sub>建议栏中的表情</sub></td><td align="center"><img src="docs/images/03-emoji-panel.jpg" width="170" alt="表情面板"><br><sub>表情面板</sub></td><td align="center"><img src="docs/images/04-my-emoji.jpg" width="170" alt="我的表情"><br><sub>我的表情</sub></td></tr>
+<tr><td align="center"><img src="docs/images/05-notes.jpg" width="170" alt="笔记"><br><sub>笔记</sub></td><td align="center"><img src="docs/images/06-clipboard.jpg" width="170" alt="剪贴板"><br><sub>剪贴板</sub></td><td align="center"><img src="docs/images/07-shortcuts.jpg" width="170" alt="快捷输入"><br><sub>快捷输入</sub></td><td align="center"><img src="docs/images/08-themes.jpg" width="170" alt="主题"><br><sub>主题</sub></td></tr>
+<tr><td align="center"><img src="docs/images/09-apps-off.jpg" width="170" alt="关闭 TKey 的应用"><br><sub>关闭 TKey 的应用</sub></td><td align="center"><img src="docs/images/10-phrases.jpg" width="170" alt="短语建议"><br><sub>短语建议</sub></td><td align="center"><img src="docs/images/11-about-credits.jpg" width="170" alt="关于和致谢"><br><sub>关于和致谢</sub></td></tr>
+</table>
+
+## 🌐 12 种界面语言
+
+在 TKey 设置中选择语言。
+
+<table>
+<tr><td align="center"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="120" alt="Tiếng Việt"></a><br><sub>🇻🇳 Tiếng Việt</sub></td><td align="center"><a href="README.md"><img src="docs/images/lang-en.jpg" width="120" alt="English"></a><br><sub>🇬🇧 English</sub></td><td align="center"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="120" alt="中文"></a><br><sub>🇨🇳 中文</sub></td><td align="center"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="120" alt="Русский"></a><br><sub>🇷🇺 Русский</sub></td><td align="center"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="120" alt="Français"></a><br><sub>🇫🇷 Français</sub></td><td align="center"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="120" alt="Deutsch"></a><br><sub>🇩🇪 Deutsch</sub></td></tr>
+<tr><td align="center"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="120" alt="Українська"></a><br><sub>🇺🇦 Українська</sub></td><td align="center"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="120" alt="Čeština"></a><br><sub>🇨🇿 Čeština</sub></td><td align="center"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="120" alt="日本語"></a><br><sub>🇯🇵 日本語</sub></td><td align="center"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="120" alt="한국어"></a><br><sub>🇰🇷 한국어</sub></td><td align="center"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="120" alt="ខ្មែរ"></a><br><sub>🇰🇭 ខ្មែរ</sub></td><td align="center"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="120" alt="ລາວ"></a><br><sub>🇱🇦 ລາວ</sub></td></tr>
+</table>
 
 ## 🔄 英语/越南语自动切换
 
@@ -69,11 +104,11 @@ TKey 目前不在 Google Play 上,所以首次安装时 Google Play Protect 可�
 
 - Vikey,由 Tony Dinh 设计和开发。
 - OpenKey,作者 Tuyen Mai。
-- TKey,由 Tuấn Nguyễn(@tuannvbg)制作的非官方修改版,与 Perplexity AI 一起用 vibe-coding 完成。
-- 源代码采用 **GPL-3.0** 许可证;这个修改版同样以 GPL-3.0 发布。详见 `LICENSE` 文件。
+- TKey,Tuấn Nguyễn(@tuannvbg)的独立分支:负责 Android 开发,新功能与 Perplexity AI 一起以 vibe-coding 方式完成。
+- 源代码采用 **GPL-3.0** 许可证;TKey 同样以 GPL-3.0 发布。详见 `LICENSE` 文件。
 
 ## 🔐 官方签名
 
-发布在 GitHub Releases 上的所有 TKey APK 都使用同一个密钥签名。
+发布在 GitHub Releases 上的所有 TKey APK 都使用同一把密钥签名。
 
 SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`

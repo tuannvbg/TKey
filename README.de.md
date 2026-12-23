@@ -1,0 +1,114 @@
+# TKey
+
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · 🇩🇪 **Deutsch** · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+
+> 🪟 Unter Windows werden Flaggen evtl. als Buchstaben (VN, GB) angezeigt. Behebe das mit [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
+
+**TKey** ist eine vietnamesische Tastatur für Android, ein eigenständiger Zweig von Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) auf Basis von [Vikey](https://vikey.app) von Tony Dinh, das wiederum auf OpenKey von Tuyen Mai beruht. TKey ergänzt Alltagsfunktionen, die Vikey noch nicht hat, und behält die schnelle, schlanke Eingabe-Engine von Vikey.
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+## 🤝 TKey und Vikey
+
+- **Vikey** wurde von Tony Dinh entworfen und entwickelt, auf Basis des Open-Source-Projekts **OpenKey** von Tuyen Mai.
+- **TKey** ist ein eigenständiger Zweig von Tuấn Nguyễn auf Basis von Vikey: Die Android-Entwicklung stammt von Tuấn Nguyễn, die neuen Funktionen entstanden per Vibe-Coding gemeinsam mit Perplexity AI.
+- TKey ist nicht mit den Vikey-Autoren verbunden und ersetzt Vikey nicht. Beide Apps lassen sich nebeneinander installieren (TKey nutzt eine eigene App-ID, `io.github.tuannvbg.tkey`).
+- Wenn du die Original-App möchtest, nutze Vikey auf [vikey.app](https://vikey.app).
+
+## 💡 Warum TKey
+
+Ich nutze Vikey jeden Tag und wollte noch ein paar Dinge direkt auf der Tastatur: schnelle Notizen, einen Blick auf das gerade Kopierte, Kürzel für häufige Phrasen und Emoji-Vorschläge. TKey wurde genau dafür gemacht.
+
+## 🤖 Per Vibe-Coding gebaut
+
+TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei Kotlin, beschrieb Ideen und Logik, testete auf einem echten Gerät und suchte Fehler, während [Perplexity AI](https://www.perplexity.ai) den Code schrieb, auf Basis von Vikey von Tony Dinh. Ich empfehle allen, Vibe-Coding auszuprobieren, weil es zeigt, wie sehr sich KI verbessert, aber wer baut, muss weiterhin testen und für das Ergebnis geradestehen.
+
+## ✨ Neue Funktionen
+
+| Funktion | Beschreibung |
+|---|---|
+| 😀 Emoji | Emoji-Vorschläge in der Leiste beim Tippen eines Wortes ("mưa" ergibt 🌧, "xe hơi" ergibt 🚗), ein vollständiges Emoji-Panel mit Suche und Kategorien und „Meine Emoji“ für eigene Wort-Emoji-Paare. Wahlweise Vikeys Original-Raster oder große Emoji. |
+| 💬 Phrasenvorschläge | Direkt nach einem Wort bietet die Leiste es mit dem häufig folgenden Wort an ("bão" ergibt "bão táp"); tippe, um beide zu übernehmen. TKey lernt deine häufigsten Wörter nur auf deinem Telefon und überspringt Passwort-, Web- und E-Mail-Felder. Eigene Redewendungen und Phrasen sind möglich. |
+| 📝 Notizen | Speichern, anheften, suchen, sortieren, mehrere Notizen hintereinander eingeben, Warnung beim Verlassen ohne Speichern. |
+| 📋 Zwischenablage-Verlauf | Verlauf des Kopierten zum erneuten Einfügen; sensible Inhalte (Passwörter) werden übersprungen. |
+| ⚡ Kürzel | Kürzel eintippen und Leertaste drücken, um es durch die volle Phrase zu ersetzen (z. B. wird `vn` zu "Việt Nam"); mit Anheften, Suche, Sortierung und Löschen mit Bestätigung. |
+| 🎨 Designs und Zahlenreihe | Zehn Farbdesigns plus Automatisch (folgt dem hellen oder dunklen Modus), eine optionale Zahlenreihe über den Buchstaben und ein optionales Zahnrad in der Leiste, das die TKey-Einstellungen mit einem Tipp öffnet. |
+| 🚫 Apps ohne TKey | In den Apps, die du auswählst, tippt die Tastatur genau das, was du drückst: kein Telex, keine Vorschläge, keine Autokorrektur. Gut für Termux oder Spiele. |
+| 💾 Export und Import | Sichere Notizen, Kürzel, gelernte Wörter, deine Emoji und Redewendungen in einer JSON-Datei; der Import führt zusammen und überspringt Duplikate. |
+| 🌐 12 Oberflächensprachen | Einstellungen, Tastatur-Panels und Build-Notizen folgen der Sprache, die du für TKey wählst. |
+
+## 🆕 Neu in 1.0.38
+
+- 12 Oberflächensprachen
+- Apps mit ausgeschaltetem TKey (direkte Eingabe)
+- Vorschlagsleiste: Das zweite Feld wird breiter, wenn das dritte leer ist
+- Vorschlagsleiste: ein Vorschlag bei langen Wörtern
+- Vorschlagsleiste: abgeschnittene Wendungen entfallen, bis das erste Feld vollständig zu sehen ist
+- Neue Danksagung: eigenständiger Zweig, 12 Sprachen
+- Die Tastatur spricht die für TKey gewählte Sprache
+- Das Hilfesymbol (?) bleibt neben langen Bezeichnungen sichtbar
+
+## 📸 Screenshots
+
+<table>
+<tr><td align="center"><img src="docs/images/01-telex.jpg" width="170" alt="Telex-Eingabe"><br><sub>Telex-Eingabe</sub></td><td align="center"><img src="docs/images/02-strip-emoji.jpg" width="170" alt="Emoji in der Leiste"><br><sub>Emoji in der Leiste</sub></td><td align="center"><img src="docs/images/03-emoji-panel.jpg" width="170" alt="Emoji-Panel"><br><sub>Emoji-Panel</sub></td><td align="center"><img src="docs/images/04-my-emoji.jpg" width="170" alt="Meine Emoji"><br><sub>Meine Emoji</sub></td></tr>
+<tr><td align="center"><img src="docs/images/05-notes.jpg" width="170" alt="Notizen"><br><sub>Notizen</sub></td><td align="center"><img src="docs/images/06-clipboard.jpg" width="170" alt="Zwischenablage"><br><sub>Zwischenablage</sub></td><td align="center"><img src="docs/images/07-shortcuts.jpg" width="170" alt="Kürzel"><br><sub>Kürzel</sub></td><td align="center"><img src="docs/images/08-themes.jpg" width="170" alt="Designs"><br><sub>Designs</sub></td></tr>
+<tr><td align="center"><img src="docs/images/09-apps-off.jpg" width="170" alt="Apps ohne TKey"><br><sub>Apps ohne TKey</sub></td><td align="center"><img src="docs/images/10-phrases.jpg" width="170" alt="Phrasenvorschläge"><br><sub>Phrasenvorschläge</sub></td><td align="center"><img src="docs/images/11-about-credits.jpg" width="170" alt="Info und Danksagungen"><br><sub>Info und Danksagungen</sub></td></tr>
+</table>
+
+## 🌐 12 Oberflächensprachen
+
+Wähle die Sprache von TKey in den Einstellungen.
+
+<table>
+<tr><td align="center"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="120" alt="Tiếng Việt"></a><br><sub>🇻🇳 Tiếng Việt</sub></td><td align="center"><a href="README.md"><img src="docs/images/lang-en.jpg" width="120" alt="English"></a><br><sub>🇬🇧 English</sub></td><td align="center"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="120" alt="中文"></a><br><sub>🇨🇳 中文</sub></td><td align="center"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="120" alt="Русский"></a><br><sub>🇷🇺 Русский</sub></td><td align="center"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="120" alt="Français"></a><br><sub>🇫🇷 Français</sub></td><td align="center"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="120" alt="Deutsch"></a><br><sub>🇩🇪 Deutsch</sub></td></tr>
+<tr><td align="center"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="120" alt="Українська"></a><br><sub>🇺🇦 Українська</sub></td><td align="center"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="120" alt="Čeština"></a><br><sub>🇨🇿 Čeština</sub></td><td align="center"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="120" alt="日本語"></a><br><sub>🇯🇵 日本語</sub></td><td align="center"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="120" alt="한국어"></a><br><sub>🇰🇷 한국어</sub></td><td align="center"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="120" alt="ខ្មែរ"></a><br><sub>🇰🇭 ខ្មែរ</sub></td><td align="center"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="120" alt="ລາວ"></a><br><sub>🇱🇦 ລາວ</sub></td></tr>
+</table>
+
+## 🔄 Automatischer Wechsel Englisch/Vietnamesisch
+
+Der Schalter **Automatisch wechseln** in den Einstellungen steuert den gesamten automatischen Sprachwechsel beim Tippen:
+
+- **Ein:** Die Tastatur wechselt zu Englisch, wenn du ein englisches Wort tippst (z. B. `ww` und Leertaste), und wechselt bei Bedarf zurück. **5 Sekunden Pause** hält das nach einem manuellen Sprachwechsel kurz an.
+- **Aus:** Die Tastatur wechselt die Sprache **nie** von selbst. Die Pause-Option ist abgeblendet, weil sie nichts mehr bewirkt. Im Standard-Telex ergibt `ww` dann nur ein "w" (tippe `www` für "ww").
+- **Englisch für Web und E-Mail** ist eine eigene Einstellung: Wenn aktiv, nutzen Webadress- und E-Mail-Felder immer Englisch, unabhängig vom Automatik-Schalter.
+
+## 📱 Plattformen
+
+- **Android:** in Entwicklung und im echten Einsatz getestet.
+- **iOS und macOS:** Die entsprechenden Ordner im Repository sind von Vikey geerbter Code und wurden von TKey **weder geändert noch getestet**. Ich habe keinen Mac oder Linux-Rechner und probiere es bei Gelegenheit auf iPhones von Freunden aus. Wer ein Gerät hat und helfen möchte, ist herzlich willkommen.
+
+## 📥 Download und Installation
+
+Lade die APK aus den Assets der neuesten Version unter [Releases](../../releases) herunter. Öffne nach der Installation die Einstellungen deines Telefons, aktiviere die TKey-Tastatur und wähle sie als aktive Tastatur.
+
+## 🛡️ Play-Protect-Warnungen
+
+TKey ist noch nicht bei Google Play. Bei der ersten Installation kann Google Play Protect daher die folgenden Bildschirme zeigen (hier auf Vietnamesisch). Das ist bei einer neuen App, die Play Protect noch nicht kennt, normal:
+
+1. **App scannen** („Nên quét ứng dụng“ im Screenshot): Play Protect bietet an, die APK zur Sicherheitsprüfung an Google zu senden. Tippe auf **App scannen**.
+2. **Diese App scheint sicher zu sein** („Ứng dụng này có vẻ an toàn“ im Screenshot): Tippe nach dem Scan auf **Installieren**.
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect bietet an, TKey zu scannen">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play Protect: Diese App scheint sicher zu sein">
+</p>
+
+Du kannst es auch selbst prüfen: Der Quellcode ist in diesem Repository öffentlich, die APKs unter Releases werden von GitHub Actions daraus gebaut und jede ist mit dem Schlüssel signiert, dessen SHA-256 unten steht.
+
+## 🐞 Feedback und Fehlerberichte
+
+Öffne ein [Issue](../../issues/new) auf GitHub (ein GitHub-Konto ist nötig). Gib bitte die Version (unten in den TKey-Einstellungen) und die Schritte zur Reproduktion an.
+
+## 🙏 Danksagungen und Lizenz
+
+- Vikey, entworfen und entwickelt von Tony Dinh.
+- OpenKey, von Tuyen Mai.
+- TKey, eigenständiger Zweig von Tuấn Nguyễn (@tuannvbg): Android-Entwicklung, neue Funktionen per Vibe-Coding gemeinsam mit Perplexity AI.
+- Der Quellcode steht unter der **GPL-3.0**-Lizenz; TKey erscheint ebenfalls unter GPL-3.0. Siehe die Datei `LICENSE`.
+
+## 🔐 Offizielle Signatur
+
+Alle auf GitHub Releases veröffentlichten TKey-APKs sind mit demselben Schlüssel signiert.
+
+SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`

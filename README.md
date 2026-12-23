@@ -1,15 +1,19 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · 🇬🇧 **English** · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · 🇬🇧 **English** · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
 
-**TKey** is a Vietnamese keyboard for Android, an **unofficial** mod of [Vikey](https://vikey.app) made by Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)). TKey adds everyday features Vikey does not have yet, while keeping Vikey's fast and light typing engine.
+> 🪟 On Windows the flags may show as letters (VN, GB). Fix it with [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
+
+**TKey** is a Vietnamese keyboard for Android, an independent branch by Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) based on [Vikey](https://vikey.app) by Tony Dinh, which is itself based on OpenKey by Tuyen Mai. TKey adds everyday features Vikey does not have yet, while keeping Vikey’s fast and light typing engine.
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 
 ## 🤝 TKey and Vikey
 
 - **Vikey** is designed and built by Tony Dinh, based on the open-source **OpenKey** project by Tuyen Mai.
-- **TKey** is a mod by Tuấn Nguyễn on top of Vikey. All the new features below were added by TKey and are **not by Tony Dinh** or the original Vikey.
+- **TKey** is an independent branch by Tuấn Nguyễn built on Vikey: Android development by Tuấn Nguyễn, with the new features vibe-coded together with Perplexity AI.
 - TKey is not affiliated with the Vikey authors and does not replace Vikey. The two apps install side by side (TKey uses its own application ID, `io.github.tuannvbg.tkey`).
-- If you want the official app, use Vikey at [vikey.app](https://vikey.app).
+- If you want the original app, use Vikey at [vikey.app](https://vikey.app).
 
 ## 💡 Why TKey
 
@@ -23,29 +27,60 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 
 | Feature | Description |
 |---|---|
-| 😀 Emoji suggestions | Emoji suggested in the suggestion strip as you type a word (for example "mưa" gives 🌧, "xe hơi" gives 🚗); tap to insert after the word, or turn on "Replace word with emoji" to swap the word itself |
-| 📝 Notes | Save, pin, search, sort, enter several notes in a row, warning when you leave unsaved |
-| 📋 Clipboard history | History of what you copied so you can paste it again; sensitive content (passwords) is skipped |
-| ⚡ Shortcuts | Type an abbreviation and press space to replace it with the full phrase (for example `vn` becomes "Việt Nam"); with pin, search, sort and delete with confirmation |
-| 💾 Export and import | Back up notes and shortcuts to a JSON file; one shared file or one per kind; import merges and skips duplicates |
-| ⚙️ Settings button | Open TKey settings quickly from the keyboard |
+| 😀 Emoji | Emoji suggested in the strip as you type a word ("mưa" gives 🌧, "xe hơi" gives 🚗), a full emoji panel with search and categories, and "My emoji" for your own word-to-emoji pairs. Choose Vikey’s original grid or big emoji. |
+| 💬 Phrase suggestions | Right after a word the strip offers it with the word that often follows ("bão" gives "bão táp"); tap to add both. TKey learns the words you use most, only on your phone, and skips password, web and email fields. You can add your own idioms and phrases. |
+| 📝 Notes | Save, pin, search, sort, enter several notes in a row, warning when you leave unsaved. |
+| 📋 Clipboard history | History of what you copied so you can paste it again; sensitive content (passwords) is skipped. |
+| ⚡ Shortcuts | Type an abbreviation and press space to replace it with the full phrase (for example `vn` becomes "Việt Nam"); with pin, search, sort and delete with confirmation. |
+| 🎨 Themes and number row | Ten colour themes plus Automatic (follows light or dark mode), an optional number row above the letters, and an optional gear on the strip that opens TKey settings in one tap. |
+| 🚫 Apps where TKey is off | In the apps you pick, the keyboard types exactly what you press: no Telex, no suggestions, no auto-correct. Good for Termux or games. |
+| 💾 Export and import | Back up notes, shortcuts, learned words, your emoji and your idioms to a JSON file; import merges and skips duplicates. |
+| 🌐 12 interface languages | The settings, keyboard panels and build notes follow the language you pick for TKey. |
+
+## 🆕 What’s new in 1.0.38
+
+- 12 interface languages
+- Apps where TKey is off (plain typing)
+- Suggestion strip: the second cell widens when the third is empty
+- Suggestion strip: one suggestion for long words
+- Suggestion strip: cut phrases are dropped until the first cell shows in full
+- New credits: independent branch, 12 languages
+- The keyboard speaks the language chosen for TKey
+- Help (?) icons stay visible next to long labels
+
+## 📸 Screenshots
+
+<table>
+<tr><td align="center"><img src="docs/images/01-telex.jpg" width="170" alt="Telex typing"><br><sub>Telex typing</sub></td><td align="center"><img src="docs/images/02-strip-emoji.jpg" width="170" alt="Emoji in the strip"><br><sub>Emoji in the strip</sub></td><td align="center"><img src="docs/images/03-emoji-panel.jpg" width="170" alt="Emoji panel"><br><sub>Emoji panel</sub></td><td align="center"><img src="docs/images/04-my-emoji.jpg" width="170" alt="My emoji"><br><sub>My emoji</sub></td></tr>
+<tr><td align="center"><img src="docs/images/05-notes.jpg" width="170" alt="Notes"><br><sub>Notes</sub></td><td align="center"><img src="docs/images/06-clipboard.jpg" width="170" alt="Clipboard"><br><sub>Clipboard</sub></td><td align="center"><img src="docs/images/07-shortcuts.jpg" width="170" alt="Shortcuts"><br><sub>Shortcuts</sub></td><td align="center"><img src="docs/images/08-themes.jpg" width="170" alt="Themes"><br><sub>Themes</sub></td></tr>
+<tr><td align="center"><img src="docs/images/09-apps-off.jpg" width="170" alt="Apps where TKey is off"><br><sub>Apps where TKey is off</sub></td><td align="center"><img src="docs/images/10-phrases.jpg" width="170" alt="Phrase suggestions"><br><sub>Phrase suggestions</sub></td><td align="center"><img src="docs/images/11-about-credits.jpg" width="170" alt="About and credits"><br><sub>About and credits</sub></td></tr>
+</table>
+
+## 🌐 12 interface languages
+
+Pick TKey’s language in its settings.
+
+<table>
+<tr><td align="center"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="120" alt="Tiếng Việt"></a><br><sub>🇻🇳 Tiếng Việt</sub></td><td align="center"><a href="README.md"><img src="docs/images/lang-en.jpg" width="120" alt="English"></a><br><sub>🇬🇧 English</sub></td><td align="center"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="120" alt="中文"></a><br><sub>🇨🇳 中文</sub></td><td align="center"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="120" alt="Русский"></a><br><sub>🇷🇺 Русский</sub></td><td align="center"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="120" alt="Français"></a><br><sub>🇫🇷 Français</sub></td><td align="center"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="120" alt="Deutsch"></a><br><sub>🇩🇪 Deutsch</sub></td></tr>
+<tr><td align="center"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="120" alt="Українська"></a><br><sub>🇺🇦 Українська</sub></td><td align="center"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="120" alt="Čeština"></a><br><sub>🇨🇿 Čeština</sub></td><td align="center"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="120" alt="日本語"></a><br><sub>🇯🇵 日本語</sub></td><td align="center"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="120" alt="한국어"></a><br><sub>🇰🇷 한국어</sub></td><td align="center"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="120" alt="ខ្មែរ"></a><br><sub>🇰🇭 ខ្មែរ</sub></td><td align="center"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="120" alt="ລາວ"></a><br><sub>🇱🇦 ລາວ</sub></td></tr>
+</table>
 
 ## 🔄 Auto English/Vietnamese switching
 
 The **Auto English/Vietnamese** switch in settings controls all automatic language switching while typing:
 
-- **On:** the keyboard switches to English when you type an English word (for example type `ww` then a space) and switches back when needed. **Pause for 5 seconds** temporarily stops this after you change language by hand.
+- **On:** the keyboard switches to English when you type an English word (for example type `ww` then a space) and switches back when needed. **5-second pause** temporarily stops this after you change language by hand.
 - **Off:** the keyboard **never** changes language by itself. The Pause option is dimmed because it no longer does anything. In standard Telex style, `ww` then gives a single "w" (type `www` to get "ww").
-- **English for web, email** is a separate setting: when on, web address and email fields always use English, regardless of the auto-switch switch.
+- **English for web & email** is a separate setting: when on, web address and email fields always use English, regardless of the auto-switch switch.
 
 ## 📱 Platforms
 
 - **Android:** under development and tested in real use.
-- **iOS and macOS:** the matching folders in the repo are code inherited from Vikey and have **not been changed or tested by TKey**. I do not have a Mac or Linux machine, so I will try on friends' iPhones when I can. Anyone with a device who wants to help is very welcome.
+- **iOS and macOS:** the matching folders in the repo are code inherited from Vikey and have **not been changed or tested by TKey**. I do not have a Mac or Linux machine, so I will try on friends’ iPhones when I can. Anyone with a device who wants to help is very welcome.
 
 ## 📥 Download and install
 
-Download the APK from the Assets of the latest release on [Releases](../../releases). After installing, open your phone's Settings, enable the TKey keyboard and select it as your active keyboard.
+Download the APK from the Assets of the latest release on [Releases](../../releases). After installing, open your phone’s Settings, enable the TKey keyboard and select it as your active keyboard.
 
 ## 🛡️ Play Protect warnings
 
@@ -69,8 +104,8 @@ Open [Issues](../../issues/new) on GitHub (a GitHub account is needed). Please i
 
 - Vikey, designed and built by Tony Dinh.
 - OpenKey, by Tuyen Mai.
-- TKey, an unofficial mod by Tuấn Nguyễn (@tuannvbg), vibe-coded with Perplexity AI.
-- The source is under the **GPL-3.0** license; this mod is also released under GPL-3.0. See the `LICENSE` file.
+- TKey, an independent branch by Tuấn Nguyễn (@tuannvbg): Android development, with new features vibe-coded together with Perplexity AI.
+- The source is under the **GPL-3.0** license; TKey is also released under GPL-3.0. See the `LICENSE` file.
 
 ## 🔐 Official signature
 

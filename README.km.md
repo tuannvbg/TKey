@@ -1,0 +1,114 @@
+# TKey
+
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · 🇰🇭 **ខ្មែរ** · [🇱🇦 ລາວ](README.lo.md)
+
+> 🪟 នៅលើ Windows ទង់ជាតិអាចបង្ហាញជាអក្សរ (VN, GB)។ ដោះស្រាយដោយ [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro)។
+
+**TKey** គឺជាក្តារចុចភាសាវៀតណាមសម្រាប់ Android ជាសាខាឯករាជ្យរបស់ Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) ផ្អែកលើ [Vikey](https://vikey.app) របស់ Tony Dinh ដែល Vikey ផ្អែកលើ OpenKey របស់ Tuyen Mai។ TKey បន្ថែមមុខងារប្រចាំថ្ងៃដែល Vikey មិនទាន់មាន ហើយរក្សាម៉ាស៊ីនវាយលឿននិងស្រាលរបស់ Vikey។
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+## 🤝 TKey និង Vikey
+
+- **Vikey** រចនានិងបង្កើតដោយ Tony Dinh ផ្អែកលើគម្រោងកូដបើកចំហ **OpenKey** របស់ Tuyen Mai។
+- **TKey** គឺជាសាខាឯករាជ្យរបស់ Tuấn Nguyễn ដែលសង់លើ Vikey៖ ការអភិវឌ្ឍលើ Android ធ្វើដោយ Tuấn Nguyễn ហើយមុខងារថ្មីៗបង្កើតតាមវិធី vibe-coding រួមជាមួយ Perplexity AI។
+- TKey មិនពាក់ព័ន្ធនឹងអ្នកនិពន្ធ Vikey ទេ ហើយក៏មិនជំនួស Vikey ដែរ។ កម្មវិធីទាំងពីរអាចដំឡើងជាមួយគ្នាបាន (TKey ប្រើលេខសម្គាល់កម្មវិធីផ្ទាល់ខ្លួន `io.github.tuannvbg.tkey`)។
+- ប្រសិនបើអ្នកចង់បានកម្មវិធីដើម សូមប្រើ Vikey នៅ [vikey.app](https://vikey.app)។
+
+## 💡 ហេតុអ្វីមាន TKey
+
+ខ្ញុំប្រើ Vikey រាល់ថ្ងៃ ហើយចង់បានអ្វីបន្ថែមនៅលើក្តារចុចផ្ទាល់៖ កំណត់ចំណាំរហ័ស មើលអ្វីដែលទើបចម្លង ផ្លូវកាត់សម្រាប់ឃ្លាដែលប្រើញឹកញាប់ និងការណែនាំអេម៉ូជី។ TKey ត្រូវបានបង្កើតឡើងដើម្បីបំពេញតម្រូវការទាំងនេះ។
+
+## 🤖 បង្កើតដោយ vibe-coding
+
+TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អតីតអ្នកសរសេរកម្មវិធីអាជីពដែលថ្មីនឹង Kotlin ពិពណ៌នាគំនិតនិងតក្កវិជ្ជា សាកល្បងលើឧបករណ៍ពិតនិងកែកំហុស ឯ [Perplexity AI](https://www.perplexity.ai) សរសេរកូដ ដោយផ្អែកលើ Vikey របស់ Tony Dinh។ ខ្ញុំលើកទឹកចិត្តគ្រប់គ្នាឱ្យសាកល្បង vibe-coding ព្រោះវាបង្ហាញថា AI ប្រសើរឡើងប៉ុនណា ប៉ុន្តែអ្នកបង្កើតនៅតែត្រូវសាកល្បងនិងទទួលខុសត្រូវលើលទ្ធផល។
+
+## ✨ មុខងារបន្ថែម
+
+| មុខងារ | ពិពណ៌នា |
+|---|---|
+| 😀 អេម៉ូជី | ណែនាំអេម៉ូជីលើរបារណែនាំពេលវាយពាក្យ ("mưa" ចេញ 🌧, "xe hơi" ចេញ 🚗) មានផ្ទាំងអេម៉ូជីពេញលេញដែលមានការស្វែងរកនិងប្រភេទ និង "អេម៉ូជីរបស់ខ្ញុំ" សម្រាប់ផ្គូផ្គងពាក្យនិងអេម៉ូជីដោយខ្លួនឯង។ អាចជ្រើសក្រឡាចត្រង្គដើមរបស់ Vikey ឬអេម៉ូជីធំ។ |
+| 💬 ការណែនាំឃ្លា | ភ្លាមៗបន្ទាប់ពីពាក្យមួយ របារណែនាំពាក្យនោះជាមួយពាក្យដែលតែងតាមក្រោយ ("bão" ចេញ "bão táp")។ ចុចដើម្បីបន្ថែមទាំងពីរ។ TKey រៀនពាក្យដែលអ្នកប្រើញឹកញាប់តែនៅលើទូរសព្ទអ្នកប៉ុណ្ណោះ ហើយរំលងប្រអប់ពាក្យសម្ងាត់ គេហទំព័រ និងអ៊ីមែល។ អ្នកអាចបន្ថែមឃ្លាផ្ទាល់ខ្លួនបាន។ |
+| 📝 កំណត់ចំណាំ | រក្សាទុក ខ្ទាស់ ស្វែងរក តម្រៀប បញ្ចូលកំណត់ចំណាំច្រើនជាប់គ្នា និងព្រមានពេលចេញដោយមិនទាន់រក្សាទុក។ |
+| 📋 ប្រវត្តិក្ដារតម្បៀតខ្ទាស់ | ប្រវត្តិនៃអ្វីដែលអ្នកបានចម្លង ដើម្បីបិទភ្ជាប់ម្តងទៀត។ ខ្លឹមសារសំខាន់ (ពាក្យសម្ងាត់) ត្រូវបានរំលង។ |
+| ⚡ ផ្លូវកាត់ | វាយអក្សរកាត់ រួចចុចដកឃ្លាដើម្បីជំនួសដោយឃ្លាពេញ (ឧទាហរណ៍ `vn` ទៅជា "Việt Nam")។ មានការខ្ទាស់ ស្វែងរក តម្រៀប និងលុបដោយមានការបញ្ជាក់។ |
+| 🎨 ស្បែកពណ៌ និងជួរលេខ | ស្បែកពណ៌ ១០ បូកស្វ័យប្រវត្តិ (តាមរបៀបភ្លឺឬងងឹត) ជួរលេខជាជម្រើសពីលើអក្សរ និងរូបភ្លើងបង្វិលជាជម្រើសលើរបារណែនាំដើម្បីបើកការកំណត់ TKey ដោយចុចម្តង។ |
+| 🚫 កម្មវិធីដែលបិទ TKey | ក្នុងកម្មវិធីដែលអ្នកជ្រើស ក្តារចុចវាយតាមអ្វីដែលអ្នកចុចយ៉ាងពិតប្រាកដ៖ គ្មាន Telex គ្មានការណែនាំ គ្មានការកែស្វ័យប្រវត្តិ។ ស័ក្តិសមសម្រាប់ Termux ឬហ្គេម។ |
+| 💾 នាំចេញ និងនាំចូល | បម្រុងទុកកំណត់ចំណាំ ផ្លូវកាត់ ពាក្យដែលបានរៀន អេម៉ូជី និងឃ្លាផ្ទាល់ខ្លួនទៅឯកសារ JSON។ ការនាំចូលនឹងបញ្ចូលគ្នានិងរំលងធាតុស្ទួន។ |
+| 🌐 ភាសាចំណុចប្រទាក់ ១២ | ការកំណត់ ផ្ទាំងក្តារចុច និងកំណត់ចំណាំកំណែ ទាំងអស់ធ្វើតាមភាសាដែលអ្នកជ្រើសសម្រាប់ TKey។ |
+
+## 🆕 អ្វីថ្មីក្នុង 1.0.38
+
+- ភាសាចំណុចប្រទាក់ ១២
+- កម្មវិធីដែលបិទ TKey (វាយផ្ទាល់)
+- របារស្នើ៖ ប្រអប់ទីពីរពង្រីកនៅពេលប្រអប់ទីបីទទេ
+- របារស្នើ៖ ពាក្យវែងមានតែការស្នើមួយ
+- របារស្នើ៖ ដកឃ្លាដែលត្រូវកាត់ចេញ រហូតដល់ប្រអប់ទីមួយបង្ហាញពេញ
+- ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១២
+- ក្តារចុចនិយាយភាសាដែលបានជ្រើសសម្រាប់ TKey
+- រូបតំណាងជំនួយ (?) នៅតែបង្ហាញក្បែរចំណងជើងវែង
+
+## 📸 រូបថតអេក្រង់
+
+<table>
+<tr><td align="center"><img src="docs/images/01-telex.jpg" width="170" alt="វាយ Telex"><br><sub>វាយ Telex</sub></td><td align="center"><img src="docs/images/02-strip-emoji.jpg" width="170" alt="អេម៉ូជីលើរបារណែនាំ"><br><sub>អេម៉ូជីលើរបារណែនាំ</sub></td><td align="center"><img src="docs/images/03-emoji-panel.jpg" width="170" alt="ផ្ទាំងអេម៉ូជី"><br><sub>ផ្ទាំងអេម៉ូជី</sub></td><td align="center"><img src="docs/images/04-my-emoji.jpg" width="170" alt="អេម៉ូជីរបស់ខ្ញុំ"><br><sub>អេម៉ូជីរបស់ខ្ញុំ</sub></td></tr>
+<tr><td align="center"><img src="docs/images/05-notes.jpg" width="170" alt="កំណត់ចំណាំ"><br><sub>កំណត់ចំណាំ</sub></td><td align="center"><img src="docs/images/06-clipboard.jpg" width="170" alt="ក្ដារតម្បៀតខ្ទាស់"><br><sub>ក្ដារតម្បៀតខ្ទាស់</sub></td><td align="center"><img src="docs/images/07-shortcuts.jpg" width="170" alt="ផ្លូវកាត់"><br><sub>ផ្លូវកាត់</sub></td><td align="center"><img src="docs/images/08-themes.jpg" width="170" alt="ស្បែកពណ៌"><br><sub>ស្បែកពណ៌</sub></td></tr>
+<tr><td align="center"><img src="docs/images/09-apps-off.jpg" width="170" alt="កម្មវិធីដែលបិទ TKey"><br><sub>កម្មវិធីដែលបិទ TKey</sub></td><td align="center"><img src="docs/images/10-phrases.jpg" width="170" alt="ការណែនាំឃ្លា"><br><sub>ការណែនាំឃ្លា</sub></td><td align="center"><img src="docs/images/11-about-credits.jpg" width="170" alt="អំពីនិងការទទួលស្គាល់"><br><sub>អំពីនិងការទទួលស្គាល់</sub></td></tr>
+</table>
+
+## 🌐 ភាសាចំណុចប្រទាក់ ១២
+
+ជ្រើសភាសារបស់ TKey ក្នុងការកំណត់។
+
+<table>
+<tr><td align="center"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="120" alt="Tiếng Việt"></a><br><sub>🇻🇳 Tiếng Việt</sub></td><td align="center"><a href="README.md"><img src="docs/images/lang-en.jpg" width="120" alt="English"></a><br><sub>🇬🇧 English</sub></td><td align="center"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="120" alt="中文"></a><br><sub>🇨🇳 中文</sub></td><td align="center"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="120" alt="Русский"></a><br><sub>🇷🇺 Русский</sub></td><td align="center"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="120" alt="Français"></a><br><sub>🇫🇷 Français</sub></td><td align="center"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="120" alt="Deutsch"></a><br><sub>🇩🇪 Deutsch</sub></td></tr>
+<tr><td align="center"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="120" alt="Українська"></a><br><sub>🇺🇦 Українська</sub></td><td align="center"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="120" alt="Čeština"></a><br><sub>🇨🇿 Čeština</sub></td><td align="center"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="120" alt="日本語"></a><br><sub>🇯🇵 日本語</sub></td><td align="center"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="120" alt="한국어"></a><br><sub>🇰🇷 한국어</sub></td><td align="center"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="120" alt="ខ្មែរ"></a><br><sub>🇰🇭 ខ្មែរ</sub></td><td align="center"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="120" alt="ລາວ"></a><br><sub>🇱🇦 ລາວ</sub></td></tr>
+</table>
+
+## 🔄 ប្តូរអង់គ្លេស/វៀតណាមដោយស្វ័យប្រវត្តិ
+
+កុងតាក់ **ប្តូរដោយស្វ័យប្រវត្តិ** ក្នុងការកំណត់ គ្រប់គ្រងការប្តូរភាសាស្វ័យប្រវត្តិទាំងអស់ពេលវាយ៖
+
+- **បើក៖** ក្តារចុចប្តូរទៅអង់គ្លេសពេលអ្នកវាយពាក្យអង់គ្លេស (ឧទាហរណ៍ វាយ `ww` រួចដកឃ្លា) ហើយប្តូរត្រឡប់វិញពេលចាំបាច់។ **ផ្អាក ៥ វិនាទី** បញ្ឈប់រឿងនេះបណ្តោះអាសន្នបន្ទាប់ពីអ្នកប្តូរភាសាដោយដៃ។
+- **បិទ៖** ក្តារចុច **មិនដែល** ប្តូរភាសាដោយខ្លួនឯងទេ។ ជម្រើសផ្អាកត្រូវបានធ្វើឱ្យស្រអាប់ ព្រោះវាលែងមានប្រយោជន៍។ ក្នុង Telex ស្តង់ដារ `ww` ចេញតែ "w" មួយ (វាយ `www` ដើម្បីបាន "ww")។
+- **ភាសាអង់គ្លេសសម្រាប់គេហទំព័រ និងអ៊ីមែល** ជាការកំណត់ដាច់ដោយឡែក៖ ពេលបើក ប្រអប់អាសយដ្ឋានគេហទំព័រនិងអ៊ីមែលប្រើអង់គ្លេសជានិច្ច មិនថាកុងតាក់ស្វ័យប្រវត្តិយ៉ាងណាទេ។
+
+## 📱 វេទិកា
+
+- **Android៖** កំពុងអភិវឌ្ឍ និងសាកល្បងក្នុងការប្រើប្រាស់ពិត។
+- **iOS និង macOS៖** ថតដែលត្រូវគ្នាក្នុងឃ្លាំងគឺជាកូដទទួលមរតកពី Vikey ហើយ **TKey មិនទាន់បានកែប្រែឬសាកល្បង**ទេ។ ខ្ញុំគ្មាន Mac ឬ Linux ទេ ដូច្នេះនឹងសាកល្បងលើ iPhone របស់មិត្តភក្តិនៅពេលអាចធ្វើបាន។ អ្នកដែលមានឧបករណ៍ហើយចង់ជួយ ស្វាគមន៍ណាស់។
+
+## 📥 ទាញយក និងដំឡើង
+
+ទាញយកឯកសារ APK ពីផ្នែក Assets នៃកំណែចុងក្រោយនៅ [Releases](../../releases)។ បន្ទាប់ពីដំឡើង សូមបើកការកំណត់ទូរសព្ទ បើកក្តារចុច TKey ហើយជ្រើសវាជាក្តារចុចដែលកំពុងប្រើ។
+
+## 🛡️ ការព្រមានរបស់ Play Protect
+
+TKey មិនទាន់នៅលើ Google Play ទេ ដូច្នេះពេលដំឡើងលើកដំបូង Google Play Protect អាចបង្ហាញអេក្រង់ខាងក្រោម (នៅទីនេះជាភាសាវៀតណាម)។ នេះជារឿងធម្មតាសម្រាប់កម្មវិធីថ្មីដែល Play Protect មិនទាន់ស្គាល់៖
+
+1. **ស្កេនកម្មវិធី** ("Nên quét ứng dụng" ក្នុងរូបថត)៖ Play Protectស្នើផ្ញើ APK ទៅ Google ដើម្បីស្កេនសុវត្ថិភាព។ ចុច **ស្កេនកម្មវិធី**។
+2. **កម្មវិធីនេះមើលទៅមានសុវត្ថិភាព** ("Ứng dụng này có vẻ an toàn" ក្នុងរូបថត)៖ បន្ទាប់ពីស្កេន ចុច **ដំឡើង**។
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect ស្នើស្កេន TKey">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play Protect៖ កម្មវិធីនេះមើលទៅមានសុវត្ថិភាព">
+</p>
+
+អ្នកក៏អាចពិនិត្យដោយខ្លួនឯងបាន៖ កូដប្រភពជាសាធារណៈក្នុងឃ្លាំងនេះ APK ក្នុង Releases ត្រូវបានសង់ដោយ GitHub Actions ពីកូដនោះ ហើយចុះហត្ថលេខាដោយកូនសោដែលមាន SHA-256 ខាងក្រោម។
+
+## 🐞 មតិកែលម្អ និងរាយការណ៍កំហុស
+
+បើក [Issues](../../issues/new) នៅលើ GitHub (ត្រូវការគណនី GitHub)។ សូមបញ្ជាក់កំណែ (បង្ហាញនៅខាងក្រោមអេក្រង់ការកំណត់ TKey) និងជំហានដើម្បីបង្កើតកំហុសឡើងវិញ។
+
+## 🙏 ការទទួលស្គាល់ និងអាជ្ញាបណ្ណ
+
+- Vikey រចនានិងបង្កើតដោយ Tony Dinh។
+- OpenKey ដោយ Tuyen Mai។
+- TKey សាខាឯករាជ្យរបស់ Tuấn Nguyễn (@tuannvbg)៖ ការអភិវឌ្ឍលើ Android មុខងារថ្មីបង្កើតដោយ vibe-coding រួមជាមួយ Perplexity AI។
+- កូដប្រភពស្ថិតក្រោមអាជ្ញាបណ្ណ **GPL-3.0**។ TKey ក៏ចេញផ្សាយក្រោម GPL-3.0 ដែរ។ សូមមើលឯកសារ `LICENSE`។
+
+## 🔐 ហត្ថលេខាផ្លូវការ
+
+APK របស់ TKey ទាំងអស់ដែលបោះពុម្ពនៅ GitHub Releases ត្រូវបានចុះហត្ថលេខាដោយកូនសោតែមួយ។
+
+SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`

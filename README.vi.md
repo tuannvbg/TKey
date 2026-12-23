@@ -1,15 +1,19 @@
 # TKey
 
-🇻🇳 **Tiếng Việt** · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md)
+🇻🇳 **Tiếng Việt** · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
 
-**TKey** là bộ gõ tiếng Việt cho Android, một bản mod **không chính thức** của [Vikey](https://vikey.app) do Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) thực hiện. TKey ra đời để thêm những tính năng hằng ngày mà Vikey chưa có, mà vẫn giữ nguyên bộ máy gõ nhanh và nhẹ của Vikey.
+> 🪟 Trên Windows, cờ có thể hiện thành chữ cái (VN, GB). Sửa bằng [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
+
+**TKey** là bộ gõ tiếng Việt cho Android, một nhánh độc lập do Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) thực hiện, dựa trên [Vikey](https://vikey.app) của Tony Dinh, vốn dựa trên OpenKey của Tuyen Mai. TKey ra đời để thêm những tính năng hằng ngày mà Vikey chưa có, mà vẫn giữ nguyên bộ máy gõ nhanh và nhẹ của Vikey.
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 
 ## 🤝 TKey và Vikey
 
 - **Vikey** do Tony Dinh thiết kế và phát triển, dựa trên dự án mã nguồn mở **OpenKey** của Tuyen Mai.
-- **TKey** là bản mod của Tuấn Nguyễn trên nền Vikey. Mọi tính năng mới dưới đây là do TKey bổ sung, **không phải của Tony Dinh** hay Vikey gốc.
+- **TKey** là nhánh độc lập của Tuấn Nguyễn xây trên nền Vikey: phần Android do Tuấn Nguyễn phát triển, các tính năng mới được vibe-coding cùng Perplexity AI.
 - TKey không liên kết với tác giả Vikey và không thay thế Vikey. Hai ứng dụng cài được song song (TKey dùng mã ứng dụng riêng `io.github.tuannvbg.tkey`).
-- Nếu bạn muốn bản chính thức, hãy dùng Vikey tại [vikey.app](https://vikey.app).
+- Nếu bạn muốn dùng ứng dụng gốc, hãy dùng Vikey tại [vikey.app](https://vikey.app).
 
 ## 💡 Vì sao có TKey
 
@@ -23,12 +27,43 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 
 | Tính năng | Mô tả |
 |---|---|
-| 😀 Gợi ý emoji | Gợi ý emoji ngay trên dải gợi ý khi gõ từ (ví dụ "mưa" ra 🌧, "xe hơi" ra 🚗); chạm để chèn sau chữ, hoặc bật "Thay chữ bằng emoji" để thay luôn chữ |
-| 📝 Ghi chú | Lưu, ghim, tìm kiếm, sắp xếp, nhập nhiều ghi chú liên tiếp, cảnh báo khi thoát chưa lưu |
-| 📋 Bảng nhớ tạm | Lịch sử những gì đã sao chép để chèn lại; nội dung nhạy cảm (mật khẩu) được bỏ qua |
-| ⚡ Gõ tắt | Gõ viết tắt rồi bấm cách để thay bằng cụm đầy đủ (ví dụ `vn` thành "Việt Nam"); có ghim, tìm kiếm, sắp xếp, xóa có xác nhận |
-| 💾 Xuất và nhập | Sao lưu ghi chú và gõ tắt ra file JSON; chọn chung một file hoặc riêng từng loại; nhập gộp và bỏ mục trùng |
-| ⚙️ Nút cài đặt | Mở nhanh cài đặt TKey ngay từ bàn phím |
+| 😀 Emoji | Gợi ý emoji ngay trên dải gợi ý khi gõ từ ("mưa" ra 🌧, "xe hơi" ra 🚗), bảng emoji đầy đủ có tìm kiếm và nhóm, và "Emoji của tôi" để tự ghép từ với emoji. Chọn lưới gốc của Vikey hoặc emoji cỡ lớn. |
+| 💬 Gợi ý cụm từ | Ngay sau một từ, dải gợi ý đưa kèm từ hay đi theo ("bão" ra "bão táp"); chạm để thêm cả hai. TKey học những từ bạn hay gõ, chỉ trên máy bạn, và bỏ qua ô mật khẩu, web, email. Bạn có thể tự thêm thành ngữ và cụm từ. |
+| 📝 Ghi chú | Lưu, ghim, tìm kiếm, sắp xếp, nhập nhiều ghi chú liên tiếp, cảnh báo khi thoát chưa lưu. |
+| 📋 Bảng nhớ tạm | Lịch sử những gì đã sao chép để chèn lại; nội dung nhạy cảm (mật khẩu) được bỏ qua. |
+| ⚡ Gõ tắt | Gõ viết tắt rồi bấm cách để thay bằng cụm đầy đủ (ví dụ `vn` thành "Việt Nam"); có ghim, tìm kiếm, sắp xếp, xóa có xác nhận. |
+| 🎨 Giao diện và hàng số | Mười giao diện màu và chế độ Tự động (theo sáng/tối), hàng số tùy chọn phía trên hàng chữ, và nút bánh răng tùy chọn trên dải gợi ý để mở cài đặt TKey bằng một chạm. |
+| 🚫 Ứng dụng tắt TKey | Ở những ứng dụng bạn chọn, bàn phím gõ đúng phím bạn bấm: không Telex, không gợi ý, không tự sửa. Hợp với Termux hay game. |
+| 💾 Xuất và nhập | Sao lưu ghi chú, gõ tắt, từ đã học, emoji và thành ngữ của bạn ra file JSON; nhập sẽ gộp và bỏ mục trùng. |
+| 🌐 12 ngôn ngữ giao diện | Cài đặt, các bảng trên bàn phím và ghi chú bản dựng đều theo ngôn ngữ bạn chọn cho TKey. |
+
+## 🆕 Có gì mới ở 1.0.38
+
+- 12 ngôn ngữ giao diện
+- Ứng dụng tạm tắt TKey (gõ thẳng)
+- Dải gợi ý: ô thứ hai rộng ra khi trống ô thứ ba
+- Dải gợi ý: từ dài chỉ một gợi ý
+- Dải gợi ý: bỏ dần cụm bị cắt đến khi ô đầu hiện đủ
+- Lời ghi công mới: nhánh độc lập, 12 ngôn ngữ
+- Bàn phím nói đúng ngôn ngữ đã chọn cho TKey
+- Nút (?) luôn hiện cạnh tên dài
+
+## 📸 Ảnh chụp màn hình
+
+<table>
+<tr><td align="center"><img src="docs/images/01-telex.jpg" width="170" alt="Gõ Telex"><br><sub>Gõ Telex</sub></td><td align="center"><img src="docs/images/02-strip-emoji.jpg" width="170" alt="Emoji trên dải gợi ý"><br><sub>Emoji trên dải gợi ý</sub></td><td align="center"><img src="docs/images/03-emoji-panel.jpg" width="170" alt="Bảng emoji"><br><sub>Bảng emoji</sub></td><td align="center"><img src="docs/images/04-my-emoji.jpg" width="170" alt="Emoji của tôi"><br><sub>Emoji của tôi</sub></td></tr>
+<tr><td align="center"><img src="docs/images/05-notes.jpg" width="170" alt="Ghi chú"><br><sub>Ghi chú</sub></td><td align="center"><img src="docs/images/06-clipboard.jpg" width="170" alt="Bảng nhớ tạm"><br><sub>Bảng nhớ tạm</sub></td><td align="center"><img src="docs/images/07-shortcuts.jpg" width="170" alt="Gõ tắt"><br><sub>Gõ tắt</sub></td><td align="center"><img src="docs/images/08-themes.jpg" width="170" alt="Giao diện"><br><sub>Giao diện</sub></td></tr>
+<tr><td align="center"><img src="docs/images/09-apps-off.jpg" width="170" alt="Ứng dụng tắt TKey"><br><sub>Ứng dụng tắt TKey</sub></td><td align="center"><img src="docs/images/10-phrases.jpg" width="170" alt="Gợi ý cụm từ"><br><sub>Gợi ý cụm từ</sub></td><td align="center"><img src="docs/images/11-about-credits.jpg" width="170" alt="Giới thiệu và ghi công"><br><sub>Giới thiệu và ghi công</sub></td></tr>
+</table>
+
+## 🌐 12 ngôn ngữ giao diện
+
+Chọn ngôn ngữ của TKey trong cài đặt.
+
+<table>
+<tr><td align="center"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="120" alt="Tiếng Việt"></a><br><sub>🇻🇳 Tiếng Việt</sub></td><td align="center"><a href="README.md"><img src="docs/images/lang-en.jpg" width="120" alt="English"></a><br><sub>🇬🇧 English</sub></td><td align="center"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="120" alt="中文"></a><br><sub>🇨🇳 中文</sub></td><td align="center"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="120" alt="Русский"></a><br><sub>🇷🇺 Русский</sub></td><td align="center"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="120" alt="Français"></a><br><sub>🇫🇷 Français</sub></td><td align="center"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="120" alt="Deutsch"></a><br><sub>🇩🇪 Deutsch</sub></td></tr>
+<tr><td align="center"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="120" alt="Українська"></a><br><sub>🇺🇦 Українська</sub></td><td align="center"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="120" alt="Čeština"></a><br><sub>🇨🇿 Čeština</sub></td><td align="center"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="120" alt="日本語"></a><br><sub>🇯🇵 日本語</sub></td><td align="center"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="120" alt="한국어"></a><br><sub>🇰🇷 한국어</sub></td><td align="center"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="120" alt="ខ្មែរ"></a><br><sub>🇰🇭 ខ្មែរ</sub></td><td align="center"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="120" alt="ລາວ"></a><br><sub>🇱🇦 ລາວ</sub></td></tr>
+</table>
 
 ## 🔄 Tự chuyển Anh/Việt
 
@@ -69,12 +104,11 @@ Mở [Issues](../../issues/new) trên GitHub (cần tài khoản GitHub). Hãy g
 
 - Vikey, thiết kế và phát triển bởi Tony Dinh.
 - OpenKey, bởi Tuyen Mai.
-- TKey, mod không chính thức bởi Tuấn Nguyễn (@tuannvbg), làm bằng vibe-coding cùng Perplexity AI.
-- Mã nguồn theo giấy phép **GPL-3.0**; bản mod này cũng phát hành theo GPL-3.0. Xem file `LICENSE`.
+- TKey, nhánh độc lập của Tuấn Nguyễn (@tuannvbg): phát triển Android, các tính năng mới được vibe-coding cùng Perplexity AI.
+- Mã nguồn theo giấy phép **GPL-3.0**; TKey cũng phát hành theo GPL-3.0. Xem file `LICENSE`.
 
-## 🔐 Chữ ký chính thức / Official signature
+## 🔐 Chữ ký chính thức
 
 Mọi bản APK TKey phát hành trên GitHub Releases đều được ký bằng cùng một khóa.
-All TKey APKs published on GitHub Releases are signed with the same key.
 
 SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`

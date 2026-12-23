@@ -1,0 +1,114 @@
+# TKey
+
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · 🇨🇿 **Čeština** · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+
+> 🪟 Ve Windows se vlajky mohou zobrazit jako písmena (VN, GB). Opravte to pomocí [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
+
+**TKey** je vietnamská klávesnice pro Android, nezávislá větev autora Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) postavená na [Vikey](https://vikey.app) od Tony Dinh, který vychází z OpenKey od Tuyen Mai. TKey přidává každodenní funkce, které Vikey zatím nemá, a přitom zachovává rychlý a lehký psací engine Vikey.
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+## 🤝 TKey a Vikey
+
+- **Vikey** navrhl a vytvořil Tony Dinh na základě open-source projektu **OpenKey** od Tuyen Mai.
+- **TKey** je nezávislá větev autora Tuấn Nguyễn postavená na Vikey: vývoj pro Android provádí Tuấn Nguyễn a nové funkce vznikly metodou vibe-coding spolu s Perplexity AI.
+- TKey není nijak spojen s autory Vikey a Vikey nenahrazuje. Obě aplikace lze nainstalovat vedle sebe (TKey má vlastní ID aplikace `io.github.tuannvbg.tkey`).
+- Pokud chcete původní aplikaci, použijte Vikey na [vikey.app](https://vikey.app).
+
+## 💡 Proč TKey
+
+Vikey používám každý den a chtěl jsem na klávesnici několik věcí navíc: rychlé poznámky, pohled na to, co jsem právě zkopíroval, zkratky pro často psané fráze a návrhy emoji. TKey vznikl přesně pro tyto potřeby.
+
+## 🤖 Vytvořeno metodou vibe-coding
+
+TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováček v Kotlinu, popsal nápady a logiku, testoval na skutečném zařízení a ladil, zatímco kód psala [Perplexity AI](https://www.perplexity.ai) na základě Vikey od Tony Dinh. Doporučuji každému vibe-coding vyzkoušet, protože ukazuje, jak se AI zlepšuje, ale ten, kdo aplikaci tvoří, ji musí testovat a odpovídat za výsledek.
+
+## ✨ Přidané funkce
+
+| Funkce | Popis |
+|---|---|
+| 😀 Emoji | Emoji navržená v liště při psaní slova ("mưa" dá 🌧, "xe hơi" dá 🚗), úplný panel emoji s vyhledáváním a kategoriemi a „Moje emoji“ pro vlastní dvojice slovo-emoji. Na výběr je původní mřížka Vikey nebo velká emoji. |
+| 💬 Návrhy frází | Hned po slově lišta nabídne slovo spolu s tím, které často následuje ("bão" dá "bão táp"); klepnutím přidáte obě. TKey se učí nejčastější slova jen ve vašem telefonu a přeskakuje pole hesel, webu a e-mailu. Můžete přidat vlastní rčení a fráze. |
+| 📝 Poznámky | Ukládání, připnutí, hledání, řazení, zadání více poznámek za sebou, upozornění při odchodu bez uložení. |
+| 📋 Historie schránky | Historie zkopírovaného k opětovnému vložení; citlivý obsah (hesla) se přeskakuje. |
+| ⚡ Zkratky | Napište zkratku a stiskněte mezerník, aby se nahradila celou frází (například `vn` se změní na "Việt Nam"); s připnutím, hledáním, řazením a mazáním s potvrzením. |
+| 🎨 Motivy a číselná řada | Deset barevných motivů a Automatický (podle světlého nebo tmavého režimu), volitelná číselná řada nad písmeny a volitelné ozubené kolo v liště, které jedním klepnutím otevře nastavení TKey. |
+| 🚫 Aplikace bez TKey | V aplikacích, které vyberete, klávesnice píše přesně to, co stisknete: bez Telexu, bez návrhů, bez automatických oprav. Hodí se pro Termux nebo hry. |
+| 💾 Export a import | Zálohujte poznámky, zkratky, naučená slova, svá emoji a rčení do souboru JSON; import data sloučí a přeskočí duplicity. |
+| 🌐 12 jazyků rozhraní | Nastavení, panely klávesnice a poznámky k sestavení se řídí jazykem, který pro TKey vyberete. |
+
+## 🆕 Novinky ve verzi 1.0.38
+
+- 12 jazyků rozhraní
+- Aplikace s vypnutým TKey (přímé psaní)
+- Lišta návrhů: druhé pole se rozšíří, když je třetí prázdné
+- Lišta návrhů: u dlouhých slov jediný návrh
+- Lišta návrhů: useknuté fráze se zahazují, dokud se první pole nezobrazí celé
+- Nové poděkování: nezávislá větev, 12 jazyků
+- Klávesnice mluví jazykem zvoleným pro TKey
+- Ikona nápovědy (?) zůstává vidět u dlouhých názvů
+
+## 📸 Snímky obrazovky
+
+<table>
+<tr><td align="center"><img src="docs/images/01-telex.jpg" width="170" alt="Psaní Telex"><br><sub>Psaní Telex</sub></td><td align="center"><img src="docs/images/02-strip-emoji.jpg" width="170" alt="Emoji v liště"><br><sub>Emoji v liště</sub></td><td align="center"><img src="docs/images/03-emoji-panel.jpg" width="170" alt="Panel emoji"><br><sub>Panel emoji</sub></td><td align="center"><img src="docs/images/04-my-emoji.jpg" width="170" alt="Moje emoji"><br><sub>Moje emoji</sub></td></tr>
+<tr><td align="center"><img src="docs/images/05-notes.jpg" width="170" alt="Poznámky"><br><sub>Poznámky</sub></td><td align="center"><img src="docs/images/06-clipboard.jpg" width="170" alt="Schránka"><br><sub>Schránka</sub></td><td align="center"><img src="docs/images/07-shortcuts.jpg" width="170" alt="Zkratky"><br><sub>Zkratky</sub></td><td align="center"><img src="docs/images/08-themes.jpg" width="170" alt="Motivy"><br><sub>Motivy</sub></td></tr>
+<tr><td align="center"><img src="docs/images/09-apps-off.jpg" width="170" alt="Aplikace bez TKey"><br><sub>Aplikace bez TKey</sub></td><td align="center"><img src="docs/images/10-phrases.jpg" width="170" alt="Návrhy frází"><br><sub>Návrhy frází</sub></td><td align="center"><img src="docs/images/11-about-credits.jpg" width="170" alt="O aplikaci a poděkování"><br><sub>O aplikaci a poděkování</sub></td></tr>
+</table>
+
+## 🌐 12 jazyků rozhraní
+
+Jazyk TKey vyberte v jeho nastavení.
+
+<table>
+<tr><td align="center"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="120" alt="Tiếng Việt"></a><br><sub>🇻🇳 Tiếng Việt</sub></td><td align="center"><a href="README.md"><img src="docs/images/lang-en.jpg" width="120" alt="English"></a><br><sub>🇬🇧 English</sub></td><td align="center"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="120" alt="中文"></a><br><sub>🇨🇳 中文</sub></td><td align="center"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="120" alt="Русский"></a><br><sub>🇷🇺 Русский</sub></td><td align="center"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="120" alt="Français"></a><br><sub>🇫🇷 Français</sub></td><td align="center"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="120" alt="Deutsch"></a><br><sub>🇩🇪 Deutsch</sub></td></tr>
+<tr><td align="center"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="120" alt="Українська"></a><br><sub>🇺🇦 Українська</sub></td><td align="center"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="120" alt="Čeština"></a><br><sub>🇨🇿 Čeština</sub></td><td align="center"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="120" alt="日本語"></a><br><sub>🇯🇵 日本語</sub></td><td align="center"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="120" alt="한국어"></a><br><sub>🇰🇷 한국어</sub></td><td align="center"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="120" alt="ខ្មែរ"></a><br><sub>🇰🇭 ខ្មែរ</sub></td><td align="center"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="120" alt="ລາວ"></a><br><sub>🇱🇦 ລາວ</sub></td></tr>
+</table>
+
+## 🔄 Automatické přepínání angličtina/vietnamština
+
+Přepínač **Automatické přepínání** v nastavení řídí veškeré automatické změny jazyka při psaní:
+
+- **Zapnuto:** klávesnice přepne na angličtinu, když napíšete anglické slovo (například `ww` a mezera), a podle potřeby se vrátí. **Pauza 5 sekund** to krátce zastaví poté, co jazyk změníte ručně.
+- **Vypnuto:** klávesnice **nikdy** nezmění jazyk sama. Volba Pauza je ztlumená, protože už nic nedělá. Ve standardním Telexu pak `ww` dá jen jedno "w" (napište `www`, abyste dostali "ww").
+- **Angličtina pro web a e-mail** je samostatné nastavení: když je zapnuté, pole webové adresy a e-mailu vždy používají angličtinu bez ohledu na přepínač automatiky.
+
+## 📱 Platformy
+
+- **Android:** ve vývoji a testováno v reálném používání.
+- **iOS a macOS:** odpovídající složky v repozitáři jsou kód zděděný z Vikey a TKey je **neupravoval ani netestoval**. Nemám Mac ani Linux, takže to zkusím na iPhonech přátel, až to půjde. Kdo máte zařízení a chcete pomoci, budete vítáni.
+
+## 📥 Stažení a instalace
+
+Stáhněte APK z Assets nejnovějšího vydání na stránce [Releases](../../releases). Po instalaci otevřete Nastavení telefonu, zapněte klávesnici TKey a vyberte ji jako aktivní.
+
+## 🛡️ Upozornění Play Protect
+
+TKey zatím není na Google Play, takže při první instalaci může Google Play Protect zobrazit níže uvedené obrazovky (zde ve vietnamštině). U nové aplikace, kterou Play Protect ještě nezná, je to normální:
+
+1. **Prohledat aplikaci** („Nên quét ứng dụng“ na snímku): Play Protect nabídne odeslání APK Googlu k bezpečnostní kontrole. Klepněte na **Prohledat aplikaci**.
+2. **Tato aplikace vypadá bezpečně** („Ứng dụng này có vẻ an toàn“ na snímku): po kontrole klepněte na **Instalovat**.
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect nabízí prohledání TKey">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play Protect: tato aplikace vypadá bezpečně">
+</p>
+
+Můžete to také ověřit sami: zdrojový kód je veřejný v tomto repozitáři, APK ve Releases z něj sestavuje GitHub Actions a každé je podepsáno klíčem, jehož SHA-256 je uveden níže.
+
+## 🐞 Zpětná vazba a hlášení chyb
+
+Otevřete [Issue](../../issues/new) na GitHubu (je potřeba účet GitHub). Uveďte verzi (je dole na obrazovce nastavení TKey) a kroky k reprodukci.
+
+## 🙏 Poděkování a licence
+
+- Vikey, navrhl a vytvořil Tony Dinh.
+- OpenKey, autor Tuyen Mai.
+- TKey, nezávislá větev autora Tuấn Nguyễn (@tuannvbg): vývoj pro Android, nové funkce vznikly metodou vibe-coding spolu s Perplexity AI.
+- Zdrojový kód je pod licencí **GPL-3.0**; TKey je také vydáván pod GPL-3.0. Viz soubor `LICENSE`.
+
+## 🔐 Oficiální podpis
+
+Všechna APK TKey zveřejněná na GitHub Releases jsou podepsána stejným klíčem.
+
+SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`

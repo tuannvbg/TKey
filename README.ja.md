@@ -1,0 +1,114 @@
+# TKey
+
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · 🇯🇵 **日本語** · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+
+> 🪟 Windows では国旗が文字(VN、GB)で表示されることがあります。[Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro) で修正できます。
+
+**TKey** は Android 用のベトナム語キーボードで、Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))による独立したブランチです。Tony Dinh の [Vikey](https://vikey.app) をベースにしており、Vikey は Tuyen Mai の OpenKey をベースにしています。TKey は Vikey にまだない日常的な機能を追加しつつ、Vikey の高速で軽い入力エンジンを保っています。
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+## 🤝 TKey と Vikey
+
+- **Vikey** は Tony Dinh が設計・開発したもので、Tuyen Mai のオープンソースプロジェクト **OpenKey** をベースにしています。
+- **TKey** は Tuấn Nguyễn による Vikey ベースの独立ブランチです。Android 版の開発は Tuấn Nguyễn が行い、新機能は Perplexity AI と一緒に vibe-coding で作りました。
+- TKey は Vikey の作者とは関係がなく、Vikey の代わりでもありません。2 つのアプリは並べてインストールできます(TKey は独自のアプリ ID `io.github.tuannvbg.tkey` を使います)。
+- オリジナルのアプリが必要な場合は、[vikey.app](https://vikey.app) の Vikey をご利用ください。
+
+## 💡 TKey を作った理由
+
+私は毎日 Vikey を使っていて、キーボード上でもう少し欲しいものがありました。すぐ書けるメモ、さっきコピーした内容の確認、よく使う文のショートカット、絵文字の候補です。TKey はまさにその要望のために作りました。
+
+## 🤖 vibe-coding で作りました
+
+TKey は vibe-coding で作られています。元プロのプログラマーで Kotlin は初心者の人がアイデアとロジックを説明し、実機でテストしてデバッグし、コードは [Perplexity AI](https://www.perplexity.ai) が Tony Dinh の Vikey をベースに書きました。AI がどれだけ進歩しているかが分かるので、ぜひ vibe-coding を試してほしいと思います。ただし、作る人がテストして結果に責任を持つ必要があります。
+
+## ✨ 追加した機能
+
+| 機能 | 説明 |
+|---|---|
+| 😀 絵文字 | 単語を入力すると候補バーに絵文字が出ます("mưa" → 🌧、"xe hơi" → 🚗)。検索とカテゴリ付きの絵文字パネル、単語と絵文字を自分で組み合わせる「マイ絵文字」もあります。Vikey 本来のグリッドか大きな絵文字を選べます。 |
+| 💬 フレーズ候補 | 単語の直後に、続きやすい単語と一緒に候補が出ます("bão" → "bão táp")。タップで両方を入力できます。TKey はよく使う単語を端末内だけで学習し、パスワード、Web、メールの欄は対象外です。自分の慣用句やフレーズも追加できます。 |
+| 📝 メモ | 保存、ピン留め、検索、並べ替え、続けて複数のメモを入力、未保存で閉じるときの警告。 |
+| 📋 クリップボード履歴 | コピーした内容の履歴からもう一度貼り付けられます。パスワードなどの機密内容は対象外です。 |
+| ⚡ ショートカット | 略語を入力してスペースを押すと完全な文に置き換わります(例:`vn` が "Việt Nam" に)。ピン留め、検索、並べ替え、確認付き削除に対応。 |
+| 🎨 テーマと数字行 | 10 色のテーマと「自動」(ライト/ダークに追従)、文字キーの上に出せる数字行、候補バーから 1 タップで TKey の設定を開ける歯車(任意)。 |
+| 🚫 TKey をオフにするアプリ | 選んだアプリでは、押したキーがそのまま入力されます。Telex も候補も自動修正もありません。Termux やゲームに便利です。 |
+| 💾 エクスポートとインポート | メモ、ショートカット、学習した単語、マイ絵文字、慣用句を JSON ファイルにバックアップできます。インポートは統合され、重複は除かれます。 |
+| 🌐 12 の表示言語 | 設定、キーボードのパネル、ビルドノートは TKey で選んだ言語に従います。 |
+
+## 🆕 1.0.38 の新機能
+
+- 12 の表示言語
+- TKey をオフにするアプリ(そのまま入力)
+- 候補バー:3 番目が空のとき 2 番目が広がる
+- 候補バー:長い単語は候補を 1 つだけ表示
+- 候補バー:途切れたフレーズは、1 番目が全部表示されるまで外す
+- 新しいクレジット:独立したブランチ、12 言語
+- キーボードが TKey で選んだ言語で表示される
+- 長いラベルの横でも (?) ヘルプアイコンが隠れない
+
+## 📸 スクリーンショット
+
+<table>
+<tr><td align="center"><img src="docs/images/01-telex.jpg" width="170" alt="Telex 入力"><br><sub>Telex 入力</sub></td><td align="center"><img src="docs/images/02-strip-emoji.jpg" width="170" alt="候補バーの絵文字"><br><sub>候補バーの絵文字</sub></td><td align="center"><img src="docs/images/03-emoji-panel.jpg" width="170" alt="絵文字パネル"><br><sub>絵文字パネル</sub></td><td align="center"><img src="docs/images/04-my-emoji.jpg" width="170" alt="マイ絵文字"><br><sub>マイ絵文字</sub></td></tr>
+<tr><td align="center"><img src="docs/images/05-notes.jpg" width="170" alt="メモ"><br><sub>メモ</sub></td><td align="center"><img src="docs/images/06-clipboard.jpg" width="170" alt="クリップボード"><br><sub>クリップボード</sub></td><td align="center"><img src="docs/images/07-shortcuts.jpg" width="170" alt="ショートカット"><br><sub>ショートカット</sub></td><td align="center"><img src="docs/images/08-themes.jpg" width="170" alt="テーマ"><br><sub>テーマ</sub></td></tr>
+<tr><td align="center"><img src="docs/images/09-apps-off.jpg" width="170" alt="TKey をオフにするアプリ"><br><sub>TKey をオフにするアプリ</sub></td><td align="center"><img src="docs/images/10-phrases.jpg" width="170" alt="フレーズ候補"><br><sub>フレーズ候補</sub></td><td align="center"><img src="docs/images/11-about-credits.jpg" width="170" alt="概要とクレジット"><br><sub>概要とクレジット</sub></td></tr>
+</table>
+
+## 🌐 12 の表示言語
+
+TKey の言語は設定で選べます。
+
+<table>
+<tr><td align="center"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="120" alt="Tiếng Việt"></a><br><sub>🇻🇳 Tiếng Việt</sub></td><td align="center"><a href="README.md"><img src="docs/images/lang-en.jpg" width="120" alt="English"></a><br><sub>🇬🇧 English</sub></td><td align="center"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="120" alt="中文"></a><br><sub>🇨🇳 中文</sub></td><td align="center"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="120" alt="Русский"></a><br><sub>🇷🇺 Русский</sub></td><td align="center"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="120" alt="Français"></a><br><sub>🇫🇷 Français</sub></td><td align="center"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="120" alt="Deutsch"></a><br><sub>🇩🇪 Deutsch</sub></td></tr>
+<tr><td align="center"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="120" alt="Українська"></a><br><sub>🇺🇦 Українська</sub></td><td align="center"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="120" alt="Čeština"></a><br><sub>🇨🇿 Čeština</sub></td><td align="center"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="120" alt="日本語"></a><br><sub>🇯🇵 日本語</sub></td><td align="center"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="120" alt="한국어"></a><br><sub>🇰🇷 한국어</sub></td><td align="center"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="120" alt="ខ្មែរ"></a><br><sub>🇰🇭 ខ្មែរ</sub></td><td align="center"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="120" alt="ລາວ"></a><br><sub>🇱🇦 ລາວ</sub></td></tr>
+</table>
+
+## 🔄 英語/ベトナム語の自動切り替え
+
+設定の**自動切り替え**スイッチは、入力中の言語の自動切り替えをすべて制御します。
+
+- **オン:** 英単語を入力する(例:`ww` を入力してスペース)とキーボードが英語に切り替わり、必要に応じて戻ります。**5 秒間の一時停止**は、手動で言語を変えた後にこの動作を一時的に止めます。
+- **オフ:** キーボードは自分から言語を**一切**切り替えません。一時停止の項目は効果がなくなるので薄く表示されます。標準の Telex では `ww` は "w" 1 文字になります("ww" にするには `www` と入力)。
+- **ウェブとメールでは英語**は別の設定です。オンにすると、Web アドレスとメールの入力欄では自動切り替えスイッチに関係なく常に英語になります。
+
+## 📱 対応プラットフォーム
+
+- **Android:** 開発中で、実際の利用でテストしています。
+- **iOS と macOS:** リポジトリ内の対応フォルダは Vikey から受け継いだコードで、TKey では**変更もテストもしていません**。Mac や Linux を持っていないので、機会があれば友人の iPhone で試します。デバイスをお持ちで協力していただける方を歓迎します。
+
+## 📥 ダウンロードとインストール
+
+[Releases](../../releases) の最新リリースの Assets から APK をダウンロードします。インストール後、スマートフォンの設定で TKey キーボードを有効にし、使用中のキーボードに選択してください。
+
+## 🛡️ Play プロテクトの警告
+
+TKey はまだ Google Play にないため、初回インストール時に Google Play プロテクトが下の画面を表示することがあります(ここではベトナム語表示)。Play プロテクトがまだ知らない新しいアプリでは普通のことです。
+
+1. **アプリをスキャン**(画像では "Nên quét ứng dụng"):Play プロテクトが APK を Google に送ってセキュリティスキャンすることを提案します。**アプリをスキャン**をタップします。
+2. **このアプリは安全そうです**(画像では "Ứng dụng này có vẻ an toàn"):スキャン後に**インストール**をタップします。
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play プロテクトが TKey のスキャンを提案">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play プロテクト:このアプリは安全そうです">
+</p>
+
+ご自身で確認することもできます。ソースコードはこのリポジトリで公開されており、Releases の APK はそれをもとに GitHub Actions がビルドし、下に記載した SHA-256 の鍵で署名されています。
+
+## 🐞 フィードバックと不具合報告
+
+GitHub で [Issues](../../issues/new) を開いてください(GitHub アカウントが必要です)。バージョン(TKey の設定画面の下部に表示)と再現手順を書いてください。
+
+## 🙏 クレジットとライセンス
+
+- Vikey:Tony Dinh が設計・開発。
+- OpenKey:Tuyen Mai。
+- TKey:Tuấn Nguyễn(@tuannvbg)による独立ブランチ。Android 開発を担当し、新機能は Perplexity AI と一緒に vibe-coding で作成。
+- ソースコードは **GPL-3.0** ライセンスです。TKey も GPL-3.0 で公開されています。`LICENSE` ファイルをご覧ください。
+
+## 🔐 公式署名
+
+GitHub Releases で公開されているすべての TKey の APK は、同じ鍵で署名されています。
+
+SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`
