@@ -38,6 +38,8 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 | 🌐 15 ngôn ngữ giao diện | Cài đặt, các bảng trên bàn phím và ghi chú bản dựng đều theo ngôn ngữ bạn chọn cho TKey. |
 | 🔒 Không có quyền Internet | TKey không xin quyền Internet của Android, nên những gì bạn gõ không thể rời khỏi máy. Ghi chú, gõ tắt và từ đã học chỉ nằm trên điện thoại. Bạn tự kiểm tra được trong Cài đặt Android › Ứng dụng › TKey › Quyền. |
 
+<p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối."><br><sub>Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối.</sub></p>
+
 ## 🆕 Có gì mới ở 1.0.38
 
 - 15 ngôn ngữ giao diện

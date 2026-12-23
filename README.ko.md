@@ -38,6 +38,8 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 | 🌐 15개 표시 언어 | 설정, 키보드 패널, 빌드 노트가 TKey에서 고른 언어를 따릅니다. |
 | 🔒 인터넷 권한 없음 | TKey는 Android에 인터넷 권한을 요청하지 않으므로 입력한 내용이 기기 밖으로 나갈 수 없습니다. 메모, 단축어, 학습한 단어는 휴대폰에만 저장됩니다. Android 설정 › 앱 › TKey › 권한에서 직접 확인할 수 있습니다. |
 
+<p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android의 TKey 앱 권한 화면: 허용된 권한도, 거부된 권한도 없습니다."><br><sub>Android의 TKey 앱 권한 화면: 허용된 권한도, 거부된 권한도 없습니다.</sub></p>
+
 ## 🆕 1.0.38 새로운 점
 
 - 인터페이스 언어 15개

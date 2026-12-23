@@ -38,6 +38,8 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 | 🌐 15 langues d’interface | Les réglages, les panneaux du clavier et les notes de version suivent la langue choisie pour TKey. |
 | 🔒 Aucune permission Internet | TKey ne demande pas à Android l’autorisation d’accéder à Internet : rien de ce que vous tapez ne peut quitter votre appareil. Notes, raccourcis et mots appris restent sur le téléphone. Vous pouvez le vérifier dans Paramètres Android › Applications › TKey › Autorisations. |
 
+<p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée."><br><sub>Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée.</sub></p>
+
 ## 🆕 Nouveautés de la 1.0.38
 
 - 15 langues d'interface

@@ -38,6 +38,8 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 | 🌐 15 interface languages | The settings, keyboard panels and build notes follow the language you pick for TKey. |
 | 🔒 No Internet permission | TKey does not ask Android for the Internet permission, so nothing you type can leave your device. Notes, shortcuts and learned words stay on the phone. You can check it in Android Settings › Apps › TKey › Permissions. |
 
+<p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android’s App permissions screen for TKey: no permissions allowed, none denied."><br><sub>Android’s App permissions screen for TKey: no permissions allowed, none denied.</sub></p>
+
 ## 🆕 What’s new in 1.0.38
 
 - 15 interface languages

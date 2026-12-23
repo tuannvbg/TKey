@@ -38,6 +38,8 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 | 🌐 15 Oberflächensprachen | Einstellungen, Tastatur-Panels und Build-Notizen folgen der Sprache, die du für TKey wählst. |
 | 🔒 Keine Internet-Berechtigung | TKey fordert von Android keine Internet-Berechtigung an, daher kann nichts von dem, was Sie tippen, Ihr Gerät verlassen. Notizen, Kürzel und gelernte Wörter bleiben auf dem Telefon. Prüfen Sie es unter Android-Einstellungen › Apps › TKey › Berechtigungen. |
 
+<p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert."><br><sub>Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert.</sub></p>
+
 ## 🆕 Neu in 1.0.38
 
 - 15 Oberflächensprachen

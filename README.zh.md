@@ -38,6 +38,8 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 | 🌐 15 种界面语言 | 设置、键盘面板和版本说明都会跟随你为 TKey 选择的语言。 |
 | 🔒 没有联网权限 | TKey 不向 Android 申请联网(Internet)权限,因此你输入的内容无法离开设备。笔记、快捷输入和已学习的词只保存在手机上。你可以在 Android 设置 › 应用 › TKey › 权限 中自行查看。 |
 
+<p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android 系统的 TKey 应用权限页面:没有已允许的权限,也没有被拒绝的权限。"><br><sub>Android 系统的 TKey 应用权限页面:没有已允许的权限,也没有被拒绝的权限。</sub></p>
+
 ## 🆕 1.0.38 的新内容
 
 - 15 种界面语言

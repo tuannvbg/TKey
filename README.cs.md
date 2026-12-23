@@ -38,6 +38,8 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 | 🌐 15 jazyků rozhraní | Nastavení, panely klávesnice a poznámky k sestavení se řídí jazykem, který pro TKey vyberete. |
 | 🔒 Žádné oprávnění k internetu | TKey si od Androidu nežádá oprávnění k internetu, takže nic z toho, co píšete, nemůže opustit zařízení. Poznámky, zkratky i naučená slova zůstávají jen v telefonu. Ověřit to můžete v Nastavení Androidu › Aplikace › TKey › Oprávnění. |
 
+<p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění."><br><sub>Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění.</sub></p>
+
 ## 🆕 Novinky ve verzi 1.0.38
 
 - 15 jazyků rozhraní
