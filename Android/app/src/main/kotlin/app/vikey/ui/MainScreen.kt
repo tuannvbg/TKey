@@ -436,6 +436,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 }
             }
             Footer(stringResource(R.string.footer))
+            Footer(BuildNotes.text)   // which build is running: one line per update
         }
     }
 }

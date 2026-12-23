@@ -682,7 +682,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
     }
 
     /** Which of the (up to three) cells the strip shows. A word cut in its cell is useless ("fee…ack" and "fee…cks", or
-     *  "nghiêng…" twice): the later one is left out and the first takes its room. Cells keep their numbers, so a pick
+     *  "nghiêng…" twice, "fee…k is"): the later ones are left out, one at a time, and the first takes their room. Cells keep their numbers, so a pick
      *  still means the same suggestion. */
     private fun visible(): BooleanArray {
         val s = suggestions
@@ -696,8 +696,12 @@ class KeyboardView(ctx: Context) : View(ctx) {
             if ((1..2).any { cut(it, cw / 3) }) v[2] = false
             return v
         }
-        for (i in 2 downTo 1) {   // a phrase that would be cut where it stands
-            if (i < s.size && v[i] && s[i].kind == Suggestion.Kind.PHRASE && cut(i, cellWidths(cw, v)[i])) v[i] = false
+        while (true) {   // a phrase cut where it stands: the last phrase after the first goes, the rest take its room
+            val w = cellWidths(cw, v)
+            val anyCut = (0 until s.size).any { v[it] && s[it].kind == Suggestion.Kind.PHRASE && cut(it, w[it]) }
+            val last = (s.size - 1 downTo 1).firstOrNull { v[it] && s[it].kind == Suggestion.Kind.PHRASE }
+            if (!anyCut || last == null) break
+            v[last] = false
         }
         return v
     }
