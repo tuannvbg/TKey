@@ -268,4 +268,7 @@
     <string name="key_sound">Son des touches</string>
     <string name="key_sound_tip">Joue un court clic à chaque touche, en plus de la vibration. Le volume suit celui du téléphone, et le clic reste muet en mode silencieux.</string>
     <string name="bn_size_sound">Taille du clavier en 5 niveaux et son des touches en option</string>
+    <string name="space_label">Libellé de la barre d’espace</string>
+    <string name="space_label_tip">Le texte écrit sur la barre d’espace : TKey, ou la langue de saisie (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Libellé de la barre d’espace au choix : TKey (par défaut) ou la langue de saisie</string>
 </resources>

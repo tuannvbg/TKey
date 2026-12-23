@@ -268,4 +268,7 @@
     <string name="key_sound">ສຽງປຸ່ມ</string>
     <string name="key_sound_tip">ຫຼິ້ນສຽງຄລິກສັ້ນໆທຸກຄັ້ງທີ່ກົດປຸ່ມ ພ້ອມກັບການສັ່ນ. ລະດັບສຽງຕາມສຽງລະບົບຂອງໂທລະສັບ ແລະ ຈະງຽບໃນໂໝດງຽບ.</string>
     <string name="bn_size_sound">ຂະໜາດແປ້ນພິມ 5 ລະດັບ ແລະສຽງປຸ່ມທາງເລືອກ</string>
+    <string name="space_label">ປ້າຍປຸ່ມຍະຫວ່າງ</string>
+    <string name="space_label_tip">ຊື່ທີ່ຂຽນຢູ່ເທິງປຸ່ມຍະຫວ່າງ: TKey ຫຼື ພາສາທີ່ທ່ານກຳລັງພິມ (Tiếng Việt / English).</string>
+    <string name="bn_space_label">ເລືອກປ້າຍປຸ່ມຍະຫວ່າງ: TKey (ຄ່າເລີ່ມຕົ້ນ) ຫຼື ພາສາທີ່ພິມ</string>
 </resources>

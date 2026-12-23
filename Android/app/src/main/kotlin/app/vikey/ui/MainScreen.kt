@@ -65,6 +65,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
     var numberRow by remember { pref(Settings.NUMBER_ROW) }
+    var spaceLabel by remember { mutableStateOf(prefs.getInt(Settings.SPACE_LABEL, 0)) }
     var keySize by remember { mutableStateOf(prefs.getInt(Settings.KEY_SIZE, 2)) }
     var keySound by remember { pref(Settings.KEY_SOUND) }
     var oneHand by remember { mutableStateOf(prefs.getInt(Settings.ONE_HAND, 0)) }
@@ -375,6 +376,23 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         DropdownMenu(open, { open = false }) {
                             names.forEachIndexed { i, n ->
                                 DropdownMenuItem({ Text(n) }, { sideKey = i; prefs.edit().putInt(Settings.SPACE_SIDE_KEY, i).apply(); open = false }, leadingIcon = { if (sideKey == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.space_label, R.string.space_label_tip, Modifier.weight(1f))
+                    var open by remember { mutableStateOf(false) }
+                    val names = listOf("TKey", "Tiếng Việt / English")
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(names[spaceLabel.coerceIn(0, 1)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(open, { open = false }) {
+                            names.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { spaceLabel = i; prefs.edit().putInt(Settings.SPACE_LABEL, i).apply(); open = false }, leadingIcon = { if (spaceLabel == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
                             }
                         }
                     }

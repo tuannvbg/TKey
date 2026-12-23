@@ -268,4 +268,7 @@
     <string name="key_sound">キー操作音</string>
     <string name="key_sound_tip">キーを押すたびに短いクリック音を鳴らします(振動と同時)。音量は本体のシステム音量に従い、サイレントモードでは鳴りません。</string>
     <string name="bn_size_sound">キーボードのサイズを5段階で調整、キー操作音も選べます</string>
+    <string name="space_label">スペースキーの表示</string>
+    <string name="space_label_tip">スペースキーに書かれる名前:TKey、または入力中の言語(Tiếng Việt / English)。</string>
+    <string name="bn_space_label">スペースキーの表示を選べます:TKey(初期設定)または入力言語</string>
 </resources>

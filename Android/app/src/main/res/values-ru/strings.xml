@@ -268,4 +268,7 @@
     <string name="key_sound">Звук клавиш</string>
     <string name="key_sound_tip">Воспроизводит короткий щелчок при каждом нажатии клавиши вместе с вибрацией. Громкость зависит от системной громкости телефона; в беззвучном режиме звука нет.</string>
     <string name="bn_size_sound">Размер клавиатуры в 5 ступенях и дополнительный звук клавиш</string>
+    <string name="space_label">Надпись на пробеле</string>
+    <string name="space_label_tip">Что написано на клавише пробела: TKey или язык, на котором вы печатаете (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Надпись на пробеле: TKey (по умолчанию) или язык ввода</string>
 </resources>

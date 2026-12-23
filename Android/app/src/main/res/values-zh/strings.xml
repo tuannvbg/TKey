@@ -268,4 +268,7 @@
     <string name="key_sound">按键声音</string>
     <string name="key_sound_tip">每次按键时播放短促的点击声,与振动同时进行。音量跟随手机系统音量,静音模式下不发声。</string>
     <string name="bn_size_sound">键盘大小分 5 档,另有可选的按键音</string>
+    <string name="space_label">空格键标签</string>
+    <string name="space_label_tip">空格键上显示的文字:TKey,或当前输入的语言(Tiếng Việt / English)。</string>
+    <string name="bn_space_label">可选择空格键上的文字:TKey(默认)或当前输入语言</string>
 </resources>

@@ -86,7 +86,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
     /** Emoji search: Return is a green checkmark ("done searching"), like the system keyboard (Tony). */
     var returnIsDone = false
         set(v) { if (field != v) { field = v; invalidate() } }
-    var languageTitle = "Tiếng Việt"
+    var languageTitle = "TKey"   // the name on the space bar
+        set(v) { if (field != v) { field = v; invalidate() } }
         set(v) { if (field != v) { field = v; invalidate() } }
     var languageShort = "VI"
         set(v) { if (field != v) { field = v; mark.setLanguage(v == "VI", animatesLanguage); invalidate() } }

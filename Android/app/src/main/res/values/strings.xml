@@ -274,4 +274,7 @@
     <string name="key_sound">Key click sound</string>
     <string name="key_sound_tip">Plays a short click with each key, along with the vibration. The volume follows your phone’s system volume, and it stays silent in silent mode.</string>
     <string name="bn_size_sound">Keyboard size in 5 steps and an optional key click sound</string>
+    <string name="space_label">Space bar label</string>
+    <string name="space_label_tip">The name written on the space bar: TKey, or the language you are typing (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Choose the space bar label: TKey (default) or the typing language</string>
 </resources>

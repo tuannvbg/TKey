@@ -268,4 +268,7 @@
     <string name="key_sound">Zvuk kláves</string>
     <string name="key_sound_tip">Přehraje při každé klávese krátké cvaknutí spolu s vibrací. Hlasitost se řídí systémovou hlasitostí telefonu a v tichém režimu je ticho.</string>
     <string name="bn_size_sound">Velikost klávesnice v 5 krocích a volitelný zvuk kláves</string>
+    <string name="space_label">Popisek mezerníku</string>
+    <string name="space_label_tip">Co je napsáno na mezerníku: TKey, nebo jazyk, ve kterém píšete (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Popisek mezerníku na výběr: TKey (výchozí) nebo jazyk psaní</string>
 </resources>

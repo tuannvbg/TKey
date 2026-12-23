@@ -268,4 +268,7 @@
     <string name="key_sound">Звук клавіш</string>
     <string name="key_sound_tip">Відтворює короткий клік під час кожного натискання клавіші разом із вібрацією. Гучність залежить від системної гучності телефона; у беззвучному режимі звуку немає.</string>
     <string name="bn_size_sound">Розмір клавіатури в 5 кроків і додатковий звук клавіш</string>
+    <string name="space_label">Напис на пробілі</string>
+    <string name="space_label_tip">Що написано на клавіші пробілу: TKey або мова, якою ви друкуєте (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Напис на пробілі: TKey (за замовчуванням) або мова введення</string>
 </resources>

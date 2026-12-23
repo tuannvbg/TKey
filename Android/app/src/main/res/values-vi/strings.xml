@@ -272,4 +272,7 @@
     <string name="key_sound">Âm thanh phím</string>
     <string name="key_sound_tip">Phát tiếng click ngắn mỗi lần chạm phím, cùng với rung. Âm lượng theo âm lượng hệ thống của điện thoại và im lặng khi ở chế độ im lặng.</string>
     <string name="bn_size_sound">Cỡ bàn phím 5 mức và tiếng click phím tùy chọn</string>
+    <string name="space_label">Nhãn phím cách</string>
+    <string name="space_label_tip">Chữ ghi trên phím cách: TKey hoặc ngôn ngữ đang gõ (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Chọn chữ trên phím cách: TKey (mặc định) hoặc ngôn ngữ đang gõ</string>
 </resources>

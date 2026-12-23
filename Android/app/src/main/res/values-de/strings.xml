@@ -268,4 +268,7 @@
     <string name="key_sound">Tastenton</string>
     <string name="key_sound_tip">Spielt bei jeder Taste einen kurzen Klick ab, zusätzlich zur Vibration. Die Lautstärke folgt der Systemlautstärke des Telefons; im Lautlos-Modus bleibt es stumm.</string>
     <string name="bn_size_sound">Tastaturgröße in 5 Stufen und optionaler Tastenton</string>
+    <string name="space_label">Beschriftung der Leertaste</string>
+    <string name="space_label_tip">Was auf der Leertaste steht: TKey oder die Sprache, in der Sie tippen (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Beschriftung der Leertaste wählbar: TKey (Standard) oder die Tippsprache</string>
 </resources>

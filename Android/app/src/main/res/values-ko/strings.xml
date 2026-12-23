@@ -268,4 +268,7 @@
     <string name="key_sound">키 누름 소리</string>
     <string name="key_sound_tip">키를 누를 때마다 진동과 함께 짧은 클릭 소리를 재생합니다. 음량은 휴대폰의 시스템 음량을 따르며 무음 모드에서는 소리가 나지 않습니다.</string>
     <string name="bn_size_sound">키보드 크기 5단계와 선택형 키 누름 소리</string>
+    <string name="space_label">스페이스바 표시</string>
+    <string name="space_label_tip">스페이스바에 적히는 이름: TKey 또는 입력 중인 언어(Tiếng Việt / English).</string>
+    <string name="bn_space_label">스페이스바 표시 선택: TKey(기본값) 또는 입력 언어</string>
 </resources>

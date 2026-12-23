@@ -60,6 +60,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var suggestionsOn = true; private var autoCorrectOn = true
     private var excludedApp = false   // the app in front is on the user's list (ExcludedApps): TKey types exactly what is pressed
     private var phraseOn = false   // phrase cells (Settings.PHRASE_SUGGEST)
+    private var spaceBrand = true   // the space bar says TKey (Settings.SPACE_LABEL 0); else the typing language
     private var respectIncognito = false   // off by default: learn even where the app asks keyboards not to
     private var learnOn = true   // learn the words typed (UserWords)
     private var emojiSuggestOn = true; private var emojiReplaceOn = false; private var emojiSearchOn = true
@@ -352,6 +353,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.showsGlobe = if (Build.VERSION.SDK_INT >= 28) shouldOfferSwitchingToNextInputMethod() else true
         keyboard.sideKey = p.getInt(Settings.SPACE_SIDE_KEY, 0).coerceIn(0, 3)
         oneHand = p.getInt(Settings.ONE_HAND, 0).coerceIn(0, 2)
+        spaceBrand = p.getInt(Settings.SPACE_LABEL, 0) == 0
         applyHeight()
     }
 
@@ -447,7 +449,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         root.setBackgroundColor(keyboard.background)
         if (::handBar.isInitialized) handBar.colors(keyboard.handButtonColor, keyboard.handIconColor)
         emojiView?.let { it.setBackgroundColor(keyboard.background) }
-        keyboard.languageTitle = if (driver.language == 1) "Tiếng Việt" else "English"
+        keyboard.languageTitle = if (spaceBrand) "TKey" else if (driver.language == 1) "Tiếng Việt" else "English"
         keyboard.languageShort = if (driver.language == 1) "VI" else "EN"
         val (title, blue) = returnTitle()
         keyboard.returnTitle = title; keyboard.returnIsBlue = blue

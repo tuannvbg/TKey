@@ -266,4 +266,7 @@
     <string name="key_sound">Гук клавіш</string>
     <string name="key_sound_tip">Прайгравае кароткі шчоўк пры кожным націску клавішы разам з вібрацыяй. Гучнасць ідзе па сістэмнай гучнасці тэлефона; у бязгучным рэжыме гуку няма.</string>
     <string name="bn_size_sound">Памер клавіятуры ў 5 ступенях і дадатковы гук клавіш</string>
+    <string name="space_label">Надпіс на прабеле</string>
+    <string name="space_label_tip">Што напісана на клавішы прабелу: TKey або мова, на якой вы друкуеце (Tiếng Việt / English).</string>
+    <string name="bn_space_label">Надпіс на прабеле: TKey (па змаўчанні) або мова ўводу</string>
 </resources>

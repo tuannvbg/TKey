@@ -266,4 +266,7 @@
     <string name="key_sound">விசை ஒலி</string>
     <string name="key_sound_tip">ஒவ்வொரு விசைக்கும் அதிர்வுடன் சேர்த்து ஒரு குறுகிய கிளிக் ஒலியை இயக்கும். ஒலி அளவு தொலைபேசியின் கணினி ஒலி அளவைப் பின்பற்றும்; அமைதி பயன்முறையில் ஒலிக்காது.</string>
     <string name="bn_size_sound">5 நிலைகளில் விசைப்பலகை அளவு மற்றும் விருப்பமான விசை ஒலி</string>
+    <string name="space_label">இடைவெளிப் பட்டை பெயர்</string>
+    <string name="space_label_tip">இடைவெளிப் பட்டையில் எழுதப்படும் பெயர்: TKey அல்லது நீங்கள் தட்டச்சு செய்யும் மொழி (Tiếng Việt / English).</string>
+    <string name="bn_space_label">இடைவெளிப் பட்டை பெயரைத் தேர்வு செய்யலாம்: TKey (இயல்பு) அல்லது தட்டச்சு மொழி</string>
 </resources>
