@@ -38,3 +38,23 @@ Nền tảng: A = Android, I = iOS, D = Windows, macOS, Linux (máy tính)
 ## Ý tưởng mới (ghi nhanh, sắp xếp sau)
 
 -
+
+## Đề xuất sau khi rà code 1.0.37 (23/12/2026)
+
+Đã rà `tkey-android-code.zip`. Đã có sẵn trong code (không cần làm lại): gõ tắt (`ShortcutStore`), lịch sử clipboard có ghim (`ClipStore`, 30 mục, ghim 10), từ đã học có màn quản lý (`LearnedWordsDialog`), theme bàn phím, ghi chú, và các công tắc xuất nhập cho ghi chú, gõ tắt, từ đã học.
+
+### Dọn trước (làm trong 1.0.38)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Đưa chuỗi mới vào `strings.xml` | ý tưởng | Cụm riêng, kích thước emoji trong `MainScreen.kt` đang viết cứng kiểu `if (vi) ... else ...`, chỉ chứa được hai ngôn ngữ. Chuyển sang `values/` và `values-vi/`; sau này thêm `values-zh`, `values-ru` và khai báo trong `locales_config.xml`. |
+| Test cho kho dữ liệu người dùng | ý tưởng | Đã có test `Idioms`, `UserEmoji`, `UserWords`. Thiếu `ShortcutStore`, `ClipStore`, `NotesStore`, nhất là nhập và xuất, vì lỗi ở đây làm mất dữ liệu người dùng. |
+| Tách phần dựng ô gợi ý | ý tưởng | `VikeyIME.kt` dài 1.338 dòng, `updateSuggestions` nhiều nhánh (cụm, emoji, lọc tiếng Anh). Tách thành file riêng cho dễ sửa. |
+
+### Tính năng mới
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Chỉnh độ cao bàn phím | ý tưởng | Hiện chiều cao tính cố định trong `KeyboardView`. Cho kéo chỉnh độ cao, cân nhắc thêm chế độ một tay. |
+| Tùy chỉnh dải gợi ý | ý tưởng | Chọn ô nào hiện (bánh răng, emoji, số ô chữ), thay vì chỉ một công tắc bánh răng. |
+| Sao lưu một nút | ý tưởng | Gộp cụm riêng, emoji riêng, gõ tắt, ghi chú, từ đã học và cài đặt vào một file. Cần đọc lại phần xuất trong `MainScreen.kt` trước khi làm. |
