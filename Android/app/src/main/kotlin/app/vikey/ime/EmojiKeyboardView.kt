@@ -81,6 +81,10 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
     private var results: List<Emoji> = emptyList()
     private var queryShown = ""
     private val d = resources.displayMetrics.density
+    private fun sys(id: Int): String {   // the phone's language, like the iOS keyboard
+        val cfg = android.content.res.Configuration(resources.configuration); cfg.setLocales(Resources.getSystem().configuration.locales)
+        return context.createConfigurationContext(cfg).getString(id)
+    }
     private val vietnameseUI = Resources.getSystem().configuration.locales[0].language == "vi"   // the phone's language, like the iOS keyboard
     private val prefs get() = Settings.prefs(context)
     /** Frequently Used lives in the keyboard's own preferences (D68). */
@@ -132,17 +136,17 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
         val all = EmojiIndex.get(context).all
         fun g(vararg ids: Int) = all.filter { it.group in ids }
         val t = listOf(
-            Triple("Dùng thường xuyên", "Frequently Used", R.drawable.ic_cat_clock) to emptyList<Emoji>(),
-            Triple("Mặt cười & người", "Smileys & People", R.drawable.ic_cat_face) to g(0, 1),
-            Triple("Động vật & thiên nhiên", "Animals & Nature", R.drawable.ic_cat_paw) to g(3),
-            Triple("Đồ ăn & thức uống", "Food & Drink", R.drawable.ic_cat_food) to g(4),
-            Triple("Hoạt động", "Activity", R.drawable.ic_cat_ball) to g(6),
-            Triple("Du lịch & địa điểm", "Travel & Places", R.drawable.ic_cat_car) to g(5),
-            Triple("Đồ vật", "Objects", R.drawable.ic_cat_bulb) to g(7),
-            Triple("Biểu tượng", "Symbols", R.drawable.ic_cat_heart) to g(8),
-            Triple("Cờ", "Flags", R.drawable.ic_cat_flag) to g(9),
+            Pair(R.string.cat_frequently_used, R.drawable.ic_cat_clock) to emptyList<Emoji>(),
+            Pair(R.string.cat_smileys_people, R.drawable.ic_cat_face) to g(0, 1),
+            Pair(R.string.cat_animals_nature, R.drawable.ic_cat_paw) to g(3),
+            Pair(R.string.cat_food_drink, R.drawable.ic_cat_food) to g(4),
+            Pair(R.string.cat_activity, R.drawable.ic_cat_ball) to g(6),
+            Pair(R.string.cat_travel_places, R.drawable.ic_cat_car) to g(5),
+            Pair(R.string.cat_objects, R.drawable.ic_cat_bulb) to g(7),
+            Pair(R.string.cat_symbols, R.drawable.ic_cat_heart) to g(8),
+            Pair(R.string.cat_flags, R.drawable.ic_cat_flag) to g(9),
         )
-        categories = t.map { (h, items) -> Category(if (vietnameseUI) h.first else h.second, h.third, items) }
+        categories = t.map { (h, items) -> Category(sys(h.first), h.second, items) }
         reloadRecents()
     }
 
@@ -271,7 +275,7 @@ class EmojiKeyboardView(ctx: Context) : View(ctx) {
         text.typeface = Typeface.DEFAULT; text.textSize = 17 * d; text.textAlign = Paint.Align.LEFT
         val empty = queryShown.isEmpty()
         text.color = if (empty) secondary else fg
-        val shown = if (empty) (if (vietnameseUI) "Tìm emoji" else "Search Emoji") else queryShown
+        val shown = if (empty) sys(R.string.emoji_search_hint) else queryShown
         val tx = fieldRect.left + 12 * d + 18 * d + 6 * d
         c.save(); c.clipRect(tx - 2 * d, fieldRect.top, fieldRect.right - 10 * d, fieldRect.bottom)
         c.drawText(shown, tx, baseline(fieldRect.centerY()), text)

@@ -20,35 +20,34 @@ class NoteEditActivity : Activity() {
         val d = resources.displayMetrics.density
         val idx = intent.getIntExtra("index", -1)
         val old = if (idx >= 0) NotesStore.all(this).getOrNull(idx) else null
-        val vi = resources.configuration.locales[0].language == "vi"
-        fun s(v: String, e: String) = if (vi) v else e
+        fun s(id: Int, vararg a: Any): String = getString(id, *a)
 
         val head = TextView(this).apply {
             textSize = 20f
         }
         val field = EditText(this).apply {
-            hint = s("Nhập ghi chú…", "Enter note…"); gravity = Gravity.TOP
+            hint = s(R.string.ne_enter_note); gravity = Gravity.TOP
             minLines = 5; setText(old ?: ""); setSelection(text.length)
             filters = arrayOf(android.text.InputFilter.LengthFilter(NotesStore.MAX))
         }
         var saved = 0   // số ghi chú đã lưu trong phiên này
         fun confirmExit(msg: String) {
             android.app.AlertDialog.Builder(this).setMessage(msg)
-                .setPositiveButton(s("THOÁT", "EXIT")) { _, _ -> finish() }
-                .setNegativeButton(s("Ở LẠI", "STAY"), null).show()
+                .setPositiveButton(s(R.string.sc_exit)) { _, _ -> finish() }
+                .setNegativeButton(s(R.string.sc_stay), null).show()
         }
         fun tryExit() {
             val t = field.text.toString()
             when {
                 t.isNotBlank() && t.trim() != (old ?: "") ->
-                    confirmExit(s("Ghi chú chưa được lưu. Bạn có chắc muốn thoát và không lưu?", "This note isn't saved. Exit without saving?"))
+                    confirmExit(s(R.string.ne_this_note_isn_t_saved_exit_without))
                 idx < 0 && saved == 0 ->
-                    confirmExit(s("Bạn chưa nhập ghi chú nào. Thoát và không lưu ghi chú?", "You haven't entered a note. Exit without saving?"))
+                    confirmExit(s(R.string.ne_you_haven_t_entered_a_note_exit_wi))
                 else -> finish()
             }
         }
         exitHook = { tryExit() }
-        fun refresh() { head.text = s("Ghi chú", "Note") + " (${field.text.length}/${NotesStore.MAX})" }
+        fun refresh() { head.text = s(R.string.ne_note) + " (${field.text.length}/${NotesStore.MAX})" }
         refresh()
         field.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(e: Editable?) { refresh() }
@@ -56,27 +55,27 @@ class NoteEditActivity : Activity() {
             override fun onTextChanged(a: CharSequence?, x: Int, y: Int, z: Int) {}
         })
         val paste = Button(this).apply {
-            text = s("Dán", "Paste"); setOnClickListener {
+            text = s(R.string.sc_paste); setOnClickListener {
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 val t = cm.primaryClip?.getItemAt(0)?.coerceToText(this@NoteEditActivity)?.toString().orEmpty()
                 field.text.insert(field.selectionStart.coerceAtLeast(0), t)
             }
         }
-        val cancel = Button(this).apply { text = if (idx >= 0) s("HỦY", "CANCEL") else s("XONG", "DONE"); setOnClickListener { tryExit() } }
+        val cancel = Button(this).apply { text = if (idx >= 0) s(R.string.sc_cancel) else s(R.string.sc_done); setOnClickListener { tryExit() } }
         val save = Button(this).apply {
-            text = s("LƯU", "SAVE"); setOnClickListener {
+            text = s(R.string.sc_save); setOnClickListener {
                 val t = field.text.toString()
                 if (t.isBlank()) {
-                    Toast.makeText(applicationContext, s("Bạn chưa nhập ghi chú, chưa thể lưu", "Nothing to save yet"), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(applicationContext, s(R.string.ne_nothing_to_save_yet), Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
                 if (idx >= 0) {
                     NotesStore.update(this@NoteEditActivity, idx, t)
-                    Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(applicationContext, s(R.string.sc_saved), Toast.LENGTH_SHORT).show()
                     finish()
                 } else if (t.isNotBlank()) {
                     NotesStore.add(this@NoteEditActivity, t); saved++
-                    Toast.makeText(applicationContext, s("Đã lưu", "Saved"), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(applicationContext, s(R.string.sc_saved), Toast.LENGTH_SHORT).show()
                     if (app.vikey.ime.Settings.bool(this@NoteEditActivity, app.vikey.ime.Settings.NOTES_STAY)) field.setText("") else finish()   // theo cài đặt: ở lại nhập tiếp hoặc thoát về menu ghi chú
                 }
             }
@@ -89,8 +88,8 @@ class NoteEditActivity : Activity() {
         }
         add(paste)
         if (idx >= 0) add(Button(this).apply {
-            text = s("XOÁ", "DELETE"); setOnClickListener { NotesStore.remove(this@NoteEditActivity, idx)
-                Toast.makeText(applicationContext, s("Đã xoá", "Deleted"), Toast.LENGTH_SHORT).show(); finish() }
+            text = s(R.string.sc_delete); setOnClickListener { NotesStore.remove(this@NoteEditActivity, idx)
+                Toast.makeText(applicationContext, s(R.string.n_deleted), Toast.LENGTH_SHORT).show(); finish() }
         })
         add(cancel); add(save)
 

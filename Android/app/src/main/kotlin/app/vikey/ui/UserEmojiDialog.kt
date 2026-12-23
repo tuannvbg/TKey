@@ -1,6 +1,7 @@
 package app.vikey.ui
 
 import androidx.compose.foundation.layout.*
+import app.vikey.R
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -31,14 +32,14 @@ fun UserEmojiDialog(vi: Boolean, onDismiss: () -> Unit) {
     val canAdd = UserEmoji.validKey(UserEmoji.norm(word)) && picked.isNotEmpty()
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (vi) "Emoji riêng (${UserEmoji.count})" else "My emoji (${UserEmoji.count})") },
+        title = { Text(ctx.getString(R.string.e_my_emoji_1, UserEmoji.count)) },
         text = {
             Column {
                 OutlinedTextField(word, { word = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(if (vi) "Từ hoặc cụm hai từ" else "Word or two words") })
+                    label = { Text(ctx.getString(R.string.e_word_or_two_words)) })
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(emojiQuery, { emojiQuery = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(if (vi) "Tìm emoji theo tên (vd: bão, mèo)" else "Find the emoji by name") })
+                    label = { Text(ctx.getString(R.string.e_find_the_emoji_by_name)) })
                 if (choices.isNotEmpty()) {
                     LazyRow {
                         items(choices) { e ->
@@ -47,18 +48,18 @@ fun UserEmojiDialog(vi: Boolean, onDismiss: () -> Unit) {
                     }
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (picked.isEmpty()) (if (vi) "Chưa chọn emoji" else "No emoji picked") else (if (vi) "Đã chọn: " else "Picked: ") + picked,
+                    Text(if (picked.isEmpty()) (ctx.getString(R.string.e_no_emoji_picked)) else ctx.getString(R.string.emoji_picked, picked),
                         Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                     Button({
                         if (UserEmoji.put(ctx, word, picked)) { word = ""; picked = ""; emojiQuery = ""; version++ }
-                    }, enabled = canAdd) { Text(if (vi) "Lưu" else "Save") }
+                    }, enabled = canAdd) { Text(ctx.getString(R.string.i_save)) }
                 }
                 HorizontalDivider(Modifier.padding(vertical = 6.dp))
                 OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text(if (vi) "Tìm trong danh sách" else "Search the list") })
+                    placeholder = { Text(ctx.getString(R.string.i_search_the_list)) })
                 Spacer(Modifier.height(4.dp))
                 if (rows.isEmpty()) {
-                    Text(if (vi) "Chưa có emoji riêng nào." else "No emoji of your own yet.", style = MaterialTheme.typography.bodySmall)
+                    Text(ctx.getString(R.string.e_no_emoji_of_your_own_yet), style = MaterialTheme.typography.bodySmall)
                 } else {
                     LazyColumn(Modifier.heightIn(max = 240.dp)) {
                         items(rows, key = { it.first }) { (w, e) ->
@@ -66,14 +67,14 @@ fun UserEmojiDialog(vi: Boolean, onDismiss: () -> Unit) {
                                 Text(e, fontSize = 24.sp)
                                 Spacer(Modifier.width(12.dp))
                                 Text(w, Modifier.weight(1f))
-                                TextButton({ word = w; picked = e }) { Text(if (vi) "Sửa" else "Edit") }
-                                TextButton({ UserEmoji.remove(ctx, w); version++ }) { Text(if (vi) "Xóa" else "Delete") }
+                                TextButton({ word = w; picked = e }) { Text(ctx.getString(R.string.i_edit)) }
+                                TextButton({ UserEmoji.remove(ctx, w); version++ }) { Text(ctx.getString(R.string.i_delete)) }
                             }
                         }
                     }
                 }
             }
         },
-        confirmButton = { TextButton(onDismiss) { Text(if (vi) "Xong" else "Done") } }
+        confirmButton = { TextButton(onDismiss) { Text(ctx.getString(R.string.i_done)) } }
     )
 }

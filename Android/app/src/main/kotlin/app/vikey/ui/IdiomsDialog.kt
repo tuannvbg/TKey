@@ -1,6 +1,7 @@
 package app.vikey.ui
 
 import androidx.compose.foundation.layout.*
+import app.vikey.R
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -25,48 +26,48 @@ fun IdiomsDialog(vi: Boolean, onDismiss: () -> Unit) {
     val canAdd = Idioms.valid(Idioms.norm(newText))
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (vi) "Thành ngữ, cụm từ (${Idioms.entries().size})" else "Idioms and phrases (${Idioms.entries().size})") },
+        title = { Text(ctx.getString(R.string.i_idioms_and_phrases_1, Idioms.entries().size)) },
         text = {
             Column {
                 OutlinedTextField(newText, { newText = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(if (vi) "Cụm mới, từ 2 đến 12 từ" else "New phrase, 2 to 12 words") })
+                    label = { Text(ctx.getString(R.string.i_new_phrase_2_to_12_words)) })
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (editing != null) (if (vi) "Đang sửa một cụm" else "Editing a phrase") else (if (vi) "Gõ cả cụm, ví dụ: mưa dầm thấm lâu" else "Type the whole phrase"),
+                    Text(if (editing != null) (ctx.getString(R.string.i_editing_a_phrase)) else (ctx.getString(R.string.i_type_the_whole_phrase)),
                         Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                    if (editing != null) TextButton({ editing = null; newText = "" }) { Text(if (vi) "Hủy" else "Cancel") }
+                    if (editing != null) TextButton({ editing = null; newText = "" }) { Text(ctx.getString(R.string.i_cancel)) }
                     Button({
                         val old = editing
                         if (if (old != null) Idioms.replace(ctx, old, newText) else Idioms.add(ctx, newText)) { newText = ""; editing = null; version++ }
-                    }, enabled = canAdd) { Text(if (editing != null) (if (vi) "Lưu" else "Save") else (if (vi) "Thêm" else "Add")) }
+                    }, enabled = canAdd) { Text(if (editing != null) (ctx.getString(R.string.i_save)) else (ctx.getString(R.string.i_add))) }
                 }
                 HorizontalDivider(Modifier.padding(vertical = 6.dp))
                 OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text(if (vi) "Tìm trong danh sách" else "Search the list") })
+                    placeholder = { Text(ctx.getString(R.string.i_search_the_list)) })
                 Spacer(Modifier.height(4.dp))
                 if (rows.isEmpty()) {
-                    Text(if (vi) "Không có cụm nào." else "No phrases.", style = MaterialTheme.typography.bodySmall)
+                    Text(ctx.getString(R.string.i_no_phrases), style = MaterialTheme.typography.bodySmall)
                 } else {
                     LazyColumn(Modifier.heightIn(max = 260.dp)) {
                         items(rows, key = { it.first }) { (text, own) ->
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(text)
-                                    if (own) Text(if (vi) "của anh" else "yours", style = MaterialTheme.typography.bodySmall,
+                                    if (own) Text(ctx.getString(R.string.i_yours), style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                TextButton({ newText = text; editing = text }) { Text(if (vi) "Sửa" else "Edit") }
-                                TextButton({ Idioms.remove(ctx, text); if (editing == text) { editing = null; newText = "" }; version++ }) { Text(if (own) (if (vi) "Xóa" else "Delete") else (if (vi) "Ẩn" else "Hide")) }
+                                TextButton({ newText = text; editing = text }) { Text(ctx.getString(R.string.i_edit)) }
+                                TextButton({ Idioms.remove(ctx, text); if (editing == text) { editing = null; newText = "" }; version++ }) { Text(if (own) (ctx.getString(R.string.i_delete)) else (ctx.getString(R.string.i_hide))) }
                             }
                         }
                     }
                 }
                 if (Idioms.hiddenCount > 0) {
                     TextButton({ Idioms.restoreHidden(ctx); version++ }) {
-                        Text(if (vi) "Hiện lại ${Idioms.hiddenCount} cụm đã ẩn" else "Show the ${Idioms.hiddenCount} hidden phrases")
+                        Text(ctx.getString(R.string.i_show_the_1_hidden_phrases, Idioms.hiddenCount))
                     }
                 }
             }
         },
-        confirmButton = { TextButton(onDismiss) { Text(if (vi) "Xong" else "Done") } }
+        confirmButton = { TextButton(onDismiss) { Text(ctx.getString(R.string.i_done)) } }
     )
 }
