@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_app_language">Android 12 以前向けに TKey 内でアプリの言語を選択</string>
+    <string name="bn_phrase_default">フレーズ候補を初期設定でオンに</string>
+</resources>

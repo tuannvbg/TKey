@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_app_language">Android 12 और पुराने के लिए TKey में ही ऐप की भाषा चुनें</string>
+    <string name="bn_phrase_default">वाक्यांश सुझाव डिफ़ॉल्ट रूप से चालू</string>
+</resources>

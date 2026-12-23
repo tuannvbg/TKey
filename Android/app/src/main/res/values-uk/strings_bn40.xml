@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_app_language">Мова застосунку в TKey для Android 12 і старіших</string>
+    <string name="bn_phrase_default">Підказки фраз увімкнені за замовчуванням</string>
+</resources>

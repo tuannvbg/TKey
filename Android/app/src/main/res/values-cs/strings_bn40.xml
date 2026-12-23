@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_app_language">Jazyk aplikace přímo v TKey pro Android 12 a starší</string>
+    <string name="bn_phrase_default">Návrhy frází ve výchozím stavu zapnuté</string>
+</resources>

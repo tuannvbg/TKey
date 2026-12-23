@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_app_language">Android 12 及更早版本可在 TKey 内选择应用语言</string>
+    <string name="bn_phrase_default">短语建议默认开启</string>
+</resources>

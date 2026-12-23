@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_app_language">Android 12 이하에서 TKey 안에서 앱 언어 선택</string>
+    <string name="bn_phrase_default">구문 추천 기본으로 켜짐</string>
+</resources>
