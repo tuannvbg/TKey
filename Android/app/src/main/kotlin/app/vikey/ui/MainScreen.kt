@@ -65,6 +65,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
     var numberRow by remember { pref(Settings.NUMBER_ROW) }
+    var sideKey by remember { mutableStateOf(prefs.getInt(Settings.SPACE_SIDE_KEY, 0)) }
     var diagnostics by remember { pref(Settings.DIAGNOSTICS) }
     var suggestions by remember { pref(Settings.SUGGESTIONS) }
     var autoCorrect by remember { pref(Settings.AUTO_CORRECT) }
@@ -328,6 +329,23 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
                 ToggleRow(R.string.number_row, R.string.number_row_tip, numberRow) { numberRow = it; save(Settings.NUMBER_ROW, it) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.side_key, R.string.side_key_tip, Modifier.weight(1f))
+                    var open by remember { mutableStateOf(false) }
+                    val names = listOf(stringResource(R.string.side_globe), stringResource(R.string.side_period), stringResource(R.string.side_settings), stringResource(R.string.side_notes))
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(names[sideKey.coerceIn(0, 3)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(open, { open = false }) {
+                            names.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { sideKey = i; prefs.edit().putInt(Settings.SPACE_SIDE_KEY, i).apply(); open = false }, leadingIcon = { if (sideKey == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.double_space, R.string.double_space_tip, doubleSpace, last = true) { doubleSpace = it; save(Settings.DOUBLE_SPACE_PERIOD, it) }
             }
             Spacer(Modifier.height(16.dp))

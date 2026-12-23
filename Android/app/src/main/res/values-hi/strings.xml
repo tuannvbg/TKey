@@ -242,4 +242,11 @@
     <string name="bn_keyboard_language">कीबोर्ड उसी भाषा में बोलता है जो TKey के लिए चुनी गई है</string>
     <string name="bn_help_icons">लंबे नामों के पास सहायता (?) आइकन दिखते रहते हैं</string>
     <string name="bn_new_languages">नई भाषाएँ: हिन्दी, तमिल, बेलारूसी, Perplexity AI के संस्थापकों के प्रति आभार</string>
+    <string name="side_key">स्पेस बार के पास की कुंजी</string>
+    <string name="side_key_tip">स्पेस बार के बाईं ओर की कुंजी टैप करने पर क्या करे। पूर्णविराम: , ? ! … चुनने के लिए देर तक दबाएँ। सेटिंग्स और नोट्स: दूसरा कीबोर्ड चुनने के लिए देर तक दबाएँ (नेविगेशन बार में भी कीबोर्ड स्विचर है)।</string>
+    <string name="side_globe">कीबोर्ड बदलें</string>
+    <string name="side_period">पूर्णविराम (.)</string>
+    <string name="side_settings">TKey सेटिंग्स</string>
+    <string name="side_notes">नोट्स</string>
+    <string name="bn_side_key">स्पेस बार के पास की कुंजी चुनें: कीबोर्ड बदलें, पूर्णविराम, सेटिंग्स या नोट्स</string>
 </resources>

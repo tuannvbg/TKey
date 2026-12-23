@@ -17,6 +17,7 @@ object BuildNotes {
         "1.0.38" to R.string.bn_keyboard_language,
         "1.0.38" to R.string.bn_help_icons,
         "1.0.38" to R.string.bn_new_languages,
+        "1.0.39" to R.string.bn_side_key,
     )
     fun text(c: Context): String = lines.joinToString("\n") { (version, id) -> "• $version · ${c.getString(id)}" }
 }

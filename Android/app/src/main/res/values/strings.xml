@@ -250,4 +250,11 @@
     <string name="bn_keyboard_language">The keyboard speaks the language chosen for TKey</string>
     <string name="bn_help_icons">Help (?) icons stay visible next to long labels</string>
     <string name="bn_new_languages">New languages: Hindi, Tamil, Belarusian, in thanks to the founders of Perplexity AI</string>
+    <string name="side_key">Key next to the space bar</string>
+    <string name="side_key_tip">What the key left of the space bar does when you tap it. Period: hold for , ? ! … Settings and Notes: hold to pick another keyboard (the navigation bar has a keyboard switcher too).</string>
+    <string name="side_globe">Switch keyboard</string>
+    <string name="side_period">Period (.)</string>
+    <string name="side_settings">TKey settings</string>
+    <string name="side_notes">Notes</string>
+    <string name="bn_side_key">Choose the key next to the space bar: switch keyboard, period, settings or notes</string>
 </resources>

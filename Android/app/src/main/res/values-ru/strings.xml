@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">Клавиатура говорит на языке, выбранном для TKey</string>
     <string name="bn_help_icons">Значок справки (?) всегда виден рядом с длинными названиями</string>
     <string name="bn_new_languages">Новые языки: хинди, тамильский, белорусский, в благодарность основателям Perplexity AI</string>
+    <string name="side_key">Клавиша рядом с пробелом</string>
+    <string name="side_key_tip">Что делает клавиша слева от пробела при нажатии. Точка: удерживайте для , ? ! … Настройки и заметки: удерживайте, чтобы выбрать другую клавиатуру (переключатель клавиатур есть и в панели навигации).</string>
+    <string name="side_globe">Сменить клавиатуру</string>
+    <string name="side_period">Точка (.)</string>
+    <string name="side_settings">Настройки TKey</string>
+    <string name="side_notes">Заметки</string>
+    <string name="bn_side_key">Выбор клавиши рядом с пробелом: смена клавиатуры, точка, настройки или заметки</string>
 </resources>

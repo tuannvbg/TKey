@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">Клавіатура говорить мовою, вибраною для TKey</string>
     <string name="bn_help_icons">Значок довідки (?) завжди видно біля довгих назв</string>
     <string name="bn_new_languages">Нові мови: гінді, тамільська, білоруська — з вдячністю засновникам Perplexity AI</string>
+    <string name="side_key">Клавіша біля пробілу</string>
+    <string name="side_key_tip">Що робить клавіша ліворуч від пробілу при дотику. Крапка: утримуйте для , ? ! … Налаштування й нотатки: утримуйте, щоб вибрати іншу клавіатуру (перемикач клавіатур є й на панелі навігації).</string>
+    <string name="side_globe">Змінити клавіатуру</string>
+    <string name="side_period">Крапка (.)</string>
+    <string name="side_settings">Налаштування TKey</string>
+    <string name="side_notes">Нотатки</string>
+    <string name="bn_side_key">Вибір клавіші біля пробілу: зміна клавіатури, крапка, налаштування або нотатки</string>
 </resources>

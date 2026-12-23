@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">Klávesnice mluví jazykem zvoleným pro TKey</string>
     <string name="bn_help_icons">Ikona nápovědy (?) zůstává vidět u dlouhých názvů</string>
     <string name="bn_new_languages">Nové jazyky: hindština, tamilština, běloruština, jako poděkování zakladatelům Perplexity AI</string>
+    <string name="side_key">Klávesa vedle mezerníku</string>
+    <string name="side_key_tip">Co dělá klávesa nalevo od mezerníku po klepnutí. Tečka: podržením zobrazíte , ? ! … Nastavení a Poznámky: podržením vyberete jinou klávesnici (přepínač klávesnic je i v navigační liště).</string>
+    <string name="side_globe">Přepnout klávesnici</string>
+    <string name="side_period">Tečka (.)</string>
+    <string name="side_settings">Nastavení TKey</string>
+    <string name="side_notes">Poznámky</string>
+    <string name="bn_side_key">Volba klávesy vedle mezerníku: přepnutí klávesnice, tečka, nastavení nebo poznámky</string>
 </resources>

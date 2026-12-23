@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">Le clavier parle la langue choisie pour TKey</string>
     <string name="bn_help_icons">L\'icône d\'aide (?) reste visible à côté des libellés longs</string>
     <string name="bn_new_languages">Nouvelles langues : hindi, tamoul, biélorusse, en hommage aux fondateurs de Perplexity AI</string>
+    <string name="side_key">Touche à côté de la barre d’espace</string>
+    <string name="side_key_tip">Ce que fait la touche à gauche de la barre d’espace quand on la touche. Point : maintenez pour , ? ! … Réglages et Notes : maintenez pour choisir un autre clavier (la barre de navigation a aussi un sélecteur de clavier).</string>
+    <string name="side_globe">Changer de clavier</string>
+    <string name="side_period">Point (.)</string>
+    <string name="side_settings">Réglages de TKey</string>
+    <string name="side_notes">Notes</string>
+    <string name="bn_side_key">Choix de la touche à côté de la barre d’espace : changer de clavier, point, réglages ou notes</string>
 </resources>

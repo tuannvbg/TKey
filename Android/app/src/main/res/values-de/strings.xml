@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">Die Tastatur spricht die für TKey gewählte Sprache</string>
     <string name="bn_help_icons">Das Hilfesymbol (?) bleibt neben langen Bezeichnungen sichtbar</string>
     <string name="bn_new_languages">Neue Sprachen: Hindi, Tamil, Belarussisch, als Dank an die Gründer von Perplexity AI</string>
+    <string name="side_key">Taste neben der Leertaste</string>
+    <string name="side_key_tip">Was die Taste links neben der Leertaste beim Antippen macht. Punkt: gedrückt halten für , ? ! … Einstellungen und Notizen: gedrückt halten, um eine andere Tastatur zu wählen (auch die Navigationsleiste hat einen Tastaturwechsel).</string>
+    <string name="side_globe">Tastatur wechseln</string>
+    <string name="side_period">Punkt (.)</string>
+    <string name="side_settings">TKey-Einstellungen</string>
+    <string name="side_notes">Notizen</string>
+    <string name="bn_side_key">Taste neben der Leertaste wählbar: Tastatur wechseln, Punkt, Einstellungen oder Notizen</string>
 </resources>

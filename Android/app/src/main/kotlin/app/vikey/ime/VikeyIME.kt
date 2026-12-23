@@ -182,7 +182,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.onNudge = { k, acted -> if (acted) { nudges.acted(k); openNudge() } else nudges.closed(k) }
         root.setBackgroundColor(keyboard.background)   // the system keyboard's background
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
-        emojiView = null; notesView = null; notesTyping = false
+        emojiView = null; notesView = null; notesTyping = false; notesFromKey = false
         return root
     }
 
@@ -300,6 +300,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null
         keyboard.haptics = haptics
         keyboard.showsGlobe = if (Build.VERSION.SDK_INT >= 28) shouldOfferSwitchingToNextInputMethod() else true
+        keyboard.sideKey = p.getInt(Settings.SPACE_SIDE_KEY, 0).coerceIn(0, 3)
         applyHeight()
     }
 
@@ -516,6 +517,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
                 lastCorrection = null; driver.manualSwitch(now); fieldLanguage = null; saveLanguage(); refresh()
             }
             KeyKind.Globe -> if (Build.VERSION.SDK_INT >= 28) switchToNextInputMethod(false) else keyboardGlobeHold()
+            KeyKind.SideSettings -> emojiSettings()
+            KeyKind.SideNotes -> if (!notesTyping && emojiView?.searching != true) openNotesFromKey()
             KeyKind.Emoji -> showEmoji()
         }
     }
@@ -1192,7 +1195,13 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     override fun emojiSettings() {
         try { startActivity(Intent(this, app.vikey.MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
     }
-    override fun notesClose() { notesView?.visibility = View.GONE; browseEmoji() }
+    /** The notes opened from the key beside the space bar: closing them goes back to the letters, not to the emoji panel. */
+    private var notesFromKey = false
+    private fun openNotesFromKey() { notesFromKey = true; showEmoji(); emojiNotes() }
+    override fun notesClose() {
+        notesView?.visibility = View.GONE
+        if (notesFromKey) { notesFromKey = false; emojiClose() } else browseEmoji()
+    }
     override fun notesInsert(text: String) = emojiInsert(text)
     override fun notesEditShortcut(index: Int) {
         startActivity(Intent(this, app.vikey.ShortcutEditActivity::class.java).putExtra("index", index).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -1256,6 +1265,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     }
 
     override fun emojiClose() {
+        notesFromKey = false
         notesTyping = false; notesQuery = ""
         notesView?.let { it.setSearching(false); it.visibility = View.GONE }
         KeyboardView.searchTop = null

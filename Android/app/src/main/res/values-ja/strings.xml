@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">キーボードが TKey で選んだ言語で表示される</string>
     <string name="bn_help_icons">長いラベルの横でも (?) ヘルプアイコンが隠れない</string>
     <string name="bn_new_languages">新しい言語:ヒンディー語、タミル語、ベラルーシ語。Perplexity AI の創業者への感謝を込めて</string>
+    <string name="side_key">スペースキーの横のキー</string>
+    <string name="side_key_tip">スペースキーの左のキーをタップしたときの動作です。ピリオド:長押しで , ? ! … を選べます。設定とメモ:長押しで別のキーボードを選べます(ナビゲーションバーにもキーボード切り替えがあります)。</string>
+    <string name="side_globe">キーボードを切り替え</string>
+    <string name="side_period">ピリオド (.)</string>
+    <string name="side_settings">TKey の設定</string>
+    <string name="side_notes">メモ</string>
+    <string name="bn_side_key">スペースキーの横のキーを選べます:キーボード切り替え、ピリオド、設定、メモ</string>
 </resources>

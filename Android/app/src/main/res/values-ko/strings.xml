@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">키보드가 TKey에 선택한 언어로 표시됨</string>
     <string name="bn_help_icons">긴 항목 이름 옆에서도 (?) 도움말 아이콘이 보임</string>
     <string name="bn_new_languages">새 언어: 힌디어, 타밀어, 벨라루스어. Perplexity AI 창업자들에게 감사하며</string>
+    <string name="side_key">스페이스바 옆 키</string>
+    <string name="side_key_tip">스페이스바 왼쪽 키를 탭했을 때의 동작입니다. 마침표: 길게 누르면 , ? ! … 를 고를 수 있습니다. 설정과 메모: 길게 누르면 다른 키보드를 고를 수 있습니다(탐색 막대에도 키보드 전환 버튼이 있습니다).</string>
+    <string name="side_globe">키보드 전환</string>
+    <string name="side_period">마침표 (.)</string>
+    <string name="side_settings">TKey 설정</string>
+    <string name="side_notes">메모</string>
+    <string name="bn_side_key">스페이스바 옆 키 선택: 키보드 전환, 마침표, 설정 또는 메모</string>
 </resources>

@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">ແປ້ນພິມໃຊ້ພາສາທີ່ເລືອກໃຫ້ TKey</string>
     <string name="bn_help_icons">ໄອຄອນຊ່ວຍເຫຼືອ (?) ຍັງສະແດງຢູ່ຂ້າງຊື່ຍາວ</string>
     <string name="bn_new_languages">ພາສາໃໝ່: ຮິນດີ, ທະມິນ, ເບລາຣຸດ ເພື່ອສະແດງຄວາມຂອບໃຈຕໍ່ຜູ້ກໍ່ຕັ້ງ Perplexity AI</string>
+    <string name="side_key">ປຸ່ມຂ້າງປຸ່ມຍະຫວ່າງ</string>
+    <string name="side_key_tip">ສິ່ງທີ່ປຸ່ມທາງຊ້າຍຂອງປຸ່ມຍະຫວ່າງເຮັດເມື່ອແຕະ. ຈຸດ: ກົດຄ້າງເພື່ອເລືອກ , ? ! … ການຕັ້ງຄ່າ ແລະບັນທຶກ: ກົດຄ້າງເພື່ອເລືອກແປ້ນພິມອື່ນ (ແຖບນຳທາງກໍມີປຸ່ມປ່ຽນແປ້ນພິມຄືກັນ).</string>
+    <string name="side_globe">ປ່ຽນແປ້ນພິມ</string>
+    <string name="side_period">ຈຸດ (.)</string>
+    <string name="side_settings">ການຕັ້ງຄ່າ TKey</string>
+    <string name="side_notes">ບັນທຶກ</string>
+    <string name="bn_side_key">ເລືອກປຸ່ມຂ້າງປຸ່ມຍະຫວ່າງ: ປ່ຽນແປ້ນພິມ, ຈຸດ, ການຕັ້ງຄ່າ ຫຼືບັນທຶກ</string>
 </resources>

@@ -35,6 +35,7 @@ object Settings {
     const val STRIP_SETTINGS = "StripSettingsButton"   // a gear at the strip's right end opens TKey's settings; on by default
     const val EMOJI_SUGGEST = "EmojiSuggest"   // the strip's third cell offers an emoji for the word just typed
     const val EMOJI_SEARCH = "EmojiBySearch"   // true: any word brings up the emoji the emoji search finds for it (Laban Key); false: only chat words and whole emoji names
+    const val SPACE_SIDE_KEY = "SpaceSideKey"   // Int: the key left of the space bar. 0 switch keyboard (default), 1 period, 2 TKey's settings, 3 notes
     const val EMOJI_REPLACE = "EmojiReplaceWord"   // true: a tap swaps the word for the emoji; false: the emoji goes in after the word
     /** The app's hidden menu: "review:<time>" shows the review nudge the next time the keyboard opens. */
     const val DEBUG_NUDGE = "DebugNudge"

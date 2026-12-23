@@ -248,4 +248,11 @@
     <string name="bn_keyboard_language">Bàn phím nói đúng ngôn ngữ đã chọn cho TKey</string>
     <string name="bn_help_icons">Nút (?) luôn hiện cạnh tên dài</string>
     <string name="bn_new_languages">Ngôn ngữ mới: Hindi, Tamil, Belarus, tri ân các nhà sáng lập Perplexity AI</string>
+    <string name="side_key">Phím cạnh dấu cách</string>
+    <string name="side_key_tip">Việc phím bên trái dấu cách làm khi chạm. Dấu chấm: giữ để chọn , ? ! … Cài đặt và Ghi chú: giữ để chọn bàn phím khác (thanh điều hướng cũng có nút đổi bàn phím).</string>
+    <string name="side_globe">Chuyển bàn phím</string>
+    <string name="side_period">Dấu chấm (.)</string>
+    <string name="side_settings">Cài đặt TKey</string>
+    <string name="side_notes">Ghi chú</string>
+    <string name="bn_side_key">Chọn phím cạnh dấu cách: chuyển bàn phím, dấu chấm, cài đặt hoặc ghi chú</string>
 </resources>

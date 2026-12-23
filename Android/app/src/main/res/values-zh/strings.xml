@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">键盘使用为 TKey 选择的语言</string>
     <string name="bn_help_icons">长标签旁的 (?) 帮助图标始终可见</string>
     <string name="bn_new_languages">新增语言:印地语、泰米尔语、白俄罗斯语,向 Perplexity AI 的创始人致敬</string>
+    <string name="side_key">空格键旁的按键</string>
+    <string name="side_key_tip">点按空格键左侧按键时执行的操作。句号:长按可选 , ? ! …;设置和笔记:长按可选择其他键盘(导航栏也有键盘切换按钮)。</string>
+    <string name="side_globe">切换键盘</string>
+    <string name="side_period">句号 (.)</string>
+    <string name="side_settings">TKey 设置</string>
+    <string name="side_notes">笔记</string>
+    <string name="bn_side_key">可选择空格键旁的按键:切换键盘、句号、设置或笔记</string>
 </resources>

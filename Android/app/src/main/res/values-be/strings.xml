@@ -242,4 +242,11 @@
     <string name="bn_keyboard_language">Клавіятура гаворыць на мове, абранай для TKey</string>
     <string name="bn_help_icons">Значкі даведкі (?) застаюцца бачнымі побач з доўгімі назвамі</string>
     <string name="bn_new_languages">Новыя мовы: хіндзі, тамільская, беларуская — з удзячнасцю заснавальнікам Perplexity AI</string>
+    <string name="side_key">Клавіша каля прабела</string>
+    <string name="side_key_tip">Што робіць клавіша злева ад прабела пры націску. Кропка: утрымлівайце, каб выбраць , ? ! … Налады і нататкі: утрымлівайце, каб выбраць іншую клавіятуру (пераключальнік клавіятур ёсць і на панэлі навігацыі).</string>
+    <string name="side_globe">Пераключыць клавіятуру</string>
+    <string name="side_period">Кропка (.)</string>
+    <string name="side_settings">Налады TKey</string>
+    <string name="side_notes">Нататкі</string>
+    <string name="bn_side_key">Выбар клавішы каля прабела: пераключэнне клавіятуры, кропка, налады або нататкі</string>
 </resources>

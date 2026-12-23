@@ -244,4 +244,11 @@
     <string name="bn_keyboard_language">ក្តារចុចនិយាយភាសាដែលបានជ្រើសសម្រាប់ TKey</string>
     <string name="bn_help_icons">រូបតំណាងជំនួយ (?) នៅតែបង្ហាញក្បែរចំណងជើងវែង</string>
     <string name="bn_new_languages">ភាសាថ្មី៖ ហ៊ិនឌី តាមីល បេឡារុស ជាការដឹងគុណចំពោះស្ថាបនិក Perplexity AI</string>
+    <string name="side_key">គ្រាប់ចុចក្បែរគ្រាប់ចុចដកឃ្លា</string>
+    <string name="side_key_tip">អ្វីដែលគ្រាប់ចុចនៅខាងឆ្វេងគ្រាប់ចុចដកឃ្លាធ្វើពេលចុច។ ចំណុច៖ ចុចជាប់ដើម្បីជ្រើស , ? ! … ។ ការកំណត់ និងកំណត់ចំណាំ៖ ចុចជាប់ដើម្បីជ្រើសក្តារចុចផ្សេង (របារណែនាំក៏មានប៊ូតុងប្តូរក្តារចុចដែរ)។</string>
+    <string name="side_globe">ប្តូរក្តារចុច</string>
+    <string name="side_period">ចំណុច (.)</string>
+    <string name="side_settings">ការកំណត់ TKey</string>
+    <string name="side_notes">កំណត់ចំណាំ</string>
+    <string name="bn_side_key">ជ្រើសគ្រាប់ចុចក្បែរគ្រាប់ចុចដកឃ្លា៖ ប្តូរក្តារចុច ចំណុច ការកំណត់ ឬកំណត់ចំណាំ</string>
 </resources>

@@ -24,6 +24,7 @@ sealed class KeyKind {
     data class Char(val c: String) : KeyKind()     // inserts this (letters stored lowercase; a longer string types every character)
     object Shift : KeyKind(); object Backspace : KeyKind(); object Space : KeyKind(); object Return : KeyKind()
     object Globe : KeyKind(); object Language : KeyKind(); object Emoji : KeyKind()
+    object SideSettings : KeyKind(); object SideNotes : KeyKind()   // the key beside the space bar when the user picks TKey's settings or the notes for it
     data class Layer(val l: KeyboardView.Layer) : KeyKind()
 }
 
@@ -67,6 +68,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
     var theme: KeyboardTheme? = null
         set(v) { if (field !== v) { field = v; mark.keyFill = keyColor; invalidate() } }
     var showsGlobe = false
+        set(v) { if (field != v) { field = v; rebuild() } }
+    /** The key beside the space bar (Settings.SPACE_SIDE_KEY): 0 switch keyboard, 1 period, 2 TKey's settings, 3 notes. */
+    var sideKey = 0
         set(v) { if (field != v) { field = v; rebuild() } }
     var fieldType = Field.DEFAULT
         set(v) { if (field != v) { field = v; rebuild() } }
@@ -152,7 +156,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             "a" to listOf("a", "ă", "â", "á", "à", "ả", "ã", "ạ"), "e" to listOf("e", "ê", "é", "è", "ẻ", "ẽ", "ẹ"),
             "o" to listOf("o", "ô", "ơ", "ó", "ò", "ỏ", "õ", "ọ"), "u" to listOf("u", "ư", "ú", "ù", "ủ", "ũ", "ụ"),
             "i" to listOf("i", "í", "ì", "ỉ", "ĩ", "ị"), "y" to listOf("y", "ý", "ỳ", "ỷ", "ỹ", "ỵ"), "d" to listOf("d", "đ"),
-            "." to listOf(".", "…"), "-" to listOf("-", "–", "—", "•"), "'" to listOf("'", "’", "‘", "`"), "\"" to listOf("\"", "“", "”", "„", "«", "»"),
+            "." to listOf(".", ",", "?", "!", "…"), "-" to listOf("-", "–", "—", "•"), "'" to listOf("'", "’", "‘", "`"), "\"" to listOf("\"", "“", "”", "„", "«", "»"),
             "!" to listOf("!", "¡"), "?" to listOf("?", "¿"), "$" to listOf("$", "₫", "€", "£", "¥", "₩", "¢"), "0" to listOf("0", "°"), "&" to listOf("&", "§"),
             "/" to listOf("/", "\\"), "%" to listOf("%", "‰"),
         )
@@ -209,7 +213,12 @@ class KeyboardView(ctx: Context) : View(ctx) {
         val bottom = ArrayList<KeyKind>()
         bottom.add(if (layer == Layer.LETTERS) KeyKind.Layer(Layer.NUMBERS) else KeyKind.Layer(Layer.LETTERS))
         bottom.add(KeyKind.Emoji)
-        if (showsGlobe) bottom.add(KeyKind.Globe)
+        when (sideKey) {
+            1 -> bottom.add(KeyKind.Char("."))
+            2 -> bottom.add(KeyKind.SideSettings)
+            3 -> bottom.add(KeyKind.SideNotes)
+            else -> if (showsGlobe) bottom.add(KeyKind.Globe)
+        }
         bottom.add(KeyKind.Language)
         bottom.add(KeyKind.Space)
         bottom.add(KeyKind.Return)
@@ -296,11 +305,12 @@ class KeyboardView(ctx: Context) : View(ctx) {
                     var x = side
                     val fixed = row.count { it !is KeyKind.Char && it != KeyKind.Space && it != KeyKind.Return }
                     val charKeys = row.count { it is KeyKind.Char }
+                    val charsAfterSpace = row.dropWhile { it != KeyKind.Space }.count { it is KeyKind.Char }   // a period left of the space bar is already placed
                     val hasSpace = KeyKind.Space in row
                     // without a space bar (URL fields) the extra keys share the room; with one they are small
                     val charW = if (hasSpace) small else (W - 2 * side - ret - fixed * (small + gap) - charKeys * gap) / max(1, charKeys)
                     for (kind in row) when {
-                        kind == KeyKind.Space -> { val w = W - side - ret - gap - x - charKeys * (small + gap); frames.add(rect(x, w)); x += w + gap }
+                        kind == KeyKind.Space -> { val w = W - side - ret - gap - x - charsAfterSpace * (small + gap); frames.add(rect(x, w)); x += w + gap }
                         kind == KeyKind.Return -> frames.add(rect(W - side - ret, ret))
                         // up in the strip's corner: the bottom row gets its room; inset the side margin from the top and the
                         // left, so it's concentric with the keyboard's corner
@@ -411,6 +421,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
         KeyKind.Space -> (if (cursorMode) "" else languageTitle) to null
         KeyKind.Return -> if (returnIsDone) null to R.drawable.ic_check else if (returnTitle == null) null to R.drawable.ic_return else returnTitle to null
         KeyKind.Globe -> null to R.drawable.ic_globe
+        KeyKind.SideSettings -> null to R.drawable.ic_settings
+        KeyKind.SideNotes -> null to R.drawable.ic_notes
         KeyKind.Emoji -> null to R.drawable.ic_emoji
         KeyKind.Language -> languageShort to null
         is KeyKind.Layer -> (when (kind.l) { Layer.LETTERS -> "ABC"; Layer.NUMBERS, Layer.NUMPAD -> "123"; Layer.SYMBOLS -> "#+=" }) to null
@@ -647,7 +659,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             KeyKind.Backspace -> { listener?.keyboardDidTap(KeyKind.Backspace); repeatCount = 0; startHold(450) { startRepeat() } }
             KeyKind.Space -> startHold(400) { enterCursorMode(lastX) }
             KeyKind.Shift -> listener?.keyboardDidTap(KeyKind.Shift)
-            KeyKind.Globe -> startHold(500) { listener?.keyboardGlobeHold(); touchKey?.let { release(it) }; reset() }
+            KeyKind.Globe, KeyKind.SideSettings, KeyKind.SideNotes -> startHold(500) { listener?.keyboardGlobeHold(); touchKey?.let { release(it) }; reset() }
             is KeyKind.Layer -> {
                 // the system keyboard switches on touch-down and lets you slide onto a symbol
                 listener?.keyboardDidTap(kind)
@@ -745,7 +757,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         tmp.set(c.frame); tmp.inset(2 * d, 2 * d)
         if (!tmp.contains(x, y)) return
         val nk = c.kind
-        if (nk == KeyKind.Globe || nk == KeyKind.Backspace || nk == KeyKind.Shift) return
+        if (nk == KeyKind.Globe || nk == KeyKind.SideSettings || nk == KeyKind.SideNotes || nk == KeyKind.Backspace || nk == KeyKind.Shift) return
         release(current)
         touchKey = c; c.pressed = true
         cancelHold()
