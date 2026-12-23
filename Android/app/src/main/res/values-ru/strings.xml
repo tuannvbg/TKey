@@ -54,7 +54,7 @@
     <string name="acknowledgements">Благодарности</string>
     <string name="send_feedback">Отправить отзыв</string>
     <string name="version">Версия</string>
-    <string name="footer">Основано на Vikey, разработанной Tony Dinh, а та — на открытом проекте OpenKey авторства Tuyen Mai. TKey — неофициальная модификация от Tuấn Nguyễn (tuannvbg). Новые функции (заметки, история буфера обмена, быстрые фразы, подсказки эмодзи, экспорт и импорт и кнопка настроек на клавиатуре) созданы с помощью Perplexity AI и не принадлежат Tony Dinh. Открытый код под лицензией GPL-3.0.</string>
+    <string name="footer">Основано на Vikey авторства Tony Dinh, а та — на открытом проекте OpenKey авторства Tuyen Mai. TKey — независимая ветка от Tuấn Nguyễn (tuannvbg). Новые функции (заметки, история буфера обмена, быстрые фразы, подсказки эмодзи, экспорт и импорт, кнопка настроек на клавиатуре и приложения без TKey) созданы с помощью Perplexity AI. Открытый код под лицензией GPL-3.0.</string>
     <string name="onb_start">Начать</string>
     <string name="onb_continue">Продолжить</string>
     <string name="onb_later">Позже</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">Поиск приложений</string>
     <string name="apps_none">Приложения не найдены.</string>
     <string name="apps_count">Приложений: %1$s</string>
+    <string name="bn_languages">12 языков интерфейса</string>
+    <string name="bn_apps_off">Приложения, где TKey отключён (обычный ввод)</string>
+    <string name="bn_strip_wide">Строка подсказок: второе поле расширяется, когда третье пусто</string>
+    <string name="bn_strip_long">Строка подсказок: для длинных слов одна подсказка</string>
+    <string name="bn_strip_cut">Строка подсказок: обрезанные фразы отбрасываются, пока первое поле не покажется целиком</string>
+    <string name="bn_credits">Новые благодарности: независимая ветка, 12 языков</string>
+    <string name="bn_keyboard_language">Клавиатура говорит на языке, выбранном для TKey</string>
 </resources>

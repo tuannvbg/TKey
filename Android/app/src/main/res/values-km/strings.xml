@@ -54,7 +54,7 @@
     <string name="acknowledgements">ការទទួលស្គាល់</string>
     <string name="send_feedback">ផ្ញើមតិកែលម្អ</string>
     <string name="version">កំណែ</string>
-    <string name="footer">ផ្អែកលើ Vikey ដែលរចនា និងបង្កើតដោយ Tony Dinh ហើយ Vikey ផ្អែកលើគម្រោងកូដចំហ OpenKey របស់ Tuyen Mai។ TKey ជាកំណែកែប្រែមិនផ្លូវការដោយ Tuấn Nguyễn (tuannvbg)។ មុខងារថ្មីៗ (កំណត់ចំណាំ ប្រវត្តិក្តារបន្ទះ ផ្លូវកាត់ ការណែនាំសញ្ញាអារម្មណ៍ ការនាំចេញ/នាំចូល និងប៊ូតុងការកំណត់នៅលើក្តារចុច) ត្រូវបានសរសេរដោយមានជំនួយពី Perplexity AI ហើយមិនមែនជាស្នាដៃរបស់ Tony Dinh ទេ។ កូដចំហក្រោមអាជ្ញាប័ណ្ណ GPL-3.0។</string>
+    <string name="footer">ផ្អែកលើ Vikey របស់ Tony Dinh ហើយ Vikey ផ្អែកលើគម្រោងកូដចំហ OpenKey របស់ Tuyen Mai។ TKey ជាសាខាឯករាជ្យដោយ Tuấn Nguyễn (tuannvbg)។ មុខងារថ្មីៗ (កំណត់ចំណាំ ប្រវត្តិក្តារបន្ទះ ផ្លូវកាត់ ការណែនាំសញ្ញាអារម្មណ៍ ការនាំចេញ/នាំចូល ប៊ូតុងការកំណត់នៅលើក្តារចុច និងកម្មវិធីដែលបិទ TKey) ត្រូវបានសរសេរដោយមានជំនួយពី Perplexity AI។ កូដចំហក្រោមអាជ្ញាប័ណ្ណ GPL-3.0។</string>
     <string name="onb_start">ចាប់ផ្តើម</string>
     <string name="onb_continue">បន្ត</string>
     <string name="onb_later">ពេលក្រោយ</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">ស្វែងរកកម្មវិធី</string>
     <string name="apps_none">រកមិនឃើញកម្មវិធីទេ។</string>
     <string name="apps_count">កម្មវិធី %1$s</string>
+    <string name="bn_languages">ភាសាចំណុចប្រទាក់ ១២</string>
+    <string name="bn_apps_off">កម្មវិធីដែលបិទ TKey (វាយផ្ទាល់)</string>
+    <string name="bn_strip_wide">របារស្នើ៖ ប្រអប់ទីពីរពង្រីកនៅពេលប្រអប់ទីបីទទេ</string>
+    <string name="bn_strip_long">របារស្នើ៖ ពាក្យវែងមានតែការស្នើមួយ</string>
+    <string name="bn_strip_cut">របារស្នើ៖ ដកឃ្លាដែលត្រូវកាត់ចេញ រហូតដល់ប្រអប់ទីមួយបង្ហាញពេញ</string>
+    <string name="bn_credits">ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១២</string>
+    <string name="bn_keyboard_language">ក្តារចុចនិយាយភាសាដែលបានជ្រើសសម្រាប់ TKey</string>
 </resources>

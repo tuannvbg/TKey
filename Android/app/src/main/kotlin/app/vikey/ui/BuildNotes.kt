@@ -1,16 +1,20 @@
 package app.vikey.ui
 
+import android.content.Context
+import app.vikey.R
+
 /** What this build has, one line for each update, newest last. It shows under the about text in the settings, so anyone
- *  can tell which build is running when the version number is the same. Add a line with every update. */
+ *  can tell which build is running when the version number is the same. Add a line with every update: the version here,
+ *  the words as a string (bn_...) in every language, so the notes follow TKey's interface language. */
 object BuildNotes {
-    val lines = listOf(
-        "1.0.38 · 12 ngôn ngữ giao diện",
-        "1.0.38 · Ứng dụng tạm tắt TKey (gõ thẳng)",
-        "1.0.38 · Dải gợi ý: ô thứ hai rộng ra khi trống ô thứ ba",
-        "1.0.38 · Dải gợi ý: từ dài chỉ một gợi ý",
-        "1.0.38 · Dải gợi ý: bỏ dần cụm bị cắt đến khi ô đầu hiện đủ",
-        "1.0.38 · Lời ghi công mới: nhánh độc lập, 12 ngôn ngữ",
-        "1.0.38 · Bàn phím nói đúng ngôn ngữ đã chọn cho TKey",
+    private val lines = listOf(
+        "1.0.38" to R.string.bn_languages,
+        "1.0.38" to R.string.bn_apps_off,
+        "1.0.38" to R.string.bn_strip_wide,
+        "1.0.38" to R.string.bn_strip_long,
+        "1.0.38" to R.string.bn_strip_cut,
+        "1.0.38" to R.string.bn_credits,
+        "1.0.38" to R.string.bn_keyboard_language,
     )
-    val text: String get() = lines.joinToString("\n") { "• $it" }
+    fun text(c: Context): String = lines.joinToString("\n") { (version, id) -> "• $version · ${c.getString(id)}" }
 }

@@ -54,7 +54,7 @@
     <string name="acknowledgements">致谢</string>
     <string name="send_feedback">发送反馈</string>
     <string name="version">版本</string>
-    <string name="footer">基于 Tony Dinh 设计和开发的 Vikey,而 Vikey 又基于 Tuyen Mai 的开源项目 OpenKey。TKey 是 Tuấn Nguyễn(tuannvbg)制作的非官方修改版。新功能(笔记、剪贴板历史、快捷输入、表情建议、导出/导入,以及键盘上的设置按钮)由 Perplexity AI 辅助快速编写,并非出自 Tony Dinh。以 GPL-3.0 许可证开源。</string>
+    <string name="footer">基于 Tony Dinh 的 Vikey,而 Vikey 又基于 Tuyen Mai 的开源项目 OpenKey。TKey 是 Tuấn Nguyễn(tuannvbg)开发的独立分支。新功能(笔记、剪贴板历史、快捷输入、表情建议、导出/导入、键盘上的设置按钮,以及暂停使用 TKey 的应用)由 Perplexity AI 辅助快速编写。以 GPL-3.0 许可证开源。</string>
     <string name="onb_start">开始使用</string>
     <string name="onb_continue">继续</string>
     <string name="onb_later">稍后</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">搜索应用</string>
     <string name="apps_none">没有找到应用。</string>
     <string name="apps_count">%1$s 个应用</string>
+    <string name="bn_languages">12 种界面语言</string>
+    <string name="bn_apps_off">TKey 暂停应用(直接输入)</string>
+    <string name="bn_strip_wide">建议栏:第三格为空时第二格变宽</string>
+    <string name="bn_strip_long">建议栏:长词只显示一个建议</string>
+    <string name="bn_strip_cut">建议栏:逐步去掉被截断的短语,直到第一格完整显示</string>
+    <string name="bn_credits">新的致谢:独立分支,12 种语言</string>
+    <string name="bn_keyboard_language">键盘使用为 TKey 选择的语言</string>
 </resources>

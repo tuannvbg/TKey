@@ -54,7 +54,7 @@
     <string name="acknowledgements">Poděkování</string>
     <string name="send_feedback">Odeslat zpětnou vazbu</string>
     <string name="version">Verze</string>
-    <string name="footer">Založeno na Vikey, kterou navrhl a vytvořil Tony Dinh a která vychází z open-source projektu OpenKey od Tuyen Mai. TKey je neoficiální úprava od Tuấn Nguyễn (tuannvbg). Nové funkce (poznámky, historie schránky, zkratky, návrhy emoji, export/import a tlačítko nastavení na klávesnici) vznikly s pomocí Perplexity AI a nejsou od Tony Dinha. Open source pod licencí GPL-3.0.</string>
+    <string name="footer">Založeno na Vikey od Tony Dinha, která vychází z open-source projektu OpenKey od Tuyen Mai. TKey je nezávislá větev od Tuấn Nguyễn (tuannvbg). Nové funkce (poznámky, historie schránky, zkratky, návrhy emoji, export/import, tlačítko nastavení na klávesnici a aplikace bez TKey) vznikly s pomocí Perplexity AI. Open source pod licencí GPL-3.0.</string>
     <string name="onb_start">Začít</string>
     <string name="onb_continue">Pokračovat</string>
     <string name="onb_later">Později</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">Hledat aplikace</string>
     <string name="apps_none">Nenalezeny žádné aplikace.</string>
     <string name="apps_count">Aplikací: %1$s</string>
+    <string name="bn_languages">12 jazyků rozhraní</string>
+    <string name="bn_apps_off">Aplikace s vypnutým TKey (přímé psaní)</string>
+    <string name="bn_strip_wide">Lišta návrhů: druhé pole se rozšíří, když je třetí prázdné</string>
+    <string name="bn_strip_long">Lišta návrhů: u dlouhých slov jediný návrh</string>
+    <string name="bn_strip_cut">Lišta návrhů: useknuté fráze se zahazují, dokud se první pole nezobrazí celé</string>
+    <string name="bn_credits">Nové poděkování: nezávislá větev, 12 jazyků</string>
+    <string name="bn_keyboard_language">Klávesnice mluví jazykem zvoleným pro TKey</string>
 </resources>

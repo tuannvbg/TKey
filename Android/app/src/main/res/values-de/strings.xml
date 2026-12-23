@@ -54,7 +54,7 @@
     <string name="acknowledgements">Danksagungen</string>
     <string name="send_feedback">Feedback senden</string>
     <string name="version">Version</string>
-    <string name="footer">Basiert auf Vikey, entworfen und entwickelt von Tony Dinh, das auf dem Open-Source-Projekt OpenKey von Tuyen Mai beruht. TKey ist eine inoffizielle Modifikation von Tuấn Nguyễn (tuannvbg). Die neuen Funktionen (Notizen, Zwischenablage-Verlauf, Kürzel, Emoji-Vorschläge, Export/Import und eine Einstellungstaste auf der Tastatur) wurden mit Perplexity AI programmiert und stammen nicht von Tony Dinh. Open Source unter der GPL-3.0-Lizenz.</string>
+    <string name="footer">Basiert auf Vikey von Tony Dinh, das auf dem Open-Source-Projekt OpenKey von Tuyen Mai beruht. TKey ist ein unabhängiger Zweig von Tuấn Nguyễn (tuannvbg). Die neuen Funktionen (Notizen, Zwischenablage-Verlauf, Kürzel, Emoji-Vorschläge, Export/Import, eine Einstellungstaste auf der Tastatur und Apps ohne TKey) wurden mit Perplexity AI programmiert. Open Source unter der GPL-3.0-Lizenz.</string>
     <string name="onb_start">Los geht’s</string>
     <string name="onb_continue">Weiter</string>
     <string name="onb_later">Später</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">Apps suchen</string>
     <string name="apps_none">Keine Apps gefunden.</string>
     <string name="apps_count">%1$s Apps</string>
+    <string name="bn_languages">12 Oberflächensprachen</string>
+    <string name="bn_apps_off">Apps mit ausgeschaltetem TKey (direkte Eingabe)</string>
+    <string name="bn_strip_wide">Vorschlagsleiste: Das zweite Feld wird breiter, wenn das dritte leer ist</string>
+    <string name="bn_strip_long">Vorschlagsleiste: ein Vorschlag bei langen Wörtern</string>
+    <string name="bn_strip_cut">Vorschlagsleiste: abgeschnittene Wendungen entfallen, bis das erste Feld vollständig zu sehen ist</string>
+    <string name="bn_credits">Neue Danksagung: eigenständiger Zweig, 12 Sprachen</string>
+    <string name="bn_keyboard_language">Die Tastatur spricht die für TKey gewählte Sprache</string>
 </resources>

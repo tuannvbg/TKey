@@ -54,7 +54,7 @@
     <string name="acknowledgements">謝辞</string>
     <string name="send_feedback">フィードバックを送る</string>
     <string name="version">バージョン</string>
-    <string name="footer">Tony Dinh が設計・開発した Vikey をもとにしており、Vikey は Tuyen Mai のオープンソースプロジェクト OpenKey をもとにしています。TKey は Tuấn Nguyễn(tuannvbg)による非公式の改造版です。新機能(メモ、クリップボード履歴、ショートカット、絵文字候補、書き出し/読み込み、キーボード上の設定ボタン)は Perplexity AI と一緒にバイブコーディングしたもので、Tony Dinh によるものではありません。GPL-3.0 ライセンスのオープンソースです。</string>
+    <string name="footer">Tony Dinh の Vikey をもとにしており、Vikey は Tuyen Mai のオープンソースプロジェクト OpenKey をもとにしています。TKey は Tuấn Nguyễn(tuannvbg)による独立したブランチです。新機能(メモ、クリップボード履歴、ショートカット、絵文字候補、書き出し/読み込み、キーボード上の設定ボタン、TKey を使わないアプリ)は Perplexity AI と一緒にバイブコーディングしたものです。GPL-3.0 ライセンスのオープンソースです。</string>
     <string name="onb_start">はじめる</string>
     <string name="onb_continue">続ける</string>
     <string name="onb_later">あとで</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">アプリを検索</string>
     <string name="apps_none">アプリが見つかりません。</string>
     <string name="apps_count">アプリ %1$s 件</string>
+    <string name="bn_languages">12 の表示言語</string>
+    <string name="bn_apps_off">TKey をオフにするアプリ(そのまま入力)</string>
+    <string name="bn_strip_wide">候補バー:3 番目が空のとき 2 番目が広がる</string>
+    <string name="bn_strip_long">候補バー:長い単語は候補を 1 つだけ表示</string>
+    <string name="bn_strip_cut">候補バー:途切れたフレーズは、1 番目が全部表示されるまで外す</string>
+    <string name="bn_credits">新しいクレジット:独立したブランチ、12 言語</string>
+    <string name="bn_keyboard_language">キーボードが TKey で選んだ言語で表示される</string>
 </resources>

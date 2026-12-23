@@ -54,7 +54,7 @@
     <string name="acknowledgements">ຄຳຂອບໃຈ</string>
     <string name="send_feedback">ສົ່ງຄຳຕິຊົມ</string>
     <string name="version">ເວີຊັນ</string>
-    <string name="footer">ອີງຕາມ Vikey ທີ່ອອກແບບ ແລະ ສ້າງໂດຍ Tony Dinh ເຊິ່ງອີງຕາມໂຄງການໂອເພນຊອດ OpenKey ຂອງ Tuyen Mai. TKey ແມ່ນສະບັບດັດແປງທີ່ບໍ່ເປັນທາງການໂດຍ Tuấn Nguyễn (tuannvbg). ຄຸນສົມບັດໃໝ່ (ບັນທຶກ, ປະຫວັດຄລິບບອດ, ທາງລັດ, ຄຳແນະນຳອີໂມຈິ, ສົ່ງອອກ/ນຳເຂົ້າ ແລະ ປຸ່ມການຕັ້ງຄ່າໃນແປ້ນພິມ) ຂຽນດ້ວຍການຊ່ວຍເຫຼືອຂອງ Perplexity AI ແລະ ບໍ່ແມ່ນຜົນງານຂອງ Tony Dinh. ໂອເພນຊອດພາຍໃຕ້ໃບອະນຸຍາດ GPL-3.0.</string>
+    <string name="footer">ອີງຕາມ Vikey ຂອງ Tony Dinh ເຊິ່ງອີງຕາມໂຄງການໂອເພນຊອດ OpenKey ຂອງ Tuyen Mai. TKey ແມ່ນສາຂາອິດສະຫຼະໂດຍ Tuấn Nguyễn (tuannvbg). ຄຸນສົມບັດໃໝ່ (ບັນທຶກ, ປະຫວັດຄລິບບອດ, ທາງລັດ, ຄຳແນະນຳອີໂມຈິ, ສົ່ງອອກ/ນຳເຂົ້າ, ປຸ່ມການຕັ້ງຄ່າໃນແປ້ນພິມ ແລະ ແອັບທີ່ປິດ TKey) ຂຽນດ້ວຍການຊ່ວຍເຫຼືອຂອງ Perplexity AI. ໂອເພນຊອດພາຍໃຕ້ໃບອະນຸຍາດ GPL-3.0.</string>
     <string name="onb_start">ເລີ່ມຕົ້ນ</string>
     <string name="onb_continue">ສືບຕໍ່</string>
     <string name="onb_later">ພາຍຫຼັງ</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">ຄົ້ນຫາແອັບ</string>
     <string name="apps_none">ບໍ່ພົບແອັບ.</string>
     <string name="apps_count">%1$s ແອັບ</string>
+    <string name="bn_languages">12 ພາສາໜ້າຈໍ</string>
+    <string name="bn_apps_off">ແອັບທີ່ປິດ TKey (ພິມຕົງ)</string>
+    <string name="bn_strip_wide">ແຖບຄຳແນະນຳ: ຊ່ອງທີສອງກວ້າງຂຶ້ນເມື່ອຊ່ອງທີສາມຫວ່າງ</string>
+    <string name="bn_strip_long">ແຖບຄຳແນະນຳ: ຄຳຍາວມີພຽງຄຳແນະນຳດຽວ</string>
+    <string name="bn_strip_cut">ແຖບຄຳແນະນຳ: ຕັດວະລີທີ່ຖືກຕັດອອກ ຈົນຊ່ອງທຳອິດສະແດງຄົບ</string>
+    <string name="bn_credits">ກຽດຕິຍົດໃໝ່: ສາຂາອິດສະຫຼະ, 12 ພາສາ</string>
+    <string name="bn_keyboard_language">ແປ້ນພິມໃຊ້ພາສາທີ່ເລືອກໃຫ້ TKey</string>
 </resources>

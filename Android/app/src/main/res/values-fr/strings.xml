@@ -54,7 +54,7 @@
     <string name="acknowledgements">Remerciements</string>
     <string name="send_feedback">Envoyer un avis</string>
     <string name="version">Version</string>
-    <string name="footer">Basé sur Vikey, conçu et développé par Tony Dinh, lui-même basé sur le projet libre OpenKey de Tuyen Mai. TKey est une modification non officielle de Tuấn Nguyễn (tuannvbg). Les nouvelles fonctions (notes, historique du presse-papiers, raccourcis, suggestions d’emoji, export/import et un bouton de réglages sur le clavier) ont été codées avec Perplexity AI et ne sont pas de Tony Dinh. Libre sous licence GPL-3.0.</string>
+    <string name="footer">Basé sur Vikey de Tony Dinh, lui-même basé sur le projet libre OpenKey de Tuyen Mai. TKey est une branche indépendante de Tuấn Nguyễn (tuannvbg). Les nouvelles fonctions (notes, historique du presse-papiers, raccourcis, suggestions d’emoji, export/import, un bouton de réglages sur le clavier et les applis sans TKey) ont été codées avec Perplexity AI. Libre sous licence GPL-3.0.</string>
     <string name="onb_start">Commencer</string>
     <string name="onb_continue">Continuer</string>
     <string name="onb_later">Plus tard</string>
@@ -235,4 +235,11 @@
     <string name="apps_search">Rechercher une appli</string>
     <string name="apps_none">Aucune appli trouvée.</string>
     <string name="apps_count">%1$s applis</string>
+    <string name="bn_languages">12 langues d\'interface</string>
+    <string name="bn_apps_off">Applications où TKey est désactivé (saisie directe)</string>
+    <string name="bn_strip_wide">Bandeau de suggestions : la deuxième case s\'élargit quand la troisième est vide</string>
+    <string name="bn_strip_long">Bandeau de suggestions : une seule suggestion pour les mots longs</string>
+    <string name="bn_strip_cut">Bandeau de suggestions : les expressions coupées sont retirées jusqu\'à ce que la première case s\'affiche en entier</string>
+    <string name="bn_credits">Nouveaux remerciements : branche indépendante, 12 langues</string>
+    <string name="bn_keyboard_language">Le clavier parle la langue choisie pour TKey</string>
 </resources>
