@@ -443,11 +443,11 @@ class KeyboardView(ctx: Context) : View(ctx) {
     private fun drawBar(c: Canvas) {
         val b = barRect()
         if (nudge.visible && suggestions.isEmpty()) { tmp.set(b); tmp.inset(2 * d, 2 * d); nudge.draw(c, tmp); return }
-        val w = cellsW(b) / 3
+        val ed = edges(b)
         val items = suggestions
         for (i in 0 until 3) {
             val it = items.getOrNull(i) ?: continue
-            tmp.set(b.left + i * w + 2 * d, b.top + 2 * d, b.left + (i + 1) * w - 2 * d, b.bottom - 2 * d)
+            tmp.set(ed[i] + 2 * d, b.top + 2 * d, ed[i + 1] - 2 * d, b.bottom - 2 * d)
             if (it.highlighted) { fill.color = raisedColor; c.drawRoundRect(tmp, 8 * d, 8 * d, fill) }
             text.color = fg; text.typeface = Typeface.DEFAULT; text.textSize = (if (it.kind == Suggestion.Kind.EMOJI) 22 else 17) * d
             if (it.kind == Suggestion.Kind.PHRASE && it.dim in 1 until it.text.length) {
@@ -476,7 +476,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         fill.color = (fg and 0xFFFFFF) or (0x2E shl 24)   // 0.18, no line next to a highlighted cell, like the system strip
         for (i in 0 until 2) {
             val hidden = items.size < 2 || (items.getOrNull(i)?.highlighted == true) || (items.getOrNull(i + 1)?.highlighted == true)
-            if (!hidden) c.drawRect(b.left + (i + 1) * w - 0.5f * d, b.top + b.height() * 0.28f, b.left + (i + 1) * w + 0.5f * d, b.top + b.height() * 0.72f, fill)
+            if (!hidden) c.drawRect(ed[i + 1] - 0.5f * d, b.top + b.height() * 0.28f, ed[i + 1] + 0.5f * d, b.top + b.height() * 0.72f, fill)
         }
         if (settingsButton) ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.let { g ->
             g.setTint((fg and 0xFFFFFF) or (0xA0 shl 24))
@@ -655,7 +655,17 @@ class KeyboardView(ctx: Context) : View(ctx) {
     }
 
     private var barPointer = -1; private var barTarget = -1   // a cell, or -2 the nudge's ✕, -3 its button
-    private fun barCell(x: Float): Int { val b = barRect(); return ((x - b.left) / (cellsW(b) / 3)).toInt().coerceIn(0, 2) }
+    private fun barCell(x: Float): Int { val ed = edges(barRect()); return if (x < ed[1]) 0 else if (x < ed[2]) 1 else 2 }
+    /** The three cells' edges (x, px): equal thirds of the room left of the gear; an emoji cell only needs a narrow one, the
+     *  others share the rest, so the gear costs the phrases nothing. */
+    private fun edges(b: RectF): FloatArray {
+        val cw = cellsW(b)
+        val j = suggestions.take(3).indexOfFirst { it.kind == Suggestion.Kind.EMOJI }
+        val ew = 54 * d
+        val e = FloatArray(4); e[0] = b.left
+        for (i in 0 until 3) e[i + 1] = e[i] + (if (j < 0) cw / 3 else if (i == j) ew else (cw - ew) / 2)
+        return e
+    }
     private fun cancelBar() { barPointer = -1; barTarget = -1; nudge.press(false) }
     /** Lift on the strip: pick the cell the finger went down on if it is still over it (sliding off cancels). */
     private fun barUp(x: Float, y: Float) {
