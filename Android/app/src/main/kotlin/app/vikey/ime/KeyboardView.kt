@@ -88,7 +88,6 @@ class KeyboardView(ctx: Context) : View(ctx) {
         set(v) { if (field != v) { field = v; invalidate() } }
     var languageTitle = "TKey"   // the name on the space bar
         set(v) { if (field != v) { field = v; invalidate() } }
-        set(v) { if (field != v) { field = v; invalidate() } }
     var languageShort = "VI"
         set(v) { if (field != v) { field = v; mark.setLanguage(v == "VI", animatesLanguage); invalidate() } }
     /** Off while the keyboard comes up (the saved language is set, not switched to), on once it's shown. */
