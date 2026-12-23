@@ -344,12 +344,9 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     TextButton({ showApps = true }) { Text(ctx.getString(R.string.m_open)) }
                 }
                 if (showApps) ExcludedAppsDialog { showApps = false }
-                Row(
-                    Modifier.fillMaxWidth().clickable { showLock = true }.padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(ctx.getString(R.string.lock_title), Modifier.weight(1f))
-                    Text("\u203A", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TextButton({ showLock = true }) { Text(ctx.getString(R.string.m_open)) }
                 }
                 if (showLock) AppLangLockDialog { showLock = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))

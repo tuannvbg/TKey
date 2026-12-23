@@ -20,6 +20,16 @@ import app.vikey.ime.NotesStore
 
 private data class LockRow(val label: String, val pkg: String)
 
+/** The apps with an icon on the launcher (Android 11+ shows an app only these, see the manifest's queries). */
+private fun lockApps(c: Context): List<LockRow> {
+    val pm = c.packageManager
+    val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+    val found = if (Build.VERSION.SDK_INT >= 33) pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0))
+        else @Suppress("DEPRECATION") pm.queryIntentActivities(intent, 0)
+    return found.map { LockRow(it.loadLabel(pm).toString(), it.activityInfo.packageName) }
+        .filter { it.pkg != c.packageName }.distinctBy { it.pkg }
+}
+
 /** The apps where TKey holds one language: search, tap a row to go not held -> VI -> EN -> not held. Held ones come first. */
 @Composable
 fun AppLangLockDialog(onDismiss: () -> Unit) {
@@ -40,38 +50,35 @@ fun AppLangLockDialog(onDismiss: () -> Unit) {
         title = { Text("${ctx.getString(R.string.lock_title)} (${locks.size})") },
         text = {
             Column {
-                Text(ctx.getString(R.string.lock_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ctx.getString(R.string.lock_hint), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(8.dp))
-                OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(), placeholder = { Text(ctx.getString(R.string.lock_search)) })
+                OutlinedTextField(query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text(ctx.getString(R.string.lock_search)) })
                 Spacer(Modifier.height(4.dp))
-                if (rows.isEmpty()) Text(ctx.getString(R.string.lock_none), style = MaterialTheme.typography.bodySmall)
-                else LazyColumn(Modifier.heightIn(max = 300.dp)) {
-                    items(rows, key = { it.pkg }) { app ->
-                        val lang = locks[app.pkg]
-                        Row(
-                            Modifier.fillMaxWidth().clickable { AppLangLock.set(ctx, app.pkg, AppLangLock.next(lang)); version++ }.padding(vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(app.label, Modifier.weight(1f), maxLines = 1)
-                            Text(
-                                when (lang) { 1 -> "VI"; 0 -> "EN"; else -> "\u2014" },
-                                color = if (lang == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
-                            )
+                if (rows.isEmpty()) {
+                    Text(ctx.getString(R.string.lock_none), style = MaterialTheme.typography.bodySmall)
+                } else {
+                    LazyColumn(Modifier.heightIn(max = 300.dp)) {
+                        items(rows, key = { it.pkg }) { app ->
+                            val lang = locks[app.pkg]
+                            Row(Modifier.fillMaxWidth().clickable { AppLangLock.set(ctx, app.pkg, AppLangLock.next(lang)); version++ },
+                                verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
+                                    Text(app.label, maxLines = 1)
+                                    Text(app.pkg, style = MaterialTheme.typography.bodySmall, maxLines = 1,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                Text(
+                                    when (lang) { 1 -> "VI"; 0 -> "EN"; else -> "\u2014" },
+                                    color = if (lang == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                                )
+                            }
                         }
                     }
                 }
             }
         },
-        confirmButton = { TextButton(onDismiss) { Text(ctx.getString(android.R.string.ok)) } },
+        confirmButton = { TextButton(onDismiss) { Text(ctx.getString(R.string.i_done)) } }
     )
-}
-
-/** The apps with an icon on the launcher (Android 11 shows an app only these: see the manifest's queries). */
-private fun lockApps(c: Context): List<LockRow> {
-    val pm = c.packageManager
-    val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-    val found = if (Build.VERSION.SDK_INT >= 33) pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0))
-                else @Suppress("DEPRECATION") pm.queryIntentActivities(intent, 0)
-    return found.map { LockRow(it.loadLabel(pm).toString(), it.activityInfo.packageName) }
-        .filter { it.pkg != c.packageName }.distinctBy { it.pkg }
 }
