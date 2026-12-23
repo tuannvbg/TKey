@@ -235,12 +235,13 @@
     <string name="apps_search">搜索应用</string>
     <string name="apps_none">没有找到应用。</string>
     <string name="apps_count">%1$s 个应用</string>
-    <string name="bn_languages">12 种界面语言</string>
+    <string name="bn_languages">15 种界面语言</string>
     <string name="bn_apps_off">TKey 暂停应用(直接输入)</string>
     <string name="bn_strip_wide">建议栏:第三格为空时第二格变宽</string>
     <string name="bn_strip_long">建议栏:长词只显示一个建议</string>
     <string name="bn_strip_cut">建议栏:逐步去掉被截断的短语,直到第一格完整显示</string>
-    <string name="bn_credits">新的致谢:独立分支,12 种语言</string>
+    <string name="bn_credits">新的致谢:独立分支,15 种语言</string>
     <string name="bn_keyboard_language">键盘使用为 TKey 选择的语言</string>
     <string name="bn_help_icons">长标签旁的 (?) 帮助图标始终可见</string>
+    <string name="bn_new_languages">新增语言:印地语、泰米尔语、白俄罗斯语,向 Perplexity AI 的创始人致敬</string>
 </resources>

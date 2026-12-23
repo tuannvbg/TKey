@@ -235,12 +235,13 @@
     <string name="apps_search">Apps suchen</string>
     <string name="apps_none">Keine Apps gefunden.</string>
     <string name="apps_count">%1$s Apps</string>
-    <string name="bn_languages">12 Oberflächensprachen</string>
+    <string name="bn_languages">15 Oberflächensprachen</string>
     <string name="bn_apps_off">Apps mit ausgeschaltetem TKey (direkte Eingabe)</string>
     <string name="bn_strip_wide">Vorschlagsleiste: Das zweite Feld wird breiter, wenn das dritte leer ist</string>
     <string name="bn_strip_long">Vorschlagsleiste: ein Vorschlag bei langen Wörtern</string>
     <string name="bn_strip_cut">Vorschlagsleiste: abgeschnittene Wendungen entfallen, bis das erste Feld vollständig zu sehen ist</string>
-    <string name="bn_credits">Neue Danksagung: eigenständiger Zweig, 12 Sprachen</string>
+    <string name="bn_credits">Neue Danksagung: eigenständiger Zweig, 15 Sprachen</string>
     <string name="bn_keyboard_language">Die Tastatur spricht die für TKey gewählte Sprache</string>
     <string name="bn_help_icons">Das Hilfesymbol (?) bleibt neben langen Bezeichnungen sichtbar</string>
+    <string name="bn_new_languages">Neue Sprachen: Hindi, Tamil, Belarussisch, als Dank an die Gründer von Perplexity AI</string>
 </resources>

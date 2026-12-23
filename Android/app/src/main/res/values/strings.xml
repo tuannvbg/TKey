@@ -241,12 +241,13 @@
     <string name="apps_search">Search apps</string>
     <string name="apps_none">No apps found.</string>
     <string name="apps_count">%1$s apps</string>
-    <string name="bn_languages">12 interface languages</string>
+    <string name="bn_languages">15 interface languages</string>
     <string name="bn_apps_off">Apps where TKey is off (plain typing)</string>
     <string name="bn_strip_wide">Suggestion strip: the second cell widens when the third is empty</string>
     <string name="bn_strip_long">Suggestion strip: one suggestion for long words</string>
     <string name="bn_strip_cut">Suggestion strip: cut phrases are dropped until the first cell shows in full</string>
-    <string name="bn_credits">New credits: independent branch, 12 languages</string>
+    <string name="bn_credits">New credits: independent branch, 15 languages</string>
     <string name="bn_keyboard_language">The keyboard speaks the language chosen for TKey</string>
     <string name="bn_help_icons">Help (?) icons stay visible next to long labels</string>
+    <string name="bn_new_languages">New languages: Hindi, Tamil, Belarusian, in thanks to the founders of Perplexity AI</string>
 </resources>

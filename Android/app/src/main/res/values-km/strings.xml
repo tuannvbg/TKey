@@ -235,12 +235,13 @@
     <string name="apps_search">ស្វែងរកកម្មវិធី</string>
     <string name="apps_none">រកមិនឃើញកម្មវិធីទេ។</string>
     <string name="apps_count">កម្មវិធី %1$s</string>
-    <string name="bn_languages">ភាសាចំណុចប្រទាក់ ១២</string>
+    <string name="bn_languages">ភាសាចំណុចប្រទាក់ ១៥</string>
     <string name="bn_apps_off">កម្មវិធីដែលបិទ TKey (វាយផ្ទាល់)</string>
     <string name="bn_strip_wide">របារស្នើ៖ ប្រអប់ទីពីរពង្រីកនៅពេលប្រអប់ទីបីទទេ</string>
     <string name="bn_strip_long">របារស្នើ៖ ពាក្យវែងមានតែការស្នើមួយ</string>
     <string name="bn_strip_cut">របារស្នើ៖ ដកឃ្លាដែលត្រូវកាត់ចេញ រហូតដល់ប្រអប់ទីមួយបង្ហាញពេញ</string>
-    <string name="bn_credits">ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១២</string>
+    <string name="bn_credits">ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១៥</string>
     <string name="bn_keyboard_language">ក្តារចុចនិយាយភាសាដែលបានជ្រើសសម្រាប់ TKey</string>
     <string name="bn_help_icons">រូបតំណាងជំនួយ (?) នៅតែបង្ហាញក្បែរចំណងជើងវែង</string>
+    <string name="bn_new_languages">ភាសាថ្មី៖ ហ៊ិនឌី តាមីល បេឡារុស ជាការដឹងគុណចំពោះស្ថាបនិក Perplexity AI</string>
 </resources>

@@ -235,12 +235,13 @@
     <string name="apps_search">アプリを検索</string>
     <string name="apps_none">アプリが見つかりません。</string>
     <string name="apps_count">アプリ %1$s 件</string>
-    <string name="bn_languages">12 の表示言語</string>
+    <string name="bn_languages">15 の表示言語</string>
     <string name="bn_apps_off">TKey をオフにするアプリ(そのまま入力)</string>
     <string name="bn_strip_wide">候補バー:3 番目が空のとき 2 番目が広がる</string>
     <string name="bn_strip_long">候補バー:長い単語は候補を 1 つだけ表示</string>
     <string name="bn_strip_cut">候補バー:途切れたフレーズは、1 番目が全部表示されるまで外す</string>
-    <string name="bn_credits">新しいクレジット:独立したブランチ、12 言語</string>
+    <string name="bn_credits">新しいクレジット:独立したブランチ、15 言語</string>
     <string name="bn_keyboard_language">キーボードが TKey で選んだ言語で表示される</string>
     <string name="bn_help_icons">長いラベルの横でも (?) ヘルプアイコンが隠れない</string>
+    <string name="bn_new_languages">新しい言語:ヒンディー語、タミル語、ベラルーシ語。Perplexity AI の創業者への感謝を込めて</string>
 </resources>

@@ -235,12 +235,13 @@
     <string name="apps_search">ຄົ້ນຫາແອັບ</string>
     <string name="apps_none">ບໍ່ພົບແອັບ.</string>
     <string name="apps_count">%1$s ແອັບ</string>
-    <string name="bn_languages">12 ພາສາໜ້າຈໍ</string>
+    <string name="bn_languages">15 ພາສາໜ້າຈໍ</string>
     <string name="bn_apps_off">ແອັບທີ່ປິດ TKey (ພິມຕົງ)</string>
     <string name="bn_strip_wide">ແຖບຄຳແນະນຳ: ຊ່ອງທີສອງກວ້າງຂຶ້ນເມື່ອຊ່ອງທີສາມຫວ່າງ</string>
     <string name="bn_strip_long">ແຖບຄຳແນະນຳ: ຄຳຍາວມີພຽງຄຳແນະນຳດຽວ</string>
     <string name="bn_strip_cut">ແຖບຄຳແນະນຳ: ຕັດວະລີທີ່ຖືກຕັດອອກ ຈົນຊ່ອງທຳອິດສະແດງຄົບ</string>
-    <string name="bn_credits">ກຽດຕິຍົດໃໝ່: ສາຂາອິດສະຫຼະ, 12 ພາສາ</string>
+    <string name="bn_credits">ກຽດຕິຍົດໃໝ່: ສາຂາອິດສະຫຼະ, 15 ພາສາ</string>
     <string name="bn_keyboard_language">ແປ້ນພິມໃຊ້ພາສາທີ່ເລືອກໃຫ້ TKey</string>
     <string name="bn_help_icons">ໄອຄອນຊ່ວຍເຫຼືອ (?) ຍັງສະແດງຢູ່ຂ້າງຊື່ຍາວ</string>
+    <string name="bn_new_languages">ພາສາໃໝ່: ຮິນດີ, ທະມິນ, ເບລາຣຸດ ເພື່ອສະແດງຄວາມຂອບໃຈຕໍ່ຜູ້ກໍ່ຕັ້ງ Perplexity AI</string>
 </resources>

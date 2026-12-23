@@ -235,12 +235,13 @@
     <string name="apps_search">Пошук застосунків</string>
     <string name="apps_none">Застосунків не знайдено.</string>
     <string name="apps_count">Застосунків: %1$s</string>
-    <string name="bn_languages">12 мов інтерфейсу</string>
+    <string name="bn_languages">15 мов інтерфейсу</string>
     <string name="bn_apps_off">Програми, де TKey вимкнено (звичайне введення)</string>
     <string name="bn_strip_wide">Рядок підказок: друге поле розширюється, коли третє порожнє</string>
     <string name="bn_strip_long">Рядок підказок: для довгих слів одна підказка</string>
     <string name="bn_strip_cut">Рядок підказок: обрізані фрази відкидаються, доки перше поле не покаже все</string>
-    <string name="bn_credits">Нова подяка: незалежна гілка, 12 мов</string>
+    <string name="bn_credits">Нова подяка: незалежна гілка, 15 мов</string>
     <string name="bn_keyboard_language">Клавіатура говорить мовою, вибраною для TKey</string>
     <string name="bn_help_icons">Значок довідки (?) завжди видно біля довгих назв</string>
+    <string name="bn_new_languages">Нові мови: гінді, тамільська, білоруська — з вдячністю засновникам Perplexity AI</string>
 </resources>
