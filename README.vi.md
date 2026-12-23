@@ -40,17 +40,15 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối."><br><sub>Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối.</sub></p>
 
-## 🆕 Có gì mới ở 1.0.38
+## 🆕 Có gì mới ở 1.0.39
 
-- 15 ngôn ngữ giao diện
-- Ứng dụng tạm tắt TKey (gõ thẳng)
-- Dải gợi ý: ô thứ hai rộng ra khi trống ô thứ ba
-- Dải gợi ý: từ dài chỉ một gợi ý
-- Dải gợi ý: bỏ dần cụm bị cắt đến khi ô đầu hiện đủ
-- Lời ghi công mới: nhánh độc lập, 15 ngôn ngữ
-- Bàn phím nói đúng ngôn ngữ đã chọn cho TKey
-- Nút (?) luôn hiện cạnh tên dài
-- Ngôn ngữ mới: Hindi, Tamil, Belarus, tri ân các nhà sáng lập Perplexity AI
+- Chọn phím cạnh dấu cách: chuyển bàn phím, dấu chấm, cài đặt hoặc ghi chú
+- Gõ tắt hiểu {date}, {time} và {clip} (nội dung vừa sao chép)
+- Chế độ con trỏ (giữ phím cách) giờ cũng di chuyển lên xuống giữa các dòng
+- Tùy chọn mới (mặc định tắt): tôn trọng chế độ ẩn danh
+- Chế độ một tay: giữ phím emoji, rồi dời bàn phím sang trái hoặc phải
+- Cỡ bàn phím 5 mức và tiếng click phím tùy chọn
+- Không có quyền Internet
 
 ## 📸 Ảnh chụp màn hình
 
@@ -59,6 +57,7 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="Emoji cỡ lớn"><br><sub>Emoji cỡ lớn</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="Emoji của tôi"><br><sub>Emoji của tôi</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Ghi chú"><br><sub>Ghi chú</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Bảng nhớ tạm"><br><sub>Bảng nhớ tạm</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Gõ tắt"><br><sub>Gõ tắt</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Giao diện"><br><sub>Giao diện</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Ứng dụng tắt TKey"><br><sub>Ứng dụng tắt TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Gợi ý cụm từ"><br><sub>Gợi ý cụm từ</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="Giới thiệu và ghi công"><br><sub>Giới thiệu và ghi công</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="Chế độ một tay: Trái"><br><sub>Chế độ một tay: Trái</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="Chế độ một tay: Phải"><br><sub>Chế độ một tay: Phải</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="Âm thanh phím · Cỡ bàn phím · Chế độ một tay"><br><sub>Âm thanh phím · Cỡ bàn phím · Chế độ một tay</sub></td></tr>
 </table>
 
 ## 🌐 15 ngôn ngữ giao diện

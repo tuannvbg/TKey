@@ -40,17 +40,15 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android 系统的 TKey 应用权限页面:没有已允许的权限,也没有被拒绝的权限。"><br><sub>Android 系统的 TKey 应用权限页面:没有已允许的权限,也没有被拒绝的权限。</sub></p>
 
-## 🆕 1.0.38 的新内容
+## 🆕 1.0.39 的新内容
 
-- 15 种界面语言
-- TKey 暂停应用(直接输入)
-- 建议栏:第三格为空时第二格变宽
-- 建议栏:长词只显示一个建议
-- 建议栏:逐步去掉被截断的短语,直到第一格完整显示
-- 新的致谢:独立分支,15 种语言
-- 键盘使用为 TKey 选择的语言
-- 长标签旁的 (?) 帮助图标始终可见
-- 新增语言:印地语、泰米尔语、白俄罗斯语,向 Perplexity AI 的创始人致敬
+- 可选择空格键旁的按键:切换键盘、句号、设置或笔记
+- 快捷短语支持 {date}、{time} 和 {clip}(刚复制的内容)
+- 光标模式(长按空格键)现在也可以在行间上下移动
+- 新选项(默认关闭):尊重无痕模式
+- 单手模式:长按表情键,再把键盘移到左边或右边
+- 键盘大小分 5 档,另有可选的按键音
+- 没有联网权限
 
 ## 📸 截图
 
@@ -59,6 +57,7 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="大尺寸表情"><br><sub>大尺寸表情</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="我的表情"><br><sub>我的表情</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="笔记"><br><sub>笔记</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="剪贴板"><br><sub>剪贴板</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="快捷输入"><br><sub>快捷输入</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="主题"><br><sub>主题</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="关闭 TKey 的应用"><br><sub>关闭 TKey 的应用</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="短语建议"><br><sub>短语建议</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="关于和致谢"><br><sub>关于和致谢</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="单手模式: 左"><br><sub>单手模式: 左</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="单手模式: 右"><br><sub>单手模式: 右</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="按键声音 · 键盘大小 · 单手模式"><br><sub>按键声音 · 键盘大小 · 单手模式</sub></td></tr>
 </table>
 
 ## 🌐 15 种界面语言

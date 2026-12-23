@@ -40,17 +40,15 @@ TKey создан методом vibe-coding: бывший программис�
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Экран «Разрешения приложения» Android для TKey: ни одно разрешение не выдано и ни одно не отклонено."><br><sub>Экран «Разрешения приложения» Android для TKey: ни одно разрешение не выдано и ни одно не отклонено.</sub></p>
 
-## 🆕 Что нового в 1.0.38
+## 🆕 Что нового в 1.0.39
 
-- 15 языков интерфейса
-- Приложения, где TKey отключён (обычный ввод)
-- Строка подсказок: второе поле расширяется, когда третье пусто
-- Строка подсказок: для длинных слов одна подсказка
-- Строка подсказок: обрезанные фразы отбрасываются, пока первое поле не покажется целиком
-- Новые благодарности: независимая ветка, 15 языков
-- Клавиатура говорит на языке, выбранном для TKey
-- Значок справки (?) всегда виден рядом с длинными названиями
-- Новые языки: хинди, тамильский, белорусский, в благодарность основателям Perplexity AI
+- Выбор клавиши рядом с пробелом: смена клавиатуры, точка, настройки или заметки
+- Сокращения понимают {date}, {time} и {clip} (только что скопированное)
+- Режим курсора (удерживайте пробел) теперь двигает курсор и вверх-вниз по строкам
+- Новая опция (по умолчанию выкл.): учитывать режим инкогнито
+- Режим одной руки: удерживайте клавишу эмодзи, затем сдвиньте клавиатуру влево или вправо
+- Размер клавиатуры в 5 ступенях и дополнительный звук клавиш
+- Нет разрешения на Интернет
 
 ## 📸 Скриншоты
 
@@ -59,6 +57,7 @@ TKey создан методом vibe-coding: бывший программис�
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="Крупные эмодзи"><br><sub>Крупные эмодзи</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="Мои эмодзи"><br><sub>Мои эмодзи</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Заметки"><br><sub>Заметки</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Буфер обмена"><br><sub>Буфер обмена</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Сокращения"><br><sub>Сокращения</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Темы"><br><sub>Темы</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Приложения без TKey"><br><sub>Приложения без TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Подсказки фраз"><br><sub>Подсказки фраз</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="О приложении и благодарности"><br><sub>О приложении и благодарности</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="Режим одной руки: Слева"><br><sub>Режим одной руки: Слева</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="Режим одной руки: Справа"><br><sub>Режим одной руки: Справа</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="Звук клавиш · Размер клавиатуры · Режим одной руки"><br><sub>Звук клавиш · Размер клавиатуры · Режим одной руки</sub></td></tr>
 </table>
 
 ## 🌐 15 языков интерфейса

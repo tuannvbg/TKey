@@ -40,17 +40,15 @@ TKey ສ້າງດ້ວຍ vibe-coding: ອະດີດນັກຂຽນໂ�
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="ໜ້າສິດຂອງແອັບໃນ Android ສຳລັບ TKey: ບໍ່ມີສິດທີ່ອະນຸຍາດ ແລະບໍ່ມີສິດທີ່ຖືກປະຕິເສດ."><br><sub>ໜ້າສິດຂອງແອັບໃນ Android ສຳລັບ TKey: ບໍ່ມີສິດທີ່ອະນຸຍາດ ແລະບໍ່ມີສິດທີ່ຖືກປະຕິເສດ.</sub></p>
 
-## 🆕 ມີຫຍັງໃໝ່ໃນ 1.0.38
+## 🆕 ມີຫຍັງໃໝ່ໃນ 1.0.39
 
-- 15 ພາສາໜ້າຈໍ
-- ແອັບທີ່ປິດ TKey (ພິມຕົງ)
-- ແຖບຄຳແນະນຳ: ຊ່ອງທີສອງກວ້າງຂຶ້ນເມື່ອຊ່ອງທີສາມຫວ່າງ
-- ແຖບຄຳແນະນຳ: ຄຳຍາວມີພຽງຄຳແນະນຳດຽວ
-- ແຖບຄຳແນະນຳ: ຕັດວະລີທີ່ຖືກຕັດອອກ ຈົນຊ່ອງທຳອິດສະແດງຄົບ
-- ກຽດຕິຍົດໃໝ່: ສາຂາອິດສະຫຼະ, 15 ພາສາ
-- ແປ້ນພິມໃຊ້ພາສາທີ່ເລືອກໃຫ້ TKey
-- ໄອຄອນຊ່ວຍເຫຼືອ (?) ຍັງສະແດງຢູ່ຂ້າງຊື່ຍາວ
-- ພາສາໃໝ່: ຮິນດີ, ທະມິນ, ເບລາຣຸດ ເພື່ອສະແດງຄວາມຂອບໃຈຕໍ່ຜູ້ກໍ່ຕັ້ງ Perplexity AI
+- ເລືອກປຸ່ມຂ້າງປຸ່ມຍະຫວ່າງ: ປ່ຽນແປ້ນພິມ, ຈຸດ, ການຕັ້ງຄ່າ ຫຼືບັນທຶກ
+- ທາງລັດຮອງຮັບ {date}, {time} ແລະ {clip} (ສິ່ງທີ່ຫາກໍ່ສຳເນົາ)
+- ໂໝດຕົວຊີ້ (ກົດປຸ່ມຍະຫວ່າງຄ້າງ) ຕອນນີ້ຍ້າຍຂຶ້ນລົງລະຫວ່າງແຖວໄດ້ແລ້ວ
+- ຕົວເລືອກໃໝ່ (ປິດໄວ້ຕາມຄ່າເລີ່ມຕົ້ນ): ເຄົາລົບໂໝດບໍ່ເປີດເຜີຍຕົວຕົນ
+- ໂໝດມືດຽວ: ກົດປຸ່ມອີໂມຈິຄ້າງ ແລ້ວຍ້າຍແປ້ນພິມໄປຊ້າຍ ຫຼື ຂວາ
+- ຂະໜາດແປ້ນພິມ 5 ລະດັບ ແລະສຽງປຸ່ມທາງເລືອກ
+- ບໍ່ມີສິດອິນເຕີເນັດ
 
 ## 📸 ພາບໜ້າຈໍ
 
@@ -59,6 +57,7 @@ TKey ສ້າງດ້ວຍ vibe-coding: ອະດີດນັກຂຽນໂ�
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="ອີໂມຈິໃຫຍ່"><br><sub>ອີໂມຈິໃຫຍ່</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="ອີໂມຈິຂອງຂ້ອຍ"><br><sub>ອີໂມຈິຂອງຂ້ອຍ</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="ບັນທຶກ"><br><sub>ບັນທຶກ</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="ຄລິບບອດ"><br><sub>ຄລິບບອດ</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="ທາງລັດ"><br><sub>ທາງລັດ</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="ຊຸດສີ"><br><sub>ຊຸດສີ</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="ແອັບທີ່ປິດ TKey"><br><sub>ແອັບທີ່ປິດ TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="ຄຳແນະນຳປະໂຫຍກ"><br><sub>ຄຳແນະນຳປະໂຫຍກ</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="ກ່ຽວກັບ ແລະເຄຣດິດ"><br><sub>ກ່ຽວກັບ ແລະເຄຣດິດ</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="ໂໝດມືດຽວ: ຊ້າຍ"><br><sub>ໂໝດມືດຽວ: ຊ້າຍ</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="ໂໝດມືດຽວ: ຂວາ"><br><sub>ໂໝດມືດຽວ: ຂວາ</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="ສຽງປຸ່ມ · ຂະໜາດແປ້ນພິມ · ໂໝດມືດຽວ"><br><sub>ສຽງປຸ່ມ · ຂະໜາດແປ້ນພິມ · ໂໝດມືດຽວ</sub></td></tr>
 </table>
 
 ## 🌐 15 ພາສາໜ້າຈໍ

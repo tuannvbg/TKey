@@ -40,17 +40,15 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert."><br><sub>Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert.</sub></p>
 
-## 🆕 Neu in 1.0.38
+## 🆕 Neu in 1.0.39
 
-- 15 Oberflächensprachen
-- Apps mit ausgeschaltetem TKey (direkte Eingabe)
-- Vorschlagsleiste: Das zweite Feld wird breiter, wenn das dritte leer ist
-- Vorschlagsleiste: ein Vorschlag bei langen Wörtern
-- Vorschlagsleiste: abgeschnittene Wendungen entfallen, bis das erste Feld vollständig zu sehen ist
-- Neue Danksagung: eigenständiger Zweig, 15 Sprachen
-- Die Tastatur spricht die für TKey gewählte Sprache
-- Das Hilfesymbol (?) bleibt neben langen Bezeichnungen sichtbar
-- Neue Sprachen: Hindi, Tamil, Belarussisch, als Dank an die Gründer von Perplexity AI
+- Taste neben der Leertaste wählbar: Tastatur wechseln, Punkt, Einstellungen oder Notizen
+- Kürzel verstehen {date}, {time} und {clip} (das zuletzt Kopierte)
+- Der Cursor-Modus (Leertaste halten) bewegt jetzt auch zwischen Zeilen auf und ab
+- Neue Option (standardmäßig aus): Inkognito-Modus beachten
+- Einhandmodus: Emoji-Taste halten, dann die Tastatur nach links oder rechts schieben
+- Tastaturgröße in 5 Stufen und optionaler Tastenton
+- Keine Internet-Berechtigung
 
 ## 📸 Screenshots
 
@@ -59,6 +57,7 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="Große Emojis"><br><sub>Große Emojis</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="Meine Emoji"><br><sub>Meine Emoji</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Notizen"><br><sub>Notizen</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Zwischenablage"><br><sub>Zwischenablage</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Kürzel"><br><sub>Kürzel</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Designs"><br><sub>Designs</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Apps ohne TKey"><br><sub>Apps ohne TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Phrasenvorschläge"><br><sub>Phrasenvorschläge</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="Info und Danksagungen"><br><sub>Info und Danksagungen</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="Einhandmodus: Links"><br><sub>Einhandmodus: Links</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="Einhandmodus: Rechts"><br><sub>Einhandmodus: Rechts</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="Tastenton · Tastaturgröße · Einhandmodus"><br><sub>Tastenton · Tastaturgröße · Einhandmodus</sub></td></tr>
 </table>
 
 ## 🌐 15 Oberflächensprachen

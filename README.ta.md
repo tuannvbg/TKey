@@ -40,17 +40,15 @@ TKey vibe-coding மூலம் உருவானது: Kotlin க்கு�
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android-இல் TKey-க்கான பயன்பாட்டு அனுமதிகள் திரை: அனுமதிக்கப்பட்டவை எதுவும் இல்லை, மறுக்கப்பட்டவையும் இல்லை."><br><sub>Android-இல் TKey-க்கான பயன்பாட்டு அனுமதிகள் திரை: அனுமதிக்கப்பட்டவை எதுவும் இல்லை, மறுக்கப்பட்டவையும் இல்லை.</sub></p>
 
-## 🆕 1.0.38 இல் புதியது
+## 🆕 1.0.39 இல் புதியது
 
-- 15 இடைமுக மொழிகள்
-- TKey அணைக்கப்பட்ட பயன்பாடுகள் (சாதாரண தட்டச்சு)
-- பரிந்துரைப் பட்டை: மூன்றாவது கட்டம் காலியாக இருந்தால் இரண்டாவது கட்டம் அகலமாகும்
-- பரிந்துரைப் பட்டை: நீண்ட சொற்களுக்கு ஒரே பரிந்துரை
-- பரிந்துரைப் பட்டை: முதல் கட்டம் முழுமையாகத் தெரியும் வரை வெட்டப்பட்ட சொற்றொடர்கள் நீக்கப்படும்
-- புதிய நன்றி: சுயாதீனக் கிளை, 15 மொழிகள்
-- TKey க்குத் தேர்ந்தெடுத்த மொழியிலேயே விசைப்பலகை பேசும்
-- நீண்ட பெயர்களுக்கு அருகில் உதவி (?) ஐகான்கள் தெரியும்
-- புதிய மொழிகள்: இந்தி, தமிழ், பெலாரூசியன் — Perplexity AI நிறுவனர்களுக்கு நன்றியாக
+- இடைவெளிப் பட்டைக்கு அருகிலுள்ள விசையைத் தேர்ந்தெடுக்கலாம்: விசைப்பலகை மாற்றம், முற்றுப்புள்ளி, அமைப்புகள் அல்லது குறிப்புகள்
+- குறுக்குவழிகள் {date}, {time}, {clip} (இப்போது நகலெடுத்தது) ஆகியவற்றைப் புரிந்துகொள்ளும்
+- கர்சர் பயன்முறை (இடைவெளிப் பட்டையை நீண்ட அழுத்தம்) இப்போது வரிகளுக்கிடையே மேலும் கீழும் நகரும்
+- புதிய விருப்பம் (இயல்பாக அணைப்பு): மறைநிலைப் பயன்முறையை மதித்தல்
+- ஒரு கை பயன்முறை: எமோஜி விசையை நீண்ட நேரம் அழுத்தி, விசைப்பலகையை இடது அல்லது வலதுபுறம் நகர்த்தவும்
+- 5 நிலைகளில் விசைப்பலகை அளவு மற்றும் விருப்பமான விசை ஒலி
+- இணைய அனுமதி இல்லை
 
 ## 📸 திரைப்பிடிப்புகள்
 
@@ -59,6 +57,7 @@ TKey vibe-coding மூலம் உருவானது: Kotlin க்கு�
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="பெரிய ஈமோஜி"><br><sub>பெரிய ஈமோஜி</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="என் ஈமோஜி"><br><sub>என் ஈமோஜி</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="குறிப்புகள்"><br><sub>குறிப்புகள்</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="கிளிப்போர்டு"><br><sub>கிளிப்போர்டு</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="குறுக்குவழிகள்"><br><sub>குறுக்குவழிகள்</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="தீம்கள்"><br><sub>தீம்கள்</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="TKey அணைக்கப்பட்ட பயன்பாடுகள்"><br><sub>TKey அணைக்கப்பட்ட பயன்பாடுகள்</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="சொற்றொடர் பரிந்துரைகள்"><br><sub>சொற்றொடர் பரிந்துரைகள்</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="பற்றி மற்றும் நன்றி"><br><sub>பற்றி மற்றும் நன்றி</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="ஒரு கை பயன்முறை: இடது"><br><sub>ஒரு கை பயன்முறை: இடது</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="ஒரு கை பயன்முறை: வலது"><br><sub>ஒரு கை பயன்முறை: வலது</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="விசை ஒலி · விசைப்பலகை அளவு · ஒரு கை பயன்முறை"><br><sub>விசை ஒலி · விசைப்பலகை அளவு · ஒரு கை பயன்முறை</sub></td></tr>
 </table>
 
 ## 🌐 15 இடைமுக மொழிகள்

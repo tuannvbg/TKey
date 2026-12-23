@@ -40,17 +40,15 @@ TKey створаны метадам vibe-coding: былы прафесійны 
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Экран «Дазволы праграмы» ў Android для TKey: ніводнага дазволу не выдана і ніводнага не адхілена."><br><sub>Экран «Дазволы праграмы» ў Android для TKey: ніводнага дазволу не выдана і ніводнага не адхілена.</sub></p>
 
-## 🆕 Што новага ў 1.0.38
+## 🆕 Што новага ў 1.0.39
 
-- 15 моў інтэрфейсу
-- Праграмы, дзе TKey выключаны (звычайны друк)
-- Стужка падказак: другая ячэйка пашыраецца, калі трэцяя пустая
-- Стужка падказак: адна падказка для доўгіх слоў
-- Стужка падказак: абрэзаныя фразы выдаляюцца, пакуль першая ячэйка не пакажацца цалкам
-- Новыя падзякі: незалежная галіна, 15 моў
-- Клавіятура гаворыць на мове, абранай для TKey
-- Значкі даведкі (?) застаюцца бачнымі побач з доўгімі назвамі
-- Новыя мовы: хіндзі, тамільская, беларуская — з удзячнасцю заснавальнікам Perplexity AI
+- Выбар клавішы каля прабела: пераключэнне клавіятуры, кропка, налады або нататкі
+- Ярлыкі разумеюць {date}, {time} і {clip} (толькі што скапіяванае)
+- Рэжым курсора (утрымлівайце прабел) цяпер рухае курсор і ўверх-уніз паміж радкамі
+- Новая опцыя (па змаўчанні выключана): улічваць рэжым інкогніта
+- Рэжым адной рукі: утрымлівайце клавішу эмодзі, потым перасуньце клавіятуру ўлева або ўправа
+- Памер клавіятуры ў 5 ступенях і дадатковы гук клавіш
+- Няма дазволу на Інтэрнэт
 
 ## 📸 Здымкі экрана
 
@@ -59,6 +57,7 @@ TKey створаны метадам vibe-coding: былы прафесійны 
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="Буйныя эмодзі"><br><sub>Буйныя эмодзі</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="Мае эмодзі"><br><sub>Мае эмодзі</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Нататкі"><br><sub>Нататкі</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Буфер абмену"><br><sub>Буфер абмену</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Ярлыкі"><br><sub>Ярлыкі</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Тэмы"><br><sub>Тэмы</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Праграмы без TKey"><br><sub>Праграмы без TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Падказкі фраз"><br><sub>Падказкі фраз</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="Пра праграму і падзякі"><br><sub>Пра праграму і падзякі</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="Рэжым адной рукі: Злева"><br><sub>Рэжым адной рукі: Злева</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="Рэжым адной рукі: Справа"><br><sub>Рэжым адной рукі: Справа</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="Гук клавіш · Памер клавіятуры · Рэжым адной рукі"><br><sub>Гук клавіш · Памер клавіятуры · Рэжым адной рукі</sub></td></tr>
 </table>
 
 ## 🌐 15 моў інтэрфейсу

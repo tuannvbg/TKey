@@ -40,17 +40,15 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée."><br><sub>Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée.</sub></p>
 
-## 🆕 Nouveautés de la 1.0.38
+## 🆕 Nouveautés de la 1.0.39
 
-- 15 langues d'interface
-- Applications où TKey est désactivé (saisie directe)
-- Bandeau de suggestions : la deuxième case s'élargit quand la troisième est vide
-- Bandeau de suggestions : une seule suggestion pour les mots longs
-- Bandeau de suggestions : les expressions coupées sont retirées jusqu'à ce que la première case s'affiche en entier
-- Nouveaux remerciements : branche indépendante, 15 langues
-- Le clavier parle la langue choisie pour TKey
-- L'icône d'aide (?) reste visible à côté des libellés longs
-- Nouvelles langues : hindi, tamoul, biélorusse, en hommage aux fondateurs de Perplexity AI
+- Choix de la touche à côté de la barre d’espace : changer de clavier, point, réglages ou notes
+- Les raccourcis comprennent {date}, {time} et {clip} (ce que vous venez de copier)
+- Le mode curseur (maintenir la barre d’espace) se déplace aussi de ligne en ligne
+- Nouvelle option (désactivée par défaut) : respecter le mode incognito
+- Mode une main : maintenez la touche emoji, puis placez le clavier à gauche ou à droite
+- Taille du clavier en 5 niveaux et son des touches en option
+- Aucune permission Internet
 
 ## 📸 Captures d’écran
 
@@ -59,6 +57,7 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="Grands emoji"><br><sub>Grands emoji</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="Mes emoji"><br><sub>Mes emoji</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Notes"><br><sub>Notes</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Presse-papiers"><br><sub>Presse-papiers</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Raccourcis"><br><sub>Raccourcis</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Thèmes"><br><sub>Thèmes</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Applications sans TKey"><br><sub>Applications sans TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Suggestions d’expressions"><br><sub>Suggestions d’expressions</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="À propos et crédits"><br><sub>À propos et crédits</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="Mode une main: Gauche"><br><sub>Mode une main: Gauche</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="Mode une main: Droite"><br><sub>Mode une main: Droite</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="Son des touches · Taille du clavier · Mode une main"><br><sub>Son des touches · Taille du clavier · Mode une main</sub></td></tr>
 </table>
 
 ## 🌐 15 langues d’interface

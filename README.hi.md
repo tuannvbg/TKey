@@ -40,17 +40,15 @@ TKey vibe-coding से बना है: एक पूर्व पेशेव
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android में TKey की ऐप अनुमतियाँ स्क्रीन: न कोई अनुमति दी गई है, न कोई अस्वीकार की गई है।"><br><sub>Android में TKey की ऐप अनुमतियाँ स्क्रीन: न कोई अनुमति दी गई है, न कोई अस्वीकार की गई है।</sub></p>
 
-## 🆕 1.0.38 में नया क्या है
+## 🆕 1.0.39 में नया क्या है
 
-- 15 इंटरफ़ेस भाषाएँ
-- वे ऐप जहाँ TKey बंद है (सादा टाइपिंग)
-- सुझाव पट्टी: तीसरा खाना खाली होने पर दूसरा खाना चौड़ा हो जाता है
-- सुझाव पट्टी: लंबे शब्दों के लिए एक सुझाव
-- सुझाव पट्टी: कटे हुए वाक्यांश तब तक हटाए जाते हैं जब तक पहला खाना पूरा न दिखे
-- नया आभार: स्वतंत्र शाखा, 15 भाषाएँ
-- कीबोर्ड उसी भाषा में बोलता है जो TKey के लिए चुनी गई है
-- लंबे नामों के पास सहायता (?) आइकन दिखते रहते हैं
-- नई भाषाएँ: हिन्दी, तमिल, बेलारूसी, Perplexity AI के संस्थापकों के प्रति आभार
+- स्पेस बार के पास की कुंजी चुनें: कीबोर्ड बदलें, पूर्णविराम, सेटिंग्स या नोट्स
+- शॉर्टकट {date}, {time} और {clip} (अभी कॉपी की हुई चीज़) समझते हैं
+- कर्सर मोड (स्पेस बार देर तक दबाएँ) अब पंक्तियों के बीच ऊपर-नीचे भी चलता है
+- नया विकल्प (डिफ़ॉल्ट रूप से बंद): इन्कॉग्निटो मोड का सम्मान
+- एक हाथ मोड: इमोजी कुंजी को देर तक दबाएँ, फिर कीबोर्ड को बाएँ या दाएँ ले जाएँ
+- कीबोर्ड का आकार 5 स्तरों में और वैकल्पिक कुंजी ध्वनि
+- इंटरनेट अनुमति नहीं
 
 ## 📸 स्क्रीनशॉट
 
@@ -59,6 +57,7 @@ TKey vibe-coding से बना है: एक पूर्व पेशेव
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="बड़े इमोजी"><br><sub>बड़े इमोजी</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="मेरे इमोजी"><br><sub>मेरे इमोजी</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="नोट्स"><br><sub>नोट्स</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="क्लिपबोर्ड"><br><sub>क्लिपबोर्ड</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="शॉर्टकट"><br><sub>शॉर्टकट</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="थीम"><br><sub>थीम</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="वे ऐप जहाँ TKey बंद है"><br><sub>वे ऐप जहाँ TKey बंद है</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="वाक्यांश सुझाव"><br><sub>वाक्यांश सुझाव</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="परिचय और आभार"><br><sub>परिचय और आभार</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="एक हाथ मोड: बाएँ"><br><sub>एक हाथ मोड: बाएँ</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="एक हाथ मोड: दाएँ"><br><sub>एक हाथ मोड: दाएँ</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="कुंजी की आवाज़ · कीबोर्ड का आकार · एक हाथ मोड"><br><sub>कुंजी की आवाज़ · कीबोर्ड का आकार · एक हाथ मोड</sub></td></tr>
 </table>
 
 ## 🌐 15 इंटरफ़ेस भाषाएँ

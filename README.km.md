@@ -40,17 +40,15 @@ TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អត�
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="ទំព័រការអនុញ្ញាតកម្មវិធីរបស់ Android សម្រាប់ TKey៖ គ្មានការអនុញ្ញាតដែលបានអនុញ្ញាត ហើយក៏គ្មានការអនុញ្ញាតដែលបានបដិសេធដែរ។"><br><sub>ទំព័រការអនុញ្ញាតកម្មវិធីរបស់ Android សម្រាប់ TKey៖ គ្មានការអនុញ្ញាតដែលបានអនុញ្ញាត ហើយក៏គ្មានការអនុញ្ញាតដែលបានបដិសេធដែរ។</sub></p>
 
-## 🆕 អ្វីថ្មីក្នុង 1.0.38
+## 🆕 អ្វីថ្មីក្នុង 1.0.39
 
-- ភាសាចំណុចប្រទាក់ ១៥
-- កម្មវិធីដែលបិទ TKey (វាយផ្ទាល់)
-- របារស្នើ៖ ប្រអប់ទីពីរពង្រីកនៅពេលប្រអប់ទីបីទទេ
-- របារស្នើ៖ ពាក្យវែងមានតែការស្នើមួយ
-- របារស្នើ៖ ដកឃ្លាដែលត្រូវកាត់ចេញ រហូតដល់ប្រអប់ទីមួយបង្ហាញពេញ
-- ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១៥
-- ក្តារចុចនិយាយភាសាដែលបានជ្រើសសម្រាប់ TKey
-- រូបតំណាងជំនួយ (?) នៅតែបង្ហាញក្បែរចំណងជើងវែង
-- ភាសាថ្មី៖ ហ៊ិនឌី តាមីល បេឡារុស ជាការដឹងគុណចំពោះស្ថាបនិក Perplexity AI
+- ជ្រើសគ្រាប់ចុចក្បែរគ្រាប់ចុចដកឃ្លា៖ ប្តូរក្តារចុច ចំណុច ការកំណត់ ឬកំណត់ចំណាំ
+- ផ្លូវកាត់យល់ {date} {time} និង {clip} (អ្វីដែលទើបចម្លង)
+- របៀបទស្សកណ្ដុរ (ចុចជាប់គ្រាប់ចុចដកឃ្លា) ឥឡូវផ្លាស់ទីឡើងចុះរវាងបន្ទាត់បានដែរ
+- ជម្រើសថ្មី (បិទតាមលំនាំដើម)៖ គោរពរបៀបអនាមិក
+- របៀបប្រើដៃមួយ៖ ចុចគ្រាប់ចុចអ៊ីម៉ូជីជាប់ រួចផ្លាស់ក្តារចុចទៅឆ្វេង ឬស្តាំ
+- ទំហំក្តារចុច ៥ កម្រិត និងសំឡេងគ្រាប់ចុចជម្រើស
+- គ្មានការអនុញ្ញាតអ៊ីនធឺណិត
 
 ## 📸 រូបថតអេក្រង់
 
@@ -59,6 +57,7 @@ TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អត�
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="សញ្ញាអារម្មណ៍ធំ"><br><sub>សញ្ញាអារម្មណ៍ធំ</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="អេម៉ូជីរបស់ខ្ញុំ"><br><sub>អេម៉ូជីរបស់ខ្ញុំ</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="កំណត់ចំណាំ"><br><sub>កំណត់ចំណាំ</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="ក្ដារតម្បៀតខ្ទាស់"><br><sub>ក្ដារតម្បៀតខ្ទាស់</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="ផ្លូវកាត់"><br><sub>ផ្លូវកាត់</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="ស្បែកពណ៌"><br><sub>ស្បែកពណ៌</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="កម្មវិធីដែលបិទ TKey"><br><sub>កម្មវិធីដែលបិទ TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="ការណែនាំឃ្លា"><br><sub>ការណែនាំឃ្លា</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="អំពីនិងការទទួលស្គាល់"><br><sub>អំពីនិងការទទួលស្គាល់</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="របៀបប្រើដៃមួយ: ឆ្វេង"><br><sub>របៀបប្រើដៃមួយ: ឆ្វេង</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="របៀបប្រើដៃមួយ: ស្តាំ"><br><sub>របៀបប្រើដៃមួយ: ស្តាំ</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="សំឡេងគ្រាប់ចុច · ទំហំក្តារចុច · របៀបប្រើដៃមួយ"><br><sub>សំឡេងគ្រាប់ចុច · ទំហំក្តារចុច · របៀបប្រើដៃមួយ</sub></td></tr>
 </table>
 
 ## 🌐 ភាសាចំណុចប្រទាក់ ១៥

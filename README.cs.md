@@ -40,17 +40,15 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění."><br><sub>Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění.</sub></p>
 
-## 🆕 Novinky ve verzi 1.0.38
+## 🆕 Novinky ve verzi 1.0.39
 
-- 15 jazyků rozhraní
-- Aplikace s vypnutým TKey (přímé psaní)
-- Lišta návrhů: druhé pole se rozšíří, když je třetí prázdné
-- Lišta návrhů: u dlouhých slov jediný návrh
-- Lišta návrhů: useknuté fráze se zahazují, dokud se první pole nezobrazí celé
-- Nové poděkování: nezávislá větev, 15 jazyků
-- Klávesnice mluví jazykem zvoleným pro TKey
-- Ikona nápovědy (?) zůstává vidět u dlouhých názvů
-- Nové jazyky: hindština, tamilština, běloruština, jako poděkování zakladatelům Perplexity AI
+- Volba klávesy vedle mezerníku: přepnutí klávesnice, tečka, nastavení nebo poznámky
+- Zkratky rozumí {date}, {time} a {clip} (právě zkopírované)
+- Režim kurzoru (podržení mezerníku) nyní posouvá kurzor i nahoru a dolů mezi řádky
+- Nová volba (ve výchozím stavu vypnutá): respektovat anonymní režim
+- Režim jedné ruky: podržte klávesu emoji a přesuňte klávesnici doleva nebo doprava
+- Velikost klávesnice v 5 krocích a volitelný zvuk kláves
+- Žádné oprávnění k internetu
 
 ## 📸 Snímky obrazovky
 
@@ -59,6 +57,7 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="Velká emoji"><br><sub>Velká emoji</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="Moje emoji"><br><sub>Moje emoji</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Poznámky"><br><sub>Poznámky</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Schránka"><br><sub>Schránka</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Zkratky"><br><sub>Zkratky</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Motivy"><br><sub>Motivy</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Aplikace bez TKey"><br><sub>Aplikace bez TKey</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Návrhy frází"><br><sub>Návrhy frází</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="O aplikaci a poděkování"><br><sub>O aplikaci a poděkování</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="Režim jedné ruky: Vlevo"><br><sub>Režim jedné ruky: Vlevo</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="Režim jedné ruky: Vpravo"><br><sub>Režim jedné ruky: Vpravo</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="Zvuk kláves · Velikost klávesnice · Režim jedné ruky"><br><sub>Zvuk kláves · Velikost klávesnice · Režim jedné ruky</sub></td></tr>
 </table>
 
 ## 🌐 15 jazyků rozhraní

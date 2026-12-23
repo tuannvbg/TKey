@@ -40,17 +40,15 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android’s App permissions screen for TKey: no permissions allowed, none denied."><br><sub>Android’s App permissions screen for TKey: no permissions allowed, none denied.</sub></p>
 
-## 🆕 What’s new in 1.0.38
+## 🆕 What’s new in 1.0.39
 
-- 15 interface languages
-- Apps where TKey is off (plain typing)
-- Suggestion strip: the second cell widens when the third is empty
-- Suggestion strip: one suggestion for long words
-- Suggestion strip: cut phrases are dropped until the first cell shows in full
-- New credits: independent branch, 15 languages
-- The keyboard speaks the language chosen for TKey
-- Help (?) icons stay visible next to long labels
-- New languages: Hindi, Tamil, Belarusian, in thanks to the founders of Perplexity AI
+- Choose the key next to the space bar: switch keyboard, period, settings or notes
+- Shortcuts understand {date}, {time} and {clip} (what you just copied)
+- Cursor mode (hold the space bar) also moves up and down between lines
+- New option (off by default): respect incognito mode
+- One-handed mode: hold the emoji key, then move the keyboard to the left or right
+- Keyboard size in 5 steps and an optional key click sound
+- No Internet permission
 
 ## 📸 Screenshots
 
@@ -59,6 +57,7 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="Large emoji"><br><sub>Large emoji</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="My emoji"><br><sub>My emoji</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Notes"><br><sub>Notes</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Clipboard"><br><sub>Clipboard</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Shortcuts"><br><sub>Shortcuts</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Themes"><br><sub>Themes</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Apps where TKey is off"><br><sub>Apps where TKey is off</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Phrase suggestions"><br><sub>Phrase suggestions</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="About and credits"><br><sub>About and credits</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="One-handed mode: Left"><br><sub>One-handed mode: Left</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="One-handed mode: Right"><br><sub>One-handed mode: Right</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="Key click sound · Keyboard size · One-handed mode"><br><sub>Key click sound · Keyboard size · One-handed mode</sub></td></tr>
 </table>
 
 ## 🌐 15 interface languages

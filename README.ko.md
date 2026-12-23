@@ -40,17 +40,15 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android의 TKey 앱 권한 화면: 허용된 권한도, 거부된 권한도 없습니다."><br><sub>Android의 TKey 앱 권한 화면: 허용된 권한도, 거부된 권한도 없습니다.</sub></p>
 
-## 🆕 1.0.38 새로운 점
+## 🆕 1.0.39 새로운 점
 
-- 인터페이스 언어 15개
-- TKey 끄는 앱(그대로 입력)
-- 추천 바: 세 번째 칸이 비면 두 번째 칸이 넓어짐
-- 추천 바: 긴 단어는 추천 하나만
-- 추천 바: 잘린 구절은 첫 칸이 전부 보일 때까지 제외
-- 새 크레딧: 독립 브랜치, 15개 언어
-- 키보드가 TKey에 선택한 언어로 표시됨
-- 긴 항목 이름 옆에서도 (?) 도움말 아이콘이 보임
-- 새 언어: 힌디어, 타밀어, 벨라루스어. Perplexity AI 창업자들에게 감사하며
+- 스페이스바 옆 키 선택: 키보드 전환, 마침표, 설정 또는 메모
+- 단축어가 {date}, {time}, {clip}(방금 복사한 내용)을 지원합니다
+- 커서 모드(스페이스바 길게 누르기)에서 줄 사이 위아래 이동도 가능합니다
+- 새 옵션(기본값 꺼짐): 시크릿 모드 존중
+- 한 손 모드: 이모지 키를 길게 누른 뒤 키보드를 왼쪽이나 오른쪽으로 옮기세요
+- 키보드 크기 5단계와 선택형 키 누름 소리
+- 인터넷 권한 없음
 
 ## 📸 스크린샷
 
@@ -59,6 +57,7 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="큰 이모지"><br><sub>큰 이모지</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="내 이모지"><br><sub>내 이모지</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="메모"><br><sub>메모</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="클립보드"><br><sub>클립보드</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="단축 입력"><br><sub>단축 입력</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="테마"><br><sub>테마</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="TKey를 끄는 앱"><br><sub>TKey를 끄는 앱</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="구절 추천"><br><sub>구절 추천</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="정보 및 크레딧"><br><sub>정보 및 크레딧</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="한 손 모드: 왼쪽"><br><sub>한 손 모드: 왼쪽</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="한 손 모드: 오른쪽"><br><sub>한 손 모드: 오른쪽</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="키 누름 소리 · 키보드 크기 · 한 손 모드"><br><sub>키 누름 소리 · 키보드 크기 · 한 손 모드</sub></td></tr>
 </table>
 
 ## 🌐 15개 표시 언어

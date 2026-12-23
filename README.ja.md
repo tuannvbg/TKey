@@ -40,17 +40,15 @@ TKey は vibe-coding で作られています。元プロのプログラマー�
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android の TKey のアプリの権限画面:許可された権限も拒否された権限もありません。"><br><sub>Android の TKey のアプリの権限画面:許可された権限も拒否された権限もありません。</sub></p>
 
-## 🆕 1.0.38 の新機能
+## 🆕 1.0.39 の新機能
 
-- 15 の表示言語
-- TKey をオフにするアプリ(そのまま入力)
-- 候補バー:3 番目が空のとき 2 番目が広がる
-- 候補バー:長い単語は候補を 1 つだけ表示
-- 候補バー:途切れたフレーズは、1 番目が全部表示されるまで外す
-- 新しいクレジット:独立したブランチ、15 言語
-- キーボードが TKey で選んだ言語で表示される
-- 長いラベルの横でも (?) ヘルプアイコンが隠れない
-- 新しい言語:ヒンディー語、タミル語、ベラルーシ語。Perplexity AI の創業者への感謝を込めて
+- スペースキーの横のキーを選べます:キーボード切り替え、ピリオド、設定、メモ
+- ショートカットが {date}、{time}、{clip}(コピーしたばかりの内容)に対応
+- カーソルモード(スペースキー長押し)で行間の上下移動もできるようになりました
+- 新オプション(初期設定はオフ):シークレットモードを尊重
+- 片手モード:絵文字キーを長押しして、キーボードを左右に寄せられます
+- キーボードのサイズを5段階で調整、キー操作音も選べます
+- インターネット権限なし
 
 ## 📸 スクリーンショット
 
@@ -59,6 +57,7 @@ TKey は vibe-coding で作られています。元プロのプログラマー�
 <tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="大きな絵文字"><br><sub>大きな絵文字</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="マイ絵文字"><br><sub>マイ絵文字</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="メモ"><br><sub>メモ</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="クリップボード"><br><sub>クリップボード</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="ショートカット"><br><sub>ショートカット</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="テーマ"><br><sub>テーマ</sub></td></tr>
 <tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="TKey をオフにするアプリ"><br><sub>TKey をオフにするアプリ</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="フレーズ候補"><br><sub>フレーズ候補</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="概要とクレジット"><br><sub>概要とクレジット</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/12-one-handed-left.jpg" width="200" alt="片手モード: 左"><br><sub>片手モード: 左</sub></td><td align="center" width="33%"><img src="docs/images/13-one-handed-right.jpg" width="200" alt="片手モード: 右"><br><sub>片手モード: 右</sub></td><td align="center" width="33%"><img src="docs/images/14-settings-keyboard.jpg" width="200" alt="キー操作音 · キーボードのサイズ · 片手モード"><br><sub>キー操作音 · キーボードのサイズ · 片手モード</sub></td></tr>
 </table>
 
 ## 🌐 15 の表示言語

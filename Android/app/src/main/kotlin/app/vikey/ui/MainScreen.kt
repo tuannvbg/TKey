@@ -68,6 +68,11 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var keySize by remember { mutableStateOf(prefs.getInt(Settings.KEY_SIZE, 2)) }
     var keySound by remember { pref(Settings.KEY_SOUND) }
     var oneHand by remember { mutableStateOf(prefs.getInt(Settings.ONE_HAND, 0)) }
+    DisposableEffect(prefs) {   // the keyboard's own buttons change it too: show what is saved
+        val l = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, k -> if (k == Settings.ONE_HAND) oneHand = p.getInt(k, 0) }
+        prefs.registerOnSharedPreferenceChangeListener(l)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(l) }
+    }
     var sideKey by remember { mutableStateOf(prefs.getInt(Settings.SPACE_SIDE_KEY, 0)) }
     var diagnostics by remember { pref(Settings.DIAGNOSTICS) }
     var suggestions by remember { pref(Settings.SUGGESTIONS) }

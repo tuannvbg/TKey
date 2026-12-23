@@ -1,6 +1,6 @@
 # 🗺️ TKey Roadmap & Ideas
 
-Cập nhật: 23/12/2026 · Bản mới nhất đã phát hành: **1.0.38** · Đang làm: **1.0.39**
+Cập nhật: 23/12/2026 · Bản mới nhất đã phát hành: **1.0.38** · Sắp phát hành: **1.0.39**
 
 Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao diện đủ **15 ngôn ngữ**, một dòng ghi chú bản dựng (`bn_...`, cuối màn About), mục trong README/Pages và ảnh minh họa nếu cần.
 
@@ -15,12 +15,15 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 
 ---
 
-## 🚧 1.0.39 · Đang làm
-- [x] ⌨️ **Phím cạnh dấu cách** tùy chọn trong Cài đặt: chuyển bàn phím (mặc định) / dấu chấm `.` / cài đặt TKey / ghi chú. Code xong, đã thử trên máy, chờ phát hành.
-- [ ] 🧩 **Gõ tắt động**: `{date}`, `{time}`, `{clip}` trong nội dung gõ tắt
-- [ ] ↕️ **Trackpad dọc**: trong chế độ con trỏ (giữ phím cách) trượt lên xuống để đổi dòng. Chế độ ngang đã có.
-- [ ] 🕶️ **Tab ẩn danh**: tôn trọng cờ `IME_FLAG_NO_PERSONALIZED_LEARNING` của trình duyệt (dừng học từ, dừng lưu clipboard)
-- [ ] 🔒 Ghi **"không có quyền Internet"** vào README và Pages (manifest hiện chỉ khai `VIBRATE`)
+## 🚧 1.0.39 · Xong, chờ phát hành
+- [x] ⌨️ **Phím cạnh dấu cách** tùy chọn: chuyển bàn phím (mặc định) / dấu chấm `.` / cài đặt TKey / ghi chú
+- [x] 🧩 **Gõ tắt động**: `{date}`, `{time}`, `{clip}` (ngày giờ theo ngôn ngữ đang gõ)
+- [x] ↕️ **Trackpad dọc**: trong chế độ con trỏ (giữ phím cách) trượt lên xuống để đổi dòng, chỉ ở ô nhiều dòng
+- [x] 🕶️ **Tôn trọng chế độ ẩn danh**: công tắc, mặc định **tắt** (TKey vẫn học trừ ô mật khẩu); bật thì dừng học khi ứng dụng yêu cầu
+- [x] 🤚 **Chế độ một tay**: giữ phím emoji để bật/tắt, co bàn phím còn 80% sát trái hoặc phải, hai nút chuyển bên / trả toàn chiều rộng (chỉ khi cầm dọc)
+- [x] 📏 **Cỡ bàn phím 5 mức** (3 là mặc định)
+- [x] 🔊 **Âm thanh phím** tùy chọn, phát cùng rung
+- [x] 🔒 Ghi **"không có quyền Internet"** kèm ảnh màn hình quyền Android vào README và Pages
 - [ ] 💾 Cân nhắc `allowBackup="false"` để lời hứa "dữ liệu ở lại trên máy" chặt hơn
 
 ---
@@ -52,7 +55,7 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 ---
 
 ## 🔭 1.2.x trở đi / cần cân nhắc
-- 🤚 Chế độ một tay (phải tính lại kích thước toàn bộ bàn phím và bảng emoji)
+- 🧩 Ý từ Laban Key: thanh công cụ gập được, tự thiết kế giao diện (màu, ảnh nền); chế độ thả nổi / trên cao (khó, đụng cửa sổ bàn phím)
 - ⌨️ Kiểu gõ **VNI** (phải thêm vào lõi bộ gõ, đụng các bài kiểm tra Engine rules)
 - 🎤 Nút micro (nhận diện giọng nói có thể dùng mạng, trái cam kết "không dùng mạng")
 - 𝐁 Chữ in đậm/nghiêng Unicode (trình đọc màn hình đọc sai, nhiều font lỗi)
