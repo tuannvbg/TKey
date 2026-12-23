@@ -253,4 +253,5 @@
     <string name="bn_side_key">Choix de la touche à côté de la barre d’espace : changer de clavier, point, réglages ou notes</string>
     <string name="sc_full_text_vars">Texte complet… ({date} {time} {clip} possibles)</string>
     <string name="bn_macros">Les raccourcis comprennent {date}, {time} et {clip} (ce que vous venez de copier)</string>
+    <string name="bn_trackpad_v">Le mode curseur (maintenir la barre d’espace) se déplace aussi de ligne en ligne</string>
 </resources>

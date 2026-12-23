@@ -10,9 +10,11 @@ import java.util.Date
 object Macros {
     fun has(s: String) = s.contains('{') && s.contains('}')
 
-    fun expand(c: Context, s: String): String {
+    /** vietnamese: the keyboard is typing Vietnamese, so the date and time read the Vietnamese way (23/12/2026, 16:26)
+     *  whatever language the app's own screens are in; otherwise they follow the language TKey speaks. */
+    fun expand(c: Context, s: String, vietnamese: Boolean = false): String {
         if (!has(s)) return s
-        val loc = UiLocale.locales(c).get(0)
+        val loc = if (vietnamese) java.util.Locale("vi", "VN") else UiLocale.locales(c).get(0)
         val now = Date()
         var r = s
         if (r.contains("{date}")) r = r.replace("{date}", DateFormat.getDateInstance(DateFormat.SHORT, loc).format(now))

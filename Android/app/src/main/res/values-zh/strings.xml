@@ -253,4 +253,5 @@
     <string name="bn_side_key">可选择空格键旁的按键:切换键盘、句号、设置或笔记</string>
     <string name="sc_full_text_vars">完整文本…(可用 {date} {time} {clip})</string>
     <string name="bn_macros">快捷短语支持 {date}、{time} 和 {clip}(刚复制的内容)</string>
+    <string name="bn_trackpad_v">光标模式(长按空格键)现在也可以在行间上下移动</string>
 </resources>

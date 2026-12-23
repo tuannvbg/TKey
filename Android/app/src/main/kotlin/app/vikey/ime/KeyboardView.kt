@@ -50,6 +50,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         fun keyboardInsertAlternate(text: String)
         fun keyboardBackspaceRepeat(count: Int)
         fun keyboardMoveCursor(by: Int)
+        fun keyboardMoveCursorLines(by: Int) {}   // cursor mode, sliding up (negative) or down: lines
         fun keyboardCursorModeEnded()
         fun keyboardPickSuggestion(index: Int)
         fun keyboardGlobeHold()
@@ -183,6 +184,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
     private var repeatCount = 0
     private var cursorMode = false
     private var cursorAnchor = 0f
+    private var cursorAnchorY = 0f
+    private var lastY = 0f
     private var lastHaptic = 0L
     // popup + alternates
     private var popupKey: Key? = null
@@ -649,7 +652,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         touchKey?.let { finish(it) }
         val k = keyAt(x, y) ?: return
         val kind = k.kind
-        pointerId = id; touchKey = k; touchStartX = x; touchStartY = y; lastX = x; slideFromLayer = false
+        pointerId = id; touchKey = k; touchStartX = x; touchStartY = y; lastX = x; lastY = y; slideFromLayer = false
         press(k, late = SystemClock.uptimeMillis() - eventTime > 50)
         when (kind) {
             is KeyKind.Char -> {
@@ -740,12 +743,15 @@ class KeyboardView(ctx: Context) : View(ctx) {
     }
 
     private fun moved(x: Float, y: Float) {
-        lastX = x
+        lastX = x; lastY = y
         val current = touchKey ?: return
         if (cursorMode) {
             val step = 9 * width / 402f   // 9 dp per character at 402 dp, like iOS (9 pt)
             val n = ((x - cursorAnchor) / step).toInt()
             if (n != 0) { listener?.keyboardMoveCursor(n); cursorAnchor += n * step }
+            val stepY = 22 * width / 402f   // 22 dp per line at 402 dp
+            val lines = ((y - cursorAnchorY) / stepY).toInt().coerceIn(-3, 3)
+            if (lines != 0) { listener?.keyboardMoveCursorLines(lines); cursorAnchorY += lines * stepY; if (haptics) tick() }
             return
         }
         if (alternatesFor != null) { alternateIndex = (((x - alternatesRect.left - 4 * d) / (34 * d)).toInt()).coerceIn(0, alternates.size - 1); return }
@@ -815,6 +821,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
     private fun enterCursorMode(x: Float) {
         cursorMode = true
         cursorAnchor = x
+        cursorAnchorY = lastY
         popupKey = null
         if (haptics) tick()
     }

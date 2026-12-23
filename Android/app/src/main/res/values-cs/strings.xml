@@ -253,4 +253,5 @@
     <string name="bn_side_key">Volba klávesy vedle mezerníku: přepnutí klávesnice, tečka, nastavení nebo poznámky</string>
     <string name="sc_full_text_vars">Celý text… (lze použít {date} {time} {clip})</string>
     <string name="bn_macros">Zkratky rozumí {date}, {time} a {clip} (právě zkopírované)</string>
+    <string name="bn_trackpad_v">Režim kurzoru (podržení mezerníku) nyní posouvá kurzor i nahoru a dolů mezi řádky</string>
 </resources>

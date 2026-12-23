@@ -259,4 +259,5 @@
     <string name="bn_side_key">Choose the key next to the space bar: switch keyboard, period, settings or notes</string>
     <string name="sc_full_text_vars">Full text… ({date} {time} {clip} work)</string>
     <string name="bn_macros">Shortcuts understand {date}, {time} and {clip} (what you just copied)</string>
+    <string name="bn_trackpad_v">Cursor mode (hold the space bar) also moves up and down between lines</string>
 </resources>

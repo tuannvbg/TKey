@@ -253,4 +253,5 @@
     <string name="bn_side_key">Taste neben der Leertaste wählbar: Tastatur wechseln, Punkt, Einstellungen oder Notizen</string>
     <string name="sc_full_text_vars">Vollständiger Text … ({date} {time} {clip} möglich)</string>
     <string name="bn_macros">Kürzel verstehen {date}, {time} und {clip} (das zuletzt Kopierte)</string>
+    <string name="bn_trackpad_v">Der Cursor-Modus (Leertaste halten) bewegt jetzt auch zwischen Zeilen auf und ab</string>
 </resources>

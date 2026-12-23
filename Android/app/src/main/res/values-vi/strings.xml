@@ -257,4 +257,5 @@
     <string name="bn_side_key">Chọn phím cạnh dấu cách: chuyển bàn phím, dấu chấm, cài đặt hoặc ghi chú</string>
     <string name="sc_full_text_vars">Nội dung đầy đủ… (dùng được {date} {time} {clip})</string>
     <string name="bn_macros">Gõ tắt hiểu {date}, {time} và {clip} (nội dung vừa sao chép)</string>
+    <string name="bn_trackpad_v">Chế độ con trỏ (giữ phím cách) giờ cũng di chuyển lên xuống giữa các dòng</string>
 </resources>

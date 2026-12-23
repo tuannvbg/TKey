@@ -253,4 +253,5 @@
     <string name="bn_side_key">Выбор клавиши рядом с пробелом: смена клавиатуры, точка, настройки или заметки</string>
     <string name="sc_full_text_vars">Полный текст… (работают {date} {time} {clip})</string>
     <string name="bn_macros">Сокращения понимают {date}, {time} и {clip} (только что скопированное)</string>
+    <string name="bn_trackpad_v">Режим курсора (удерживайте пробел) теперь двигает курсор и вверх-вниз по строкам</string>
 </resources>

@@ -554,6 +554,20 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         c.setSelection(np, np); cursorPos = np; selLength = 0
     }
 
+    /** Cursor mode, sliding up or down: the caret goes to the line above or below, like the arrow keys. Only in a field that
+     *  takes several lines: in a single-line one the arrow keys would move the focus to another field. */
+    override fun keyboardMoveCursorLines(by: Int) {
+        if (by == 0) return
+        if (inputType and InputType.TYPE_MASK_CLASS != InputType.TYPE_CLASS_TEXT || inputType and InputType.TYPE_TEXT_FLAG_MULTI_LINE == 0) return
+        val c = ic ?: return
+        val code = if (by < 0) android.view.KeyEvent.KEYCODE_DPAD_UP else android.view.KeyEvent.KEYCODE_DPAD_DOWN
+        repeat(kotlin.math.abs(by)) {
+            c.sendKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, code))
+            c.sendKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, code))
+        }
+        cursorPos = -1; selLength = 0
+    }
+
     override fun keyboardCursorModeEnded() {
         driver.resetContext()
         clearWord()
@@ -791,7 +805,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             if (driver.language == 0 || Driver.wordScore(true, typed) < 10) { pendingFix = c to false; willCorrect = true; spellFix = false }
         }
         if (autoCorrectOn && keepWord != typed) textReplacements[typed]?.let { r ->   // the user's own shortcuts win
-            pendingFix = Macros.expand(this, r) to (driver.language == 1); willCorrect = true; spellFix = false
+            pendingFix = Macros.expand(this, r, driver.language == 1) to (driver.language == 1); willCorrect = true; spellFix = false
         }
         // a Vietnamese word on screen ("Máu") is never swapped for an English spelling fix ("Maui") on the space key
         if (spellFix && willCorrect && vi && pendingFix?.second == false && shownNow.isNotEmpty() &&

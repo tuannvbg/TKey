@@ -251,4 +251,5 @@
     <string name="bn_side_key">Выбар клавішы каля прабела: пераключэнне клавіятуры, кропка, налады або нататкі</string>
     <string name="sc_full_text_vars">Поўны тэкст… (працуюць {date} {time} {clip})</string>
     <string name="bn_macros">Ярлыкі разумеюць {date}, {time} і {clip} (толькі што скапіяванае)</string>
+    <string name="bn_trackpad_v">Рэжым курсора (утрымлівайце прабел) цяпер рухае курсор і ўверх-уніз паміж радкамі</string>
 </resources>

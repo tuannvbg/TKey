@@ -253,4 +253,5 @@
     <string name="bn_side_key">Вибір клавіші біля пробілу: зміна клавіатури, крапка, налаштування або нотатки</string>
     <string name="sc_full_text_vars">Повний текст… (працюють {date} {time} {clip})</string>
     <string name="bn_macros">Скорочення розуміють {date}, {time} і {clip} (щойно скопійоване)</string>
+    <string name="bn_trackpad_v">Режим курсора (утримуйте пробіл) тепер рухає курсор і вгору-вниз між рядками</string>
 </resources>
