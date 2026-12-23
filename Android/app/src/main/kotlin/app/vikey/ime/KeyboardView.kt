@@ -30,7 +30,7 @@ sealed class KeyKind {
 
 /** One cell of the suggestion strip: a word for the one being typed, or a next word after a space. */
 data class Suggestion(val text: String, val quoted: Boolean = false, val highlighted: Boolean = false, val kind: Kind = Kind.WORD, val dim: Int = 0) {   // dim: characters at the start drawn lighter (the word already typed, in a phrase)
-    enum class Kind { WORD, NEXT, EMOJI, PHRASE, TOOL }   // PHRASE: the word being typed and the one that often follows it ("bão táp")
+    enum class Kind { WORD, NEXT, EMOJI, PHRASE, TOOL, NOTE }   // PHRASE: the word being typed and the one that often follows it ("bão táp")
 }
 
 /**
@@ -463,11 +463,49 @@ class KeyboardView(ctx: Context) : View(ctx) {
         c.drawText(t, k.frame.centerX(), y, text)
     }
 
+    /** A cell whose text is longer than the cell: it waits, slides to its end, waits and slides back (a few rounds), then rests cut with an ellipsis. */
+    private var marqueeFor: List<Suggestion>? = null
+    private var marqueeT0 = 0L
+    private var marqueeLive = false
+    private fun ellipsize(s: String, avail: Float): String {
+        var t = s
+        while (t.length > 1 && text.measureText("$t…") > avail) t = t.dropLast(1)
+        return t.trimEnd() + "…"
+    }
+    private fun drawLong(c: Canvas, s: String, cell: RectF, tw: Float, avail: Float, y: Float) {
+        val over = tw - avail
+        val travel = over / (45f * d) * 1000f   // ms for one way, 45 dp a second
+        val pause = 1000f
+        val cycle = 2 * (travel + pause)
+        val el = (SystemClock.uptimeMillis() - marqueeT0).toFloat()
+        val align = text.textAlign
+        text.textAlign = Paint.Align.LEFT
+        if (el > cycle * 4) {
+            c.drawText(ellipsize(s, avail), cell.left + 4 * d, y, text)
+        } else {
+            val t = el % cycle
+            val off = when {
+                t < pause -> 0f
+                t < pause + travel -> (t - pause) / travel * over
+                t < 2 * pause + travel -> over
+                else -> over - (t - 2 * pause - travel) / travel * over
+            }
+            c.save()
+            c.clipRect(cell.left + 4 * d, cell.top, cell.right - 4 * d, cell.bottom)
+            c.drawText(s, cell.left + 4 * d - off, y, text)
+            c.restore()
+            marqueeLive = true
+        }
+        text.textAlign = align
+    }
+
     private fun drawBar(c: Canvas) {
         val b = barRect()
         if (nudge.visible && suggestions.isEmpty()) { tmp.set(b); tmp.inset(2 * d, 2 * d); nudge.draw(c, tmp); return }
         val ed = edges(b)
         val items = suggestions
+        if (items !== marqueeFor) { marqueeFor = items; marqueeT0 = SystemClock.uptimeMillis() }   // a new strip starts its slide from the beginning
+        marqueeLive = false
         val vis = visible()
         for (i in 0 until 3) {
             if (!vis[i]) continue
@@ -475,6 +513,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             tmp.set(ed[i] + 2 * d, b.top + 2 * d, ed[i + 1] - 2 * d, b.bottom - 2 * d)
             if (it.highlighted) { fill.color = raisedColor; c.drawRoundRect(tmp, 8 * d, 8 * d, fill) }
             text.color = fg; text.typeface = Typeface.DEFAULT; text.textSize = (if (it.kind == Suggestion.Kind.EMOJI) 22 else 17) * d
+            if (it.kind == Suggestion.Kind.NOTE) { text.color = (fg and 0xFFFFFF) or (0xC0 shl 24); text.textSize = 14 * d }   // a message: lighter and smaller
             if (it.kind == Suggestion.Kind.TOOL) { var px = text.textSize; while (px > 12 * d && text.measureText(it.text) > tmp.width() - 8 * d) { px -= d; text.textSize = px } }   // the case and accent cells: a smaller size, not a cut
             if (it.kind == Suggestion.Kind.PHRASE && it.dim in 1 until it.text.length) {
                 val avail = tmp.width() - 8 * d
@@ -495,10 +534,13 @@ class KeyboardView(ctx: Context) : View(ctx) {
                     continue
                 }
             }
-            var s = if (it.quoted) "“${it.text}”" else it.text
-            while (text.measureText(s) > tmp.width() - 8 * d && s.length > 3) s = s.substring(0, s.length / 2 - 1) + "…" + s.substring(s.length / 2 + 1)
-            c.drawText(s, tmp.centerX(), tmp.centerY() - (text.descent() + text.ascent()) / 2, text)
+            val s = if (it.quoted) "“${it.text}”" else it.text
+            val avail = tmp.width() - 8 * d
+            val tw = text.measureText(s)
+            val y = tmp.centerY() - (text.descent() + text.ascent()) / 2
+            if (tw <= avail) c.drawText(s, tmp.centerX(), y, text) else drawLong(c, s, tmp, tw, avail, y)   // too long: it slides
         }
+        if (marqueeLive) postInvalidateOnAnimation(b.left.toInt(), b.top.toInt(), b.right.toInt(), b.bottom.toInt())   // keep sliding
         fill.color = (fg and 0xFFFFFF) or (0x2E shl 24)   // 0.18, no line next to a highlighted cell, like the system strip
         val shownCells = (0 until 3).filter { vis[it] }
         for (k in 1 until shownCells.size) {   // a line between neighbours, none next to a highlighted cell
@@ -692,6 +734,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
      *  cell and the words share the rest; two words with no emoji: a third, then two thirds, so the first (the word
      *  being typed) stays where it is. A single word keeps its third. */
     private fun cellWidths(cw: Float, vis: BooleanArray): FloatArray {
+        if (suggestions.size == 1 && suggestions[0].kind == Suggestion.Kind.NOTE) return floatArrayOf(cw, 0f, 0f)   // a message fills the strip
         val s = suggestions.take(3)
         val j = s.indexOfFirst { it.kind == Suggestion.Kind.EMOJI }
         val w = FloatArray(3)
