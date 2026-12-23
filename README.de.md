@@ -40,16 +40,10 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert."><br><sub>Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert.</sub></p>
 
-## 🆕 Neu in 1.0.39
+## 🆕 Neu in 1.0.40
 
-- Taste neben der Leertaste wählbar: Tastatur wechseln, Punkt, Einstellungen oder Notizen
-- Kürzel verstehen {date}, {time} und {clip} (das zuletzt Kopierte)
-- Der Cursor-Modus (Leertaste halten) bewegt jetzt auch zwischen Zeilen auf und ab
-- Neue Option (standardmäßig aus): Inkognito-Modus beachten
-- Einhandmodus: Emoji-Taste halten, dann die Tastatur nach links oder rechts schieben
-- Tastaturgröße in 5 Stufen und optionaler Tastenton
-- Beschriftung der Leertaste wählbar: TKey (Standard) oder die Tippsprache
-- Keine Internet-Berechtigung
+- App-Sprache für Android 12 und älter: „Wie auf dem Telefon“ oder eine von 15 Sprachen – gilt für App, Tastatur, Notizen und Kürzel.
+- Phrasenvorschläge sind jetzt standardmäßig an: Die Leiste bietet ein Wort zusammen mit dem häufig folgenden an.
 
 ## 📸 Screenshots
 

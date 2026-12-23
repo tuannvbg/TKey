@@ -40,16 +40,10 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění."><br><sub>Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění.</sub></p>
 
-## 🆕 Novinky ve verzi 1.0.39
+## 🆕 Novinky ve verzi 1.0.40
 
-- Volba klávesy vedle mezerníku: přepnutí klávesnice, tečka, nastavení nebo poznámky
-- Zkratky rozumí {date}, {time} a {clip} (právě zkopírované)
-- Režim kurzoru (podržení mezerníku) nyní posouvá kurzor i nahoru a dolů mezi řádky
-- Nová volba (ve výchozím stavu vypnutá): respektovat anonymní režim
-- Režim jedné ruky: podržte klávesu emoji a přesuňte klávesnici doleva nebo doprava
-- Velikost klávesnice v 5 krocích a volitelný zvuk kláves
-- Popisek mezerníku na výběr: TKey (výchozí) nebo jazyk psaní
-- Žádné oprávnění k internetu
+- Jazyk aplikace pro Android 12 a starší: „Podle telefonu“ nebo jeden z 15 jazyků – platí pro aplikaci, klávesnici, poznámky i zkratky.
+- Návrhy frází jsou nyní ve výchozím stavu zapnuté: lišta nabídne slovo spolu s tím, které často následuje.
 
 ## 📸 Snímky obrazovky
 

@@ -40,16 +40,10 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée."><br><sub>Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée.</sub></p>
 
-## 🆕 Nouveautés de la 1.0.39
+## 🆕 Nouveautés de la 1.0.40
 
-- Choix de la touche à côté de la barre d’espace : changer de clavier, point, réglages ou notes
-- Les raccourcis comprennent {date}, {time} et {clip} (ce que vous venez de copier)
-- Le mode curseur (maintenir la barre d’espace) se déplace aussi de ligne en ligne
-- Nouvelle option (désactivée par défaut) : respecter le mode incognito
-- Mode une main : maintenez la touche emoji, puis placez le clavier à gauche ou à droite
-- Taille du clavier en 5 niveaux et son des touches en option
-- Libellé de la barre d’espace au choix : TKey (par défaut) ou la langue de saisie
-- Aucune permission Internet
+- Langue de l’application pour Android 12 et versions antérieures : « Comme sur le téléphone » ou l’une des 15 langues – pour l’application, le clavier, les notes et les raccourcis.
+- Les suggestions d’expressions sont désormais activées par défaut : la barre propose le mot avec celui qui le suit souvent.
 
 ## 📸 Captures d’écran
 

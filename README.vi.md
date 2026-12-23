@@ -40,16 +40,10 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối."><br><sub>Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối.</sub></p>
 
-## 🆕 Có gì mới ở 1.0.39
+## 🆕 Có gì mới ở 1.0.40
 
-- Chọn phím cạnh dấu cách: chuyển bàn phím, dấu chấm, cài đặt hoặc ghi chú
-- Gõ tắt hiểu {date}, {time} và {clip} (nội dung vừa sao chép)
-- Chế độ con trỏ (giữ phím cách) giờ cũng di chuyển lên xuống giữa các dòng
-- Tùy chọn mới (mặc định tắt): tôn trọng chế độ ẩn danh
-- Chế độ một tay: giữ phím emoji, rồi dời bàn phím sang trái hoặc phải
-- Cỡ bàn phím 5 mức và tiếng click phím tùy chọn
-- Chọn chữ trên phím cách: TKey (mặc định) hoặc ngôn ngữ đang gõ
-- Không có quyền Internet
+- Chọn ngôn ngữ ứng dụng ngay trong TKey cho máy Android 12 trở xuống: "Theo ngôn ngữ máy" hoặc 1 trong 15 ngôn ngữ, áp dụng cho ứng dụng, bàn phím, ghi chú và gõ tắt.
+- Gợi ý cụm từ giờ bật sẵn: thanh gợi ý đưa ra từ đang gõ kèm từ hay đi sau nó.
 
 ## 📸 Ảnh chụp màn hình
 

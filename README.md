@@ -40,16 +40,10 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android’s App permissions screen for TKey: no permissions allowed, none denied."><br><sub>Android’s App permissions screen for TKey: no permissions allowed, none denied.</sub></p>
 
-## 🆕 What’s new in 1.0.39
+## 🆕 What’s new in 1.0.40
 
-- Choose the key next to the space bar: switch keyboard, period, settings or notes
-- Shortcuts understand {date}, {time} and {clip} (what you just copied)
-- Cursor mode (hold the space bar) also moves up and down between lines
-- New option (off by default): respect incognito mode
-- One-handed mode: hold the emoji key, then move the keyboard to the left or right
-- Keyboard size in 5 steps and an optional key click sound
-- Choose the space bar label: TKey (default) or the typing language
-- No Internet permission
+- App language for Android 12 and older: "Same as the phone" or one of 15 languages, for the app, keyboard, notes and shortcuts.
+- Phrase suggestions are now on by default: the strip offers the word you type together with the one that often follows.
 
 ## 📸 Screenshots
 
