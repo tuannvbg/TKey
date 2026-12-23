@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">Строка подсказок: обрезанные фразы отбрасываются, пока первое поле не покажется целиком</string>
     <string name="bn_credits">Новые благодарности: независимая ветка, 12 языков</string>
     <string name="bn_keyboard_language">Клавиатура говорит на языке, выбранном для TKey</string>
+    <string name="bn_help_icons">Значок справки (?) всегда виден рядом с длинными названиями</string>
 </resources>

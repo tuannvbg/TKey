@@ -15,6 +15,7 @@ object BuildNotes {
         "1.0.38" to R.string.bn_strip_cut,
         "1.0.38" to R.string.bn_credits,
         "1.0.38" to R.string.bn_keyboard_language,
+        "1.0.38" to R.string.bn_help_icons,
     )
     fun text(c: Context): String = lines.joinToString("\n") { (version, id) -> "• $version · ${c.getString(id)}" }
 }

@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">Bandeau de suggestions : les expressions coupées sont retirées jusqu\'à ce que la première case s\'affiche en entier</string>
     <string name="bn_credits">Nouveaux remerciements : branche indépendante, 12 langues</string>
     <string name="bn_keyboard_language">Le clavier parle la langue choisie pour TKey</string>
+    <string name="bn_help_icons">L\'icône d\'aide (?) reste visible à côté des libellés longs</string>
 </resources>

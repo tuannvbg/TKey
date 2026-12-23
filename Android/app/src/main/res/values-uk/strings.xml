@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">Рядок підказок: обрізані фрази відкидаються, доки перше поле не покаже все</string>
     <string name="bn_credits">Нова подяка: незалежна гілка, 12 мов</string>
     <string name="bn_keyboard_language">Клавіатура говорить мовою, вибраною для TKey</string>
+    <string name="bn_help_icons">Значок довідки (?) завжди видно біля довгих назв</string>
 </resources>

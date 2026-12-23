@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">របារស្នើ៖ ដកឃ្លាដែលត្រូវកាត់ចេញ រហូតដល់ប្រអប់ទីមួយបង្ហាញពេញ</string>
     <string name="bn_credits">ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១២</string>
     <string name="bn_keyboard_language">ក្តារចុចនិយាយភាសាដែលបានជ្រើសសម្រាប់ TKey</string>
+    <string name="bn_help_icons">រូបតំណាងជំនួយ (?) នៅតែបង្ហាញក្បែរចំណងជើងវែង</string>
 </resources>

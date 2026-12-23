@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">Vorschlagsleiste: abgeschnittene Wendungen entfallen, bis das erste Feld vollständig zu sehen ist</string>
     <string name="bn_credits">Neue Danksagung: eigenständiger Zweig, 12 Sprachen</string>
     <string name="bn_keyboard_language">Die Tastatur spricht die für TKey gewählte Sprache</string>
+    <string name="bn_help_icons">Das Hilfesymbol (?) bleibt neben langen Bezeichnungen sichtbar</string>
 </resources>

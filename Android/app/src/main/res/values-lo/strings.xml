@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">ແຖບຄຳແນະນຳ: ຕັດວະລີທີ່ຖືກຕັດອອກ ຈົນຊ່ອງທຳອິດສະແດງຄົບ</string>
     <string name="bn_credits">ກຽດຕິຍົດໃໝ່: ສາຂາອິດສະຫຼະ, 12 ພາສາ</string>
     <string name="bn_keyboard_language">ແປ້ນພິມໃຊ້ພາສາທີ່ເລືອກໃຫ້ TKey</string>
+    <string name="bn_help_icons">ໄອຄອນຊ່ວຍເຫຼືອ (?) ຍັງສະແດງຢູ່ຂ້າງຊື່ຍາວ</string>
 </resources>

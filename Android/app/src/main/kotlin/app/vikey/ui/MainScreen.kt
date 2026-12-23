@@ -469,7 +469,7 @@ private fun appLanguageName(c: android.content.Context): String {
 @Composable fun Tip(title: Int, tip: Int, modifier: Modifier = Modifier) {
     var shown by remember { mutableStateOf(false) }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(title))
+        Text(stringResource(title), Modifier.weight(1f, fill = false))   // the title gives way, so the (?) is never squeezed out
         Spacer(Modifier.width(6.dp))
         Box {
             Icon(Icons.AutoMirrored.Outlined.HelpOutline, null, Modifier.size(18.dp).clickable { shown = true }, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))

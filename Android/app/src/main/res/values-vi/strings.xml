@@ -246,4 +246,5 @@
     <string name="bn_strip_cut">Dải gợi ý: bỏ dần cụm bị cắt đến khi ô đầu hiện đủ</string>
     <string name="bn_credits">Lời ghi công mới: nhánh độc lập, 12 ngôn ngữ</string>
     <string name="bn_keyboard_language">Bàn phím nói đúng ngôn ngữ đã chọn cho TKey</string>
+    <string name="bn_help_icons">Nút (?) luôn hiện cạnh tên dài</string>
 </resources>

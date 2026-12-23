@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">建议栏:逐步去掉被截断的短语,直到第一格完整显示</string>
     <string name="bn_credits">新的致谢:独立分支,12 种语言</string>
     <string name="bn_keyboard_language">键盘使用为 TKey 选择的语言</string>
+    <string name="bn_help_icons">长标签旁的 (?) 帮助图标始终可见</string>
 </resources>

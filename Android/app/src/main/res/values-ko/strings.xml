@@ -242,4 +242,5 @@
     <string name="bn_strip_cut">추천 바: 잘린 구절은 첫 칸이 전부 보일 때까지 제외</string>
     <string name="bn_credits">새 크레딧: 독립 브랜치, 12개 언어</string>
     <string name="bn_keyboard_language">키보드가 TKey에 선택한 언어로 표시됨</string>
+    <string name="bn_help_icons">긴 항목 이름 옆에서도 (?) 도움말 아이콘이 보임</string>
 </resources>
