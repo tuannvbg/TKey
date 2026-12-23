@@ -36,6 +36,7 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 | 🚫 Aplikace bez TKey | V aplikacích, které vyberete, klávesnice píše přesně to, co stisknete: bez Telexu, bez návrhů, bez automatických oprav. Hodí se pro Termux nebo hry. |
 | 💾 Export a import | Zálohujte poznámky, zkratky, naučená slova, svá emoji a rčení do souboru JSON; import data sloučí a přeskočí duplicity. |
 | 🌐 15 jazyků rozhraní | Nastavení, panely klávesnice a poznámky k sestavení se řídí jazykem, který pro TKey vyberete. |
+| 🔒 Žádné oprávnění k internetu | TKey si od Androidu nežádá oprávnění k internetu, takže nic z toho, co píšete, nemůže opustit zařízení. Poznámky, zkratky i naučená slova zůstávají jen v telefonu. Ověřit to můžete v Nastavení Androidu › Aplikace › TKey › Oprávnění. |
 
 ## 🆕 Novinky ve verzi 1.0.38
 

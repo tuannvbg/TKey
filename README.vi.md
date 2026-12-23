@@ -36,6 +36,7 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 | 🚫 Ứng dụng tắt TKey | Ở những ứng dụng bạn chọn, bàn phím gõ đúng phím bạn bấm: không Telex, không gợi ý, không tự sửa. Hợp với Termux hay game. |
 | 💾 Xuất và nhập | Sao lưu ghi chú, gõ tắt, từ đã học, emoji và thành ngữ của bạn ra file JSON; nhập sẽ gộp và bỏ mục trùng. |
 | 🌐 15 ngôn ngữ giao diện | Cài đặt, các bảng trên bàn phím và ghi chú bản dựng đều theo ngôn ngữ bạn chọn cho TKey. |
+| 🔒 Không có quyền Internet | TKey không xin quyền Internet của Android, nên những gì bạn gõ không thể rời khỏi máy. Ghi chú, gõ tắt và từ đã học chỉ nằm trên điện thoại. Bạn tự kiểm tra được trong Cài đặt Android › Ứng dụng › TKey › Quyền. |
 
 ## 🆕 Có gì mới ở 1.0.38
 

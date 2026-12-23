@@ -36,6 +36,7 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 | 🚫 Apps where TKey is off | In the apps you pick, the keyboard types exactly what you press: no Telex, no suggestions, no auto-correct. Good for Termux or games. |
 | 💾 Export and import | Back up notes, shortcuts, learned words, your emoji and your idioms to a JSON file; import merges and skips duplicates. |
 | 🌐 15 interface languages | The settings, keyboard panels and build notes follow the language you pick for TKey. |
+| 🔒 No Internet permission | TKey does not ask Android for the Internet permission, so nothing you type can leave your device. Notes, shortcuts and learned words stay on the phone. You can check it in Android Settings › Apps › TKey › Permissions. |
 
 ## 🆕 What’s new in 1.0.38
 

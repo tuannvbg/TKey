@@ -36,6 +36,7 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 | 🚫 Applications sans TKey | Dans les applications que vous choisissez, le clavier saisit exactement les touches pressées : pas de Telex, pas de suggestions, pas de correction automatique. Idéal pour Termux ou les jeux. |
 | 💾 Export et import | Sauvegardez notes, raccourcis, mots appris, vos emoji et vos expressions dans un fichier JSON ; l’import fusionne et ignore les doublons. |
 | 🌐 15 langues d’interface | Les réglages, les panneaux du clavier et les notes de version suivent la langue choisie pour TKey. |
+| 🔒 Aucune permission Internet | TKey ne demande pas à Android l’autorisation d’accéder à Internet : rien de ce que vous tapez ne peut quitter votre appareil. Notes, raccourcis et mots appris restent sur le téléphone. Vous pouvez le vérifier dans Paramètres Android › Applications › TKey › Autorisations. |
 
 ## 🆕 Nouveautés de la 1.0.38
 

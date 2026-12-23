@@ -36,6 +36,7 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 | 🚫 Apps ohne TKey | In den Apps, die du auswählst, tippt die Tastatur genau das, was du drückst: kein Telex, keine Vorschläge, keine Autokorrektur. Gut für Termux oder Spiele. |
 | 💾 Export und Import | Sichere Notizen, Kürzel, gelernte Wörter, deine Emoji und Redewendungen in einer JSON-Datei; der Import führt zusammen und überspringt Duplikate. |
 | 🌐 15 Oberflächensprachen | Einstellungen, Tastatur-Panels und Build-Notizen folgen der Sprache, die du für TKey wählst. |
+| 🔒 Keine Internet-Berechtigung | TKey fordert von Android keine Internet-Berechtigung an, daher kann nichts von dem, was Sie tippen, Ihr Gerät verlassen. Notizen, Kürzel und gelernte Wörter bleiben auf dem Telefon. Prüfen Sie es unter Android-Einstellungen › Apps › TKey › Berechtigungen. |
 
 ## 🆕 Neu in 1.0.38
 
