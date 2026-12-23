@@ -53,9 +53,9 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 
 <table>
 <tr><td align="center" width="33%"><img src="docs/images/01-telex.jpg" width="200" alt="Telex 输入"><br><sub>Telex 输入</sub></td><td align="center" width="33%"><img src="docs/images/02-strip-emoji.jpg" width="200" alt="建议栏中的表情"><br><sub>建议栏中的表情</sub></td><td align="center" width="33%"><img src="docs/images/03-emoji-panel.jpg" width="200" alt="表情面板"><br><sub>表情面板</sub></td></tr>
-<tr><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="我的表情"><br><sub>我的表情</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="笔记"><br><sub>笔记</sub></td><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="剪贴板"><br><sub>剪贴板</sub></td></tr>
-<tr><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="快捷输入"><br><sub>快捷输入</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="主题"><br><sub>主题</sub></td><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="关闭 TKey 的应用"><br><sub>关闭 TKey 的应用</sub></td></tr>
-<tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="短语建议"><br><sub>短语建议</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="关于和致谢"><br><sub>关于和致谢</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="大尺寸表情"><br><sub>大尺寸表情</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="我的表情"><br><sub>我的表情</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="笔记"><br><sub>笔记</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="剪贴板"><br><sub>剪贴板</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="快捷输入"><br><sub>快捷输入</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="主题"><br><sub>主题</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="关闭 TKey 的应用"><br><sub>关闭 TKey 的应用</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="短语建议"><br><sub>短语建议</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="关于和致谢"><br><sub>关于和致谢</sub></td></tr>
 </table>
 
 ## 🌐 15 种界面语言

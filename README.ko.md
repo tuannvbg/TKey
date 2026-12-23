@@ -53,9 +53,9 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 
 <table>
 <tr><td align="center" width="33%"><img src="docs/images/01-telex.jpg" width="200" alt="Telex 입력"><br><sub>Telex 입력</sub></td><td align="center" width="33%"><img src="docs/images/02-strip-emoji.jpg" width="200" alt="추천 바의 이모지"><br><sub>추천 바의 이모지</sub></td><td align="center" width="33%"><img src="docs/images/03-emoji-panel.jpg" width="200" alt="이모지 패널"><br><sub>이모지 패널</sub></td></tr>
-<tr><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="내 이모지"><br><sub>내 이모지</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="메모"><br><sub>메모</sub></td><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="클립보드"><br><sub>클립보드</sub></td></tr>
-<tr><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="단축 입력"><br><sub>단축 입력</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="테마"><br><sub>테마</sub></td><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="TKey를 끄는 앱"><br><sub>TKey를 끄는 앱</sub></td></tr>
-<tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="구절 추천"><br><sub>구절 추천</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="정보 및 크레딧"><br><sub>정보 및 크레딧</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/03b-emoji-large.jpg" width="200" alt="큰 이모지"><br><sub>큰 이모지</sub></td><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="내 이모지"><br><sub>내 이모지</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="메모"><br><sub>메모</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="클립보드"><br><sub>클립보드</sub></td><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="단축 입력"><br><sub>단축 입력</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="테마"><br><sub>테마</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="TKey를 끄는 앱"><br><sub>TKey를 끄는 앱</sub></td><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="구절 추천"><br><sub>구절 추천</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="정보 및 크레딧"><br><sub>정보 및 크레딧</sub></td></tr>
 </table>
 
 ## 🌐 15개 표시 언어
