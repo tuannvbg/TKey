@@ -48,6 +48,7 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 - Nouvelle option (désactivée par défaut) : respecter le mode incognito
 - Mode une main : maintenez la touche emoji, puis placez le clavier à gauche ou à droite
 - Taille du clavier en 5 niveaux et son des touches en option
+- Libellé de la barre d’espace au choix : TKey (par défaut) ou la langue de saisie
 - Aucune permission Internet
 
 ## 📸 Captures d’écran

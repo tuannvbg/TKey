@@ -48,6 +48,7 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 - Tùy chọn mới (mặc định tắt): tôn trọng chế độ ẩn danh
 - Chế độ một tay: giữ phím emoji, rồi dời bàn phím sang trái hoặc phải
 - Cỡ bàn phím 5 mức và tiếng click phím tùy chọn
+- Chọn chữ trên phím cách: TKey (mặc định) hoặc ngôn ngữ đang gõ
 - Không có quyền Internet
 
 ## 📸 Ảnh chụp màn hình

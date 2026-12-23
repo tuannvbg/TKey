@@ -48,6 +48,7 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 - Nová volba (ve výchozím stavu vypnutá): respektovat anonymní režim
 - Režim jedné ruky: podržte klávesu emoji a přesuňte klávesnici doleva nebo doprava
 - Velikost klávesnice v 5 krocích a volitelný zvuk kláves
+- Popisek mezerníku na výběr: TKey (výchozí) nebo jazyk psaní
 - Žádné oprávnění k internetu
 
 ## 📸 Snímky obrazovky

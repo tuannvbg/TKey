@@ -48,6 +48,7 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 - New option (off by default): respect incognito mode
 - One-handed mode: hold the emoji key, then move the keyboard to the left or right
 - Keyboard size in 5 steps and an optional key click sound
+- Choose the space bar label: TKey (default) or the typing language
 - No Internet permission
 
 ## 📸 Screenshots

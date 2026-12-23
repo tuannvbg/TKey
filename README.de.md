@@ -48,6 +48,7 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 - Neue Option (standardmäßig aus): Inkognito-Modus beachten
 - Einhandmodus: Emoji-Taste halten, dann die Tastatur nach links oder rechts schieben
 - Tastaturgröße in 5 Stufen und optionaler Tastenton
+- Beschriftung der Leertaste wählbar: TKey (Standard) oder die Tippsprache
 - Keine Internet-Berechtigung
 
 ## 📸 Screenshots

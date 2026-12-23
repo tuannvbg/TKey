@@ -22,7 +22,8 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 - [x] 🕶️ **Tôn trọng chế độ ẩn danh**: công tắc, mặc định **tắt** (TKey vẫn học trừ ô mật khẩu); bật thì dừng học khi ứng dụng yêu cầu
 - [x] 🤚 **Chế độ một tay**: giữ phím emoji để bật/tắt, co bàn phím còn 80% sát trái hoặc phải, hai nút chuyển bên / trả toàn chiều rộng (chỉ khi cầm dọc)
 - [x] 📏 **Cỡ bàn phím 5 mức** (3 là mặc định)
-- [x] 🔊 **Âm thanh phím** tùy chọn, phát cùng rung
+- [x] 🔊 **Âm thanh phím** tùy chọn, phát cùng rung (tiếng click riêng của TKey, đã nghe được trên Honor X7c); rung thay bằng nhịp ngắn khi máy không có hiệu ứng tick
+- [x] 🏷️ **Nhãn phím cách**: mặc định ghi "TKey", chọn "Tiếng Việt / English" trong dropdown để hiện ngôn ngữ đang gõ
 - [x] 🔒 Ghi **"không có quyền Internet"** kèm ảnh màn hình quyền Android vào README và Pages
 - [ ] 💾 Cân nhắc `allowBackup="false"` để lời hứa "dữ liệu ở lại trên máy" chặt hơn
 
