@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">सुझाव पट्टी में त्वरित कैलकुलेटर: 150000*3+25000= लिखें और नतीजे पर टैप करें</string>
+    <string name="calc_err_one">अभी मान्य गणना नहीं: कम से कम दो संख्याएँ और एक चिह्न चाहिए, जैसे 5+3=</string>
+    <string name="calc_err_form">यह गणना मान्य नहीं है, कृपया जाँचें</string>
+    <string name="calc_err_div0">शून्य से भाग नहीं दिया जा सकता</string>
+    <string name="calc_err_number">कोई संख्या मान्य नहीं है, कृपया जाँचें</string>
+    <string name="calc_err_big">उत्तर दिखाने के लिए बहुत बड़ा है</string>
 </resources>

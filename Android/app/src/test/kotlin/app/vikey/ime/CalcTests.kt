@@ -50,4 +50,36 @@ class CalcTests {
     @Test fun longDivisionKeepsFourDecimals() {
         assertEquals(listOf("33.333,3333", "33333,3333"), vi("100000/3="))
     }
+
+    private fun problem(s: String, vi: Boolean = true) = Calc.outcome(s, vi)?.problem
+    @Test fun oneNumberIsNotASum() {
+        assertEquals(Calc.Problem.ONE_NUMBER, problem("5="))
+        assertEquals(Calc.Problem.ONE_NUMBER, problem("giá 5="))
+    }
+    @Test fun anUnfinishedSumIsNotValid() {
+        assertEquals(Calc.Problem.FORM, problem("1+="))
+        assertEquals(Calc.Problem.FORM, problem("(2+3="))
+        assertEquals(Calc.Problem.FORM, problem("2^0.5="))
+    }
+    @Test fun divisionByZero() {
+        assertEquals(Calc.Problem.DIV_ZERO, problem("1/0="))
+        assertEquals(Calc.Problem.DIV_ZERO, problem("5/(3-3)="))
+    }
+    @Test fun aBadNumber() {
+        assertEquals(Calc.Problem.NUMBER, problem("1.2.3+4="))
+        assertEquals(Calc.Problem.NUMBER, problem("1,2,3+4="))
+    }
+    @Test fun anAnswerTooBig() {
+        assertEquals(Calc.Problem.BIG, problem("999999999999*999999999999="))
+        assertEquals(Calc.Problem.BIG, problem("2^100="))
+    }
+    @Test fun nothingToSayWithoutDigitsOrForANameBeforeTheEquals() {
+        assertEquals(null, problem("abc="))
+        assertEquals(null, problem("a=")); assertEquals(null, problem("x1="))
+        assertEquals(null, problem("a==")); assertEquals(null, problem("x<="))
+    }
+    @Test fun anAnswerHasNoProblem() {
+        assertEquals(null, problem("2+2="))
+        assertEquals(listOf("4"), Calc.outcome("2+2=", true)!!.answers)
+    }
 }

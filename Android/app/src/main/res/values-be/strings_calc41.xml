@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">Хуткі калькулятар на палосе: набярыце 150000*3+25000= і націсніце вынік</string>
+    <string name="calc_err_one">Няправільны выраз: патрэбныя дзве лічбы і дзеянне, напрыклад 5+3=</string>
+    <string name="calc_err_form">Выраз няправільны, праверце яго</string>
+    <string name="calc_err_div0">На нуль дзяліць нельга</string>
+    <string name="calc_err_number">Адзін з лікаў няправільны, праверце яго</string>
+    <string name="calc_err_big">Вынік занадта вялікі, каб паказаць</string>
 </resources>

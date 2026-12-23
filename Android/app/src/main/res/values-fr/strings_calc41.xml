@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">Calculette dans la barre : tapez 150000*3+25000= puis touchez le résultat</string>
+    <string name="calc_err_one">Calcul non valide : il faut au moins deux nombres et un opérateur, par ex. 5+3=</string>
+    <string name="calc_err_form">Ce calcul n’est pas valide, vérifiez-le</string>
+    <string name="calc_err_div0">Division par zéro impossible</string>
+    <string name="calc_err_number">Un des nombres n’est pas valide, vérifiez-le</string>
+    <string name="calc_err_big">Le résultat est trop grand pour être affiché</string>
 </resources>

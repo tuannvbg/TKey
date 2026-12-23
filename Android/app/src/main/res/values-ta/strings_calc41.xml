@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">பரிந்துரைப் பட்டியில் விரைவு கணிப்பான்: 150000*3+25000= என தட்டச்சிட்டு விடையைத் தட்டுக</string>
+    <string name="calc_err_one">செல்லுபடியாகும் கணக்கு இல்லை: குறைந்தது இரண்டு எண்களும் ஒரு குறியும் தேவை, எ.கா. 5+3=</string>
+    <string name="calc_err_form">இந்தக் கணக்கு செல்லுபடியாகாது, சரிபார்க்கவும்</string>
+    <string name="calc_err_div0">பூஜ்ஜியத்தால் வகுக்க முடியாது</string>
+    <string name="calc_err_number">ஓர் எண் செல்லுபடியாகாது, சரிபார்க்கவும்</string>
+    <string name="calc_err_big">விடை காட்டுவதற்கு மிகப் பெரியது</string>
 </resources>

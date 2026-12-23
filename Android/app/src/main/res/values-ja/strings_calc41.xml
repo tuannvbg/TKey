@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">候補バーで電卓：150000*3+25000= と入力して答えをタップ</string>
+    <string name="calc_err_one">計算式が正しくありません：数字2つと演算子が必要です（例：5+3=）</string>
+    <string name="calc_err_form">この計算式は正しくありません。確認してください</string>
+    <string name="calc_err_div0">0では割れません</string>
+    <string name="calc_err_number">正しくない数字があります。確認してください</string>
+    <string name="calc_err_big">答えが大きすぎて表示できません</string>
 </resources>

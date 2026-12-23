@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">Schnellrechner in der Leiste: 150000*3+25000= tippen und das Ergebnis antippen</string>
+    <string name="calc_err_one">Noch keine gültige Rechnung: mindestens zwei Zahlen und ein Rechenzeichen, z. B. 5+3=</string>
+    <string name="calc_err_form">Diese Rechnung ist nicht gültig, bitte prüfen</string>
+    <string name="calc_err_div0">Durch null kann man nicht teilen</string>
+    <string name="calc_err_number">Eine der Zahlen ist ungültig, bitte prüfen</string>
+    <string name="calc_err_big">Das Ergebnis ist zu groß zum Anzeigen</string>
 </resources>

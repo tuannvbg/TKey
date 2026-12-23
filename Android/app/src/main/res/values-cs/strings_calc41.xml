@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">Rychlá kalkulačka v liště: napište 150000*3+25000= a klepněte na výsledek</string>
+    <string name="calc_err_one">Neplatný příklad: zadejte alespoň dvě čísla a operátor, např. 5+3=</string>
+    <string name="calc_err_form">Příklad není platný, zkontrolujte ho</string>
+    <string name="calc_err_div0">Nelze dělit nulou</string>
+    <string name="calc_err_number">Některé číslo není platné, zkontrolujte ho</string>
+    <string name="calc_err_big">Výsledek je příliš velký na zobrazení</string>
 </resources>

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">Quick calculator on the strip: type 150000*3+25000= and tap the answer</string>
+    <string name="calc_err_one">Not a valid sum yet: type at least two numbers and an operator, like 5+3=</string>
+    <string name="calc_err_form">This sum isn’t valid, please check it</string>
+    <string name="calc_err_div0">Can’t divide by zero</string>
+    <string name="calc_err_number">One of the numbers isn’t valid, please check it</string>
+    <string name="calc_err_big">The answer is too large to show</string>
 </resources>

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">ເຄື່ອງຄິດເລກໄວຢູ່ແຖບ: ພິມ 150000*3+25000= ແລ້ວແຕະຄຳຕອບ</string>
+    <string name="calc_err_one">ການຄິດໄລ່ຍັງບໍ່ຖືກຕ້ອງ: ຕ້ອງມີຢ່າງໜ້ອຍສອງຕົວເລກ ແລະ ເຄື່ອງໝາຍ ເຊັ່ນ 5+3=</string>
+    <string name="calc_err_form">ການຄິດໄລ່ນີ້ບໍ່ຖືກຕ້ອງ ກະລຸນາກວດເບິ່ງ</string>
+    <string name="calc_err_div0">ບໍ່ສາມາດຫານດ້ວຍສູນໄດ້</string>
+    <string name="calc_err_number">ມີຕົວເລກບໍ່ຖືກຕ້ອງ ກະລຸນາກວດເບິ່ງ</string>
+    <string name="calc_err_big">ຄຳຕອບໃຫຍ່ເກີນໄປທີ່ຈະສະແດງ</string>
 </resources>

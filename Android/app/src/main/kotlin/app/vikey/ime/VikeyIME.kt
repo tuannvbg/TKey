@@ -1118,6 +1118,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val cells = keyboard.suggestions
         val cell = cells.getOrNull(index) ?: return
         if (cell.kind == Suggestion.Kind.TOOL) { applyTextTool(cell.text); return }
+        if (cell.kind == Suggestion.Kind.NOTE) return   // a message, not a word
         if (cell.kind == Suggestion.Kind.EMOJI) { pickEmoji(cell); return }
         if (cell.kind == Suggestion.Kind.NEXT) { insertNextWord(cell.text); return }
         if (cell.kind == Suggestion.Kind.PHRASE) {   // the word is already in the field: add the second word and a space
@@ -1240,7 +1241,15 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         if (!suggestionsOn || notesTyping || emojiView?.searching == true || isPasswordField) return false
         val before = lastContext ?: return false
         if (!before.endsWith("=")) return false
-        val cells = Calc.results(before.takeLast(120), driver.language == 1).map { Suggestion(it, kind = Suggestion.Kind.TOOL) }
+        val o = Calc.outcome(before.takeLast(120), driver.language == 1) ?: return false
+        val cells = if (o.problem == null) o.answers.map { Suggestion(it, kind = Suggestion.Kind.TOOL) }
+            else listOf(Suggestion(str(when (o.problem) {   // what is wrong with the sum, in the keyboard's language
+                Calc.Problem.ONE_NUMBER -> R.string.calc_err_one
+                Calc.Problem.DIV_ZERO -> R.string.calc_err_div0
+                Calc.Problem.NUMBER -> R.string.calc_err_number
+                Calc.Problem.BIG -> R.string.calc_err_big
+                else -> R.string.calc_err_form
+            }), kind = Suggestion.Kind.NOTE))
         if (cells.isEmpty()) return false
         candidates = emptyList(); willCorrect = false; pendingFix = null
         keyboard.suggestions = cells

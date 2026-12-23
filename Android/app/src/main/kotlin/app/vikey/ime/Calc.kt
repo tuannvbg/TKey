@@ -15,29 +15,57 @@ object Calc {
     private val HUNDRED = BigDecimal(100)
     private val LIMIT = BigDecimal("1E15")
 
+    /** Why a sum could not be answered: the strip says so in the user's language instead of staying silent. */
+    enum class Problem { ONE_NUMBER, FORM, DIV_ZERO, NUMBER, BIG }
+    private class CalcError(val problem: Problem) : Exception()
+
+    /** The answers (none when there is a problem) or the problem. */
+    class Outcome(val answers: List<String>, val problem: Problem?)
+
     /** The expression right before a trailing "=" at the end of text, or null. Words and other letters end it. */
-    fun expressionBefore(before: String): String? {
+    fun expressionBefore(before: String): String? = locate(before)?.first
+
+    /** The expression, and whether a name sits right against it (x1=, a2=: an assignment, not a sum). */
+    private fun locate(before: String): Pair<String, Boolean>? {
         if (!before.endsWith("=")) return null
         val end = before.length - 1
         var start = end
         while (start > 0 && end - start < 80 && before[start - 1] in ALLOWED) start--
         var sub = before.substring(start, end).replace(TIMES, "*").replace('×', '*').replace('÷', '/')
+        var named = false
         val k = maxOf(sub.lastIndexOf('x'), sub.lastIndexOf('X'))
-        if (k >= 0) sub = sub.substring(k + 1)
-        sub = sub.trimStart(' ', '.', ',', '+', '*', '/', '^', '%', ')', '\u00A0').trim()
-        return sub.ifEmpty { null }
+        if (k >= 0) {   // a letter x that is not a times sign ends the expression
+            named = k + 1 < sub.length && !sub[k + 1].isWhitespace()
+            sub = sub.substring(k + 1)
+        }
+        val trimmed = sub.trimStart(' ', '.', ',', '+', '*', '/', '^', '%', ')', '\u00A0')
+        if (k < 0) {
+            val pos = start + (sub.length - trimmed.length)
+            named = pos > 0 && (before[pos - 1].isLetterOrDigit() || before[pos - 1] == '_')
+        }
+        val e = trimmed.trim()
+        return if (e.isEmpty()) null else e to named
     }
 
     /** The value, or null when it is not a sum with at least one operator, divides by zero or has a bad number. */
     fun eval(expr: String, vi: Boolean): BigDecimal? = try { Parser(expr, vi).parse() } catch (_: Exception) { null }
 
-    /** What the strip offers for text ending in "=": the answer with thousands marks, and the plain one when it differs. */
-    fun results(before: String, vi: Boolean): List<String> {
-        val e = expressionBefore(before) ?: return emptyList()
-        val v = eval(e, vi) ?: return emptyList()
-        if (v.abs() >= LIMIT) return emptyList()
-        return render(v, vi)
+    /** What the strip says for text ending in "=": the answer with thousands marks (and the plain one when it differs), or
+     *  what is wrong with the sum. Null when it is not a sum at all (no digit, or a name like x1= right before it). */
+    fun outcome(before: String, vi: Boolean): Outcome? {
+        val (e, named) = locate(before) ?: return null
+        if (e.none { it.isDigit() }) return null
+        try {
+            val v = Parser(e, vi).parse()
+            return if (v.abs() >= LIMIT) Outcome(emptyList(), Problem.BIG) else Outcome(render(v, vi), null)
+        } catch (x: Exception) {
+            if (named) return null   // a name: x1=, a2=
+            return Outcome(emptyList(), (x as? CalcError)?.problem ?: Problem.FORM)
+        }
     }
+
+    /** The answers only; empty when there is none. */
+    fun results(before: String, vi: Boolean): List<String> = outcome(before, vi)?.answers ?: emptyList()
 
     private fun render(v: BigDecimal, vi: Boolean): List<String> {
         val scale = if (v.abs() >= BigDecimal.ONE) 4 else 8
@@ -86,9 +114,11 @@ object Calc {
         var p = 0
         var ops = 0
 
-        fun parse(): BigDecimal? {
+        fun parse(): BigDecimal {
             val v = expr()
-            return if (peek() != '\u0000' || ops == 0) null else v
+            if (peek() != '\u0000') throw CalcError(Problem.FORM)
+            if (ops == 0) throw CalcError(Problem.ONE_NUMBER)
+            return v
         }
 
         fun peek(): Char {
@@ -116,6 +146,7 @@ object Calc {
                 if (c != '*' && c != '/') return v to (pct && only)
                 p++; ops++; only = false
                 val r = power().first
+                if (c == '/' && r.signum() == 0) throw CalcError(Problem.DIV_ZERO)
                 v = if (c == '*') v.multiply(r, MC) else v.divide(r, MC)
             }
         }
@@ -124,8 +155,9 @@ object Calc {
             val (b, pct) = unary()
             if (peek() != '^') return b to pct
             p++; ops++
-            val n = power().first.intValueExact()
-            if (n > 64 || n < -64) throw IllegalArgumentException()
+            val n = try { power().first.intValueExact() } catch (_: ArithmeticException) { throw CalcError(Problem.FORM) }
+            if (n > 64 || n < -64) throw CalcError(Problem.BIG)
+            if (n < 0 && b.signum() == 0) throw CalcError(Problem.DIV_ZERO)
             val r = if (n >= 0) b.pow(n, MC) else BigDecimal.ONE.divide(b.pow(-n, MC), MC)
             return r to false
         }
@@ -141,13 +173,13 @@ object Calc {
             if (peek() == '(') {
                 p++
                 v = expr()
-                if (peek() != ')') throw IllegalArgumentException()
+                if (peek() != ')') throw CalcError(Problem.FORM)
                 p++
             } else {
                 val st = p
                 while (p < s.length && (s[p].isDigit() || s[p] == '.' || s[p] == ',')) p++
-                if (st == p) throw IllegalArgumentException()
-                v = parseNumber(s.substring(st, p), vi)
+                if (st == p) throw CalcError(Problem.FORM)
+                v = try { parseNumber(s.substring(st, p), vi) } catch (_: Exception) { throw CalcError(Problem.NUMBER) }
             }
             var pct = false
             while (peek() == '%') { p++; ops++; v = v.divide(HUNDRED, MC); pct = true }

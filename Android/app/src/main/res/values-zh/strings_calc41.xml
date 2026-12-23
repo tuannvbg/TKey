@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">建议栏快速计算器：输入 150000*3+25000= 后点按结果</string>
+    <string name="calc_err_one">算式无效：至少需要两个数字和一个运算符，例如 5+3=</string>
+    <string name="calc_err_form">这个算式无效，请检查</string>
+    <string name="calc_err_div0">不能除以零</string>
+    <string name="calc_err_number">有数字无效，请检查</string>
+    <string name="calc_err_big">结果太大，无法显示</string>
 </resources>

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">추천 줄 계산기: 150000*3+25000= 를 입력하고 결과를 탭</string>
+    <string name="calc_err_one">올바른 계산식이 아닙니다: 숫자 두 개와 연산자가 필요합니다(예: 5+3=)</string>
+    <string name="calc_err_form">이 계산식은 올바르지 않습니다. 확인해 주세요</string>
+    <string name="calc_err_div0">0으로 나눌 수 없습니다</string>
+    <string name="calc_err_number">올바르지 않은 숫자가 있습니다. 확인해 주세요</string>
+    <string name="calc_err_big">결과가 너무 커서 표시할 수 없습니다</string>
 </resources>

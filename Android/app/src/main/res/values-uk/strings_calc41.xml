@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">Швидкий калькулятор на панелі: введіть 150000*3+25000= і торкніться відповіді</string>
+    <string name="calc_err_one">Вираз неправильний: потрібні щонайменше два числа та знак дії, наприклад 5+3=</string>
+    <string name="calc_err_form">Вираз неправильний, перевірте його</string>
+    <string name="calc_err_div0">На нуль ділити не можна</string>
+    <string name="calc_err_number">Одне з чисел неправильне, перевірте його</string>
+    <string name="calc_err_big">Відповідь завелика для показу</string>
 </resources>

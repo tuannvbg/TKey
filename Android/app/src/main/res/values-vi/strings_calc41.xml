@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">Máy tính nhẩm trên dải gợi ý: gõ 150000*3+25000= rồi chạm kết quả</string>
+    <string name="calc_err_one">Phép tính chưa hợp lệ: cần ít nhất hai số và một phép tính, ví dụ 5+3=</string>
+    <string name="calc_err_form">Phép tính chưa hợp lệ, xin kiểm tra lại</string>
+    <string name="calc_err_div0">Không thể chia cho 0</string>
+    <string name="calc_err_number">Có số không hợp lệ, xin kiểm tra lại</string>
+    <string name="calc_err_big">Kết quả quá lớn, không hiển thị được</string>
 </resources>

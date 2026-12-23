@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_calc">ម៉ាស៊ីនគិតលេខលឿននៅលើរបារ៖ វាយ 150000*3+25000= រួចចុចលើលទ្ធផល</string>
+    <string name="calc_err_one">ប្រមាណវិធីមិនត្រឹមត្រូវ៖ ត្រូវការយ៉ាងតិចពីរលេខ និងសញ្ញាមួយ ឧទាហរណ៍ 5+3=</string>
+    <string name="calc_err_form">ប្រមាណវិធីនេះមិនត្រឹមត្រូវ សូមពិនិត្យឡើងវិញ</string>
+    <string name="calc_err_div0">មិនអាចចែកនឹងសូន្យបានទេ</string>
+    <string name="calc_err_number">មានលេខមួយមិនត្រឹមត្រូវ សូមពិនិត្យឡើងវិញ</string>
+    <string name="calc_err_big">ចម្លើយធំពេកមិនអាចបង្ហាញបាន</string>
 </resources>
