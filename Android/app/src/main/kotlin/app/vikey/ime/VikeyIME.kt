@@ -94,6 +94,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     }
     private val clipListener = android.content.ClipboardManager.OnPrimaryClipChangedListener { ClipStore.pull(this) }
     override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
         try { (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).removePrimaryClipChangedListener(clipListener) } catch (_: Exception) {}
         if (BuildConfig.DEBUG) unregisterReceiver(debugReceiver); driver.close(); super.onDestroy()
     }
