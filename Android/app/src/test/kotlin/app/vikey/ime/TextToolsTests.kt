@@ -30,8 +30,8 @@ class TextToolsTests {
     @Test fun upperPlainTextOffersLowerThenTitle() {
         assertEquals(listOf("hello world", "Hello World"), TextTools.options("HELLO WORLD"))
     }
-    @Test fun mixedTextOffersUpperLowerTitle() {
-        assertEquals(listOf("HELLO WORLD", "hello world", "Hello World"), TextTools.options("hELLO wORLD"))
+    @Test fun mixedTextOffersTitleUpperLower() {
+        assertEquals(listOf("Hello World", "HELLO WORLD", "hello world"), TextTools.options("hELLO wORLD"))
     }
     @Test fun aTitleCasedWordWithoutAccentsOffersUpperAndLower() {
         assertEquals(listOf("HELLO", "hello"), TextTools.options("Hello"))
@@ -42,5 +42,8 @@ class TextToolsTests {
     @Test fun noLettersNoOptions() {
         assertTrue(TextTools.options("123 +-").isEmpty())
         assertTrue(TextTools.options("").isEmpty())
+    }
+    @Test fun aSentenceStartWithAccentsOffersAccentFreeTitleUpper() {
+        assertEquals(listOf("Bac ninh", "Bắc Ninh", "BẮC NINH"), TextTools.options("Bắc ninh"))
     }
 }

@@ -475,6 +475,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             tmp.set(ed[i] + 2 * d, b.top + 2 * d, ed[i + 1] - 2 * d, b.bottom - 2 * d)
             if (it.highlighted) { fill.color = raisedColor; c.drawRoundRect(tmp, 8 * d, 8 * d, fill) }
             text.color = fg; text.typeface = Typeface.DEFAULT; text.textSize = (if (it.kind == Suggestion.Kind.EMOJI) 22 else 17) * d
+            if (it.kind == Suggestion.Kind.TOOL) { var px = text.textSize; while (px > 12 * d && text.measureText(it.text) > tmp.width() - 8 * d) { px -= d; text.textSize = px } }   // the case and accent cells: a smaller size, not a cut
             if (it.kind == Suggestion.Kind.PHRASE && it.dim in 1 until it.text.length) {
                 val avail = tmp.width() - 8 * d
                 val head = it.text.substring(0, it.dim)

@@ -27,14 +27,14 @@ object TextTools {
 
     /** Up to three results for the strip, best first, none equal to the selected text. The accent-free one leads when the
      *  text has accents; the cases follow the way a case button cycles: lower goes to Title, then UPPER; UPPER goes to
-     *  lower, then Title; anything else to UPPER, then lower. Nothing for text without letters. */
+     *  lower, then Title; anything else (a sentence start, mixed) to Title, then UPPER, then lower. Nothing for text without letters. */
     fun options(s: String): List<String> {
         if (s.none { it.isLetter() }) return emptyList()
         val up = s.uppercase(); val low = s.lowercase(); val title = title(s)
         val cases = when {
             s == up -> listOf(low, title)
             s == low -> listOf(title, up)
-            else -> listOf(up, low, title)
+            else -> listOf(title, up, low)
         }
         return (listOf(removeAccents(s)) + cases).filter { it != s }.distinct().take(3)
     }
