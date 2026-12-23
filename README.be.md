@@ -1,0 +1,120 @@
+# TKey
+
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · 🇧🇾 **Беларуская**
+
+> 🪟 У Windows сцягі могуць паказвацца літарамі (VN, GB). Выпраўце гэта з дапамогай [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
+
+**TKey** — в’етнамская клавіятура для Android, незалежная галіна Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) на аснове [Vikey](https://vikey.app) ад Tony Dinh, які, у сваю чаргу, заснаваны на OpenKey ад Tuyen Mai. TKey дадае штодзённыя функцыі, якіх пакуль няма ў Vikey, захоўваючы хуткі і лёгкі рухавік набору Vikey.
+
+<p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+## 🤝 TKey і Vikey
+
+- **Vikey** распрацаваны і створаны Tony Dinh на аснове праекта з адкрытым кодам **OpenKey** ад Tuyen Mai.
+- **TKey** — незалежная галіна Tuấn Nguyễn на аснове Vikey: версію для Android распрацоўвае Tuấn Nguyễn, а новыя функцыі створаны метадам vibe-coding разам з Perplexity AI.
+- TKey не звязаны з аўтарамі Vikey і не замяняе Vikey. Абедзве праграмы можна ўсталяваць побач (TKey мае ўласны ідэнтыфікатар праграмы `io.github.tuannvbg.tkey`).
+- Калі вам патрэбна арыгінальная праграма, карыстайцеся Vikey на [vikey.app](https://vikey.app).
+
+## 💡 Навошта патрэбны TKey
+
+Я кожны дзень карыстаюся Vikey і хацеў мець на клавіятуры яшчэ некалькі рэчаў: хуткія нататкі, прагляд толькі што скапіяванага, тэкставыя ярлыкі для частых фраз і падказкі эмодзі. TKey створаны менавіта для гэтых патрэб.
+
+## 🤖 Зроблена метадам vibe-coding
+
+TKey створаны метадам vibe-coding: былы прафесійны праграміст, які толькі знаёміцца з Kotlin, апісваў ідэі і логіку, тэставаў на сапраўднай прыладзе і наладжваў, а код пісаў [Perplexity AI](https://www.perplexity.ai) на аснове Vikey ад Tony Dinh. Раю ўсім паспрабаваць vibe-coding, бо ён паказвае, як хутка ўдасканальваецца ШІ, але той, хто стварае, усё роўна павінен тэставаць і адказваць за вынік.
+
+## ✨ Дададзеныя функцыі
+
+| Функцыя | Апісанне |
+|---|---|
+| 😀 Эмодзі | Эмодзі ў стужцы падказак падчас набору слова ("mưa" дае 🌧, "xe hơi" дае 🚗), поўная панэль эмодзі з пошукам і катэгорыямі і «Мае эмодзі» для вашых пар слова-эмодзі. Можна выбраць зыходную сетку Vikey або буйныя эмодзі. |
+| 💬 Падказкі фраз | Адразу пасля слова стужка прапануе яго разам са словам, што часта ідзе следам ("bão" дае "bão táp"); націсніце, каб дадаць абодва. TKey запамінае вашы найчасцейшыя словы толькі на тэлефоне і прапускае палі пароляў, вэб-адрасоў і пошты. Можна дадаць уласныя ідыёмы і фразы. |
+| 📝 Нататкі | Захаванне, замацаванне, пошук, сартаванне, увод некалькіх нататак запар, папярэджанне пры выхадзе без захавання. |
+| 📋 Гісторыя буфера абмену | Гісторыя скапіяванага для паўторнай устаўкі; канфідэнцыйнае змесціва (паролі) прапускаецца. |
+| ⚡ Ярлыкі | Набярыце скарачэнне і націсніце прабел, каб замяніць яго поўнай фразай (напрыклад, `vn` становіцца "Việt Nam"); ёсць замацаванне, пошук, сартаванне і выдаленне з пацвярджэннем. |
+| 🎨 Тэмы і рад лічбаў | Дзесяць каляровых тэм і «Аўтаматычная» (па светлым або цёмным рэжыме), неабавязковы рад лічбаў над літарамі і неабавязковая шасцярня на стужцы, што адкрывае налады TKey адным націскам. |
+| 🚫 Праграмы без TKey | У абраных праграмах клавіятура набірае роўна тое, што вы націскаеце: без Telex, без падказак, без аўтавыпраўлення. Добра для Termux або гульняў. |
+| 💾 Экспарт і імпарт | Рэзервовая копія нататак, ярлыкоў, вывучаных слоў, вашых эмодзі і ідыём у файл JSON; імпарт аб’ядноўвае і прапускае паўторы. |
+| 🌐 15 моў інтэрфейсу | Налады, панэлі клавіятуры і нататкі пра зборку адпавядаюць мове, якую вы абралі для TKey. |
+
+## 🆕 Што новага ў 1.0.38
+
+- 15 моў інтэрфейсу
+- Праграмы, дзе TKey выключаны (звычайны друк)
+- Стужка падказак: другая ячэйка пашыраецца, калі трэцяя пустая
+- Стужка падказак: адна падказка для доўгіх слоў
+- Стужка падказак: абрэзаныя фразы выдаляюцца, пакуль першая ячэйка не пакажацца цалкам
+- Новыя падзякі: незалежная галіна, 15 моў
+- Клавіятура гаворыць на мове, абранай для TKey
+- Значкі даведкі (?) застаюцца бачнымі побач з доўгімі назвамі
+- Новыя мовы: хіндзі, тамільская, беларуская — з удзячнасцю заснавальнікам Perplexity AI
+
+## 📸 Здымкі экрана
+
+<table>
+<tr><td align="center" width="33%"><img src="docs/images/01-telex.jpg" width="200" alt="Набор Telex"><br><sub>Набор Telex</sub></td><td align="center" width="33%"><img src="docs/images/02-strip-emoji.jpg" width="200" alt="Эмодзі ў стужцы падказак"><br><sub>Эмодзі ў стужцы падказак</sub></td><td align="center" width="33%"><img src="docs/images/03-emoji-panel.jpg" width="200" alt="Панэль эмодзі"><br><sub>Панэль эмодзі</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/04-my-emoji.jpg" width="200" alt="Мае эмодзі"><br><sub>Мае эмодзі</sub></td><td align="center" width="33%"><img src="docs/images/05-notes.jpg" width="200" alt="Нататкі"><br><sub>Нататкі</sub></td><td align="center" width="33%"><img src="docs/images/06-clipboard.jpg" width="200" alt="Буфер абмену"><br><sub>Буфер абмену</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/07-shortcuts.jpg" width="200" alt="Ярлыкі"><br><sub>Ярлыкі</sub></td><td align="center" width="33%"><img src="docs/images/08-themes.jpg" width="200" alt="Тэмы"><br><sub>Тэмы</sub></td><td align="center" width="33%"><img src="docs/images/09-apps-off.jpg" width="200" alt="Праграмы без TKey"><br><sub>Праграмы без TKey</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Падказкі фраз"><br><sub>Падказкі фраз</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="Пра праграму і падзякі"><br><sub>Пра праграму і падзякі</sub></td></tr>
+</table>
+
+## 🌐 15 моў інтэрфейсу
+
+Выберыце мову TKey у яго наладах.
+
+<table>
+<tr><td align="center" width="33%"><a href="README.vi.md"><img src="docs/images/lang-vi.jpg" width="200" alt="Tiếng Việt"></a><br><sub>🇻🇳 <a href="README.vi.md">Tiếng Việt</a></sub></td><td align="center" width="33%"><a href="README.md"><img src="docs/images/lang-en.jpg" width="200" alt="English"></a><br><sub>🇬🇧 <a href="README.md">English</a></sub></td><td align="center" width="33%"><a href="README.zh.md"><img src="docs/images/lang-zh.jpg" width="200" alt="中文"></a><br><sub>🇨🇳 <a href="README.zh.md">中文</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
+</table>
+
+## 🔄 Аўтапераключэнне англійская/в’етнамская
+
+Пераключальнік **Аўтапераключэнне** ў наладах кіруе ўсёй аўтаматычнай зменай мовы падчас набору:
+
+- **Укл.:** клавіятура пераключаецца на англійскую, калі вы набіраеце англійскае слова (напрыклад, `ww` і прабел), і вяртаецца, калі трэба. **Паўза 5 секунд** часова спыняе гэта пасля таго, як вы змянілі мову ўручную.
+- **Выкл.:** клавіятура **ніколі** не змяняе мову сама. Пункт «Паўза» зацемнены, бо больш нічога не робіць. У стандартным Telex `ww` дае адну літару "w" (набярыце `www`, каб атрымаць "ww").
+- **Англійская для вэб і пошты** — асобная налада: калі ўключана, палі вэб-адраса і пошты заўсёды выкарыстоўваюць англійскую незалежна ад пераключальніка аўтапераключэння.
+
+## 📱 Платформы
+
+- **Android:** у распрацоўцы і правяраецца ў рэальным выкарыстанні.
+- **iOS і macOS:** адпаведныя папкі ў рэпазіторыі — код, атрыманы ад Vikey, які **TKey не змяняў і не правяраў**. У мяне няма Mac або Linux, таму я паспрабую на iPhone сяброў, калі змагу. Усім, хто мае прыладу і хоча дапамагчы, буду вельмі рады.
+
+## 📥 Спампаваць і ўсталяваць
+
+Спампуйце APK з раздзела Assets апошняга рэлізу на старонцы [Releases](../../releases). Пасля ўсталёўкі адкрыйце «Налады» тэлефона, уключыце клавіятуру TKey і выберыце яе бягучай.
+
+## 🛡️ Папярэджанні Play Protect
+
+TKey яшчэ няма ў Google Play, таму пры першай устаноўцы Google Play Protect можа паказаць экраны ніжэй. Для новай праграмы, якой Play Protect яшчэ не бачыў, гэта нармальна:
+
+1. **Праверыць праграму** («App scan recommended» на здымку): Play Protect прапануе адправіць APK у Google на праверку бяспекі. Націсніце **Праверыць праграму**.
+2. **Праграма выглядае бяспечнай** («This app looks safe» на здымку): пасля праверкі націсніце **Усталяваць**.
+
+<p>
+<img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect прапануе праверыць TKey">
+<img src="docs/images/play-protect-safe.jpg" width="260" alt="Play Protect: праграма выглядае бяспечнай">
+</p>
+
+Вы таксама можаце праверыць самі: зыходны код адкрыты ў гэтым рэпазіторыі, APK у Releases збірае з яго GitHub Actions, і кожны падпісаны ключом, SHA-256 якога паказаны ніжэй.
+
+## 🐞 Водгукі і паведамленні пра памылкі
+
+Стварыце [Issue](../../issues/new) на GitHub (патрэбны ўліковы запіс GitHub). Пазначце версію (унізе экрана налад TKey) і крокі для паўтарэння.
+
+## 🙏 Падзякі і ліцэнзія
+
+- Vikey — распрацаваны і створаны Tony Dinh.
+- OpenKey — Tuyen Mai.
+- TKey — незалежная галіна Tuấn Nguyễn (@tuannvbg): распрацоўка для Android, новыя функцыі створаны метадам vibe-coding разам з Perplexity AI.
+- Зыходны код распаўсюджваецца па ліцэнзіі **GPL-3.0**; TKey таксама выпускаецца па GPL-3.0. Гл. файл `LICENSE`.
+- Хіндзі, тамільская і беларуская дададзены з удзячнасцю заснавальнікам Perplexity AI (Aravind Srinivas, Denis Yarats, Johnny Ho і Andy Konwinski), чыё карэнне звязана з Індыяй і Беларуссю.
+
+## 🔐 Афіцыйны подпіс
+
+Усе APK TKey, апублікаваныя ў GitHub Releases, падпісаны адным і тым жа ключом.
+
+SHA-256: `60:EF:A6:9B:33:24:9F:DD:69:11:46:2B:F9:50:E9:AD:5B:92:EE:46:5E:91:65:A6:0B:6F:58:33:92:78:7E:A2`

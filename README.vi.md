@@ -1,6 +1,6 @@
 # TKey
 
-🇻🇳 **Tiếng Việt** · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+🇻🇳 **Tiếng Việt** · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 Trên Windows, cờ có thể hiện thành chữ cái (VN, GB). Sửa bằng [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
@@ -35,18 +35,19 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 | 🎨 Giao diện và hàng số | Mười giao diện màu và chế độ Tự động (theo sáng/tối), hàng số tùy chọn phía trên hàng chữ, và nút bánh răng tùy chọn trên dải gợi ý để mở cài đặt TKey bằng một chạm. |
 | 🚫 Ứng dụng tắt TKey | Ở những ứng dụng bạn chọn, bàn phím gõ đúng phím bạn bấm: không Telex, không gợi ý, không tự sửa. Hợp với Termux hay game. |
 | 💾 Xuất và nhập | Sao lưu ghi chú, gõ tắt, từ đã học, emoji và thành ngữ của bạn ra file JSON; nhập sẽ gộp và bỏ mục trùng. |
-| 🌐 12 ngôn ngữ giao diện | Cài đặt, các bảng trên bàn phím và ghi chú bản dựng đều theo ngôn ngữ bạn chọn cho TKey. |
+| 🌐 15 ngôn ngữ giao diện | Cài đặt, các bảng trên bàn phím và ghi chú bản dựng đều theo ngôn ngữ bạn chọn cho TKey. |
 
 ## 🆕 Có gì mới ở 1.0.38
 
-- 12 ngôn ngữ giao diện
+- 15 ngôn ngữ giao diện
 - Ứng dụng tạm tắt TKey (gõ thẳng)
 - Dải gợi ý: ô thứ hai rộng ra khi trống ô thứ ba
 - Dải gợi ý: từ dài chỉ một gợi ý
 - Dải gợi ý: bỏ dần cụm bị cắt đến khi ô đầu hiện đủ
-- Lời ghi công mới: nhánh độc lập, 12 ngôn ngữ
+- Lời ghi công mới: nhánh độc lập, 15 ngôn ngữ
 - Bàn phím nói đúng ngôn ngữ đã chọn cho TKey
 - Nút (?) luôn hiện cạnh tên dài
+- Ngôn ngữ mới: Hindi, Tamil, Belarus, tri ân các nhà sáng lập Perplexity AI
 
 ## 📸 Ảnh chụp màn hình
 
@@ -57,7 +58,7 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Gợi ý cụm từ"><br><sub>Gợi ý cụm từ</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="Giới thiệu và ghi công"><br><sub>Giới thiệu và ghi công</sub></td></tr>
 </table>
 
-## 🌐 12 ngôn ngữ giao diện
+## 🌐 15 ngôn ngữ giao diện
 
 Chọn ngôn ngữ của TKey trong cài đặt.
 
@@ -66,6 +67,7 @@ Chọn ngôn ngữ của TKey trong cài đặt.
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 Tự chuyển Anh/Việt
@@ -89,8 +91,8 @@ Tải file APK trong mục Assets của bản phát hành mới nhất tại [Re
 
 TKey chưa có trên Google Play, nên lần cài đầu tiên Google Play Protect có thể hiện các màn hình dưới đây. Với ứng dụng mới mà Play Protect chưa từng thấy thì đây là chuyện bình thường:
 
-1. **Nên quét ứng dụng:** Play Protect đề nghị gửi file APK cho Google quét bảo mật. Bấm **Quét ứng dụng**.
-2. **Ứng dụng này có vẻ an toàn:** sau khi quét xong, bấm **Cài đặt**.
+1. **Nên quét ứng dụng** (trên ảnh là "App scan recommended"): Play Protect đề nghị gửi file APK cho Google quét bảo mật. Bấm **Quét ứng dụng** ("Scan app").
+2. **Ứng dụng này có vẻ an toàn** (trên ảnh là "This app looks safe"): sau khi quét xong, bấm **Cài đặt** ("Install").
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect đề nghị quét TKey">
@@ -109,6 +111,7 @@ Mở [Issues](../../issues/new) trên GitHub (cần tài khoản GitHub). Hãy g
 - OpenKey, bởi Tuyen Mai.
 - TKey, nhánh độc lập của Tuấn Nguyễn (@tuannvbg): phát triển Android, các tính năng mới được vibe-coding cùng Perplexity AI.
 - Mã nguồn theo giấy phép **GPL-3.0**; TKey cũng phát hành theo GPL-3.0. Xem file `LICENSE`.
+- Hindi, Tamil và Belarus được thêm vào để tri ân các nhà sáng lập Perplexity AI (Aravind Srinivas, Denis Yarats, Johnny Ho và Andy Konwinski), những người có nguồn gốc gắn với Ấn Độ và Belarus.
 
 ## 🔐 Chữ ký chính thức
 

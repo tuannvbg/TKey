@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · 🇫🇷 **Français** · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · 🇫🇷 **Français** · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 Sous Windows, les drapeaux peuvent s’afficher sous forme de lettres (VN, GB). Corrigez cela avec [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
@@ -35,18 +35,19 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 | 🎨 Thèmes et rangée de chiffres | Dix thèmes de couleur plus Automatique (selon le mode clair ou sombre), une rangée de chiffres facultative au-dessus des lettres et un engrenage facultatif sur la barre pour ouvrir les réglages de TKey en un geste. |
 | 🚫 Applications sans TKey | Dans les applications que vous choisissez, le clavier saisit exactement les touches pressées : pas de Telex, pas de suggestions, pas de correction automatique. Idéal pour Termux ou les jeux. |
 | 💾 Export et import | Sauvegardez notes, raccourcis, mots appris, vos emoji et vos expressions dans un fichier JSON ; l’import fusionne et ignore les doublons. |
-| 🌐 12 langues d’interface | Les réglages, les panneaux du clavier et les notes de version suivent la langue choisie pour TKey. |
+| 🌐 15 langues d’interface | Les réglages, les panneaux du clavier et les notes de version suivent la langue choisie pour TKey. |
 
 ## 🆕 Nouveautés de la 1.0.38
 
-- 12 langues d'interface
+- 15 langues d'interface
 - Applications où TKey est désactivé (saisie directe)
 - Bandeau de suggestions : la deuxième case s'élargit quand la troisième est vide
 - Bandeau de suggestions : une seule suggestion pour les mots longs
 - Bandeau de suggestions : les expressions coupées sont retirées jusqu'à ce que la première case s'affiche en entier
-- Nouveaux remerciements : branche indépendante, 12 langues
+- Nouveaux remerciements : branche indépendante, 15 langues
 - Le clavier parle la langue choisie pour TKey
 - L'icône d'aide (?) reste visible à côté des libellés longs
+- Nouvelles langues : hindi, tamoul, biélorusse, en hommage aux fondateurs de Perplexity AI
 
 ## 📸 Captures d’écran
 
@@ -57,7 +58,7 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Suggestions d’expressions"><br><sub>Suggestions d’expressions</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="À propos et crédits"><br><sub>À propos et crédits</sub></td></tr>
 </table>
 
-## 🌐 12 langues d’interface
+## 🌐 15 langues d’interface
 
 Choisissez la langue de TKey dans ses réglages.
 
@@ -66,6 +67,7 @@ Choisissez la langue de TKey dans ses réglages.
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 Changement automatique anglais/vietnamien
@@ -87,10 +89,10 @@ Téléchargez l’APK dans les Assets de la dernière version sur [Releases](../
 
 ## 🛡️ Avertissements de Play Protect
 
-TKey n’est pas encore sur Google Play : à la première installation, Google Play Protect peut afficher les écrans ci-dessous (ici en vietnamien). C’est normal pour une nouvelle application que Play Protect ne connaît pas encore :
+TKey n’est pas encore sur Google Play : à la première installation, Google Play Protect peut afficher les écrans ci-dessous. C’est normal pour une nouvelle application que Play Protect ne connaît pas encore :
 
-1. **Analyser l’application** (« Nên quét ứng dụng » sur la capture) : Play Protect propose d’envoyer l’APK à Google pour une analyse de sécurité. Touchez **Analyser l’application**.
-2. **Cette application semble sûre** (« Ứng dụng này có vẻ an toàn » sur la capture) : après l’analyse, touchez **Installer**.
+1. **Analyser l’application** (« App scan recommended » sur la capture) : Play Protect propose d’envoyer l’APK à Google pour une analyse de sécurité. Touchez **Analyser l’application**.
+2. **Cette application semble sûre** (« This app looks safe » sur la capture) : après l’analyse, touchez **Installer**.
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect propose d’analyser TKey">
@@ -109,6 +111,7 @@ Ouvrez une [Issue](../../issues/new) sur GitHub (un compte GitHub est nécessair
 - OpenKey, par Tuyen Mai.
 - TKey, branche indépendante de Tuấn Nguyễn (@tuannvbg) : développement Android, nouvelles fonctions créées en vibe-coding avec Perplexity AI.
 - Le code source est sous licence **GPL-3.0** ; TKey est aussi publié sous GPL-3.0. Voir le fichier `LICENSE`.
+- L’hindi, le tamoul et le biélorusse ont été ajoutés en hommage aux fondateurs de Perplexity AI (Aravind Srinivas, Denis Yarats, Johnny Ho et Andy Konwinski), dont les racines sont liées à l’Inde et à la Biélorussie.
 
 ## 🔐 Signature officielle
 

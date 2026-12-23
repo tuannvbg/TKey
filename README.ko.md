@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · 🇰🇷 **한국어** · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · 🇰🇷 **한국어** · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 Windows에서는 국기가 글자(VN, GB)로 보일 수 있습니다. [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro)로 해결하세요.
 
@@ -35,18 +35,19 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 | 🎨 테마와 숫자 줄 | 10가지 색상 테마와 "자동"(밝은/어두운 모드를 따름), 글자 위의 선택형 숫자 줄, 추천 바에서 한 번에 TKey 설정을 여는 선택형 톱니바퀴. |
 | 🚫 TKey를 끄는 앱 | 선택한 앱에서는 누른 키가 그대로 입력됩니다. Telex, 추천, 자동 고침이 없습니다. Termux나 게임에 좋습니다. |
 | 💾 내보내기와 가져오기 | 메모, 단축 입력, 학습한 단어, 내 이모지, 관용구를 JSON 파일로 백업합니다. 가져오기는 병합하고 중복은 건너뜁니다. |
-| 🌐 12개 표시 언어 | 설정, 키보드 패널, 빌드 노트가 TKey에서 고른 언어를 따릅니다. |
+| 🌐 15개 표시 언어 | 설정, 키보드 패널, 빌드 노트가 TKey에서 고른 언어를 따릅니다. |
 
 ## 🆕 1.0.38 새로운 점
 
-- 인터페이스 언어 12개
+- 인터페이스 언어 15개
 - TKey 끄는 앱(그대로 입력)
 - 추천 바: 세 번째 칸이 비면 두 번째 칸이 넓어짐
 - 추천 바: 긴 단어는 추천 하나만
 - 추천 바: 잘린 구절은 첫 칸이 전부 보일 때까지 제외
-- 새 크레딧: 독립 브랜치, 12개 언어
+- 새 크레딧: 독립 브랜치, 15개 언어
 - 키보드가 TKey에 선택한 언어로 표시됨
 - 긴 항목 이름 옆에서도 (?) 도움말 아이콘이 보임
+- 새 언어: 힌디어, 타밀어, 벨라루스어. Perplexity AI 창업자들에게 감사하며
 
 ## 📸 스크린샷
 
@@ -57,7 +58,7 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="구절 추천"><br><sub>구절 추천</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="정보 및 크레딧"><br><sub>정보 및 크레딧</sub></td></tr>
 </table>
 
-## 🌐 12개 표시 언어
+## 🌐 15개 표시 언어
 
 TKey의 언어는 설정에서 고릅니다.
 
@@ -66,6 +67,7 @@ TKey의 언어는 설정에서 고릅니다.
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 영어/베트남어 자동 전환
@@ -87,10 +89,10 @@ TKey의 언어는 설정에서 고릅니다.
 
 ## 🛡️ Play 프로텍트 경고
 
-TKey는 아직 Google Play에 없어서 처음 설치할 때 Google Play 프로텍트가 아래 화면을 보여 줄 수 있습니다(여기서는 베트남어). Play 프로텍트가 아직 모르는 새 앱에는 정상적인 일입니다.
+TKey는 아직 Google Play에 없어서 처음 설치할 때 Google Play 프로텍트가 아래 화면을 보여 줄 수 있습니다. Play 프로텍트가 아직 모르는 새 앱에는 정상적인 일입니다.
 
-1. **앱 검사**(스크린샷에서는 "Nên quét ứng dụng"): Play 프로텍트가 APK를 Google에 보내 보안 검사를 받자고 제안합니다. **앱 검사**를 탭하세요.
-2. **이 앱은 안전해 보입니다**(스크린샷에서는 "Ứng dụng này có vẻ an toàn"): 검사 후 **설치**를 탭하세요.
+1. **앱 검사**(스크린샷에서는 "App scan recommended"): Play 프로텍트가 APK를 Google에 보내 보안 검사를 받자고 제안합니다. **앱 검사**를 탭하세요.
+2. **이 앱은 안전해 보입니다**(스크린샷에서는 "This app looks safe"): 검사 후 **설치**를 탭하세요.
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play 프로텍트가 TKey 검사를 제안">
@@ -109,6 +111,7 @@ GitHub에서 [Issues](../../issues/new)를 열어 주세요(GitHub 계정 필요
 - OpenKey: Tuyen Mai.
 - TKey: Tuấn Nguyễn(@tuannvbg)의 독립 분기. Android 개발, 새 기능은 Perplexity AI와 함께 vibe-coding으로 제작.
 - 소스 코드는 **GPL-3.0** 라이선스이며 TKey도 GPL-3.0으로 공개됩니다. `LICENSE` 파일을 참고하세요.
+- 힌디어, 타밀어, 벨라루스어는 Perplexity AI의 창업자(Aravind Srinivas, Denis Yarats, Johnny Ho, Andy Konwinski)에게 감사하는 마음으로 추가했습니다. 이들의 뿌리에는 인도와 벨라루스가 포함됩니다.
 
 ## 🔐 공식 서명
 

@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · 🇬🇧 **English** · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · 🇬🇧 **English** · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 On Windows the flags may show as letters (VN, GB). Fix it with [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
@@ -35,18 +35,19 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 | 🎨 Themes and number row | Ten colour themes plus Automatic (follows light or dark mode), an optional number row above the letters, and an optional gear on the strip that opens TKey settings in one tap. |
 | 🚫 Apps where TKey is off | In the apps you pick, the keyboard types exactly what you press: no Telex, no suggestions, no auto-correct. Good for Termux or games. |
 | 💾 Export and import | Back up notes, shortcuts, learned words, your emoji and your idioms to a JSON file; import merges and skips duplicates. |
-| 🌐 12 interface languages | The settings, keyboard panels and build notes follow the language you pick for TKey. |
+| 🌐 15 interface languages | The settings, keyboard panels and build notes follow the language you pick for TKey. |
 
 ## 🆕 What’s new in 1.0.38
 
-- 12 interface languages
+- 15 interface languages
 - Apps where TKey is off (plain typing)
 - Suggestion strip: the second cell widens when the third is empty
 - Suggestion strip: one suggestion for long words
 - Suggestion strip: cut phrases are dropped until the first cell shows in full
-- New credits: independent branch, 12 languages
+- New credits: independent branch, 15 languages
 - The keyboard speaks the language chosen for TKey
 - Help (?) icons stay visible next to long labels
+- New languages: Hindi, Tamil, Belarusian, in thanks to the founders of Perplexity AI
 
 ## 📸 Screenshots
 
@@ -57,7 +58,7 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Phrase suggestions"><br><sub>Phrase suggestions</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="About and credits"><br><sub>About and credits</sub></td></tr>
 </table>
 
-## 🌐 12 interface languages
+## 🌐 15 interface languages
 
 Pick TKey’s language in its settings.
 
@@ -66,6 +67,7 @@ Pick TKey’s language in its settings.
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 Auto English/Vietnamese switching
@@ -87,10 +89,10 @@ Download the APK from the Assets of the latest release on [Releases](../../relea
 
 ## 🛡️ Play Protect warnings
 
-TKey is not on Google Play yet, so the first time you install it, Google Play Protect may show the screens below (shown here in Vietnamese). This is normal for a new app that Play Protect has not seen before:
+TKey is not on Google Play yet, so the first time you install it, Google Play Protect may show the screens below. This is normal for a new app that Play Protect has not seen before:
 
-1. **Scan app** ("Nên quét ứng dụng"): Play Protect offers to send the APK to Google for a security scan. Tap **Scan app**.
-2. **This app looks safe** ("Ứng dụng này có vẻ an toàn"): after the scan, tap **Install**.
+1. **App scan recommended:** Play Protect hasn’t seen the app before and offers to send the APK to Google for a security scan. Tap **Scan app**.
+2. **This app looks safe:** after the scan, tap **Install**.
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect asks to scan TKey">
@@ -109,6 +111,7 @@ Open [Issues](../../issues/new) on GitHub (a GitHub account is needed). Please i
 - OpenKey, by Tuyen Mai.
 - TKey, an independent branch by Tuấn Nguyễn (@tuannvbg): Android development, with new features vibe-coded together with Perplexity AI.
 - The source is under the **GPL-3.0** license; TKey is also released under GPL-3.0. See the `LICENSE` file.
+- Hindi, Tamil and Belarusian were added in thanks to the founders of Perplexity AI (Aravind Srinivas, Denis Yarats, Johnny Ho and Andy Konwinski), whose roots include India and Belarus.
 
 ## 🔐 Official signature
 

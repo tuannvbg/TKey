@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · 🇺🇦 **Українська** · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · 🇺🇦 **Українська** · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 У Windows прапори можуть відображатися літерами (VN, GB). Виправте це за допомогою [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
@@ -35,18 +35,19 @@ TKey створено методом vibe-coding: колишній профес�
 | 🎨 Теми та ряд цифр | Десять кольорових тем і «Автоматично» (за світлим або темним режимом), необов’язковий ряд цифр над літерами та необов’язкова шестірня в рядку підказок, що відкриває налаштування TKey одним дотиком. |
 | 🚫 Застосунки без TKey | У вибраних застосунках клавіатура вводить рівно те, що ви натискаєте: без Telex, без підказок, без автовиправлення. Добре для Termux чи ігор. |
 | 💾 Експорт та імпорт | Резервна копія нотаток, скорочень, вивчених слів, ваших емодзі й ідіом у файл JSON; імпорт об’єднує дані та пропускає дублікати. |
-| 🌐 12 мов інтерфейсу | Налаштування, панелі клавіатури та нотатки про збірку відповідають мові, яку ви обрали для TKey. |
+| 🌐 15 мов інтерфейсу | Налаштування, панелі клавіатури та нотатки про збірку відповідають мові, яку ви обрали для TKey. |
 
 ## 🆕 Що нового в 1.0.38
 
-- 12 мов інтерфейсу
+- 15 мов інтерфейсу
 - Програми, де TKey вимкнено (звичайне введення)
 - Рядок підказок: друге поле розширюється, коли третє порожнє
 - Рядок підказок: для довгих слів одна підказка
 - Рядок підказок: обрізані фрази відкидаються, доки перше поле не покаже все
-- Нова подяка: незалежна гілка, 12 мов
+- Нова подяка: незалежна гілка, 15 мов
 - Клавіатура говорить мовою, вибраною для TKey
 - Значок довідки (?) завжди видно біля довгих назв
+- Нові мови: гінді, тамільська, білоруська — з вдячністю засновникам Perplexity AI
 
 ## 📸 Знімки екрана
 
@@ -57,7 +58,7 @@ TKey створено методом vibe-coding: колишній профес�
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="Підказки фраз"><br><sub>Підказки фраз</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="Про застосунок і подяки"><br><sub>Про застосунок і подяки</sub></td></tr>
 </table>
 
-## 🌐 12 мов інтерфейсу
+## 🌐 15 мов інтерфейсу
 
 Оберіть мову TKey в його налаштуваннях.
 
@@ -66,6 +67,7 @@ TKey створено методом vibe-coding: колишній профес�
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 Автоперемикання англійська/в’єтнамська
@@ -87,10 +89,10 @@ TKey створено методом vibe-coding: колишній профес�
 
 ## 🛡️ Попередження Play Protect
 
-TKey ще немає в Google Play, тому під час першого встановлення Google Play Protect може показати екрани нижче (тут в’єтнамською). Для нового застосунку, якого Play Protect ще не бачив, це нормально:
+TKey ще немає в Google Play, тому під час першого встановлення Google Play Protect може показати екрани нижче. Для нового застосунку, якого Play Protect ще не бачив, це нормально:
 
-1. **Перевірити застосунок** («Nên quét ứng dụng» на знімку): Play Protect пропонує надіслати APK до Google для перевірки безпеки. Торкніться **Перевірити застосунок**.
-2. **Цей застосунок виглядає безпечним** («Ứng dụng này có vẻ an toàn» на знімку): після перевірки торкніться **Установити**.
+1. **Перевірити застосунок** («App scan recommended» на знімку): Play Protect пропонує надіслати APK до Google для перевірки безпеки. Торкніться **Перевірити застосунок**.
+2. **Цей застосунок виглядає безпечним** («This app looks safe» на знімку): після перевірки торкніться **Установити**.
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect пропонує перевірити TKey">
@@ -109,6 +111,7 @@ TKey ще немає в Google Play, тому під час першого вс�
 - OpenKey — Tuyen Mai.
 - TKey — незалежна гілка Tuấn Nguyễn (@tuannvbg): розробка для Android, нові функції створені методом vibe-coding разом із Perplexity AI.
 - Вихідний код поширюється за ліцензією **GPL-3.0**; TKey також випускається за GPL-3.0. Див. файл `LICENSE`.
+- Гінді, тамільську та білоруську додано з вдячністю засновникам Perplexity AI (Aravind Srinivas, Denis Yarats, Johnny Ho та Andy Konwinski), чиє коріння пов’язане з Індією та Білоруссю.
 
 ## 🔐 Офіційний підпис
 

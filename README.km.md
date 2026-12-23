@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · 🇰🇭 **ខ្មែរ** · [🇱🇦 ລາວ](README.lo.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · 🇰🇭 **ខ្មែរ** · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 នៅលើ Windows ទង់ជាតិអាចបង្ហាញជាអក្សរ (VN, GB)។ ដោះស្រាយដោយ [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro)។
 
@@ -35,18 +35,19 @@ TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អត�
 | 🎨 ស្បែកពណ៌ និងជួរលេខ | ស្បែកពណ៌ ១០ បូកស្វ័យប្រវត្តិ (តាមរបៀបភ្លឺឬងងឹត) ជួរលេខជាជម្រើសពីលើអក្សរ និងរូបភ្លើងបង្វិលជាជម្រើសលើរបារណែនាំដើម្បីបើកការកំណត់ TKey ដោយចុចម្តង។ |
 | 🚫 កម្មវិធីដែលបិទ TKey | ក្នុងកម្មវិធីដែលអ្នកជ្រើស ក្តារចុចវាយតាមអ្វីដែលអ្នកចុចយ៉ាងពិតប្រាកដ៖ គ្មាន Telex គ្មានការណែនាំ គ្មានការកែស្វ័យប្រវត្តិ។ ស័ក្តិសមសម្រាប់ Termux ឬហ្គេម។ |
 | 💾 នាំចេញ និងនាំចូល | បម្រុងទុកកំណត់ចំណាំ ផ្លូវកាត់ ពាក្យដែលបានរៀន អេម៉ូជី និងឃ្លាផ្ទាល់ខ្លួនទៅឯកសារ JSON។ ការនាំចូលនឹងបញ្ចូលគ្នានិងរំលងធាតុស្ទួន។ |
-| 🌐 ភាសាចំណុចប្រទាក់ ១២ | ការកំណត់ ផ្ទាំងក្តារចុច និងកំណត់ចំណាំកំណែ ទាំងអស់ធ្វើតាមភាសាដែលអ្នកជ្រើសសម្រាប់ TKey។ |
+| 🌐 ភាសាចំណុចប្រទាក់ ១៥ | ការកំណត់ ផ្ទាំងក្តារចុច និងកំណត់ចំណាំកំណែ ទាំងអស់ធ្វើតាមភាសាដែលអ្នកជ្រើសសម្រាប់ TKey។ |
 
 ## 🆕 អ្វីថ្មីក្នុង 1.0.38
 
-- ភាសាចំណុចប្រទាក់ ១២
+- ភាសាចំណុចប្រទាក់ ១៥
 - កម្មវិធីដែលបិទ TKey (វាយផ្ទាល់)
 - របារស្នើ៖ ប្រអប់ទីពីរពង្រីកនៅពេលប្រអប់ទីបីទទេ
 - របារស្នើ៖ ពាក្យវែងមានតែការស្នើមួយ
 - របារស្នើ៖ ដកឃ្លាដែលត្រូវកាត់ចេញ រហូតដល់ប្រអប់ទីមួយបង្ហាញពេញ
-- ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១២
+- ការផ្តល់កិត្តិយសថ្មី៖ សាខាឯករាជ្យ ភាសា ១៥
 - ក្តារចុចនិយាយភាសាដែលបានជ្រើសសម្រាប់ TKey
 - រូបតំណាងជំនួយ (?) នៅតែបង្ហាញក្បែរចំណងជើងវែង
+- ភាសាថ្មី៖ ហ៊ិនឌី តាមីល បេឡារុស ជាការដឹងគុណចំពោះស្ថាបនិក Perplexity AI
 
 ## 📸 រូបថតអេក្រង់
 
@@ -57,7 +58,7 @@ TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អត�
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="ការណែនាំឃ្លា"><br><sub>ការណែនាំឃ្លា</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="អំពីនិងការទទួលស្គាល់"><br><sub>អំពីនិងការទទួលស្គាល់</sub></td></tr>
 </table>
 
-## 🌐 ភាសាចំណុចប្រទាក់ ១២
+## 🌐 ភាសាចំណុចប្រទាក់ ១៥
 
 ជ្រើសភាសារបស់ TKey ក្នុងការកំណត់។
 
@@ -66,6 +67,7 @@ TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អត�
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 ប្តូរអង់គ្លេស/វៀតណាមដោយស្វ័យប្រវត្តិ
@@ -87,10 +89,10 @@ TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អត�
 
 ## 🛡️ ការព្រមានរបស់ Play Protect
 
-TKey មិនទាន់នៅលើ Google Play ទេ ដូច្នេះពេលដំឡើងលើកដំបូង Google Play Protect អាចបង្ហាញអេក្រង់ខាងក្រោម (នៅទីនេះជាភាសាវៀតណាម)។ នេះជារឿងធម្មតាសម្រាប់កម្មវិធីថ្មីដែល Play Protect មិនទាន់ស្គាល់៖
+TKey មិនទាន់នៅលើ Google Play ទេ ដូច្នេះពេលដំឡើងលើកដំបូង Google Play Protect អាចបង្ហាញអេក្រង់ខាងក្រោម។ នេះជារឿងធម្មតាសម្រាប់កម្មវិធីថ្មីដែល Play Protect មិនទាន់ស្គាល់៖
 
-1. **ស្កេនកម្មវិធី** ("Nên quét ứng dụng" ក្នុងរូបថត)៖ Play Protectស្នើផ្ញើ APK ទៅ Google ដើម្បីស្កេនសុវត្ថិភាព។ ចុច **ស្កេនកម្មវិធី**។
-2. **កម្មវិធីនេះមើលទៅមានសុវត្ថិភាព** ("Ứng dụng này có vẻ an toàn" ក្នុងរូបថត)៖ បន្ទាប់ពីស្កេន ចុច **ដំឡើង**។
+1. **ស្កេនកម្មវិធី** ("App scan recommended" ក្នុងរូបថត)៖ Play Protectស្នើផ្ញើ APK ទៅ Google ដើម្បីស្កេនសុវត្ថិភាព។ ចុច **ស្កេនកម្មវិធី**។
+2. **កម្មវិធីនេះមើលទៅមានសុវត្ថិភាព** ("This app looks safe" ក្នុងរូបថត)៖ បន្ទាប់ពីស្កេន ចុច **ដំឡើង**។
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect ស្នើស្កេន TKey">
@@ -109,6 +111,7 @@ TKey មិនទាន់នៅលើ Google Play ទេ ដូច្នេះ�
 - OpenKey ដោយ Tuyen Mai។
 - TKey សាខាឯករាជ្យរបស់ Tuấn Nguyễn (@tuannvbg)៖ ការអភិវឌ្ឍលើ Android មុខងារថ្មីបង្កើតដោយ vibe-coding រួមជាមួយ Perplexity AI។
 - កូដប្រភពស្ថិតក្រោមអាជ្ញាបណ្ណ **GPL-3.0**។ TKey ក៏ចេញផ្សាយក្រោម GPL-3.0 ដែរ។ សូមមើលឯកសារ `LICENSE`។
+- ភាសាហ៊ិនឌី តាមីល និងបេឡារុស ត្រូវបានបន្ថែមដើម្បីដឹងគុណស្ថាបនិក Perplexity AI (Aravind Srinivas, Denis Yarats, Johnny Ho និង Andy Konwinski) ដែលមានឫសគល់ទាក់ទងនឹងឥណ្ឌា និងបេឡារុស។
 
 ## 🔐 ហត្ថលេខាផ្លូវការ
 

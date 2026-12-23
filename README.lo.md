@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · 🇱🇦 **ລາວ**
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · [🇨🇳 中文](README.zh.md) · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · 🇱🇦 **ລາວ** · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 ໃນ Windows ທຸງອາດສະແດງເປັນຕົວອັກສອນ (VN, GB). ແກ້ໄຂດ້ວຍ [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
@@ -35,18 +35,19 @@ TKey ສ້າງດ້ວຍ vibe-coding: ອະດີດນັກຂຽນໂ�
 | 🎨 ຊຸດສີ ແລະແຖວເລກ | ຊຸດສີ 10 ແບບບວກອັດຕະໂນມັດ (ຕາມໂໝດສະຫວ່າງຫຼືມືດ), ແຖວເລກທາງເລືອກເທິງຕົວອັກສອນ ແລະປຸ່ມເຟືອງທາງເລືອກຢູ່ແຖບແນະນຳເພື່ອເປີດການຕັ້ງຄ່າ TKey ດ້ວຍການແຕະຄັ້ງດຽວ. |
 | 🚫 ແອັບທີ່ປິດ TKey | ໃນແອັບທີ່ເຈົ້າເລືອກ ແປ້ນພິມພິມຕາມທີ່ກົດແທ້ໆ: ບໍ່ມີ Telex, ບໍ່ມີຄຳແນະນຳ, ບໍ່ມີການແກ້ອັດຕະໂນມັດ. ເໝາະກັບ Termux ຫຼືເກມ. |
 | 💾 ສົ່ງອອກ ແລະນຳເຂົ້າ | ສຳຮອງບັນທຶກ, ທາງລັດ, ຄຳທີ່ຮຽນຮູ້, ອີໂມຈິແລະປະໂຫຍກຂອງເຈົ້າໄປເປັນໄຟລ໌ JSON; ການນຳເຂົ້າຈະລວມແລະຂ້າມລາຍການຊ້ຳ. |
-| 🌐 12 ພາສາໜ້າຈໍ | ການຕັ້ງຄ່າ, ແຜງແປ້ນພິມ ແລະບັນທຶກເວີຊັນ ຕາມພາສາທີ່ເຈົ້າເລືອກສຳລັບ TKey. |
+| 🌐 15 ພາສາໜ້າຈໍ | ການຕັ້ງຄ່າ, ແຜງແປ້ນພິມ ແລະບັນທຶກເວີຊັນ ຕາມພາສາທີ່ເຈົ້າເລືອກສຳລັບ TKey. |
 
 ## 🆕 ມີຫຍັງໃໝ່ໃນ 1.0.38
 
-- 12 ພາສາໜ້າຈໍ
+- 15 ພາສາໜ້າຈໍ
 - ແອັບທີ່ປິດ TKey (ພິມຕົງ)
 - ແຖບຄຳແນະນຳ: ຊ່ອງທີສອງກວ້າງຂຶ້ນເມື່ອຊ່ອງທີສາມຫວ່າງ
 - ແຖບຄຳແນະນຳ: ຄຳຍາວມີພຽງຄຳແນະນຳດຽວ
 - ແຖບຄຳແນະນຳ: ຕັດວະລີທີ່ຖືກຕັດອອກ ຈົນຊ່ອງທຳອິດສະແດງຄົບ
-- ກຽດຕິຍົດໃໝ່: ສາຂາອິດສະຫຼະ, 12 ພາສາ
+- ກຽດຕິຍົດໃໝ່: ສາຂາອິດສະຫຼະ, 15 ພາສາ
 - ແປ້ນພິມໃຊ້ພາສາທີ່ເລືອກໃຫ້ TKey
 - ໄອຄອນຊ່ວຍເຫຼືອ (?) ຍັງສະແດງຢູ່ຂ້າງຊື່ຍາວ
+- ພາສາໃໝ່: ຮິນດີ, ທະມິນ, ເບລາຣຸດ ເພື່ອສະແດງຄວາມຂອບໃຈຕໍ່ຜູ້ກໍ່ຕັ້ງ Perplexity AI
 
 ## 📸 ພາບໜ້າຈໍ
 
@@ -57,7 +58,7 @@ TKey ສ້າງດ້ວຍ vibe-coding: ອະດີດນັກຂຽນໂ�
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="ຄຳແນະນຳປະໂຫຍກ"><br><sub>ຄຳແນະນຳປະໂຫຍກ</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="ກ່ຽວກັບ ແລະເຄຣດິດ"><br><sub>ກ່ຽວກັບ ແລະເຄຣດິດ</sub></td></tr>
 </table>
 
-## 🌐 12 ພາສາໜ້າຈໍ
+## 🌐 15 ພາສາໜ້າຈໍ
 
 ເລືອກພາສາຂອງ TKey ໃນການຕັ້ງຄ່າ.
 
@@ -66,6 +67,7 @@ TKey ສ້າງດ້ວຍ vibe-coding: ອະດີດນັກຂຽນໂ�
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 ປ່ຽນອັງກິດ/ຫວຽດນາມອັດຕະໂນມັດ
@@ -87,10 +89,10 @@ TKey ສ້າງດ້ວຍ vibe-coding: ອະດີດນັກຂຽນໂ�
 
 ## 🛡️ ຄຳເຕືອນຂອງ Play Protect
 
-TKey ຍັງບໍ່ມີໃນ Google Play ສະນັ້ນເມື່ອຕິດຕັ້ງຄັ້ງທຳອິດ Google Play Protect ອາດສະແດງໜ້າຈໍລຸ່ມນີ້ (ທີ່ນີ້ເປັນພາສາຫວຽດນາມ). ນີ້ເປັນເລື່ອງປົກກະຕິສຳລັບແອັບໃໝ່ທີ່ Play Protect ຍັງບໍ່ຮູ້ຈັກ:
+TKey ຍັງບໍ່ມີໃນ Google Play ສະນັ້ນເມື່ອຕິດຕັ້ງຄັ້ງທຳອິດ Google Play Protect ອາດສະແດງໜ້າຈໍລຸ່ມນີ້. ນີ້ເປັນເລື່ອງປົກກະຕິສຳລັບແອັບໃໝ່ທີ່ Play Protect ຍັງບໍ່ຮູ້ຈັກ:
 
-1. **ສະແກນແອັບ** ("Nên quét ứng dụng" ໃນພາບ): Play Protect ສະເໜີສົ່ງ APK ໃຫ້ Google ສະແກນຄວາມປອດໄພ. ແຕະ **ສະແກນແອັບ**.
-2. **ແອັບນີ້ເບິ່ງຄືປອດໄພ** ("Ứng dụng này có vẻ an toàn" ໃນພາບ): ຫຼັງສະແກນ ແຕະ **ຕິດຕັ້ງ**.
+1. **ສະແກນແອັບ** ("App scan recommended" ໃນພາບ): Play Protect ສະເໜີສົ່ງ APK ໃຫ້ Google ສະແກນຄວາມປອດໄພ. ແຕະ **ສະແກນແອັບ**.
+2. **ແອັບນີ້ເບິ່ງຄືປອດໄພ** ("This app looks safe" ໃນພາບ): ຫຼັງສະແກນ ແຕະ **ຕິດຕັ້ງ**.
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect ສະເໜີສະແກນ TKey">
@@ -109,6 +111,7 @@ TKey ຍັງບໍ່ມີໃນ Google Play ສະນັ້ນເມື່�
 - OpenKey ໂດຍ Tuyen Mai.
 - TKey ສາຂາເອກະລາດຂອງ Tuấn Nguyễn (@tuannvbg): ພັດທະນາ Android, ຟັງຊັນໃໝ່ສ້າງດ້ວຍ vibe-coding ຮ່ວມກັບ Perplexity AI.
 - ໂຄດຕົ້ນສະບັບຢູ່ພາຍໃຕ້ໃບອະນຸຍາດ **GPL-3.0**; TKey ກໍເຜີຍແຜ່ພາຍໃຕ້ GPL-3.0 ເຊັ່ນກັນ. ເບິ່ງໄຟລ໌ `LICENSE`.
+- ພາສາຮິນດີ, ທະມິນ ແລະເບລາຣຸດ ຖືກເພີ່ມເພື່ອຂອບໃຈຜູ້ກໍ່ຕັ້ງ Perplexity AI (Aravind Srinivas, Denis Yarats, Johnny Ho ແລະ Andy Konwinski) ທີ່ມີຮາກເຫງົ້າກ່ຽວຂ້ອງກັບອິນເດຍແລະເບລາຣຸດ.
 
 ## 🔐 ລາຍເຊັນທາງການ
 

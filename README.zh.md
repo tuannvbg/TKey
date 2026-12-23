@@ -1,6 +1,6 @@
 # TKey
 
-[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · 🇨🇳 **中文** · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md)
+[🇻🇳 Tiếng Việt](README.vi.md) · [🇬🇧 English](README.md) · 🇨🇳 **中文** · [🇷🇺 Русский](README.ru.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md) · [🇺🇦 Українська](README.uk.md) · [🇨🇿 Čeština](README.cs.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇰🇭 ខ្មែរ](README.km.md) · [🇱🇦 ລາວ](README.lo.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇧🇾 Беларуская](README.be.md)
 
 > 🪟 在 Windows 上,国旗可能显示为字母(VN、GB)。用 [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro) 修复。
 
@@ -35,18 +35,19 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 | 🎨 主题和数字行 | 十种彩色主题加"自动"(跟随浅色或深色模式),可选的字母上方数字行,以及建议栏上可选的齿轮按钮,一键打开 TKey 设置。 |
 | 🚫 关闭 TKey 的应用 | 在你选定的应用里,键盘按键即所得:没有 Telex、没有建议、没有自动更正。适合 Termux 或游戏。 |
 | 💾 导出和导入 | 将笔记、快捷输入、已学词语、你的表情和成语备份为 JSON 文件;导入时合并并跳过重复项。 |
-| 🌐 12 种界面语言 | 设置、键盘面板和版本说明都会跟随你为 TKey 选择的语言。 |
+| 🌐 15 种界面语言 | 设置、键盘面板和版本说明都会跟随你为 TKey 选择的语言。 |
 
 ## 🆕 1.0.38 的新内容
 
-- 12 种界面语言
+- 15 种界面语言
 - TKey 暂停应用(直接输入)
 - 建议栏:第三格为空时第二格变宽
 - 建议栏:长词只显示一个建议
 - 建议栏:逐步去掉被截断的短语,直到第一格完整显示
-- 新的致谢:独立分支,12 种语言
+- 新的致谢:独立分支,15 种语言
 - 键盘使用为 TKey 选择的语言
 - 长标签旁的 (?) 帮助图标始终可见
+- 新增语言:印地语、泰米尔语、白俄罗斯语,向 Perplexity AI 的创始人致敬
 
 ## 📸 截图
 
@@ -57,7 +58,7 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 <tr><td align="center" width="33%"><img src="docs/images/10-phrases.jpg" width="200" alt="短语建议"><br><sub>短语建议</sub></td><td align="center" width="33%"><img src="docs/images/11-about-credits.jpg" width="200" alt="关于和致谢"><br><sub>关于和致谢</sub></td></tr>
 </table>
 
-## 🌐 12 种界面语言
+## 🌐 15 种界面语言
 
 在 TKey 设置中选择语言。
 
@@ -66,6 +67,7 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 <tr><td align="center" width="33%"><a href="README.ru.md"><img src="docs/images/lang-ru.jpg" width="200" alt="Русский"></a><br><sub>🇷🇺 <a href="README.ru.md">Русский</a></sub></td><td align="center" width="33%"><a href="README.fr.md"><img src="docs/images/lang-fr.jpg" width="200" alt="Français"></a><br><sub>🇫🇷 <a href="README.fr.md">Français</a></sub></td><td align="center" width="33%"><a href="README.de.md"><img src="docs/images/lang-de.jpg" width="200" alt="Deutsch"></a><br><sub>🇩🇪 <a href="README.de.md">Deutsch</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.uk.md"><img src="docs/images/lang-uk.jpg" width="200" alt="Українська"></a><br><sub>🇺🇦 <a href="README.uk.md">Українська</a></sub></td><td align="center" width="33%"><a href="README.cs.md"><img src="docs/images/lang-cs.jpg" width="200" alt="Čeština"></a><br><sub>🇨🇿 <a href="README.cs.md">Čeština</a></sub></td><td align="center" width="33%"><a href="README.ja.md"><img src="docs/images/lang-ja.jpg" width="200" alt="日本語"></a><br><sub>🇯🇵 <a href="README.ja.md">日本語</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
+<tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
 ## 🔄 英语/越南语自动切换
@@ -87,10 +89,10 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 
 ## 🛡️ Play Protect 提示
 
-TKey 目前不在 Google Play 上,所以首次安装时 Google Play Protect 可能会显示下面的画面(截图为越南语界面)。对于 Play Protect 没见过的新应用,这是正常现象:
+TKey 目前不在 Google Play 上,所以首次安装时 Google Play Protect 可能会显示下面的画面。对于 Play Protect 没见过的新应用,这是正常现象:
 
-1. **扫描应用**(截图中为"Nên quét ứng dụng"):Play Protect 建议把 APK 发送给 Google 做安全扫描,点击**扫描应用**。
-2. **此应用看起来很安全**(截图中为"Ứng dụng này có vẻ an toàn"):扫描后点击**安装**。
+1. **扫描应用**(截图中为"App scan recommended"):Play Protect 建议把 APK 发送给 Google 做安全扫描,点击**扫描应用**。
+2. **此应用看起来很安全**(截图中为"This app looks safe"):扫描后点击**安装**。
 
 <p>
 <img src="docs/images/play-protect-scan.jpg" width="260" alt="Play Protect 建议扫描 TKey">
@@ -109,6 +111,7 @@ TKey 目前不在 Google Play 上,所以首次安装时 Google Play Protect 可�
 - OpenKey,作者 Tuyen Mai。
 - TKey,Tuấn Nguyễn(@tuannvbg)的独立分支:负责 Android 开发,新功能与 Perplexity AI 一起以 vibe-coding 方式完成。
 - 源代码采用 **GPL-3.0** 许可证;TKey 同样以 GPL-3.0 发布。详见 `LICENSE` 文件。
+- 新增印地语、泰米尔语和白俄罗斯语,向 Perplexity AI 的创始人 Aravind Srinivas、Denis Yarats、Johnny Ho 和 Andy Konwinski 致谢,他们的根源与印度和白俄罗斯有关。
 
 ## 🔐 官方签名
 
