@@ -257,4 +257,10 @@
     <string name="m_respect_incognito">Respektovat anonymní režim</string>
     <string name="m_respect_incognito_desc">Když aplikace požádá klávesnici, aby se neučila (například anonymní karta prohlížeče), TKey se přestane učit slova, která tam píšete. Ve výchozím stavu vypnuto: TKey se učí všude kromě polí pro heslo.</string>
     <string name="bn_incognito">Nová volba (ve výchozím stavu vypnutá): respektovat anonymní režim</string>
+    <string name="one_hand">Režim jedné ruky</string>
+    <string name="one_hand_tip">Zmenší klávesnici a přitiskne ji k jedné straně obrazovky. Podržením klávesy emoji režim zapnete nebo vypnete; dvě tlačítka vedle klávesnice ji přesunou na druhou stranu nebo vrátí plnou šířku. Pouze na výšku.</string>
+    <string name="one_hand_off">Vypnuto</string>
+    <string name="one_hand_left">Vlevo</string>
+    <string name="one_hand_right">Vpravo</string>
+    <string name="bn_one_hand">Režim jedné ruky: podržte klávesu emoji a přesuňte klávesnici doleva nebo doprava</string>
 </resources>

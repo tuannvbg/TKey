@@ -183,6 +183,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.onNudge = { k, acted -> if (acted) { nudges.acted(k); openNudge() } else nudges.closed(k) }
         root.setBackgroundColor(keyboard.background)   // the system keyboard's background
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
+        handBar = OneHandBar(this, { setHand(if (oneHand == 1) 2 else 1) }, { setHand(0) })
+        handBar.visibility = View.GONE
+        root.addView(handBar, FrameLayout.LayoutParams(0, heightPx()))
         emojiView = null; notesView = null; notesTyping = false; notesFromKey = false
         return root
     }
@@ -200,6 +203,49 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.layoutParams = keyboard.layoutParams.apply { height = heightPx() }
         emojiView?.let { if (browsingEmoji) it.layoutParams = it.layoutParams.apply { height = emojiGridHeightPx() } }
         keyboard.relayout(); root.requestLayout()
+        if (::handBar.isInitialized) applyOneHand()
+    }
+
+    // MARK: one-handed mode (Settings.ONE_HAND)
+
+    private var oneHand = 0   // 0 off, 1 the keyboard at the left, 2 at the right
+    private lateinit var handBar: OneHandBar
+    private val handMode get() = if (resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT) oneHand else 0   // the width is there in landscape
+
+    /** The keyboard takes 80% of the width, against one side; the bar beside it has the rest. */
+    private fun applyOneHand() {
+        val mode = handMode
+        val total = if (root.width > 0) root.width else resources.displayMetrics.widthPixels
+        val kw = if (mode == 0) FrameLayout.LayoutParams.MATCH_PARENT else (total * 0.8f).toInt()
+        val kg = android.view.Gravity.TOP or (if (mode == 2) android.view.Gravity.END else android.view.Gravity.START)
+        (keyboard.layoutParams as FrameLayout.LayoutParams).let { it.width = kw; it.gravity = kg; keyboard.layoutParams = it }
+        (handBar.layoutParams as FrameLayout.LayoutParams).let {
+            it.width = if (mode == 0) 0 else total - kw; it.height = heightPx()
+            it.gravity = android.view.Gravity.TOP or (if (mode == 2) android.view.Gravity.START else android.view.Gravity.END); handBar.layoutParams = it
+        }
+        handBar.setSide(mode)
+        handBar.visibility = if (mode != 0 && keyboard.visibility == View.VISIBLE) View.VISIBLE else View.GONE
+        handBar.colors(keyboard.handButtonColor, keyboard.handIconColor)
+        root.requestLayout()
+    }
+
+    private fun setHand(m: Int) {
+        oneHand = m
+        val ed = Settings.prefs(this).edit()
+        ed.putInt(Settings.ONE_HAND, m)
+        if (m != 0) ed.putInt(Settings.ONE_HAND_SIDE, m)
+        ed.apply()
+        applyOneHand()
+    }
+
+    /** The keyboard's visibility, and the bar beside it with it. */
+    private fun setKbVis(v: Int) {
+        keyboard.visibility = v
+        if (::handBar.isInitialized) handBar.visibility = if (v == View.VISIBLE && handMode != 0) View.VISIBLE else View.GONE
+    }
+
+    override fun keyboardOneHand() {
+        setHand(if (handMode != 0) 0 else Settings.prefs(this).getInt(Settings.ONE_HAND_SIDE, 1).coerceIn(1, 2))
     }
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
@@ -303,6 +349,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.haptics = haptics
         keyboard.showsGlobe = if (Build.VERSION.SDK_INT >= 28) shouldOfferSwitchingToNextInputMethod() else true
         keyboard.sideKey = p.getInt(Settings.SPACE_SIDE_KEY, 0).coerceIn(0, 3)
+        oneHand = p.getInt(Settings.ONE_HAND, 0).coerceIn(0, 2)
         applyHeight()
     }
 
@@ -396,6 +443,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.theme = theme
         keyboard.dark = theme?.dark ?: isDark
         root.setBackgroundColor(keyboard.background)
+        if (::handBar.isInitialized) handBar.colors(keyboard.handButtonColor, keyboard.handIconColor)
         emojiView?.let { it.setBackgroundColor(keyboard.background) }
         keyboard.languageTitle = if (driver.language == 1) "Tiếng Việt" else "English"
         keyboard.languageShort = if (driver.language == 1) "VI" else "EN"
@@ -1188,7 +1236,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         KeyboardView.searchTop = null
         endEmojiSearchKeys()
         applyHeight()
-        keyboard.visibility = if (vikeyShortPanel()) View.GONE else View.INVISIBLE
+        setKbVis(if (vikeyShortPanel()) View.GONE else View.INVISIBLE)
         ev.visibility = View.VISIBLE
         ev.layoutParams = ev.layoutParams.apply { height = emojiGridHeightPx() }
         ev.setSearching(false)
@@ -1231,7 +1279,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.fieldType = KeyboardView.Field.DEFAULT   // plain letters, whatever the app's field is
         keyboard.returnIsDone = true                       // Return is a green checkmark: done typing, the filter stays
         applyHeight()
-        keyboard.visibility = View.VISIBLE
+        setKbVis(View.VISIBLE)
         keyboard.layer = KeyboardView.Layer.LETTERS
         keyboard.shift = KeyboardView.Shift.OFF
         nv.layoutParams = nv.layoutParams.apply { height = (NotesView.SEARCH_HEIGHT * resources.displayMetrics.density).toInt() }
@@ -1246,7 +1294,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         KeyboardView.searchTop = null
         endEmojiSearchKeys()
         applyHeight()
-        keyboard.visibility = View.INVISIBLE
+        setKbVis(View.INVISIBLE)
         notesView?.let { it.layoutParams = it.layoutParams.apply { height = emojiHeightPx() } }
     }
 
@@ -1288,7 +1336,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         endEmojiSearchKeys()
         emojiView?.visibility = View.GONE
         applyHeight()
-        keyboard.visibility = View.VISIBLE
+        setKbVis(View.VISIBLE)
         keyboard.layer = KeyboardView.Layer.LETTERS
         updateAutoShift(lastContext ?: "")
         keyboard.suggestions = emptyList(); scheduleSuggestions()   // the strip as it was
@@ -1303,7 +1351,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.fieldType = KeyboardView.Field.DEFAULT   // the search uses plain letters, whatever the app's field is (not a number pad)
         keyboard.returnIsDone = true                       // Return is a green checkmark: done searching
         applyHeight()
-        keyboard.visibility = View.VISIBLE
+        setKbVis(View.VISIBLE)
         keyboard.layer = KeyboardView.Layer.LETTERS
         keyboard.shift = KeyboardView.Shift.OFF
         ev.layoutParams = ev.layoutParams.apply { height = (EmojiKeyboardView.SEARCH_HEIGHT * resources.displayMetrics.density).toInt() }

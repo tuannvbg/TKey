@@ -257,4 +257,10 @@
     <string name="m_respect_incognito">គោរពរបៀបអនាមិក</string>
     <string name="m_respect_incognito_desc">នៅពេលកម្មវិធីស្នើឱ្យក្តារចុចកុំរៀនសូត្រ (ដូចជាផ្ទាំងឯកជនរបស់កម្មវិធីរុករក) TKey នឹងឈប់រៀនពាក្យដែលអ្នកវាយនៅទីនោះ។ បិទតាមលំនាំដើម៖ TKey រៀនគ្រប់ទីកន្លែង លើកលែងតែប្រអប់ពាក្យសម្ងាត់។</string>
     <string name="bn_incognito">ជម្រើសថ្មី (បិទតាមលំនាំដើម)៖ គោរពរបៀបអនាមិក</string>
+    <string name="one_hand">របៀបប្រើដៃមួយ</string>
+    <string name="one_hand_tip">បង្រួមក្តារចុចទៅម្ខាងនៃអេក្រង់។ ចុចគ្រាប់ចុចអ៊ីម៉ូជីឱ្យជាប់ ដើម្បីបើ ឬបិទ; ប៊ូតុងពីរក្បែរក្តារចុចផ្លាស់ទីវាទៅម្ខាងទៀត ឬត្រឡប់ទៅទទឹងពេញ។ តែក្នុងទិសបញ្ឈរ។</string>
+    <string name="one_hand_off">បិទ</string>
+    <string name="one_hand_left">ឆ្វេង</string>
+    <string name="one_hand_right">ស្តាំ</string>
+    <string name="bn_one_hand">របៀបប្រើដៃមួយ៖ ចុចគ្រាប់ចុចអ៊ីម៉ូជីជាប់ រួចផ្លាស់ក្តារចុចទៅឆ្វេង ឬស្តាំ</string>
 </resources>

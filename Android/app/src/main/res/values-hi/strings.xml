@@ -255,4 +255,10 @@
     <string name="m_respect_incognito">इन्कॉग्निटो मोड का सम्मान करें</string>
     <string name="m_respect_incognito_desc">जब कोई ऐप कीबोर्ड से न सीखने को कहता है (जैसे ब्राउज़र का प्राइवेट टैब), तो TKey वहाँ टाइप किए शब्द सीखना बंद कर देता है। डिफ़ॉल्ट रूप से बंद: पासवर्ड फ़ील्ड को छोड़कर TKey हर जगह सीखता रहता है।</string>
     <string name="bn_incognito">नया विकल्प (डिफ़ॉल्ट रूप से बंद): इन्कॉग्निटो मोड का सम्मान</string>
+    <string name="one_hand">एक हाथ मोड</string>
+    <string name="one_hand_tip">कीबोर्ड को छोटा करके स्क्रीन के एक ओर कर देता है। चालू या बंद करने के लिए इमोजी कुंजी को देर तक दबाएँ; कीबोर्ड के पास के दो बटन उसे दूसरी ओर ले जाते हैं या पूरी चौड़ाई लौटा देते हैं। केवल पोर्ट्रेट में।</string>
+    <string name="one_hand_off">बंद</string>
+    <string name="one_hand_left">बाएँ</string>
+    <string name="one_hand_right">दाएँ</string>
+    <string name="bn_one_hand">एक हाथ मोड: इमोजी कुंजी को देर तक दबाएँ, फिर कीबोर्ड को बाएँ या दाएँ ले जाएँ</string>
 </resources>

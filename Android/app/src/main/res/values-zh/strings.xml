@@ -257,4 +257,10 @@
     <string name="m_respect_incognito">尊重无痕模式</string>
     <string name="m_respect_incognito_desc">当应用要求键盘不要学习时(例如浏览器的无痕标签页),TKey 将不再学习你在那里输入的词。默认关闭:除密码框外,TKey 在其他地方都会继续学习。</string>
     <string name="bn_incognito">新选项(默认关闭):尊重无痕模式</string>
+    <string name="one_hand">单手模式</string>
+    <string name="one_hand_tip">将键盘缩小并靠向屏幕一侧。长按表情键开启或关闭;键盘旁的两个按钮可换到另一侧或恢复全宽。仅限竖屏。</string>
+    <string name="one_hand_off">关</string>
+    <string name="one_hand_left">左</string>
+    <string name="one_hand_right">右</string>
+    <string name="bn_one_hand">单手模式:长按表情键,再把键盘移到左边或右边</string>
 </resources>

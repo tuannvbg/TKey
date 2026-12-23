@@ -261,4 +261,10 @@
     <string name="m_respect_incognito">Tôn trọng chế độ ẩn danh</string>
     <string name="m_respect_incognito_desc">Khi ứng dụng yêu cầu bàn phím đừng học (ví dụ tab ẩn danh của trình duyệt), TKey sẽ ngừng học các từ bạn gõ ở đó. Mặc định tắt: TKey vẫn học ở mọi nơi trừ ô mật khẩu.</string>
     <string name="bn_incognito">Tùy chọn mới (mặc định tắt): tôn trọng chế độ ẩn danh</string>
+    <string name="one_hand">Chế độ một tay</string>
+    <string name="one_hand_tip">Thu nhỏ bàn phím về một bên màn hình. Giữ phím emoji để bật hoặc tắt; hai nút cạnh bàn phím đổi sang bên kia hoặc trả về toàn chiều rộng. Chỉ khi cầm dọc.</string>
+    <string name="one_hand_off">Tắt</string>
+    <string name="one_hand_left">Trái</string>
+    <string name="one_hand_right">Phải</string>
+    <string name="bn_one_hand">Chế độ một tay: giữ phím emoji, rồi dời bàn phím sang trái hoặc phải</string>
 </resources>

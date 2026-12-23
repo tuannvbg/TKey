@@ -257,4 +257,10 @@
     <string name="m_respect_incognito">시크릿 모드 존중</string>
     <string name="m_respect_incognito_desc">앱이 키보드에 학습하지 말라고 요청하면(예: 브라우저의 시크릿 탭) TKey는 그곳에서 입력한 단어를 학습하지 않습니다. 기본값은 꺼짐이며, 비밀번호 입력란을 제외한 모든 곳에서 학습합니다.</string>
     <string name="bn_incognito">새 옵션(기본값 꺼짐): 시크릿 모드 존중</string>
+    <string name="one_hand">한 손 모드</string>
+    <string name="one_hand_tip">키보드를 줄여 화면 한쪽으로 붙입니다. 이모지 키를 길게 눌러 켜거나 끄고, 키보드 옆의 두 버튼으로 반대쪽으로 옮기거나 전체 너비로 되돌립니다. 세로 방향에서만 작동합니다.</string>
+    <string name="one_hand_off">끔</string>
+    <string name="one_hand_left">왼쪽</string>
+    <string name="one_hand_right">오른쪽</string>
+    <string name="bn_one_hand">한 손 모드: 이모지 키를 길게 누른 뒤 키보드를 왼쪽이나 오른쪽으로 옮기세요</string>
 </resources>

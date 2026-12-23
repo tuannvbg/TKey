@@ -65,6 +65,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
     var numberRow by remember { pref(Settings.NUMBER_ROW) }
+    var oneHand by remember { mutableStateOf(prefs.getInt(Settings.ONE_HAND, 0)) }
     var sideKey by remember { mutableStateOf(prefs.getInt(Settings.SPACE_SIDE_KEY, 0)) }
     var diagnostics by remember { pref(Settings.DIAGNOSTICS) }
     var suggestions by remember { pref(Settings.SUGGESTIONS) }
@@ -350,6 +351,27 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         DropdownMenu(open, { open = false }) {
                             names.forEachIndexed { i, n ->
                                 DropdownMenuItem({ Text(n) }, { sideKey = i; prefs.edit().putInt(Settings.SPACE_SIDE_KEY, i).apply(); open = false }, leadingIcon = { if (sideKey == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.one_hand, R.string.one_hand_tip, Modifier.weight(1f))
+                    var open by remember { mutableStateOf(false) }
+                    val names = listOf(stringResource(R.string.one_hand_off), stringResource(R.string.one_hand_left), stringResource(R.string.one_hand_right))
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(names[oneHand.coerceIn(0, 2)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(open, { open = false }) {
+                            names.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, {
+                                    oneHand = i
+                                    val ed = prefs.edit(); ed.putInt(Settings.ONE_HAND, i); if (i != 0) ed.putInt(Settings.ONE_HAND_SIDE, i); ed.apply()
+                                    open = false
+                                }, leadingIcon = { if (oneHand == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
                             }
                         }
                     }

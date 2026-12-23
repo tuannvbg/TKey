@@ -257,4 +257,10 @@
     <string name="m_respect_incognito">Respecter le mode incognito</string>
     <string name="m_respect_incognito_desc">Quand une application demande au clavier de ne pas apprendre (par exemple un onglet privé du navigateur), TKey cesse d’apprendre les mots que vous y saisissez. Désactivé par défaut : TKey apprend partout sauf dans les champs de mot de passe.</string>
     <string name="bn_incognito">Nouvelle option (désactivée par défaut) : respecter le mode incognito</string>
+    <string name="one_hand">Mode une main</string>
+    <string name="one_hand_tip">Réduit le clavier et le colle à un côté de l’écran. Maintenez la touche emoji pour l’activer ou le désactiver ; les deux boutons à côté du clavier le déplacent de l’autre côté ou rétablissent la pleine largeur. En mode portrait uniquement.</string>
+    <string name="one_hand_off">Désactivé</string>
+    <string name="one_hand_left">Gauche</string>
+    <string name="one_hand_right">Droite</string>
+    <string name="bn_one_hand">Mode une main : maintenez la touche emoji, puis placez le clavier à gauche ou à droite</string>
 </resources>

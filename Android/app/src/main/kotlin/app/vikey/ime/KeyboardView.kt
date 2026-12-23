@@ -54,6 +54,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
         fun keyboardCursorModeEnded()
         fun keyboardPickSuggestion(index: Int)
         fun keyboardGlobeHold()
+        /** The emoji key held: one-handed mode on or off. */
+        fun keyboardOneHand() {}
         /** The gear at the strip's right end. */
         fun keyboardOpenSettings() {}
     }
@@ -380,6 +382,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
      *  ≈ 16.5% white on (23,24,31); Android has no glass, so the same colours, solid. */
     val background get() = theme?.background ?: if (dark) Color.rgb(23, 24, 31) else Color.rgb(217, 221, 233)
     private val brand get() = if (dark) Color.rgb(158, 153, 255) else Color.rgb(79, 69, 229)
+    val handButtonColor get() = keyColor   // for the one-handed bar beside the keys
+    val handIconColor get() = fg
     private val keyColor get() = theme?.key ?: if (dark) Color.rgb(61, 62, 68) else Color.rgb(253, 255, 255)
     private val pressedColor get() = theme?.pressed ?: if (dark) Color.rgb(97, 98, 103) else Color.rgb(238, 240, 245)
     private val raisedColor get() = theme?.raised ?: if (dark) Color.rgb(107, 107, 107) else Color.WHITE   // popups, the strip's highlighted cell
@@ -662,6 +666,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             KeyKind.Backspace -> { listener?.keyboardDidTap(KeyKind.Backspace); repeatCount = 0; startHold(450) { startRepeat() } }
             KeyKind.Space -> startHold(400) { enterCursorMode(lastX) }
             KeyKind.Shift -> listener?.keyboardDidTap(KeyKind.Shift)
+            KeyKind.Emoji -> startHold(500) { listener?.keyboardOneHand(); touchKey?.let { release(it) }; reset() }
             KeyKind.Globe, KeyKind.SideSettings, KeyKind.SideNotes -> startHold(500) { listener?.keyboardGlobeHold(); touchKey?.let { release(it) }; reset() }
             is KeyKind.Layer -> {
                 // the system keyboard switches on touch-down and lets you slide onto a symbol

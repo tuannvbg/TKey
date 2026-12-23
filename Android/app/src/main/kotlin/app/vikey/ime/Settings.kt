@@ -31,6 +31,8 @@ object Settings {
     const val KEYBOARD_THEME = "KeyboardTheme"   // a KeyboardThemes id, or "auto" (follow the system)
     const val LEARN_WORDS = "LearnWords"   // learn the words typed, for the strip (UserWords); stays on the device
     const val RESPECT_INCOGNITO = "RespectIncognito"   // where an app asks keyboards not to learn (a private browser tab), TKey stops learning there; off by default
+    const val ONE_HAND = "OneHand"   // Int: the keyboard shrunk to one side for one hand. 0 off (default), 1 left, 2 right
+    const val ONE_HAND_SIDE = "OneHandSide"   // Int: the side it takes when turned on by holding the emoji key (1 left, default; 2 right)
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
     const val PHRASE_SUGGEST = "PhraseSuggest"   // while a word is typed, the strip offers it with the word that often follows (\"bão táp\"); off by default
     const val STRIP_SETTINGS = "StripSettingsButton"   // a gear at the strip's right end opens TKey's settings; on by default

@@ -263,4 +263,10 @@
     <string name="m_respect_incognito">Respect incognito mode</string>
     <string name="m_respect_incognito_desc">When an app asks keyboards not to learn (such as a private tab in a browser), TKey stops learning the words you type there. Off by default: TKey keeps learning everywhere except password fields.</string>
     <string name="bn_incognito">New option (off by default): respect incognito mode</string>
+    <string name="one_hand">One-handed mode</string>
+    <string name="one_hand_tip">Shrinks the keyboard to one side of the screen. Hold the emoji key to turn it on or off; the two buttons beside the keyboard move it to the other side or restore the full width. Portrait only.</string>
+    <string name="one_hand_off">Off</string>
+    <string name="one_hand_left">Left</string>
+    <string name="one_hand_right">Right</string>
+    <string name="bn_one_hand">One-handed mode: hold the emoji key, then move the keyboard to the left or right</string>
 </resources>

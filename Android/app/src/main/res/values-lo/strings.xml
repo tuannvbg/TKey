@@ -257,4 +257,10 @@
     <string name="m_respect_incognito">ເຄົາລົບໂໝດບໍ່ເປີດເຜີຍຕົວຕົນ</string>
     <string name="m_respect_incognito_desc">ເມື່ອແອັບຂໍໃຫ້ແປ້ນພິມບໍ່ຮຽນຮູ້ (ເຊັ່ນ ແຖບສ່ວນຕົວຂອງບຣາວເຊີ) TKey ຈະຢຸດຮຽນຮູ້ຄຳທີ່ທ່ານພິມຢູ່ບ່ອນນັ້ນ. ປິດໄວ້ຕາມຄ່າເລີ່ມຕົ້ນ: TKey ຮຽນຮູ້ທຸກບ່ອນ ຍົກເວັ້ນຊ່ອງລະຫັດຜ່ານ.</string>
     <string name="bn_incognito">ຕົວເລືອກໃໝ່ (ປິດໄວ້ຕາມຄ່າເລີ່ມຕົ້ນ): ເຄົາລົບໂໝດບໍ່ເປີດເຜີຍຕົວຕົນ</string>
+    <string name="one_hand">ໂໝດມືດຽວ</string>
+    <string name="one_hand_tip">ຫຍໍ້ແປ້ນພິມໃຫ້ຢູ່ຂ້າງໜຶ່ງຂອງໜ້າຈໍ. ກົດປຸ່ມອີໂມຈິຄ້າງເພື່ອເປີດ ຫຼື ປິດ; ສອງປຸ່ມຂ້າງແປ້ນພິມຍ້າຍໄປອີກຂ້າງ ຫຼື ກັບຄືນເຕັມຄວາມກວ້າງ. ໃຊ້ໄດ້ສະເພາະແນວຕັ້ງ.</string>
+    <string name="one_hand_off">ປິດ</string>
+    <string name="one_hand_left">ຊ້າຍ</string>
+    <string name="one_hand_right">ຂວາ</string>
+    <string name="bn_one_hand">ໂໝດມືດຽວ: ກົດປຸ່ມອີໂມຈິຄ້າງ ແລ້ວຍ້າຍແປ້ນພິມໄປຊ້າຍ ຫຼື ຂວາ</string>
 </resources>

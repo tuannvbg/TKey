@@ -257,4 +257,10 @@
     <string name="m_respect_incognito">シークレットモードを尊重</string>
     <string name="m_respect_incognito_desc">アプリがキーボードに学習しないよう求めた場合(ブラウザのシークレットタブなど)、そこで入力した単語を TKey は学習しません。初期設定はオフで、パスワード欄以外ではどこでも学習します。</string>
     <string name="bn_incognito">新オプション(初期設定はオフ):シークレットモードを尊重</string>
+    <string name="one_hand">片手モード</string>
+    <string name="one_hand_tip">キーボードを小さくして画面の片側に寄せます。絵文字キーの長押しでオン/オフ。キーボードの横の2つのボタンで反対側へ移動したり、全幅に戻したりできます。縦向きのみ。</string>
+    <string name="one_hand_off">オフ</string>
+    <string name="one_hand_left">左</string>
+    <string name="one_hand_right">右</string>
+    <string name="bn_one_hand">片手モード:絵文字キーを長押しして、キーボードを左右に寄せられます</string>
 </resources>
