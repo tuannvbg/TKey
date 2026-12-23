@@ -266,6 +266,6 @@
     <string name="key_size">Taille du clavier</string>
     <string name="key_size_tip">Hauteur des touches, de 1 (la plus petite) à 5 (la plus grande). 3 par défaut.</string>
     <string name="key_sound">Son des touches</string>
-    <string name="key_sound_tip">Joue le clic de touche d’Android à chaque frappe, en plus de la vibration. Il suit le réglage des sons tactiles du système. Vibration désactivée, le clic est toujours joué.</string>
+    <string name="key_sound_tip">Joue un court clic à chaque touche, en plus de la vibration. Le volume suit celui du téléphone, et le clic reste muet en mode silencieux.</string>
     <string name="bn_size_sound">Taille du clavier en 5 niveaux et son des touches en option</string>
 </resources>

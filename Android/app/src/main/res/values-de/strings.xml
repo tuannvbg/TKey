@@ -266,6 +266,6 @@
     <string name="key_size">Tastaturgröße</string>
     <string name="key_size_tip">Höhe der Tasten, von 1 (kleinste) bis 5 (größte). Standard ist 3.</string>
     <string name="key_sound">Tastenton</string>
-    <string name="key_sound_tip">Spielt zusätzlich zur Vibration den Android-Tastenklick ab. Er folgt der Systemeinstellung für Berührungstöne. Ist die Vibration aus, wird der Klick immer abgespielt.</string>
+    <string name="key_sound_tip">Spielt bei jeder Taste einen kurzen Klick ab, zusätzlich zur Vibration. Die Lautstärke folgt der Systemlautstärke des Telefons; im Lautlos-Modus bleibt es stumm.</string>
     <string name="bn_size_sound">Tastaturgröße in 5 Stufen und optionaler Tastenton</string>
 </resources>

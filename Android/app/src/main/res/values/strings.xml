@@ -272,6 +272,6 @@
     <string name="key_size">Keyboard size</string>
     <string name="key_size_tip">How tall the keys are, from 1 (smallest) to 5 (largest). 3 is the default.</string>
     <string name="key_sound">Key click sound</string>
-    <string name="key_sound_tip">Plays Android’s key click with each key, along with the vibration. It follows the system’s touch sounds setting. With vibration off, the click always plays.</string>
+    <string name="key_sound_tip">Plays a short click with each key, along with the vibration. The volume follows your phone’s system volume, and it stays silent in silent mode.</string>
     <string name="bn_size_sound">Keyboard size in 5 steps and an optional key click sound</string>
 </resources>

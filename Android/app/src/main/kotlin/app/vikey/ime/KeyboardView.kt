@@ -98,6 +98,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         set(v) { if (field != v) { field = v; invalidate() } }
     var haptics = false
     var keySound = false   // the key click as well as the vibration
+        set(v) { field = v; if (v) feedback.prepareSound() }
     var diagnostics: String? = null
         set(v) { field = v; invalidate() }
     var suggestions: List<Suggestion> = emptyList()
@@ -621,7 +622,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         if (k.kind == KeyKind.Language && langTop) mark.pressed()
         if (late) { Diag.late++; return }
         if (haptics) tick()
-        if (keySound || !haptics) feedback.click()
+        if (keySound) feedback.sound() else if (!haptics) feedback.click()
     }
     private fun release(k: Key) { k.pressed = false }
 

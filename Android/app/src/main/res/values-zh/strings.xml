@@ -266,6 +266,6 @@
     <string name="key_size">键盘大小</string>
     <string name="key_size_tip">按键高度,从 1(最小)到 5(最大)。默认为 3。</string>
     <string name="key_sound">按键声音</string>
-    <string name="key_sound_tip">按键时在振动之外播放 Android 的按键音,音量遵循系统的触摸音设置。关闭振动后,按键音始终播放。</string>
+    <string name="key_sound_tip">每次按键时播放短促的点击声,与振动同时进行。音量跟随手机系统音量,静音模式下不发声。</string>
     <string name="bn_size_sound">键盘大小分 5 档,另有可选的按键音</string>
 </resources>
