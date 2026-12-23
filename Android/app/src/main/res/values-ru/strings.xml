@@ -227,4 +227,12 @@
     <string name="learned_count">Выученных слов: %1$s</string>
     <string name="emojihints_count">Подсказок эмодзи: %1$s</string>
     <string name="idioms_count">Идиом: %1$s</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">Приложения без TKey</string>
+    <string name="apps_title">Приложения без TKey (%1$s)</string>
+    <string name="apps_hint">В выбранных приложениях клавиатура вводит ровно то, что вы нажали: без Telex, подсказок и автоисправления. Подходит для Termux и игр.</string>
+    <string name="apps_search">Поиск приложений</string>
+    <string name="apps_none">Приложения не найдены.</string>
+    <string name="apps_count">Приложений: %1$s</string>
 </resources>

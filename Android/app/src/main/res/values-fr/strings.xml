@@ -227,4 +227,12 @@
     <string name="learned_count">%1$s mots appris</string>
     <string name="emojihints_count">%1$s suggestions d’emoji</string>
     <string name="idioms_count">%1$s expressions</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">Applis sans TKey</string>
+    <string name="apps_title">Applis sans TKey (%1$s)</string>
+    <string name="apps_hint">Dans les applis que vous activez, le clavier écrit exactement ce que vous touchez : pas de Telex, pas de suggestions, pas de correction automatique. Pratique pour Termux ou les jeux.</string>
+    <string name="apps_search">Rechercher une appli</string>
+    <string name="apps_none">Aucune appli trouvée.</string>
+    <string name="apps_count">%1$s applis</string>
 </resources>

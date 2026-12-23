@@ -233,4 +233,12 @@
     <string name="learned_count">%1$s learned words</string>
     <string name="emojihints_count">%1$s emoji hints</string>
     <string name="idioms_count">%1$s idioms</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">Apps where TKey is off</string>
+    <string name="apps_title">Apps where TKey is off (%1$s)</string>
+    <string name="apps_hint">In the apps you switch on, the keyboard types exactly what you press: no Telex, no suggestions, no auto-correct. Good for Termux or games.</string>
+    <string name="apps_search">Search apps</string>
+    <string name="apps_none">No apps found.</string>
+    <string name="apps_count">%1$s apps</string>
 </resources>

@@ -227,4 +227,12 @@
     <string name="learned_count">Вивчених слів: %1$s</string>
     <string name="emojihints_count">Підказок емодзі: %1$s</string>
     <string name="idioms_count">Ідіом: %1$s</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">Застосунки без TKey</string>
+    <string name="apps_title">Застосунки без TKey (%1$s)</string>
+    <string name="apps_hint">У застосунках, які ви вмикаєте, клавіатура вводить саме те, що ви натиснули: без Telex, підказок і автовиправлення. Підходить для Termux і ігор.</string>
+    <string name="apps_search">Пошук застосунків</string>
+    <string name="apps_none">Застосунків не знайдено.</string>
+    <string name="apps_count">Застосунків: %1$s</string>
 </resources>

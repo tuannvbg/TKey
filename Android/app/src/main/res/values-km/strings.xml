@@ -227,4 +227,12 @@
     <string name="learned_count">ពាក្យដែលបានរៀន %1$s</string>
     <string name="emojihints_count">ការណែនាំសញ្ញាអារម្មណ៍ %1$s</string>
     <string name="idioms_count">សុភាសិត %1$s</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">កម្មវិធីដែលបិទ TKey</string>
+    <string name="apps_title">កម្មវិធីដែលបិទ TKey (%1$s)</string>
+    <string name="apps_hint">នៅក្នុងកម្មវិធីដែលអ្នកបើក ក្តារចុចវាយតាមគ្រាប់ចុចដែលអ្នកចុចយ៉ាងត្រឹមត្រូវ៖ គ្មាន Telex គ្មានការណែនាំ គ្មានការកែស្វ័យប្រវត្តិ។ សមស្របសម្រាប់ Termux ឬហ្គេម។</string>
+    <string name="apps_search">ស្វែងរកកម្មវិធី</string>
+    <string name="apps_none">រកមិនឃើញកម្មវិធីទេ។</string>
+    <string name="apps_count">កម្មវិធី %1$s</string>
 </resources>

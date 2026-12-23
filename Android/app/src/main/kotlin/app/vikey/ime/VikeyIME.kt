@@ -58,6 +58,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var keepWord: String? = null
     private var webFieldsEnglish = true; private var suggestInWeb = false; private var autoCapitalize = true; private var doubleSpacePeriod = true; private var haptics = true
     private var suggestionsOn = true; private var autoCorrectOn = true
+    private var excludedApp = false   // the app in front is on the user's list (ExcludedApps): TKey types exactly what is pressed
     private var phraseOn = false   // phrase cells (Settings.PHRASE_SUGGEST)
     private var learnOn = true   // learn the words typed (UserWords)
     private var emojiSuggestOn = true; private var emojiReplaceOn = false; private var emojiSearchOn = true
@@ -211,6 +212,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         emojiView?.let { if (it.visibility == View.VISIBLE) emojiClose() }
         notesView?.let { if (it.visibility == View.VISIBLE) { it.load(); if (info.packageName == packageName) emojiClose() } }   // note dialog (our own app) needs the letter keys; any other app keeps the notes panel
         if (KeyboardView.searchTop != null && emojiView?.searching != true && !notesTyping) { KeyboardView.searchTop = null; applyHeight() }
+        excludedApp = ExcludedApps.has(this, info.packageName)
         loadSettings()
         startField(info)
         refresh()
@@ -297,7 +299,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         }
         val numberRow = b(Settings.NUMBER_ROW)
         if (KeyboardView.numberRowOn != numberRow) { KeyboardView.numberRowOn = numberRow; if (::keyboard.isInitialized) keyboard.rebuildKeys() }
-        KeyboardView.barOn = suggestionsOn || autoCorrectOn
+        KeyboardView.barOn = (suggestionsOn || autoCorrectOn) && !excludedApp   // no strip where TKey is off
         Diag.on = b(Settings.DIAGNOSTICS)
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null
         keyboard.haptics = haptics
@@ -311,8 +313,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         return v == InputType.TYPE_TEXT_VARIATION_URI || v == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS || v == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS
     }
 
-    /** Passwords go in exactly as pressed: no Telex, no auto switch (English mode switches too), no smart punctuation. */
-    private val isPasswordField: Boolean get() {
+    /** Passwords, and every field of an app on the user's list, go in exactly as pressed: no Telex, no auto switch (English
+     *  mode switches too), no smart punctuation. */
+    private val isPasswordField: Boolean get() = excludedApp || isPasswordType
+    private val isPasswordType: Boolean get() {
         val v = inputType and InputType.TYPE_MASK_VARIATION
         return when (inputType and InputType.TYPE_MASK_CLASS) {
             InputType.TYPE_CLASS_TEXT -> v == InputType.TYPE_TEXT_VARIATION_PASSWORD || v == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD || v == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD

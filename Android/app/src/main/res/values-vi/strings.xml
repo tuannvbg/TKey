@@ -231,4 +231,12 @@
     <string name="learned_count">%1$s từ đã học</string>
     <string name="emojihints_count">%1$s gợi ý emoji</string>
     <string name="idioms_count">%1$s thành ngữ</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">Ứng dụng tạm tắt TKey</string>
+    <string name="apps_title">Ứng dụng tạm tắt TKey (%1$s)</string>
+    <string name="apps_hint">Ở những ứng dụng bạn bật, bàn phím gõ thẳng đúng phím bạn nhấn: không Telex, không gợi ý, không sửa lỗi. Hợp với Termux hay game.</string>
+    <string name="apps_search">Tìm ứng dụng</string>
+    <string name="apps_none">Không tìm thấy ứng dụng.</string>
+    <string name="apps_count">%1$s ứng dụng</string>
 </resources>

@@ -120,6 +120,7 @@ object NotesStore {
             Idioms.load(c)   // the user's own idioms, and the built-in ones they hid
             if (Idioms.mineCount > 0) o.put("idioms", Idioms.toJson())
             if (Idioms.hiddenCount > 0) o.put("idiomsHidden", Idioms.hiddenJson())
+            if (ExcludedApps.all(c).isNotEmpty()) o.put("excludedApps", ExcludedApps.toJson(c))   // the apps where TKey is off
         }
         return o.toString(2)
     }
@@ -165,16 +166,18 @@ object NotesStore {
         val la = obj?.optJSONArray("learned")
         val eo = obj?.optJSONObject("emoji")
         val ia = obj?.optJSONArray("idioms"); val ha = obj?.optJSONArray("idiomsHidden")
+        val xa = obj?.optJSONArray("excludedApps")
         val base = importCounts(c, text, notes, shortcuts)
-        if (base == null && la == null && eo == null && ia == null && ha == null) return null
+        if (base == null && la == null && eo == null && ia == null && ha == null && xa == null) return null
         val l = if (learned && la != null) UserWords.shared.importLines((0 until la.length()).map { la.optString(it, "") }) else 0
         val e = if (learned && eo != null) UserEmoji.merge(c, eo) else 0
         val i = if (learned && (ia != null || ha != null)) Idioms.merge(c, ia, ha) else 0
-        return ImportResult(base?.first ?: 0, base?.second ?: 0, l, e, i)
+        val x = if (learned && xa != null) ExcludedApps.mergeFrom(c, (0 until xa.length()).map { xa.optString(it, "") }) else 0
+        return ImportResult(base?.first ?: 0, base?.second ?: 0, l, e, i, x)
     }
 
     /** What an import added that was new: notes, shortcuts, learned words, the user's emoji for words, the user's idioms. */
-    data class ImportResult(val notes: Int, val shortcuts: Int, val learned: Int, val emoji: Int, val idioms: Int = 0)
+    data class ImportResult(val notes: Int, val shortcuts: Int, val learned: Int, val emoji: Int, val idioms: Int = 0, val apps: Int = 0)
 
     fun importJson(c: Context, text: String, notes: Boolean = true, shortcuts: Boolean = true): Int =
         importCounts(c, text, notes, shortcuts)?.let { it.first + it.second } ?: -1

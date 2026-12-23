@@ -227,4 +227,12 @@
     <string name="learned_count">%1$s ຄຳທີ່ຮຽນແລ້ວ</string>
     <string name="emojihints_count">%1$s ຄຳແນະນຳອີໂມຈິ</string>
     <string name="idioms_count">%1$s ສຳນວນ</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">ແອັບທີ່ປິດ TKey</string>
+    <string name="apps_title">ແອັບທີ່ປິດ TKey (%1$s)</string>
+    <string name="apps_hint">ໃນແອັບທີ່ທ່ານເປີດ ແປ້ນພິມຈະພິມຕາມປຸ່ມທີ່ທ່ານກົດຢ່າງແນ່ນອນ: ບໍ່ມີ Telex, ບໍ່ມີຄຳແນະນຳ, ບໍ່ມີການແກ້ອັດຕະໂນມັດ. ເໝາະກັບ Termux ຫຼື ເກມ.</string>
+    <string name="apps_search">ຄົ້ນຫາແອັບ</string>
+    <string name="apps_none">ບໍ່ພົບແອັບ.</string>
+    <string name="apps_count">%1$s ແອັບ</string>
 </resources>

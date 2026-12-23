@@ -227,4 +227,12 @@
     <string name="learned_count">Naučených slov: %1$s</string>
     <string name="emojihints_count">Návrhů emoji: %1$s</string>
     <string name="idioms_count">Idiomů: %1$s</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">Aplikace bez TKey</string>
+    <string name="apps_title">Aplikace bez TKey (%1$s)</string>
+    <string name="apps_hint">V aplikacích, které zapnete, klávesnice píše přesně to, co stisknete: bez Telexu, návrhů a automatických oprav. Hodí se pro Termux nebo hry.</string>
+    <string name="apps_search">Hledat aplikace</string>
+    <string name="apps_none">Nenalezeny žádné aplikace.</string>
+    <string name="apps_count">Aplikací: %1$s</string>
 </resources>

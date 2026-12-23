@@ -54,6 +54,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var showLearned by remember { mutableStateOf(false) }
     var showEmoji by remember { mutableStateOf(false) }
     var showIdioms by remember { mutableStateOf(false) }
+    var showApps by remember { mutableStateOf(false) }
     var pause by remember { pref(Settings.PAUSE_AFTER_MANUAL) }
     var webEnglish by remember { pref(Settings.ENGLISH_FOR_WEB_FIELDS) }
     var modern by remember { pref(Settings.MODERN_ORTHOGRAPHY) }
@@ -111,7 +112,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     if (exportShortcuts) ctx.getString(R.string.shortcuts_count, r.shortcuts) else null,
                     if (exportLearned) ctx.getString(R.string.learned_count, r.learned) else null,
                     if (exportLearned && r.emoji > 0) ctx.getString(R.string.emojihints_count, r.emoji) else null,
-                    if (exportLearned && r.idioms > 0) ctx.getString(R.string.idioms_count, r.idioms) else null)
+                    if (exportLearned && r.idioms > 0) ctx.getString(R.string.idioms_count, r.idioms) else null,
+                    if (exportLearned && r.apps > 0) ctx.getString(R.string.apps_count, r.apps) else null)
                 toast(ctx.getString(R.string.imported_fmt, parts.joinToString(ctx.getString(R.string.list_sep))))
             }
         }
@@ -317,6 +319,11 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     TextButton({ showIdioms = true }) { Text(ctx.getString(R.string.m_open)) }
                 }
                 if (showIdioms) IdiomsDialog(vi) { showIdioms = false }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(ctx.getString(R.string.apps_row), Modifier.weight(1f))
+                    TextButton({ showApps = true }) { Text(ctx.getString(R.string.m_open)) }
+                }
+                if (showApps) ExcludedAppsDialog { showApps = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }

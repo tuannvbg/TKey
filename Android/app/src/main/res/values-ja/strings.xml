@@ -227,4 +227,12 @@
     <string name="learned_count">学習した単語 %1$s 個</string>
     <string name="emojihints_count">絵文字候補 %1$s 件</string>
     <string name="idioms_count">慣用句 %1$s 件</string>
+
+    <!-- 1.0.38: apps where TKey is off -->
+    <string name="apps_row">TKey を使わないアプリ</string>
+    <string name="apps_title">TKey を使わないアプリ(%1$s)</string>
+    <string name="apps_hint">オンにしたアプリでは、キーボードは押したキーをそのまま入力します。Telex、候補、自動修正は働きません。Termux やゲームに向いています。</string>
+    <string name="apps_search">アプリを検索</string>
+    <string name="apps_none">アプリが見つかりません。</string>
+    <string name="apps_count">アプリ %1$s 件</string>
 </resources>
