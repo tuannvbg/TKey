@@ -252,4 +252,7 @@
     <string name="sc_full_text_vars">पूरा पाठ… ({date} {time} {clip} काम करते हैं)</string>
     <string name="bn_macros">शॉर्टकट {date}, {time} और {clip} (अभी कॉपी की हुई चीज़) समझते हैं</string>
     <string name="bn_trackpad_v">कर्सर मोड (स्पेस बार देर तक दबाएँ) अब पंक्तियों के बीच ऊपर-नीचे भी चलता है</string>
+    <string name="m_respect_incognito">इन्कॉग्निटो मोड का सम्मान करें</string>
+    <string name="m_respect_incognito_desc">जब कोई ऐप कीबोर्ड से न सीखने को कहता है (जैसे ब्राउज़र का प्राइवेट टैब), तो TKey वहाँ टाइप किए शब्द सीखना बंद कर देता है। डिफ़ॉल्ट रूप से बंद: पासवर्ड फ़ील्ड को छोड़कर TKey हर जगह सीखता रहता है।</string>
+    <string name="bn_incognito">नया विकल्प (डिफ़ॉल्ट रूप से बंद): इन्कॉग्निटो मोड का सम्मान</string>
 </resources>

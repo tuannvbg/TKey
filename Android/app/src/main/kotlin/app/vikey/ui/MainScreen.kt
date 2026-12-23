@@ -73,6 +73,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var emojiReplace by remember { pref(Settings.EMOJI_REPLACE) }
     var emojiSearch by remember { pref(Settings.EMOJI_SEARCH) }
     var learnWords by remember { pref(Settings.LEARN_WORDS) }
+    var respectIncognito by remember { pref(Settings.RESPECT_INCOGNITO) }
     var suggestInWeb by remember { pref(Settings.SUGGEST_IN_WEB) }
     var phraseSuggest by remember { pref(Settings.PHRASE_SUGGEST) }
     var stripSettings by remember { pref(Settings.STRIP_SETTINGS) }
@@ -273,6 +274,14 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(learnWords, { learnWords = it; save(Settings.LEARN_WORDS, it) })
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(ctx.getString(R.string.m_respect_incognito))
+                        Text(ctx.getString(R.string.m_respect_incognito_desc),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(respectIncognito, { respectIncognito = it; save(Settings.RESPECT_INCOGNITO, it) })
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {

@@ -252,4 +252,7 @@
     <string name="sc_full_text_vars">Поўны тэкст… (працуюць {date} {time} {clip})</string>
     <string name="bn_macros">Ярлыкі разумеюць {date}, {time} і {clip} (толькі што скапіяванае)</string>
     <string name="bn_trackpad_v">Рэжым курсора (утрымлівайце прабел) цяпер рухае курсор і ўверх-уніз паміж радкамі</string>
+    <string name="m_respect_incognito">Улічваць рэжым інкогніта</string>
+    <string name="m_respect_incognito_desc">Калі праграма просіць клавіятуру не вучыцца (напрыклад, прыватная ўкладка браузера), TKey перастае запамінаць словы, якія вы там уводзіце. Па змаўчанні выключана: TKey вучыцца ўсюды, акрамя палёў пароля.</string>
+    <string name="bn_incognito">Новая опцыя (па змаўчанні выключана): улічваць рэжым інкогніта</string>
 </resources>

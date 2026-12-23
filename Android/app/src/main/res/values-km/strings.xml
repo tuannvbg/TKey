@@ -254,4 +254,7 @@
     <string name="sc_full_text_vars">អត្ថបទពេញ… (ប្រើបាន {date} {time} {clip})</string>
     <string name="bn_macros">ផ្លូវកាត់យល់ {date} {time} និង {clip} (អ្វីដែលទើបចម្លង)</string>
     <string name="bn_trackpad_v">របៀបទស្សកណ្ដុរ (ចុចជាប់គ្រាប់ចុចដកឃ្លា) ឥឡូវផ្លាស់ទីឡើងចុះរវាងបន្ទាត់បានដែរ</string>
+    <string name="m_respect_incognito">គោរពរបៀបអនាមិក</string>
+    <string name="m_respect_incognito_desc">នៅពេលកម្មវិធីស្នើឱ្យក្តារចុចកុំរៀនសូត្រ (ដូចជាផ្ទាំងឯកជនរបស់កម្មវិធីរុករក) TKey នឹងឈប់រៀនពាក្យដែលអ្នកវាយនៅទីនោះ។ បិទតាមលំនាំដើម៖ TKey រៀនគ្រប់ទីកន្លែង លើកលែងតែប្រអប់ពាក្យសម្ងាត់។</string>
+    <string name="bn_incognito">ជម្រើសថ្មី (បិទតាមលំនាំដើម)៖ គោរពរបៀបអនាមិក</string>
 </resources>

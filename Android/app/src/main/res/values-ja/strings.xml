@@ -254,4 +254,7 @@
     <string name="sc_full_text_vars">全文…({date} {time} {clip} が使えます)</string>
     <string name="bn_macros">ショートカットが {date}、{time}、{clip}(コピーしたばかりの内容)に対応</string>
     <string name="bn_trackpad_v">カーソルモード(スペースキー長押し)で行間の上下移動もできるようになりました</string>
+    <string name="m_respect_incognito">シークレットモードを尊重</string>
+    <string name="m_respect_incognito_desc">アプリがキーボードに学習しないよう求めた場合(ブラウザのシークレットタブなど)、そこで入力した単語を TKey は学習しません。初期設定はオフで、パスワード欄以外ではどこでも学習します。</string>
+    <string name="bn_incognito">新オプション(初期設定はオフ):シークレットモードを尊重</string>
 </resources>

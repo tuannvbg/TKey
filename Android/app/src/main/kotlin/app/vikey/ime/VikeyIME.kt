@@ -60,6 +60,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var suggestionsOn = true; private var autoCorrectOn = true
     private var excludedApp = false   // the app in front is on the user's list (ExcludedApps): TKey types exactly what is pressed
     private var phraseOn = false   // phrase cells (Settings.PHRASE_SUGGEST)
+    private var respectIncognito = false   // off by default: learn even where the app asks keyboards not to
     private var learnOn = true   // learn the words typed (UserWords)
     private var emojiSuggestOn = true; private var emojiReplaceOn = false; private var emojiSearchOn = true
     /** The emoji the strip's third cell offers, and how many characters before the cursor a tap on it is for (the word, or two words, and any spaces after). */
@@ -283,6 +284,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         suggestionsOn = b(Settings.SUGGESTIONS)
         autoCorrectOn = b(Settings.AUTO_CORRECT)
         learnOn = b(Settings.LEARN_WORDS)
+        respectIncognito = b(Settings.RESPECT_INCOGNITO)
         phraseOn = b(Settings.PHRASE_SUGGEST)
         if (::keyboard.isInitialized) keyboard.settingsButton = b(Settings.STRIP_SETTINGS)
         emojiSuggestOn = b(Settings.EMOJI_SUGGEST)
@@ -672,11 +674,11 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     // MARK: suggestions and auto-correct
 
     /** The word just ended at the end of `c` and the one before it (none after a sentence end) go into UserWords. Not
-     *  in password, web, email or no-suggestion fields, nor where the app asks for no personalised learning, nor in
+     *  in password, web, email or no-suggestion fields, nor (when "respect incognito mode" is on) where the app asks for no personalised learning, nor in
      *  the notes and emoji searches. */
     private fun learnWords(c: String) {
         if (!learnOn || !correctsHere || notesTyping || emojiView?.searching == true) return
-        if (imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0) return
+        if (respectIncognito && imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0) return
         val w = NextWords.lastWords(c)
         if (w.isEmpty()) return
         UserWords.shared.learn(w.getOrNull(w.size - 2), rawLastWord(c, w.last()))

@@ -254,4 +254,7 @@
     <string name="sc_full_text_vars">Celý text… (lze použít {date} {time} {clip})</string>
     <string name="bn_macros">Zkratky rozumí {date}, {time} a {clip} (právě zkopírované)</string>
     <string name="bn_trackpad_v">Režim kurzoru (podržení mezerníku) nyní posouvá kurzor i nahoru a dolů mezi řádky</string>
+    <string name="m_respect_incognito">Respektovat anonymní režim</string>
+    <string name="m_respect_incognito_desc">Když aplikace požádá klávesnici, aby se neučila (například anonymní karta prohlížeče), TKey se přestane učit slova, která tam píšete. Ve výchozím stavu vypnuto: TKey se učí všude kromě polí pro heslo.</string>
+    <string name="bn_incognito">Nová volba (ve výchozím stavu vypnutá): respektovat anonymní režim</string>
 </resources>

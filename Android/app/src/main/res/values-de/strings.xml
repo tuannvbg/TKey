@@ -254,4 +254,7 @@
     <string name="sc_full_text_vars">Vollständiger Text … ({date} {time} {clip} möglich)</string>
     <string name="bn_macros">Kürzel verstehen {date}, {time} und {clip} (das zuletzt Kopierte)</string>
     <string name="bn_trackpad_v">Der Cursor-Modus (Leertaste halten) bewegt jetzt auch zwischen Zeilen auf und ab</string>
+    <string name="m_respect_incognito">Inkognito-Modus beachten</string>
+    <string name="m_respect_incognito_desc">Wenn eine App die Tastatur bittet, nicht zu lernen (z. B. ein privater Browser-Tab), lernt TKey die dort getippten Wörter nicht. Standardmäßig aus: TKey lernt überall außer in Passwortfeldern.</string>
+    <string name="bn_incognito">Neue Option (standardmäßig aus): Inkognito-Modus beachten</string>
 </resources>

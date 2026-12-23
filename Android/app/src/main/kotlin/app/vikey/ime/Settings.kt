@@ -30,6 +30,7 @@ object Settings {
     const val NUMBER_ROW = "NumberRow"   // a row of digits above the letters
     const val KEYBOARD_THEME = "KeyboardTheme"   // a KeyboardThemes id, or "auto" (follow the system)
     const val LEARN_WORDS = "LearnWords"   // learn the words typed, for the strip (UserWords); stays on the device
+    const val RESPECT_INCOGNITO = "RespectIncognito"   // where an app asks keyboards not to learn (a private browser tab), TKey stops learning there; off by default
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
     const val PHRASE_SUGGEST = "PhraseSuggest"   // while a word is typed, the strip offers it with the word that often follows (\"bão táp\"); off by default
     const val STRIP_SETTINGS = "StripSettingsButton"   // a gear at the strip's right end opens TKey's settings; on by default
@@ -43,7 +44,7 @@ object Settings {
     val defaults = mapOf(
         AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
         RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, SUGGEST_IN_WEB to false, PHRASE_SUGGEST to false, STRIP_SETTINGS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
-        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, EXPORT_LEARNED to true,
+        NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, RESPECT_INCOGNITO to false, EXPORT_LEARNED to true,
     )
 
     fun prefs(c: Context): SharedPreferences = c.getSharedPreferences("vikey", Context.MODE_PRIVATE)

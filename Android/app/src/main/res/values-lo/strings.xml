@@ -254,4 +254,7 @@
     <string name="sc_full_text_vars">ຂໍ້ຄວາມເຕັມ… (ໃຊ້ {date} {time} {clip} ໄດ້)</string>
     <string name="bn_macros">ທາງລັດຮອງຮັບ {date}, {time} ແລະ {clip} (ສິ່ງທີ່ຫາກໍ່ສຳເນົາ)</string>
     <string name="bn_trackpad_v">ໂໝດຕົວຊີ້ (ກົດປຸ່ມຍະຫວ່າງຄ້າງ) ຕອນນີ້ຍ້າຍຂຶ້ນລົງລະຫວ່າງແຖວໄດ້ແລ້ວ</string>
+    <string name="m_respect_incognito">ເຄົາລົບໂໝດບໍ່ເປີດເຜີຍຕົວຕົນ</string>
+    <string name="m_respect_incognito_desc">ເມື່ອແອັບຂໍໃຫ້ແປ້ນພິມບໍ່ຮຽນຮູ້ (ເຊັ່ນ ແຖບສ່ວນຕົວຂອງບຣາວເຊີ) TKey ຈະຢຸດຮຽນຮູ້ຄຳທີ່ທ່ານພິມຢູ່ບ່ອນນັ້ນ. ປິດໄວ້ຕາມຄ່າເລີ່ມຕົ້ນ: TKey ຮຽນຮູ້ທຸກບ່ອນ ຍົກເວັ້ນຊ່ອງລະຫັດຜ່ານ.</string>
+    <string name="bn_incognito">ຕົວເລືອກໃໝ່ (ປິດໄວ້ຕາມຄ່າເລີ່ມຕົ້ນ): ເຄົາລົບໂໝດບໍ່ເປີດເຜີຍຕົວຕົນ</string>
 </resources>

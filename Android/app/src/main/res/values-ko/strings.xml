@@ -254,4 +254,7 @@
     <string name="sc_full_text_vars">전체 내용… ({date} {time} {clip} 사용 가능)</string>
     <string name="bn_macros">단축어가 {date}, {time}, {clip}(방금 복사한 내용)을 지원합니다</string>
     <string name="bn_trackpad_v">커서 모드(스페이스바 길게 누르기)에서 줄 사이 위아래 이동도 가능합니다</string>
+    <string name="m_respect_incognito">시크릿 모드 존중</string>
+    <string name="m_respect_incognito_desc">앱이 키보드에 학습하지 말라고 요청하면(예: 브라우저의 시크릿 탭) TKey는 그곳에서 입력한 단어를 학습하지 않습니다. 기본값은 꺼짐이며, 비밀번호 입력란을 제외한 모든 곳에서 학습합니다.</string>
+    <string name="bn_incognito">새 옵션(기본값 꺼짐): 시크릿 모드 존중</string>
 </resources>

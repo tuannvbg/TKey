@@ -254,4 +254,7 @@
     <string name="sc_full_text_vars">Повний текст… (працюють {date} {time} {clip})</string>
     <string name="bn_macros">Скорочення розуміють {date}, {time} і {clip} (щойно скопійоване)</string>
     <string name="bn_trackpad_v">Режим курсора (утримуйте пробіл) тепер рухає курсор і вгору-вниз між рядками</string>
+    <string name="m_respect_incognito">Враховувати режим інкогніто</string>
+    <string name="m_respect_incognito_desc">Коли застосунок просить клавіатуру не навчатися (наприклад, приватна вкладка браузера), TKey перестає запам’ятовувати слова, які ви там вводите. За замовчуванням вимкнено: TKey навчається скрізь, крім полів пароля.</string>
+    <string name="bn_incognito">Нова опція (за замовчуванням вимкнена): враховувати режим інкогніто</string>
 </resources>

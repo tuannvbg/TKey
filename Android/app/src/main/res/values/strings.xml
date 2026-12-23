@@ -260,4 +260,7 @@
     <string name="sc_full_text_vars">Full text… ({date} {time} {clip} work)</string>
     <string name="bn_macros">Shortcuts understand {date}, {time} and {clip} (what you just copied)</string>
     <string name="bn_trackpad_v">Cursor mode (hold the space bar) also moves up and down between lines</string>
+    <string name="m_respect_incognito">Respect incognito mode</string>
+    <string name="m_respect_incognito_desc">When an app asks keyboards not to learn (such as a private tab in a browser), TKey stops learning the words you type there. Off by default: TKey keeps learning everywhere except password fields.</string>
+    <string name="bn_incognito">New option (off by default): respect incognito mode</string>
 </resources>
