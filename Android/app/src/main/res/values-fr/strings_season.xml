@@ -9,10 +9,10 @@
     <string name="season_auto">Auto</string>
     <string name="vis_snow">Neige</string>
     <string name="vis_confetti">Confettis</string>
-    <string name="vis_fireworks">Feux d'artifice</string>
+    <string name="vis_fireworks">Feux d\'artifice</string>
     <string name="vis_blossom">Cerisier en fleurs</string>
-    <string name="season_today">Aujourd'hui, c'est %1$s</string>
-    <string name="season_off_today">Désactiver aujourd'hui</string>
+    <string name="season_today">Aujourd\'hui, c\'est %1$s</string>
+    <string name="season_off_today">Désactiver aujourd\'hui</string>
     <string name="visualizer_season">Typing effect season</string>
     <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
 </resources>
