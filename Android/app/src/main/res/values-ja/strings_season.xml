@@ -15,4 +15,9 @@
     <string name="season_off_today">今日はオフ</string>
     <string name="visualizer_season">入力時の季節エフェクト</string>
     <string name="visualizer_season_tip">エフェクトを選ぶか、自動でカレンダーに合わせます。</string>
+    <string name="visualizer_layer">パーティクルレイヤー</string>
+    <string name="visualizer_layer_strip">候補バー</string>
+    <string name="visualizer_layer_full">キーボード全体</string>
+    <string name="visualizer_layer_above">キーボードの上</string>
+    <string name="visualizer_layer_tip">パーティクルが表示される位置。</string>
 </resources>

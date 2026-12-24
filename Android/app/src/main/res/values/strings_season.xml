@@ -15,4 +15,9 @@
     <string name="season_off_today">Off today</string>
     <string name="visualizer_season">Typing effect season</string>
     <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_layer">Particle layer</string>
+    <string name="visualizer_layer_strip">Suggestion strip</string>
+    <string name="visualizer_layer_full">Full keyboard</string>
+    <string name="visualizer_layer_above">Above keyboard</string>
+    <string name="visualizer_layer_tip">Where particles appear.</string>
 </resources>

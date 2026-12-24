@@ -15,4 +15,9 @@
     <string name="season_off_today">இன்று அணை</string>
     <string name="visualizer_season">தட்டச்சு செய்யும்போது பருவ விளைவு</string>
     <string name="visualizer_season_tip">ஒரு விளைவைத் தேர்ந்தெடுக்கவும், அல்லது நாட்காட்டியைப் பின்பற்ற தானியங்கியைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="visualizer_layer">துகள் அடுக்கு</string>
+    <string name="visualizer_layer_strip">பரிந்துரை பட்டை</string>
+    <string name="visualizer_layer_full">முழு விசைப்பலகை</string>
+    <string name="visualizer_layer_above">விசைப்பலகைக்கு மேலே</string>
+    <string name="visualizer_layer_tip">துகள்கள் தோன்றும் இடம்.</string>
 </resources>

@@ -42,6 +42,7 @@ object Settings {
     const val VISUALIZER_THEME = "VisualizerTheme" // 0 neon, 1 sunset, 2 ocean, 3 rainbow
     const val VISUALIZER_MODE = "VisualizerMode"   // 0 default, 1 tkey
     const val VISUALIZER_SEASON = "VisualizerSeason"   // 0 auto, 1 off, 2 snow, 3 confetti, 4 fireworks, 5 blossom
+    const val VISUALIZER_LAYER = "VisualizerLayer"   // 0 suggestion strip, 1 full keyboard, 2 above keyboard
     // am phim cach khi go English
     const val SPACE_LABEL = "SpaceLabel"   // Int: the name on the space bar. 0 TKey (default), 1 the typing language (Tiếng Việt / English)
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words

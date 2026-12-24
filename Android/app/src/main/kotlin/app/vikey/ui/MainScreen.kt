@@ -488,6 +488,24 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         }
                     }
                 }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.visualizer_layer, R.string.visualizer_layer_tip, Modifier.weight(1f))
+                    var vl by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_LAYER, 0)) }
+                    var vlOpen by remember { mutableStateOf(false) }
+                    val vlNames = listOf(stringResource(R.string.visualizer_layer_strip), stringResource(R.string.visualizer_layer_full), stringResource(R.string.visualizer_layer_above))
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { vlOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(vlNames[vl.coerceIn(0, 2)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(vlOpen, { vlOpen = false }) {
+                            vlNames.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { vl = i; prefs.edit().putInt(Settings.VISUALIZER_LAYER, i).apply(); vlOpen = false }, leadingIcon = { if (vl == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
                 run {
                     val hk = SeasonalEffect.activeKey(java.util.Calendar.getInstance())
                     var dismissed by remember { mutableStateOf(hk != null && SeasonalEffect.dismissedToday(prefs, hk)) }

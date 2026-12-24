@@ -15,4 +15,9 @@
     <string name="season_off_today">Dnes vypnout</string>
     <string name="visualizer_season">Sezónní efekt při psaní</string>
     <string name="visualizer_season_tip">Vyberte efekt nebo Auto pro sledování kalendáře.</string>
+    <string name="visualizer_layer">Vrstva částic</string>
+    <string name="visualizer_layer_strip">Panel návrhů</string>
+    <string name="visualizer_layer_full">Celá klávesnice</string>
+    <string name="visualizer_layer_above">Nad klávesnicí</string>
+    <string name="visualizer_layer_tip">Kde se částice objevují.</string>
 </resources>

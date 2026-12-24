@@ -173,7 +173,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (!shown) return@OnSharedPreferenceChangeListener
-        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON) applyVisualizer()
+        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
     }
 
     private fun applyVisualizer() {
@@ -209,11 +209,36 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
         visualizer = VisualizerView(this)
         root.addView(visualizer, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (52 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
+        applyVisualizerLayout()
         handBar = OneHandBar(this, { setHand(if (oneHand == 1) 2 else 1) }, { setHand(0) })
         handBar.visibility = View.GONE
         root.addView(handBar, FrameLayout.LayoutParams(0, heightPx()))
         emojiView = null; notesView = null; notesTyping = false; notesFromKey = false
         return root
+    }
+
+    private fun applyVisualizerLayout() {
+        val v = visualizer ?: return
+        val k = keyboard ?: return
+        val d = resources.displayMetrics.density
+        val layer = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+            .getInt(Settings.VISUALIZER_LAYER, 0)
+        val band = (48 * d).toInt()
+        (k.layoutParams as? FrameLayout.LayoutParams)?.let {
+            it.topMargin = if (layer == 2) band else 0
+            k.layoutParams = it
+        }
+        val lp = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            when (layer) {
+                1 -> heightPx()
+                2 -> band + (52 * d).toInt()
+                else -> (52 * d).toInt()
+            }
+        )
+        lp.gravity = android.view.Gravity.TOP
+        v.layoutParams = lp
+        v.bringToFront()
     }
 
     private var navInset = 0   // the system bar under the keys (px), kept for the next view

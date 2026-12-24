@@ -15,4 +15,9 @@
     <string name="season_off_today">Вимкнути сьогодні</string>
     <string name="visualizer_season">Сезонний ефект під час введення</string>
     <string name="visualizer_season_tip">Виберіть ефект або «Авто», щоб дотримуватися календаря.</string>
+    <string name="visualizer_layer">Шар частинок</string>
+    <string name="visualizer_layer_strip">Смуга підказок</string>
+    <string name="visualizer_layer_full">Уся клавіатура</string>
+    <string name="visualizer_layer_above">Над клавіатурою</string>
+    <string name="visualizer_layer_tip">Де з'являються частинки.</string>
 </resources>
