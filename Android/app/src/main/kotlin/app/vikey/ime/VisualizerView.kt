@@ -92,10 +92,12 @@ class VisualizerView @JvmOverloads constructor(
         val gap = width * 0.006f
         val bw = (width - gap * (n - 1)) / n
         val h = height.toFloat()
-        val inset = if (mode == 1) h * 0.14f else 0f
-        if (mode == 1) canvas.drawRoundRect(0f, 0f, width.toFloat(), h, h / 2f, h / 2f, bgPaint)
+        // TKey sits above the suggestion words: it draws only in the top slice; Default uses the whole strip
+        val usableH = if (mode == 1) h * 0.42f else h
+        val inset = if (mode == 1) usableH * 0.14f else 0f
+        if (mode == 1) canvas.drawRoundRect(0f, 0f, width.toFloat(), usableH, usableH / 2f, usableH / 2f, bgPaint)
         val top0 = inset
-        val bot = h - inset
+        val bot = usableH - inset
         val bandH = bot - top0
         val midY = (top0 + bot) / 2f
         paint.shader = shader
