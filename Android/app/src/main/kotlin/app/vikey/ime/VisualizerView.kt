@@ -93,7 +93,7 @@ class VisualizerView @JvmOverloads constructor(
         val bw = (width - gap * (n - 1)) / n
         val h = height.toFloat()
         // TKey sits above the suggestion words: it draws only in the top slice; Default uses the whole strip
-        val usableH = (if (mode == 1) h * 0.42f else h) * (2f / 3f)   // raised by a third, to the keyboard's top edge
+        val usableH = if (mode == 1) h * 0.42f else h   // raised by a third, to the keyboard's top edge
         val inset = if (mode == 1) usableH * 0.14f else 0f
         if (mode == 1) canvas.drawRoundRect(0f, 0f, width.toFloat(), usableH, usableH / 2f, usableH / 2f, bgPaint)
         val top0 = inset
