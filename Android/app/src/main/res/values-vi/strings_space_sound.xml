@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Ă‚m thanh phĂ­m cĂ¡ch</string>
-    <string name="space_snd_tip">Tiáº¿ng phĂ¡t ra khi pháº£n há»“i phĂ­m cĂ¡ch cĂ³ tiáº¿ng.</string>
-    <string name="space_snd_0">BĂ­p</string>
-    <string name="space_snd_1">GĂµ nháº¹</string>
-    <string name="space_snd_2">MĂµ gá»—</string>
-    <string name="space_snd_3">Giá»t nÆ°á»›c</string>
-    <string name="space_snd_4">ChuĂ´ng nhá»</string>
-    <string name="space_snd_5">Bá»‘p</string>
+    <string name="space_snd">Âm thanh phím cách</string>
+    <string name="space_snd_tip">Tiếng phát ra khi phản hồi phím cách có tiếng.</string>
+    <string name="space_snd_0">Bíp</string>
+    <string name="space_snd_1">Gõ nhẹ</string>
+    <string name="space_snd_2">Mõ gỗ</string>
+    <string name="space_snd_3">Giọt nước</string>
+    <string name="space_snd_4">Chuông nhỏ</string>
+    <string name="space_snd_5">Bốp</string>
 </resources>

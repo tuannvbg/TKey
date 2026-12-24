@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd_6">ĐŸÑ‚ÑƒÑˆĐºĐ°</string>
-    <string name="space_snd_7">Đ’ĐµÑ†ĐµÑ€</string>
-    <string name="space_snd_8">Đ¥Đ²Đ°Đ»Ñ–</string>
-    <string name="space_snd_9">Đ“Ñ€Đ¾Đ¼</string>
-    <string name="space_snd_10">Đ”Đ¾Đ¶Đ´Đ¶</string>
-    <string name="space_snd_11">Đ¦Đ²Ñ‹Ñ€ĐºÑƒĐ½</string>
+    <string name="space_snd_6">Птушка</string>
+    <string name="space_snd_7">Вецер</string>
+    <string name="space_snd_8">Хвалі</string>
+    <string name="space_snd_9">Гром</string>
+    <string name="space_snd_10">Дождж</string>
+    <string name="space_snd_11">Цвыркун</string>
 </resources>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Đ“ÑƒĐº Đ¿Ñ€Đ°Đ±ĐµĐ»Ñƒ</string>
-    <string name="space_snd_tip">Đ“ÑƒĐº, ÑĐºÑ– Đ²Ñ‹Đ´Đ°Đµ Đ¿Ñ€Đ°Đ±ĐµĐ», ĐºĐ°Đ»Ñ– Đ²Đ¾Đ´Đ³ÑƒĐº ÑƒĐºĐ»ÑÑ‡Đ°Đ½Ñ‹ Đ½Đ° Đ³ÑƒĐº.</string>
-    <string name="space_snd_0">Đ‘Ñ–Đ¿</string>
-    <string name="space_snd_1">Đ¡Ñ‚ÑƒĐº</string>
-    <string name="space_snd_2">Đ”Ñ€Đ°ÑĐ»ÑĐ½Ñ‹ Đ±Đ»Đ¾Đº</string>
-    <string name="space_snd_3">ĐÑ€Đ¾Đ¿Đ»Ñ Đ²Đ°Đ´Ñ‹</string>
-    <string name="space_snd_4">Đ—Đ²Đ°Đ½Đ¾Ñ‡Đ°Đº</string>
-    <string name="space_snd_5">ĐŸÑÑ‚Ñ€Ñ‹Đº</string>
+    <string name="space_snd">Гук прабелу</string>
+    <string name="space_snd_tip">Гук, які выдае прабел, калі водгук уключаны на гук.</string>
+    <string name="space_snd_0">Біп</string>
+    <string name="space_snd_1">Стук</string>
+    <string name="space_snd_2">Драўляны блок</string>
+    <string name="space_snd_3">Кропля вады</string>
+    <string name="space_snd_4">Званочак</string>
+    <string name="space_snd_5">Пстрык</string>
 </resources>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">à®¸à¯à®ªà¯‡à®¸à¯ à®ªà®¾à®°à¯ à®’à®²à®¿</string>
-    <string name="space_snd_tip">à®¸à¯à®ªà¯‡à®¸à¯ à®ªà®¾à®°à¯ à®ªà®¿à®©à¯à®©à¯‚à®Ÿà¯à®Ÿà®®à¯ à®’à®²à®¿à®¯à®¾à®• à®‡à®°à¯à®•à¯à®•à¯à®®à¯à®ªà¯‹à®¤à¯ à®…à®¤à¯ à®à®´à¯à®ªà¯à®ªà¯à®®à¯ à®’à®²à®¿.</string>
-    <string name="space_snd_0">à®ªà¯€à®ªà¯</string>
-    <string name="space_snd_1">à®¤à®Ÿà¯à®Ÿà¯</string>
-    <string name="space_snd_2">à®®à®°à®¤à¯à®¤à¯à®£à¯à®Ÿà¯</string>
-    <string name="space_snd_3">à®¨à¯€à®°à¯à®¤à¯à®¤à¯à®³à®¿</string>
-    <string name="space_snd_4">à®®à®£à®¿</string>
-    <string name="space_snd_5">à®ªà®¾à®ªà¯</string>
+    <string name="space_snd">ஸ்பேஸ் பார் ஒலி</string>
+    <string name="space_snd_tip">ஸ்பேஸ் பார் பின்னூட்டம் ஒலியாக இருக்கும்போது அது எழுப்பும் ஒலி.</string>
+    <string name="space_snd_0">பீப்</string>
+    <string name="space_snd_1">தட்டு</string>
+    <string name="space_snd_2">மரத்துண்டு</string>
+    <string name="space_snd_3">நீர்த்துளி</string>
+    <string name="space_snd_4">மணி</string>
+    <string name="space_snd_5">பாப்</string>
 </resources>

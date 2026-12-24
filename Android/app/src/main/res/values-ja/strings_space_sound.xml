@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">ă‚¹ăƒăƒ¼ă‚¹ă‚­ăƒ¼ă®éŸ³</string>
-    <string name="space_snd_tip">ă‚¹ăƒăƒ¼ă‚¹ă‚­ăƒ¼ă®ăƒ•ă‚£ăƒ¼ăƒ‰ăƒăƒƒă‚¯ăŒéŸ³ă®ă¨ăă«å‡ºă‚‹éŸ³ă€‚</string>
-    <string name="space_snd_0">ăƒ“ăƒ¼ăƒ—</string>
-    <string name="space_snd_1">ă‚¿ăƒƒăƒ—</string>
-    <string name="space_snd_2">æœ¨é­</string>
-    <string name="space_snd_3">æ°´æ»´</string>
-    <string name="space_snd_4">ăƒ™ăƒ«</string>
-    <string name="space_snd_5">ăƒăƒƒăƒ—</string>
+    <string name="space_snd">スペースキーの音</string>
+    <string name="space_snd_tip">スペースキーのフィードバックが音のときに出る音。</string>
+    <string name="space_snd_0">ビープ</string>
+    <string name="space_snd_1">タップ</string>
+    <string name="space_snd_2">木魚</string>
+    <string name="space_snd_3">水滴</string>
+    <string name="space_snd_4">ベル</string>
+    <string name="space_snd_5">ポップ</string>
 </resources>

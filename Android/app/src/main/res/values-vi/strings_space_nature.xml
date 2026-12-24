@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="space_snd_6">Chim</string>
-    <string name="space_snd_7">GiĂ³</string>
-    <string name="space_snd_8">SĂ³ng</string>
-    <string name="space_snd_9">Sáº¥m chá»›p</string>
-    <string name="space_snd_10">MÆ°a</string>
-    <string name="space_snd_11">Dáº¿</string>
+    <string name="space_snd_7">Gió</string>
+    <string name="space_snd_8">Sóng</string>
+    <string name="space_snd_9">Sấm chớp</string>
+    <string name="space_snd_10">Mưa</string>
+    <string name="space_snd_11">Dế</string>
 </resources>

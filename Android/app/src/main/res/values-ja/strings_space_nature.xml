@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd_6">é³¥</string>
-    <string name="space_snd_7">é¢¨</string>
-    <string name="space_snd_8">æ³¢</string>
-    <string name="space_snd_9">é›·</string>
-    <string name="space_snd_10">é›¨</string>
-    <string name="space_snd_11">ă‚³ă‚ªăƒ­ă‚®</string>
+    <string name="space_snd_6">鳥</string>
+    <string name="space_snd_7">風</string>
+    <string name="space_snd_8">波</string>
+    <string name="space_snd_9">雷</string>
+    <string name="space_snd_10">雨</string>
+    <string name="space_snd_11">コオロギ</string>
 </resources>

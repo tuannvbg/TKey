@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">́¤í˜́´́¤ë°” ́†Œë¦¬</string>
-    <string name="space_snd_tip">́¤í˜́´́¤ë°” í”¼ë“œë°±́´ ́†Œë¦¬́¼ ë•Œ ë‚˜ë” ́†Œë¦¬.</string>
-    <string name="space_snd_0">́‚</string>
-    <string name="space_snd_1">í†¡</string>
-    <string name="space_snd_2">ë‚˜ë¬´</string>
-    <string name="space_snd_3">ë¬¼ë°©́¸</string>
-    <string name="space_snd_4">ë°©́¸</string>
-    <string name="space_snd_5">íŒ</string>
+    <string name="space_snd">스페이스바 소리</string>
+    <string name="space_snd_tip">스페이스바 피드백이 소리일 때 나는 소리.</string>
+    <string name="space_snd_0">삐</string>
+    <string name="space_snd_1">톡</string>
+    <string name="space_snd_2">나무</string>
+    <string name="space_snd_3">물방울</string>
+    <string name="space_snd_4">방울</string>
+    <string name="space_snd_5">팝</string>
 </resources>

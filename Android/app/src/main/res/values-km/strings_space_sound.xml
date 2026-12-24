@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">áŸáŸ†á¡áŸá„á‚áŸ’áá¶á”áŸ‹á…á»á…á…á“áŸ’á›áŸ„áŸ‡</string>
-    <string name="space_snd_tip">áŸáŸ†á¡áŸá„ááŸ‚á›á…áŸá‰á–á¸á‚áŸ’áá¶á”áŸ‹á…á»á…á…á“áŸ’á›áŸ„áŸ‡ á“áŸ…á–áŸá›á€áŸ†áááŸ‹á€á¶áá†áŸ’á›á¾á™áá”á‡á¶áŸáŸ†á¡áŸá„áŸ”</string>
-    <string name="space_snd_0">á”áŸá¸á”</string>
-    <string name="space_snd_1">á‚áŸ„áŸ‡</string>
-    <string name="space_snd_2">á”á“áŸ’á‘áŸ‡áˆá¾</string>
-    <string name="space_snd_3">ááŸ†áá€áŸ‹á‘á¹á€</string>
-    <string name="space_snd_4">á€ááŸ’áá¹á„</string>
-    <string name="space_snd_5">á•á»áŸ</string>
+    <string name="space_snd">សំឡេងគ្រាប់ចុចចន្លោះ</string>
+    <string name="space_snd_tip">សំឡេងដែលចេញពីគ្រាប់ចុចចន្លោះ នៅពេលកំណត់ការឆ្លើយតបជាសំឡេង។</string>
+    <string name="space_snd_0">ប៊ីប</string>
+    <string name="space_snd_1">គោះ</string>
+    <string name="space_snd_2">បន្ទះឈើ</string>
+    <string name="space_snd_3">តំណក់ទឹក</string>
+    <string name="space_snd_4">កណ្ដឹង</string>
+    <string name="space_snd_5">ផុស</string>
 </resources>

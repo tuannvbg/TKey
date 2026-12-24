@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">àºªàº½àº‡àº›àº¸à»ˆàº¡àºàº°àº«àº§à»ˆàº²àº‡</string>
-    <string name="space_snd_tip">àºªàº½àº‡àº—àºµà»ˆàº­àº­àºàºˆàº²àºàº›àº¸à»ˆàº¡àºàº°àº«àº§à»ˆàº²àº‡ à»€àº¡àº·à»ˆàº­àº•àº±à»‰àº‡àºàº²àº™àº•àº­àºàºªàº°à»œàº­àº‡à»€àº›àº±àº™àºªàº½àº‡.</string>
-    <string name="space_snd_0">àºàºµàº</string>
-    <string name="space_snd_1">à»€àº„àº²àº°</string>
-    <string name="space_snd_2">à»àºœà»ˆàº™à»„àº¡à»‰</string>
-    <string name="space_snd_3">àº¢àº­àº”àº™à»‰àº³</string>
-    <string name="space_snd_4">àºàº°àº”àº´à»ˆàº‡</string>
-    <string name="space_snd_5">àº›àº­àº</string>
+    <string name="space_snd">ສຽງປຸ່ມຍະຫວ່າງ</string>
+    <string name="space_snd_tip">ສຽງທີ່ອອກຈາກປຸ່ມຍະຫວ່າງ ເມື່ອຕັ້ງການຕອບສະໜອງເປັນສຽງ.</string>
+    <string name="space_snd_0">ບີບ</string>
+    <string name="space_snd_1">ເຄາະ</string>
+    <string name="space_snd_2">ແຜ່ນໄມ້</string>
+    <string name="space_snd_3">ຢອດນ້ຳ</string>
+    <string name="space_snd_4">ກະດິ່ງ</string>
+    <string name="space_snd_5">ປອບ</string>
 </resources>

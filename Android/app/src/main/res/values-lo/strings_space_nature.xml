@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd_6">àº™àº»àº</string>
-    <string name="space_snd_7">àº¥àº»àº¡</string>
-    <string name="space_snd_8">àº„àº·à»‰àº™</string>
-    <string name="space_snd_9">àºŸà»‰àº²àºœà»ˆàº²</string>
-    <string name="space_snd_10">àºàº»àº™</string>
-    <string name="space_snd_11">àºˆàºµà»ˆà»€àº«àº¼àº±à»‰àº‡</string>
+    <string name="space_snd_6">ນົກ</string>
+    <string name="space_snd_7">ລົມ</string>
+    <string name="space_snd_8">ຄື້ນ</string>
+    <string name="space_snd_9">ຟ້າຜ່າ</string>
+    <string name="space_snd_10">ຝົນ</string>
+    <string name="space_snd_11">ຈີ່ເຫຼັ້ງ</string>
 </resources>

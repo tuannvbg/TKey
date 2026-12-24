@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd_6">à¤ªà¤•à¥à¤·à¥€</string>
-    <string name="space_snd_7">à¤¹à¤µà¤¾</string>
-    <string name="space_snd_8">à¤²à¤¹à¤°à¥‡à¤‚</string>
-    <string name="space_snd_9">à¤—à¤¡à¤¼à¤—à¤¡à¤¼à¤¾à¤¹à¤Ÿ</string>
-    <string name="space_snd_10">à¤¬à¤¾à¤°à¤¿à¤¶</string>
-    <string name="space_snd_11">à¤à¥€à¤‚à¤—à¥à¤°</string>
+    <string name="space_snd_6">पक्षी</string>
+    <string name="space_snd_7">हवा</string>
+    <string name="space_snd_8">लहरें</string>
+    <string name="space_snd_9">गड़गड़ाहट</string>
+    <string name="space_snd_10">बारिश</string>
+    <string name="space_snd_11">झींगुर</string>
 </resources>

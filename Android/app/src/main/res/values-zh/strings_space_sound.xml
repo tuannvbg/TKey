@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">ç©ºæ ¼é”®å£°éŸ³</string>
-    <string name="space_snd_tip">ç©ºæ ¼é”®åé¦ˆè®¾ä¸ºå£°éŸ³æ—¶å‘å‡ºç„å£°éŸ³ă€‚</string>
-    <string name="space_snd_0">å“”</string>
-    <string name="space_snd_1">è½»æ•²</string>
-    <string name="space_snd_2">æœ¨é±¼</string>
-    <string name="space_snd_3">æ°´æ»´</string>
-    <string name="space_snd_4">å°é“ƒ</string>
-    <string name="space_snd_5">ç °</string>
+    <string name="space_snd">空格键声音</string>
+    <string name="space_snd_tip">空格键反馈设为声音时发出的声音。</string>
+    <string name="space_snd_0">哔</string>
+    <string name="space_snd_1">轻敲</string>
+    <string name="space_snd_2">木鱼</string>
+    <string name="space_snd_3">水滴</string>
+    <string name="space_snd_4">小铃</string>
+    <string name="space_snd_5">砰</string>
 </resources>

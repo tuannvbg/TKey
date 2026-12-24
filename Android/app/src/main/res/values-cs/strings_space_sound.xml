@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Zvuk mezernĂ­ku</string>
-    <string name="space_snd_tip">Zvuk mezernĂ­ku, kdyÅ¾ je odezva nastavena na zvuk.</string>
-    <string name="space_snd_0">PĂ­pnutĂ­</string>
-    <string name="space_snd_1">Å¤uknutĂ­</string>
-    <string name="space_snd_2">DÅ™evÄ›nĂ½ blok</string>
+    <string name="space_snd">Zvuk mezerníku</string>
+    <string name="space_snd_tip">Zvuk mezerníku, když je odezva nastavena na zvuk.</string>
+    <string name="space_snd_0">Pípnutí</string>
+    <string name="space_snd_1">Ťuknutí</string>
+    <string name="space_snd_2">Dřevěný blok</string>
     <string name="space_snd_3">Kapka vody</string>
-    <string name="space_snd_4">ZvoneÄek</string>
+    <string name="space_snd_4">Zvoneček</string>
     <string name="space_snd_5">Pop</string>
 </resources>

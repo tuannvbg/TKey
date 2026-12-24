@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd_6">á”á€áŸ’áŸá¸</string>
-    <string name="space_snd_7">ááŸ’á™á›áŸ‹</string>
-    <string name="space_snd_8">áá›á€</string>
-    <string name="space_snd_9">á•áŸ’á‚áá›á¶á“áŸ‹</string>
-    <string name="space_snd_10">á—áŸ’á›áŸ€á„</string>
-    <string name="space_snd_11">á…á„áŸ’áá·á</string>
+    <string name="space_snd_6">បក្សី</string>
+    <string name="space_snd_7">ខ្យល់</string>
+    <string name="space_snd_8">រលក</string>
+    <string name="space_snd_9">ផ្គរលាន់</string>
+    <string name="space_snd_10">ភ្លៀង</string>
+    <string name="space_snd_11">ចង្រិត</string>
 </resources>

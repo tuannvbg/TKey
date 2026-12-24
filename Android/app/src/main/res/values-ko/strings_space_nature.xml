@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd_6">́ƒˆ</string>
-    <string name="space_snd_7">ë°”ëŒ</string>
-    <string name="space_snd_8">íŒŒë„</string>
-    <string name="space_snd_9">́²œë‘¥</string>
-    <string name="space_snd_10">ë¹„</string>
-    <string name="space_snd_11">ê·€ëœë¼ë¯¸</string>
+    <string name="space_snd_6">새</string>
+    <string name="space_snd_7">바람</string>
+    <string name="space_snd_8">파도</string>
+    <string name="space_snd_9">천둥</string>
+    <string name="space_snd_10">비</string>
+    <string name="space_snd_11">귀뚜라미</string>
 </resources>
