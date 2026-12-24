@@ -1,7 +1,7 @@
 name: android
 on:
   push:
-    branches: [main, android, vni]
+    branches: [main, android, vni, dev]
     tags: ['v*']
     paths: ['Android/**', 'Engine/**', 'iOS/Keyboard/*.bin', 'iOS/Keyboard/NextWords.tsv', 'App/Resources/Emoji.json', 'project.yml', '.github/workflows/android.yml']
   pull_request:
