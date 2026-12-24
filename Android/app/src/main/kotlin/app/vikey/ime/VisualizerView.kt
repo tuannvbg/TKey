@@ -144,5 +144,8 @@ class VisualizerView @JvmOverloads constructor(
         canvas.restore()
     }
 
+    fun pauseAnimation() { stop() }
+    fun resumeAnimation() { if (style != Style.OFF || season != Season.NONE) start() }
+
     override fun onDetachedFromWindow() { super.onDetachedFromWindow(); stop() }
 }

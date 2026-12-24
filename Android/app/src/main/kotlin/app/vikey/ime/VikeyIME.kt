@@ -172,7 +172,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
 
     private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME) applyVisualizer()
+        if (!shown) return@OnSharedPreferenceChangeListener
+        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON) applyVisualizer()
     }
 
     private fun applyVisualizer() {
@@ -298,6 +299,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         super.onWindowShown()
         shown = true
         if (!::keyboard.isInitialized) return
+        applyVisualizer()
+        visualizer?.resumeAnimation()
         keyboard.animatesLanguage = true
         SuggestLM.warmUp(vietnameseFirst = driver.language == 1) { scheduleSuggestions() }
         keyboard.playMarkIntro()
@@ -309,6 +312,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     override fun onWindowHidden() {
         super.onWindowHidden()
         shown = false
+        visualizer?.pauseAnimation()
         SuggestLM.coolDown()
         Thread { UserWords.shared.flush() }.start()
     }
