@@ -22,6 +22,13 @@ Nền tảng: A = Android, I = iOS, D = Windows, macOS, Linux (máy tính)
 | Profiles | ý tưởng | Cục bộ trước; tách ghi chú, gõ tắt, thiết lập, từ học, thống kê; xuất nhập theo profile; có thể tự đổi theo app. Đăng nhập, đồng bộ Gmail để sau. Clipboard nhạy cảm cần xử lý cẩn thận. |
 | Tự tạo theme riêng | ý tưởng | Sau khi theme có sẵn chạy ổn. |
 
+| Âm phím cách ngẫu nhiên | ý tưởng | Mỗi lần bấm chọn ngẫu nhiên trong 2–3 biến thể (mưa, sóng, chim) để không lặp y hệt; sửa `SpaceFeedback.play`. |
+| Thanh âm lượng riêng phím cách | ý tưởng | Lưu `SPACE_VOLUME` trong Prefs; truyền vào `SoundPool.play` thay cho mức 0.9f cố định. |
+| Tôn trọng chế độ im lặng | ý tưởng | Đọc `AudioManager.ringerMode`; máy đang Silent/Vibrate thì tự chuyển rung hoặc tắt tiếng. |
+| Âm theo ngôn ngữ gõ | ý tưởng | Bộ âm khác nhau cho VI/EN (hoặc tắt theo ngôn ngữ), đọc `prefs.language` khi play. |
+| Fade-out cuối âm dài | ý tưởng | Nhân đường bao giảm ~30ms cuối trong synth() để hết tiếng tách ở thunder/waves. |
+| Gói âm thanh cuộc sống | ý tưởng | Thêm bàn phím cơ, giọt nước, chuông gió — vẫn tổng hợp bằng code, không cần file âm. |
+
 ## Đổ bộ sang nền tảng khác (sau khi Android đủ tính năng)
 
 | Ý tưởng | Trạng thái | Ghi chú |
