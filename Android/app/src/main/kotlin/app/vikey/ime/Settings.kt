@@ -53,6 +53,7 @@ object Settings {
     const val DEBUG_NUDGE = "DebugNudge"
 
     val defaults = mapOf(
+        NUMBER_ROW to true,
         AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
         RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, SUGGEST_IN_WEB to false, PHRASE_SUGGEST to true, STRIP_SETTINGS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
         NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, RESPECT_INCOGNITO to false, KEY_SOUND to false, EXPORT_LEARNED to true,
