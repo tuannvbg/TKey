@@ -8,4 +8,7 @@
     <string name="space_snd_3">Крапля води</string>
     <string name="space_snd_4">Дзвіночок</string>
     <string name="space_snd_5">Хлопок</string>
+
+    <string name="space_snd_en">Звук пробілу</string>
+    <string name="space_snd_en_tip">Звук, який видає пробіл, коли відгук увімкнено на звук.</string>
 </resources>

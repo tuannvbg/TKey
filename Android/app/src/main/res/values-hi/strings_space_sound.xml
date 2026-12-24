@@ -8,4 +8,7 @@
     <string name="space_snd_3">पानी की बूंद</string>
     <string name="space_snd_4">घंटी</string>
     <string name="space_snd_5">पॉप</string>
+
+    <string name="space_snd_en">स्पेस बार ध्वनि</string>
+    <string name="space_snd_en_tip">स्पेस बार द्वारा निकाली गई ध्वनि जब प्रतिक्रिया ध्वनि पर हो।</string>
 </resources>

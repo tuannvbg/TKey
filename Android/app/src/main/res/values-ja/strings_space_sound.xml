@@ -8,4 +8,7 @@
     <string name="space_snd_3">水滴</string>
     <string name="space_snd_4">ベル</string>
     <string name="space_snd_5">ポップ</string>
+
+    <string name="space_snd_en">スペースキーの音</string>
+    <string name="space_snd_en_tip">スペースキーのフィードバックが音のときに出る音。</string>
 </resources>

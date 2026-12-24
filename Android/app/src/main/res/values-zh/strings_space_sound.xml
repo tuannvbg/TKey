@@ -8,4 +8,7 @@
     <string name="space_snd_3">水滴</string>
     <string name="space_snd_4">小铃</string>
     <string name="space_snd_5">砰</string>
+
+    <string name="space_snd_en">空格键声音</string>
+    <string name="space_snd_en_tip">空格键反馈设为声音时发出的声音。</string>
 </resources>

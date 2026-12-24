@@ -8,4 +8,7 @@
     <string name="space_snd_3">Кропля вады</string>
     <string name="space_snd_4">Званочак</string>
     <string name="space_snd_5">Пстрык</string>
+
+    <string name="space_snd_en">Гук прабелу</string>
+    <string name="space_snd_en_tip">Гук, які выдае прабел, калі водгук уключаны на гук.</string>
 </resources>

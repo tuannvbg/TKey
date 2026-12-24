@@ -8,4 +8,7 @@
     <string name="space_snd_3">Wassertropfen</string>
     <string name="space_snd_4">Glocke</string>
     <string name="space_snd_5">Plop</string>
+
+    <string name="space_snd_en">Leertasten-Ton</string>
+    <string name="space_snd_en_tip">Der Ton der Leertaste, wenn die Rückmeldung auf Ton steht.</string>
 </resources>

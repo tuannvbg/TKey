@@ -8,4 +8,7 @@
     <string name="space_snd_3">물방울</string>
     <string name="space_snd_4">방울</string>
     <string name="space_snd_5">팝</string>
+
+    <string name="space_snd_en">스페이스바 소리</string>
+    <string name="space_snd_en_tip">스페이스바 피드백이 소리일 때 나는 소리.</string>
 </resources>

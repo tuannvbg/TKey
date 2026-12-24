@@ -8,4 +8,7 @@
     <string name="space_snd_3">Капля воды</string>
     <string name="space_snd_4">Колокольчик</string>
     <string name="space_snd_5">Хлопок</string>
+
+    <string name="space_snd_en">Звук пробела</string>
+    <string name="space_snd_en_tip">Звук, который издаёт пробел, когда отклик включён на звук.</string>
 </resources>

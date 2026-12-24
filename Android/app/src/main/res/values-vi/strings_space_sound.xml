@@ -8,4 +8,7 @@
     <string name="space_snd_3">Giọt nước</string>
     <string name="space_snd_4">Chuông nhỏ</string>
     <string name="space_snd_5">Bốp</string>
+
+    <string name="space_snd_en">Âm thanh phím cách</string>
+    <string name="space_snd_en_tip">Tiếng phát ra khi phản hồi phím cách có tiếng.</string>
 </resources>

@@ -8,4 +8,7 @@
     <string name="space_snd_3">Kapka vody</string>
     <string name="space_snd_4">Zvoneček</string>
     <string name="space_snd_5">Pop</string>
+
+    <string name="space_snd_en">Zvuk mezerníku</string>
+    <string name="space_snd_en_tip">Zvuk mezerníku, když je odezva nastavena na zvuk.</string>
 </resources>
