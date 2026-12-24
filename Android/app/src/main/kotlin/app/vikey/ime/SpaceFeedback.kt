@@ -10,22 +10,26 @@ import android.os.VibratorManager
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.sin
 
 /** Feedback for the space bar only (Settings > space bar feedback): 0 off, 1 vibrate, 2 sound, 3 both.
- *  Longer buzz and its own set of sounds (all made in code, no audio files): 0 beep, 1 tap, 2 wood, 3 drop, 4 chime, 5 pop,
- *  6 bird, 7 wind, 8 waves, 9 thunder, 10 rain, 11 cricket. */
+ *  Longer buzz and its own set of sounds (all made in code, no audio files): 0 beep, 1 tap, 2 wood, 3 drop,
+ *  4 chime, 5 pop, 6 bird, 7 wind, 8 waves, 9 thunder, 10 rain, 11 cricket. */
 object SpaceFeedback {
     const val COUNT = 12
     private const val RATE = 44100
+    private const val SND_VER = 2   // tang moi khi doi synth(), de khong dung lai file cache cu
+
     private var pool: SoundPool? = null
     private val ids = IntArray(COUNT)
-    private val ready = HashSet<Int>()
+    private val ready = ConcurrentHashMap.newKeySet<Int>()   // an toan giua callback SoundPool va luong UI
     private var vibrator: Vibrator? = null
 
+    @Synchronized
     fun prepare(ctx: Context) {
         if (pool != null) return
         try {
@@ -33,11 +37,14 @@ object SpaceFeedback {
             vibrator = if (Build.VERSION.SDK_INT >= 31)
                 (app.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
             else @Suppress("DEPRECATION") app.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-            val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
+
+            val attrs = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
             val sp = SoundPool.Builder().setMaxStreams(2).setAudioAttributes(attrs).build()
             sp.setOnLoadCompleteListener { _, sid, status -> if (status == 0) ready.add(sid) }
             for (k in 0 until COUNT) {
-                val f = File(app.cacheDir, "space-snd-$k.wav")
+                val f = File(app.cacheDir, "space-snd-v$SND_VER-$k.wav")
                 if (!f.exists() || f.length() == 0L) f.writeBytes(wav(k))
                 ids[k] = sp.load(f.path, 1)
             }
