@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">ສຽງປຸ່ມຍະຫວ່າງ</string>
+    <string name="space_snd">ເມື່ອພິມພາສາຫວຽດ</string>
     <string name="space_snd_tip">ສຽງທີ່ອອກຈາກປຸ່ມຍະຫວ່າງ ເມື່ອຕັ້ງການຕອບສະໜອງເປັນສຽງ.</string>
     <string name="space_snd_0">ບີບ</string>
     <string name="space_snd_1">ເຄາະ</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">ກະດິ່ງ</string>
     <string name="space_snd_5">ປອບ</string>
 
-    <string name="space_snd_en">ສຽງປຸ່ມຍະຫວ່າງ</string>
+    <string name="space_snd_en">ເມື່ອພິມພາສາອັງກິດ</string>
     <string name="space_snd_en_tip">ສຽງທີ່ອອກຈາກປຸ່ມຍະຫວ່າງ ເມື່ອຕັ້ງການຕອບສະໜອງເປັນສຽງ.</string>
 </resources>

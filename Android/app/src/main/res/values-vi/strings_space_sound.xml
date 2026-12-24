@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Âm thanh phím cách</string>
+    <string name="space_snd">Khi gõ tiếng Việt</string>
     <string name="space_snd_tip">Tiếng phát ra khi phản hồi phím cách có tiếng.</string>
     <string name="space_snd_0">Bíp</string>
     <string name="space_snd_1">Gõ nhẹ</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">Chuông nhỏ</string>
     <string name="space_snd_5">Bốp</string>
 
-    <string name="space_snd_en">Âm thanh phím cách</string>
+    <string name="space_snd_en">Khi gõ tiếng Anh</string>
     <string name="space_snd_en_tip">Tiếng phát ra khi phản hồi phím cách có tiếng.</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">ஸ்பேஸ் பார் ஒலி</string>
+    <string name="space_snd">வியட்நாமீஸ் தட்டச்சு செய்யும்போது</string>
     <string name="space_snd_tip">ஸ்பேஸ் பார் பின்னூட்டம் ஒலியாக இருக்கும்போது அது எழுப்பும் ஒலி.</string>
     <string name="space_snd_0">பீப்</string>
     <string name="space_snd_1">தட்டு</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">மணி</string>
     <string name="space_snd_5">பாப்</string>
 
-    <string name="space_snd_en">ஸ்பேஸ் பார் ஒலி</string>
+    <string name="space_snd_en">ஆங்கிலம் தட்டச்சு செய்யும்போது</string>
     <string name="space_snd_en_tip">ஸ்பேஸ் பார் பின்னூட்டம் ஒலியாக இருக்கும்போது அது எழுப்பும் ஒலி.</string>
 </resources>

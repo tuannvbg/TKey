@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">स्पेस बार ध्वनि</string>
+    <string name="space_snd">वियतनामी में टाइप करते समय</string>
     <string name="space_snd_tip">स्पेस बार द्वारा निकाली गई ध्वनि जब प्रतिक्रिया ध्वनि पर हो।</string>
     <string name="space_snd_0">बीप</string>
     <string name="space_snd_1">टैप</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">घंटी</string>
     <string name="space_snd_5">पॉप</string>
 
-    <string name="space_snd_en">स्पेस बार ध्वनि</string>
+    <string name="space_snd_en">अंग्रेज़ी में टाइप करते समय</string>
     <string name="space_snd_en_tip">स्पेस बार द्वारा निकाली गई ध्वनि जब प्रतिक्रिया ध्वनि पर हो।</string>
 </resources>

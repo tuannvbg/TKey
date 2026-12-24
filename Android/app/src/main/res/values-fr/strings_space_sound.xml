@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Son de la barre d\'espace</string>
+    <string name="space_snd">En saisie vietnamienne</string>
     <string name="space_snd_tip">Le son émis par la barre d\'espace lorsque le retour est réglé sur son.</string>
     <string name="space_snd_0">Bip</string>
     <string name="space_snd_1">Tape</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">Clochette</string>
     <string name="space_snd_5">Pop</string>
 
-    <string name="space_snd_en">Son de la barre d\'espace</string>
+    <string name="space_snd_en">En saisie anglaise</string>
     <string name="space_snd_en_tip">Le son émis par la barre d\'espace lorsque le retour est réglé sur son.</string>
 </resources>

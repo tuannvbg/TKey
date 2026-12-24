@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Leertasten-Ton</string>
+    <string name="space_snd">Beim Tippen auf Vietnamesisch</string>
     <string name="space_snd_tip">Der Ton der Leertaste, wenn die Rückmeldung auf Ton steht.</string>
     <string name="space_snd_0">Piep</string>
     <string name="space_snd_1">Tippen</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">Glocke</string>
     <string name="space_snd_5">Plop</string>
 
-    <string name="space_snd_en">Leertasten-Ton</string>
+    <string name="space_snd_en">Beim Tippen auf Englisch</string>
     <string name="space_snd_en_tip">Der Ton der Leertaste, wenn die Rückmeldung auf Ton steht.</string>
 </resources>

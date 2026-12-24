@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Звук пробела</string>
+    <string name="space_snd">При вводе на вьетнамском</string>
     <string name="space_snd_tip">Звук, который издаёт пробел, когда отклик включён на звук.</string>
     <string name="space_snd_0">Бип</string>
     <string name="space_snd_1">Стук</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">Колокольчик</string>
     <string name="space_snd_5">Хлопок</string>
 
-    <string name="space_snd_en">Звук пробела</string>
+    <string name="space_snd_en">При вводе на английском</string>
     <string name="space_snd_en_tip">Звук, который издаёт пробел, когда отклик включён на звук.</string>
 </resources>

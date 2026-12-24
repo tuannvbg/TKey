@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">空格键声音</string>
+    <string name="space_snd">输入越南语时</string>
     <string name="space_snd_tip">空格键反馈设为声音时发出的声音。</string>
     <string name="space_snd_0">哔</string>
     <string name="space_snd_1">轻敲</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">小铃</string>
     <string name="space_snd_5">砰</string>
 
-    <string name="space_snd_en">空格键声音</string>
+    <string name="space_snd_en">输入英语时</string>
     <string name="space_snd_en_tip">空格键反馈设为声音时发出的声音。</string>
 </resources>

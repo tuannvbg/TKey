@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Zvuk mezerníku</string>
+    <string name="space_snd">Při psaní vietnamsky</string>
     <string name="space_snd_tip">Zvuk mezerníku, když je odezva nastavena na zvuk.</string>
     <string name="space_snd_0">Pípnutí</string>
     <string name="space_snd_1">Ťuknutí</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">Zvoneček</string>
     <string name="space_snd_5">Pop</string>
 
-    <string name="space_snd_en">Zvuk mezerníku</string>
+    <string name="space_snd_en">Při psaní anglicky</string>
     <string name="space_snd_en_tip">Zvuk mezerníku, když je odezva nastavena na zvuk.</string>
 </resources>

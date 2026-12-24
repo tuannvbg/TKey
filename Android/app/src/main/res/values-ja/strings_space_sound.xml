@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">スペースキーの音</string>
+    <string name="space_snd">ベトナム語入力時</string>
     <string name="space_snd_tip">スペースキーのフィードバックが音のときに出る音。</string>
     <string name="space_snd_0">ビープ</string>
     <string name="space_snd_1">タップ</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">ベル</string>
     <string name="space_snd_5">ポップ</string>
 
-    <string name="space_snd_en">スペースキーの音</string>
+    <string name="space_snd_en">英語入力時</string>
     <string name="space_snd_en_tip">スペースキーのフィードバックが音のときに出る音。</string>
 </resources>

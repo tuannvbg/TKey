@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">스페이스바 소리</string>
+    <string name="space_snd">베트남어 입력 시</string>
     <string name="space_snd_tip">스페이스바 피드백이 소리일 때 나는 소리.</string>
     <string name="space_snd_0">삐</string>
     <string name="space_snd_1">톡</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">방울</string>
     <string name="space_snd_5">팝</string>
 
-    <string name="space_snd_en">스페이스바 소리</string>
+    <string name="space_snd_en">영어 입력 시</string>
     <string name="space_snd_en_tip">스페이스바 피드백이 소리일 때 나는 소리.</string>
 </resources>

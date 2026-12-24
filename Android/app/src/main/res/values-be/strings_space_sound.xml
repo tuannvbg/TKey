@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Гук прабелу</string>
+    <string name="space_snd">Пры ўводзе па-в\'етнамску</string>
     <string name="space_snd_tip">Гук, які выдае прабел, калі водгук уключаны на гук.</string>
     <string name="space_snd_0">Біп</string>
     <string name="space_snd_1">Стук</string>
@@ -9,6 +9,6 @@
     <string name="space_snd_4">Званочак</string>
     <string name="space_snd_5">Пстрык</string>
 
-    <string name="space_snd_en">Гук прабелу</string>
+    <string name="space_snd_en">Пры ўводзе па-ангельску</string>
     <string name="space_snd_en_tip">Гук, які выдае прабел, калі водгук уключаны на гук.</string>
 </resources>
