@@ -166,6 +166,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         }
     }
 
+    private var visualizer: VisualizerView? = null
+
     override fun onCreateInputView(): View {
         KeyboardView.searchTop = null
         updatePortraitWidth()
@@ -189,6 +191,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.onNudge = { k, acted -> if (acted) { nudges.acted(k); openNudge() } else nudges.closed(k) }
         root.setBackgroundColor(keyboard.background)   // the system keyboard's background
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
+        visualizer = VisualizerView(this)
+        root.addView(visualizer, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (26 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
         handBar = OneHandBar(this, { setHand(if (oneHand == 1) 2 else 1) }, { setHand(0) })
         handBar.visibility = View.GONE
         root.addView(handBar, FrameLayout.LayoutParams(0, heightPx()))
@@ -363,6 +367,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.spaceFeedback = p.getInt(Settings.SPACE_FEEDBACK, 0).coerceIn(0, 3)
         keyboard.spaceSound = p.getInt(Settings.SPACE_SOUND, 0).coerceIn(0, 11)
         keyboard.spaceSoundEn = p.getInt(Settings.SPACE_SOUND_EN, 0).coerceIn(0, 11)
+        visualizer?.style = VisualizerView.Style.values()[p.getInt(Settings.VISUALIZER, 0).coerceIn(0, 4)]
+        visualizer?.themeIndex = p.getInt(Settings.VISUALIZER_THEME, 0)
         if (keyboard.spaceFeedback >= 2) SpaceFeedback.prepare(applicationContext)
         KeyboardView.heightScale = floatArrayOf(0.88f, 0.94f, 1f, 1.06f, 1.12f)[p.getInt(Settings.KEY_SIZE, 2).coerceIn(0, 4)]
         keyboard.showsGlobe = if (Build.VERSION.SDK_INT >= 28) shouldOfferSwitchingToNextInputMethod() else true
@@ -524,6 +530,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     // MARK: keys
 
     override fun keyboardDidTap(kind: KeyKind) {
+        visualizer?.kick()
         if (emojiView?.searching == true && emojiSearchKey(kind)) return
         if (notesTyping && notesSearchKey(kind)) return
         if (kind is KeyKind.Char && devKey(kind)) return   // developer row: Esc, Tab, Ctrl, arrows; a letter after Ctrl

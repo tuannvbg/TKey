@@ -1,0 +1,9 @@
+<resources>
+    <string name="visualizer">Typing effect</string>
+    <string name="visualizer_tip">Colourful bars dance with your typing speed. Off by default so it never distracts.</string>
+    <string name="vis_off">Off</string>
+    <string name="vis_bars">Spectrum bars</string>
+    <string name="vis_wave">Wave</string>
+    <string name="vis_particles">Particles</string>
+    <string name="vis_pulse">Pulse</string>
+</resources>

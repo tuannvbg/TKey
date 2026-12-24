@@ -433,6 +433,24 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 }
             }
             HorizontalDivider(Modifier.padding(start = 16.dp))
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.visualizer, R.string.visualizer_tip, Modifier.weight(1f))
+                    var vis by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER, 0)) }
+                    var visOpen by remember { mutableStateOf(false) }
+                    val visNames = listOf(stringResource(R.string.vis_off), stringResource(R.string.vis_bars), stringResource(R.string.vis_wave), stringResource(R.string.vis_particles), stringResource(R.string.vis_pulse))
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { visOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(visNames[vis.coerceIn(0, 4)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(visOpen, { visOpen = false }) {
+                            visNames.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { vis = i; prefs.edit().putInt(Settings.VISUALIZER, i).apply(); visOpen = false }, leadingIcon = { if (vis == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
                 ToggleRow(R.string.number_row, R.string.number_row_tip, numberRow) { numberRow = it; save(Settings.NUMBER_ROW, it) }
                 ToggleRow(R.string.dev_bar, R.string.dev_bar_tip, devBar) { devBar = it; save(Settings.DEV_BAR, it) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {

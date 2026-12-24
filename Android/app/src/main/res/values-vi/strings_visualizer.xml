@@ -1,0 +1,9 @@
+<resources>
+    <string name="visualizer">Hiệu ứng gõ phím</string>
+    <string name="visualizer_tip">Thanh màu nhảy theo tốc độ gõ. Mặc định tắt để không phân tâm.</string>
+    <string name="vis_off">Tắt</string>
+    <string name="vis_bars">Cột nhạc</string>
+    <string name="vis_wave">Sóng</string>
+    <string name="vis_particles">Hạt</string>
+    <string name="vis_pulse">Vòng</string>
+</resources>
