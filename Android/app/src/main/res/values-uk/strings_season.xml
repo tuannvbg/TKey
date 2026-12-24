@@ -19,5 +19,5 @@
     <string name="visualizer_layer_strip">Смуга підказок</string>
     <string name="visualizer_layer_full">Уся клавіатура</string>
     <string name="visualizer_layer_above">Над клавіатурою</string>
-    <string name="visualizer_layer_tip">Де з'являються частинки.</string>
+    <string name="visualizer_layer_tip">Де з\'являються частинки.</string>
 </resources>
