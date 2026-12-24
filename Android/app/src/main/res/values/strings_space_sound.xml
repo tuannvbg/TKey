@@ -8,4 +8,6 @@
     <string name="space_snd_3">Water drop</string>
     <string name="space_snd_4">Bell</string>
     <string name="space_snd_5">Pop</string>
+    <string name="space_snd_en">Space bar sound</string>
+    <string name="space_snd_en_tip">The sound the space bar makes when space bar feedback is set to sound.</string>
 </resources>
