@@ -80,6 +80,8 @@ class VisualizerView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         if (style == Style.OFF || width == 0) return
+        canvas.save()
+        canvas.clipRect(0f, 0f, width.toFloat(), height.toFloat())
         ensureShader()
         paint.shader = shader
         val n = bars.size
@@ -112,6 +114,7 @@ class VisualizerView @JvmOverloads constructor(
             }
         }
         paint.shader = null
+        canvas.restore()
     }
 
     override fun onDetachedFromWindow() { super.onDetachedFromWindow(); stop() }

@@ -192,7 +192,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         root.setBackgroundColor(keyboard.background)   // the system keyboard's background
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
         visualizer = VisualizerView(this)
-        root.addView(visualizer, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (26 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
+        root.addView(visualizer, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (52 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
         handBar = OneHandBar(this, { setHand(if (oneHand == 1) 2 else 1) }, { setHand(0) })
         handBar.visibility = View.GONE
         root.addView(handBar, FrameLayout.LayoutParams(0, heightPx()))
