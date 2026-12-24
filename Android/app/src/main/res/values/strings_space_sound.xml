@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="space_snd">Space bar sound</string>
-    <string name="space_snd_tip">The sound the space bar plays when its feedback includes sound.</string>
+    <string name="space_snd_tip">The sound the space bar makes when space bar feedback is set to sound.</string>
     <string name="space_snd_0">Beep</string>
-    <string name="space_snd_1">Soft tap</string>
-    <string name="space_snd_2">Wood block</string>
+    <string name="space_snd_1">Tap</string>
+    <string name="space_snd_2">Woodblock</string>
     <string name="space_snd_3">Water drop</string>
-    <string name="space_snd_4">Chime</string>
+    <string name="space_snd_4">Bell</string>
     <string name="space_snd_5">Pop</string>
-    <string name="space_snd_en">Space bar sound (English)</string>
-    <string name="space_snd_en_tip">The sound when typing English; Vietnamese uses the sound above.</string>
 </resources>

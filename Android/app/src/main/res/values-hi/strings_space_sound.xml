@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_snd">à¤¸à¥à¤ªà¥‡à¤¸ à¤¬à¤¾à¤° à¤§à¥à¤µà¤¨à¤¿</string>
+    <string name="space_snd_tip">à¤¸à¥à¤ªà¥‡à¤¸ à¤¬à¤¾à¤° à¤¦à¥à¤µà¤¾à¤°à¤¾ à¤¨à¤¿à¤•à¤¾à¤²à¥€ à¤—à¤ˆ à¤§à¥à¤µà¤¨à¤¿ à¤œà¤¬ à¤ªà¥à¤°à¤¤à¤¿à¤•à¥à¤°à¤¿à¤¯à¤¾ à¤§à¥à¤µà¤¨à¤¿ à¤ªà¤° à¤¹à¥‹à¥¤</string>
+    <string name="space_snd_0">à¤¬à¥€à¤ª</string>
+    <string name="space_snd_1">à¤Ÿà¥ˆà¤ª</string>
+    <string name="space_snd_2">à¤²à¤•à¤¡à¤¼à¥€ à¤•à¤¾ à¤¬à¥à¤²à¥‰à¤•</string>
+    <string name="space_snd_3">à¤ªà¤¾à¤¨à¥€ à¤•à¥€ à¤¬à¥‚à¤‚à¤¦</string>
+    <string name="space_snd_4">à¤˜à¤‚à¤Ÿà¥€</string>
+    <string name="space_snd_5">à¤ªà¥‰à¤ª</string>
+</resources>

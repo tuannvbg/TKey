@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_snd_6">Vogel</string>
+    <string name="space_snd_7">Wind</string>
+    <string name="space_snd_8">Wellen</string>
+    <string name="space_snd_9">Donner</string>
+    <string name="space_snd_10">Regen</string>
+    <string name="space_snd_11">Grille</string>
+</resources>

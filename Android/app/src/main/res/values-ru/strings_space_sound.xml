@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_snd">Đ—Đ²ÑƒĐº Đ¿Ñ€Đ¾Đ±ĐµĐ»Đ°</string>
+    <string name="space_snd_tip">Đ—Đ²ÑƒĐº, ĐºĐ¾Ñ‚Đ¾Ñ€Ñ‹Đ¹ Đ¸Đ·Đ´Đ°Ñ‘Ñ‚ Đ¿Ñ€Đ¾Đ±ĐµĐ», ĐºĐ¾Đ³Đ´Đ° Đ¾Ñ‚ĐºĐ»Đ¸Đº Đ²ĐºĐ»ÑÑ‡Ñ‘Đ½ Đ½Đ° Đ·Đ²ÑƒĐº.</string>
+    <string name="space_snd_0">Đ‘Đ¸Đ¿</string>
+    <string name="space_snd_1">Đ¡Ñ‚ÑƒĐº</string>
+    <string name="space_snd_2">Đ”ĐµÑ€ĐµĐ²ÑĐ½Đ½Ñ‹Đ¹ Đ±Đ»Đ¾Đº</string>
+    <string name="space_snd_3">ĐĐ°Đ¿Đ»Ñ Đ²Đ¾Đ´Ñ‹</string>
+    <string name="space_snd_4">ĐĐ¾Đ»Đ¾ĐºĐ¾Đ»ÑŒÑ‡Đ¸Đº</string>
+    <string name="space_snd_5">Đ¥Đ»Đ¾Đ¿Đ¾Đº</string>
+</resources>

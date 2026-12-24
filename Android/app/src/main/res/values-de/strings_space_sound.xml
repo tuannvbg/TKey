@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_snd">Leertasten-Ton</string>
+    <string name="space_snd_tip">Der Ton der Leertaste, wenn die RĂ¼ckmeldung auf Ton steht.</string>
+    <string name="space_snd_0">Piep</string>
+    <string name="space_snd_1">Tippen</string>
+    <string name="space_snd_2">Holzblock</string>
+    <string name="space_snd_3">Wassertropfen</string>
+    <string name="space_snd_4">Glocke</string>
+    <string name="space_snd_5">Plop</string>
+</resources>
