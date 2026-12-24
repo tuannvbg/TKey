@@ -221,8 +221,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val v = visualizer ?: return
         val k = keyboard ?: return
         val d = resources.displayMetrics.density
-        val layer = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
-            .getInt(Settings.VISUALIZER_LAYER, 0)
+        val layer = Settings.prefs(this).getInt(Settings.VISUALIZER_LAYER, 0)
         val band = (48 * d).toInt()
         (k.layoutParams as? FrameLayout.LayoutParams)?.let {
             it.topMargin = if (layer == 2) band else 0
