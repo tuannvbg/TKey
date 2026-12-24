@@ -8,4 +8,6 @@
     <string name="space_snd_3">Giọt nước</string>
     <string name="space_snd_4">Chuông nhỏ</string>
     <string name="space_snd_5">Bốp</string>
+    <string name="space_snd_en">Am phim cach (English)</string>
+    <string name="space_snd_en_tip">Am khi go tieng Anh; tieng Viet dung am o tren.</string>
 </resources>

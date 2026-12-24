@@ -277,6 +277,4 @@
     <string name="space_label">Space bar label</string>
     <string name="space_label_tip">The name written on the space bar: TKey, or the language you are typing (Tiếng Việt / English).</string>
     <string name="bn_space_label">Choose the space bar label: TKey (default) or the typing language</string>
-    <string name="space_snd_en">Space bar sound (English)</string>
-    <string name="space_snd_en_tip">The sound when typing English; Vietnamese uses the sound above.</string>
 </resources>

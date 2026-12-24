@@ -8,4 +8,6 @@
     <string name="space_snd_3">Water drop</string>
     <string name="space_snd_4">Chime</string>
     <string name="space_snd_5">Pop</string>
+    <string name="space_snd_en">Space bar sound (English)</string>
+    <string name="space_snd_en_tip">The sound when typing English; Vietnamese uses the sound above.</string>
 </resources>

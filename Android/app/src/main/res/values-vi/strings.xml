@@ -275,6 +275,4 @@
     <string name="space_label">Nhãn phím cách</string>
     <string name="space_label_tip">Chữ ghi trên phím cách: TKey hoặc ngôn ngữ đang gõ (Tiếng Việt / English).</string>
     <string name="bn_space_label">Chọn chữ trên phím cách: TKey (mặc định) hoặc ngôn ngữ đang gõ</string>
-    <string name="space_snd_en">Âm phím cách (English)</string>
-    <string name="space_snd_en_tip">Âm khi gõ tiếng Anh; tiếng Việt dùng âm ở trên.</string>
 </resources>
