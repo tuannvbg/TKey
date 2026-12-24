@@ -101,6 +101,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         set(v) { field = v; if (v) feedback.prepareSound() }
     var spaceFeedback = 0   // space bar only: 0 off, 1 vibrate, 2 sound, 3 both
     var spaceSound = 0   // space bar sound: 0 beep, 1 tap, 2 wood, 3 drop, 4 chime, 5 pop
+    var spaceSoundEn = 0   // am phim cach khi go English (cung danh sach)
     var diagnostics: String? = null
         set(v) { field = v; invalidate() }
     var suggestions: List<Suggestion> = emptyList()
@@ -716,7 +717,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         if (late) { Diag.late++; return }
         if (haptics) tick()
         if (keySound) feedback.sound() else if (!haptics) feedback.click()
-        if (k.kind == KeyKind.Space && spaceFeedback != 0) SpaceFeedback.play(context, spaceFeedback, spaceSound)
+        if (k.kind == KeyKind.Space && spaceFeedback != 0) SpaceFeedback.play(context, spaceFeedback, if (languageShort == "EN") spaceSoundEn else spaceSound)
     }
     private fun release(k: Key) { k.pressed = false }
 

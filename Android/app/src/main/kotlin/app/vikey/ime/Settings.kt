@@ -37,6 +37,7 @@ object Settings {
     const val KEY_SOUND = "KeySound"   // the system key click with each key, as well as the vibration (with vibration off it always plays)
     const val SPACE_FEEDBACK = "SpaceFeedback"   // 0 off, 1 vibrate, 2 sound, 3 both (space bar only)
     const val SPACE_SOUND = "SpaceSound"   // which sound the space bar plays, 0..5
+    const val SPACE_SOUND_EN = "SpaceSoundEn"   // am phim cach khi go English
     const val SPACE_LABEL = "SpaceLabel"   // Int: the name on the space bar. 0 TKey (default), 1 the typing language (Tiếng Việt / English)
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
     const val PHRASE_SUGGEST = "PhraseSuggest"   // while a word is typed, the strip offers it with the word that often follows ("bão táp"); on by default

@@ -415,6 +415,24 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     }
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Tip(R.string.space_snd_en, R.string.space_snd_en_tip, Modifier.weight(1f))
+                var spaceSndEn by remember { mutableStateOf(prefs.getInt(Settings.SPACE_SOUND_EN, 0)) }
+                var sndEnOpen by remember { mutableStateOf(false) }
+                val sndNamesEn = listOf(stringResource(R.string.space_snd_0), stringResource(R.string.space_snd_1), stringResource(R.string.space_snd_2), stringResource(R.string.space_snd_3), stringResource(R.string.space_snd_4), stringResource(R.string.space_snd_5), stringResource(R.string.space_snd_6), stringResource(R.string.space_snd_7), stringResource(R.string.space_snd_8), stringResource(R.string.space_snd_9), stringResource(R.string.space_snd_10), stringResource(R.string.space_snd_11))
+                Box {
+                    Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { sndEnOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(sndNamesEn[spaceSndEn.coerceIn(0, 11)], maxLines = 1)
+                        Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    DropdownMenu(sndEnOpen, { sndEnOpen = false }) {
+                        sndNamesEn.forEachIndexed { i, n ->
+                            DropdownMenuItem({ Text(n) }, { spaceSndEn = i; prefs.edit().putInt(Settings.SPACE_SOUND_EN, i).apply(); app.vikey.ime.SpaceFeedback.play(ctx, 2, i); sndEnOpen = false }, leadingIcon = { if (spaceSndEn == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                        }
+                    }
+                }
+            }
+            HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.number_row, R.string.number_row_tip, numberRow) { numberRow = it; save(Settings.NUMBER_ROW, it) }
                 ToggleRow(R.string.dev_bar, R.string.dev_bar_tip, devBar) { devBar = it; save(Settings.DEV_BAR, it) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
