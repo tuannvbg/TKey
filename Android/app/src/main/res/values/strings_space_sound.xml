@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_snd">Space bar sound</string>
+    <string name="space_snd_tip">The sound the space bar plays when its feedback includes sound.</string>
+    <string name="space_snd_0">Beep</string>
+    <string name="space_snd_1">Soft tap</string>
+    <string name="space_snd_2">Wood block</string>
+    <string name="space_snd_3">Water drop</string>
+    <string name="space_snd_4">Chime</string>
+    <string name="space_snd_5">Pop</string>
+</resources>

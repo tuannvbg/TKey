@@ -361,6 +361,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard.haptics = haptics
         keyboard.keySound = b(Settings.KEY_SOUND)
         keyboard.spaceFeedback = p.getInt(Settings.SPACE_FEEDBACK, 0).coerceIn(0, 3)
+        keyboard.spaceSound = p.getInt(Settings.SPACE_SOUND, 0).coerceIn(0, 5)
+        if (keyboard.spaceFeedback >= 2) SpaceFeedback.prepare(applicationContext)
         KeyboardView.heightScale = floatArrayOf(0.88f, 0.94f, 1f, 1.06f, 1.12f)[p.getInt(Settings.KEY_SIZE, 2).coerceIn(0, 4)]
         keyboard.showsGlobe = if (Build.VERSION.SDK_INT >= 28) shouldOfferSwitchingToNextInputMethod() else true
         keyboard.sideKey = p.getInt(Settings.SPACE_SIDE_KEY, 0).coerceIn(0, 3)

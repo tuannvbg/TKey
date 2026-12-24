@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_snd">Âm thanh phím cách</string>
+    <string name="space_snd_tip">Tiếng phím cách phát ra khi phản hồi phím cách có tiếng.</string>
+    <string name="space_snd_0">Bíp</string>
+    <string name="space_snd_1">Gõ nhẹ</string>
+    <string name="space_snd_2">Mõ gỗ</string>
+    <string name="space_snd_3">Giọt nước</string>
+    <string name="space_snd_4">Chuông nhỏ</string>
+    <string name="space_snd_5">Bốp</string>
+</resources>
