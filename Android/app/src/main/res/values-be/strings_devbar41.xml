@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">Радок клавіш для распрацоўшчыка</string>
+    <string name="dev_bar_tip">Дадае радок над клавішамі: Esc, Tab, Ctrl (націсніце, потым літару — атрымаеце Ctrl+літара), стрэлкі і / - |. Зручна ў Termux і пры праўцы кода.</string>
+    <string name="typing_feel">Адчуванне набору</string>
+    <string name="typing_feel_tip">Сіла вібрацыі пры кожным націску клавішы, ад мяккай да моцнай. Сярэдні крок — стандартны ўдар тэлефона. Патрэбна ўключаная вібрацыя клавіш.</string>
+    <string name="feel_soft">Мякка</string>
+    <string name="feel_firm">Моцна</string>
+</resources>

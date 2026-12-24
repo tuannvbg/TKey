@@ -69,6 +69,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var spaceLabel by remember { mutableStateOf(prefs.getInt(Settings.SPACE_LABEL, 0)) }
     var keySize by remember { mutableStateOf(prefs.getInt(Settings.KEY_SIZE, 2)) }
     var keySound by remember { pref(Settings.KEY_SOUND) }
+    var devBar by remember { pref(Settings.DEV_BAR) }
+    var typingFeel by remember { mutableStateOf(prefs.getInt(Settings.TYPING_FEEL, 2)) }
     var oneHand by remember { mutableStateOf(prefs.getInt(Settings.ONE_HAND, 0)) }
     DisposableEffect(prefs) {   // the keyboard's own buttons change it too: show what is saved
         val l = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, k -> if (k == Settings.ONE_HAND) oneHand = p.getInt(k, 0) }
@@ -355,7 +357,29 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 ToggleRow(R.string.autocap, R.string.autocap_tip, autoCap) { autoCap = it; save(Settings.AUTO_CAPITALIZE, it) }
                 ToggleRow(R.string.haptics, R.string.haptics_tip, haptics) { haptics = it; save(Settings.HAPTICS, it) }
                 ToggleRow(R.string.key_sound, R.string.key_sound_tip, keySound) { keySound = it; save(Settings.KEY_SOUND, it) }
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp).alpha(if (haptics) 1f else 0.4f)) {
+                    Tip(R.string.typing_feel, R.string.typing_feel_tip)
+                    Slider(
+                        value = typingFeel.toFloat(),
+                        onValueChange = { v ->
+                            val n = Math.round(v)
+                            if (n != typingFeel) {
+                                typingFeel = n
+                                prefs.edit().putInt(Settings.TYPING_FEEL, n).apply()
+                                app.vikey.ime.TypingFeel.level = n
+                                app.vikey.ime.TypingFeel.preview(ctx)
+                            }
+                        },
+                        valueRange = 0f..4f, steps = 3, enabled = haptics,
+                    )
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(stringResource(R.string.feel_soft), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.feel_firm), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.number_row, R.string.number_row_tip, numberRow) { numberRow = it; save(Settings.NUMBER_ROW, it) }
+                ToggleRow(R.string.dev_bar, R.string.dev_bar_tip, devBar) { devBar = it; save(Settings.DEV_BAR, it) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.key_size, R.string.key_size_tip, Modifier.weight(1f))
                     var open by remember { mutableStateOf(false) }

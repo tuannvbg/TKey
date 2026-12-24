@@ -45,6 +45,8 @@ object Settings {
     const val EMOJI_REPLACE = "EmojiReplaceWord"   // true: a tap swaps the word for the emoji; false: the emoji goes in after the word
     const val APP_LANGUAGE = "AppLanguage"   // String: TKey's own language on Android 12 and older (a language tag; empty: the phone's). Android 13+ has the system per-app language.
     const val CALC_HINTS = "CalcHints"   // true: a sum that cannot be worked out (5=, 1/0=) gets a message on the strip saying why; off by default (no message)
+    const val DEV_BAR = "DevBar"   // true: a row of developer keys (Esc, Tab, Ctrl, arrows, / - |) above the keys; off by default
+    const val TYPING_FEEL = "TypingFeel"   // Int 0..4: how hard each key tap vibrates; 2 (the middle, default) is the phone's own tick
     /** The app's hidden menu: "review:<time>" shows the review nudge the next time the keyboard opens. */
     const val DEBUG_NUDGE = "DebugNudge"
 

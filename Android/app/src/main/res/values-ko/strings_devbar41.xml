@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">개발자 키 줄</string>
+    <string name="dev_bar_tip">키 위에 한 줄을 추가합니다: Esc, Tab, Ctrl(누른 뒤 글자를 누르면 Ctrl+글자 전송), 화살표 키, / - |. Termux나 코드 편집에 편리합니다.</string>
+    <string name="typing_feel">타자 느낌</string>
+    <string name="typing_feel_tip">키를 누를 때마다의 진동 세기를 약함에서 강함까지 조절합니다. 가운데 단계가 기기 기본 진동입니다. 키 진동이 켜져 있어야 합니다.</string>
+    <string name="feel_soft">약함</string>
+    <string name="feel_firm">강함</string>
+</resources>

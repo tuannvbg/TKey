@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">开发者按键行</string>
+    <string name="dev_bar_tip">在按键上方增加一行：Esc、Tab、Ctrl（点按后再点一个字母，发送 Ctrl+字母）、方向键以及 / - |。适合在 Termux 和编辑代码时使用。</string>
+    <string name="typing_feel">打字手感</string>
+    <string name="typing_feel_tip">每次按键的振动强度，从轻到重。中间一档是手机自带的振动。需要开启按键振动。</string>
+    <string name="feel_soft">轻</string>
+    <string name="feel_firm">重</string>
+</resources>

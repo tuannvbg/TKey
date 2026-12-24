@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">ជួរគ្រាប់ចុចសម្រាប់អ្នកអភិវឌ្ឍន៍</string>
+    <string name="dev_bar_tip">បន្ថែមជួរមួយពីលើគ្រាប់ចុច៖ Esc, Tab, Ctrl (ចុចវា រួចចុចអក្សរមួយ ដើម្បីផ្ញើ Ctrl+អក្សរ), ព្រួញ និង / - | ។ មានប្រយោជន៍ក្នុង Termux និងពេលកែកូដ។</string>
+    <string name="typing_feel">អារម្មណ៍ពេលវាយ</string>
+    <string name="typing_feel_tip">កម្លាំងញ័រគ្រប់ពេលចុចគ្រាប់ចុច ពីស្រាលដល់ខ្លាំង។ កម្រិតកណ្តាលគឺការញ័រលំនាំដើមរបស់ទូរសព្ទ។ ត្រូវបើកការញ័រគ្រាប់ចុច។</string>
+    <string name="feel_soft">ស្រាល</string>
+    <string name="feel_firm">ខ្លាំង</string>
+</resources>

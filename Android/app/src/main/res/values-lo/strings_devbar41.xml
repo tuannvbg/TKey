@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">ແຖວປຸ່ມສຳລັບນັກພັດທະນາ</string>
+    <string name="dev_bar_tip">ເພີ່ມແຖວໜຶ່ງຢູ່ເໜືອປຸ່ມ: Esc, Tab, Ctrl (ກົດມັນ ແລ້ວກົດຕົວອັກສອນ ເພື່ອສົ່ງ Ctrl+ຕົວອັກສອນ), ປຸ່ມລູກສອນ ແລະ / - |. ມີປະໂຫຍດໃນ Termux ແລະ ເວລາແກ້ໄຂໂຄດ.</string>
+    <string name="typing_feel">ຄວາມຮູ້ສຶກເວລາພິມ</string>
+    <string name="typing_feel_tip">ຄວາມແຮງຂອງການສັ່ນທຸກຄັ້ງທີ່ແຕະປຸ່ມ ຈາກເບົາຫາແຮງ. ຂັ້ນກາງແມ່ນການສັ່ນມາດຕະຖານຂອງໂທລະສັບ. ຕ້ອງເປີດການສັ່ນປຸ່ມ.</string>
+    <string name="feel_soft">ເບົາ</string>
+    <string name="feel_firm">ແຮງ</string>
+</resources>

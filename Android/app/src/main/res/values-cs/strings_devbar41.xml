@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">Řada kláves pro vývojáře</string>
+    <string name="dev_bar_tip">Přidá řadu nad klávesy: Esc, Tab, Ctrl (klepněte a pak na písmeno, odešle se Ctrl+písmeno), šipky a / - |. Hodí se v Termuxu a při úpravě kódu.</string>
+    <string name="typing_feel">Pocit z psaní</string>
+    <string name="typing_feel_tip">Síla vibrace při každém úhozu, od jemné po pevnou. Prostřední stupeň je vlastní tik telefonu. Vyžaduje zapnutou vibraci kláves.</string>
+    <string name="feel_soft">Jemně</string>
+    <string name="feel_firm">Pevně</string>
+</resources>

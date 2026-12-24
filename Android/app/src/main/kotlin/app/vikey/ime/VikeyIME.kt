@@ -349,6 +349,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         }
         val numberRow = b(Settings.NUMBER_ROW)
         if (KeyboardView.numberRowOn != numberRow) { KeyboardView.numberRowOn = numberRow; if (::keyboard.isInitialized) keyboard.rebuildKeys() }
+        val devBar = b(Settings.DEV_BAR)
+        if (KeyboardView.devBarOn != devBar) { KeyboardView.devBarOn = devBar; if (::keyboard.isInitialized) keyboard.rebuildKeys() }
+        TypingFeel.level = p.getInt(Settings.TYPING_FEEL, 2).coerceIn(0, 4)
+        ctrlHeld = false; if (::keyboard.isInitialized) keyboard.ctrlOn = false   // a new field starts without Ctrl
         KeyboardView.barOn = (suggestionsOn || autoCorrectOn) && !excludedApp   // no strip where TKey is off
         Diag.on = b(Settings.DIAGNOSTICS)
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null
@@ -516,6 +520,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     override fun keyboardDidTap(kind: KeyKind) {
         if (emojiView?.searching == true && emojiSearchKey(kind)) return
         if (notesTyping && notesSearchKey(kind)) return
+        if (kind is KeyKind.Char && devKey(kind)) return   // developer row: Esc, Tab, Ctrl, arrows; a letter after Ctrl
         if (Diag.on) Diag.lastKind = when (kind) { is KeyKind.Char -> if (kind.c[0].isLetter()) "letter" else "symbol"; KeyKind.Space -> "space"; KeyKind.Backspace -> "delete"; KeyKind.Return -> "return"; else -> "other" }
         when (kind) {
             is KeyKind.Char -> if (kind.c.length > 1) {   // ".com"
@@ -1257,6 +1262,40 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         candidates = emptyList(); willCorrect = false; pendingFix = null
         keyboard.suggestions = cells
         return true
+    }
+
+    private var ctrlHeld = false   // the Ctrl key of the developer row is on for the next key
+
+    /** The developer row's keys, and a key typed after Ctrl. True when it was handled here. */
+    private fun devKey(kind: KeyKind.Char): Boolean {
+        val c = kind.c
+        val ctrl = android.view.KeyEvent.META_CTRL_ON or android.view.KeyEvent.META_CTRL_LEFT_ON
+        if (c == DevKeys.CTRL) { ctrlHeld = !ctrlHeld; keyboard.ctrlOn = ctrlHeld; return true }
+        val meta = if (ctrlHeld) ctrl else 0
+        val code = when (c) {
+            DevKeys.ESC -> android.view.KeyEvent.KEYCODE_ESCAPE
+            DevKeys.TAB -> android.view.KeyEvent.KEYCODE_TAB
+            DevKeys.LEFT -> android.view.KeyEvent.KEYCODE_DPAD_LEFT
+            DevKeys.UP -> android.view.KeyEvent.KEYCODE_DPAD_UP
+            DevKeys.DOWN -> android.view.KeyEvent.KEYCODE_DPAD_DOWN
+            DevKeys.RIGHT -> android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+            else -> -1
+        }
+        if (code >= 0) { sendDevKey(code, meta); ctrlHeld = false; keyboard.ctrlOn = false; return true }
+        if (ctrlHeld) {   // a letter after Ctrl goes out as Ctrl+letter; anything else is typed as usual
+            ctrlHeld = false; keyboard.ctrlOn = false
+            val ch = c.singleOrNull()?.lowercaseChar()
+            if (ch != null && ch in 'a'..'z') { sendDevKey(android.view.KeyEvent.KEYCODE_A + (ch - 'a'), ctrl); return true }
+        }
+        return false
+    }
+
+    private fun sendDevKey(code: Int, meta: Int) {
+        val conn = ic ?: return
+        val t = SystemClock.uptimeMillis()
+        conn.sendKeyEvent(android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_DOWN, code, 0, meta))
+        conn.sendKeyEvent(android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_UP, code, 0, meta))
+        driver.resetContext(); clearWord(); lastCorrection = null; keepWord = null; cursorPos = -1; selLength = 0
     }
 
     private companion object {

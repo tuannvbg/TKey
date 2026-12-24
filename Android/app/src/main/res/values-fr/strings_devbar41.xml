@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">Rangée de touches pour développeurs</string>
+    <string name="dev_bar_tip">Ajoute une rangée au-dessus des touches : Esc, Tab, Ctrl (touchez-la puis une lettre pour envoyer Ctrl+lettre), les flèches et / - |. Pratique dans Termux et pour éditer du code.</string>
+    <string name="typing_feel">Sensation de frappe</string>
+    <string name="typing_feel_tip">Intensité de la vibration à chaque touche, de douce à ferme. Le cran du milieu est le tic natif du téléphone. Nécessite la vibration des touches.</string>
+    <string name="feel_soft">Douce</string>
+    <string name="feel_firm">Ferme</string>
+</resources>

@@ -130,6 +130,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
         /** Settings › number row: a row of digits above the letters. Not on landscape phones (no room) nor under the emoji search. */
         var numberRowOn = false
         fun numberRowShown(compact: Boolean) = numberRowOn && !compact && searchTop == null
+        /** Settings > developer key row (Esc, Tab, Ctrl, arrows, / - |) above the keys: same rules as the number row. */
+        var devBarOn = false
+        fun devBarShown(compact: Boolean) = devBarOn && !compact && searchTop == null
         const val BAR_H = 44f
         const val PILL_H = 38f
         const val LANG_TOP_W = 50f
@@ -155,7 +158,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             return Metrics(11f + extra - (if (barOn) 3f else 0f), keyH, pitch, 3f)
         }
         /** Keyboard height in dp. */
-        fun keyboardHeight(compact: Boolean): Float { val m = metrics(compact); return m.top + (if (numberRowShown(compact)) 4 else 3) * m.pitch + m.keyH + m.bottom }
+        fun keyboardHeight(compact: Boolean): Float { val m = metrics(compact); return m.top + (3 + (if (numberRowShown(compact)) 1 else 0) + (if (devBarShown(compact)) 1 else 0)) * m.pitch + m.keyH + m.bottom }
         /** The height with the strip on, whatever the setting: the emoji keyboard's grid needs that room. */
         fun keyboardHeightWithStrip(compact: Boolean): Float { val on = barOn; barOn = true; return try { keyboardHeight(compact) } finally { barOn = on } }
 
@@ -169,6 +172,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
         )
     }
 
+    /** The Ctrl key of the developer row is on: the next key goes out with Ctrl. */
+    var ctrlOn = false
+        set(v) { if (field != v) { field = v; invalidate() } }
     private class Key(val kind: KeyKind) { val frame = RectF(); var pressed = false }
     private var keys: List<Key> = emptyList()
     private val letterKeys = HashMap<Char, Key>()
@@ -231,7 +237,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         bottom.add(KeyKind.Language)
         bottom.add(KeyKind.Space)
         bottom.add(KeyKind.Return)
-        return when (layer) {
+        val rows: List<List<KeyKind>> = when (layer) {
             Layer.NUMPAD -> {
                 val left: KeyKind? = when (fieldType) { Field.DECIMAL_PAD -> KeyKind.Char(decimalSeparator); Field.PHONE_PAD -> KeyKind.Char("+"); else -> null }
                 listOf(chars("123") + (if (numpadReturn) listOf(KeyKind.Return) else emptyList()), chars("456"), chars("789"), listOfNotNull(left) + listOf(KeyKind.Char("0"), KeyKind.Backspace))
@@ -245,6 +251,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
             Layer.SYMBOLS -> if (numberRowShown(compact)) listOf(chars("1234567890"), chars("_\\|~<>€£¥•"), chars("`√π÷×¶∆°±≠"), listOf<KeyKind>(KeyKind.Layer(Layer.NUMBERS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
                 else listOf(chars("[]{}#%^*+="), chars("_\\|~<>€£¥•"), listOf<KeyKind>(KeyKind.Layer(Layer.NUMBERS)) + chars(".,?!'") + listOf(KeyKind.Backspace), bottom)
         }
+        // the developer row sits on top of the letters and the 123 pages (not the number pad)
+        return if (devBarShown(compact) && layer != Layer.NUMPAD) listOf(DevKeys.row.map { KeyKind.Char(it) as KeyKind }) + rows else rows
     }
 
     /** The number row was turned on or off. */
@@ -266,6 +274,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         val W = width / d
         // a number row adds a row above the letters and the 123 and symbol pages: the rows below it keep their layout
         val numRow = layer != Layer.NUMPAD && numberRowShown(compact)
+        val above = (if (numRow) 1 else 0) + (if (layer != Layer.NUMPAD && devBarShown(compact)) 1 else 0)   // rows above the letters: the number row, the developer row
         val m = metrics(compact)
         // measured on the iOS 26.5 system keyboard at 402 and 440 pt: the side margin and the gaps don't scale, the
         // letter keys take the rest; function keys grow with the width
@@ -291,8 +300,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
         } else for ((r, row) in rows.withIndex()) {
             val y = m.top + r * m.pitch
             fun rect(x: Float, w: Float) = RectF(x, y, x + w, y + m.keyH)
-            when (if (numRow) r - 1 else r) {
-                -1, 0 -> for (i in row.indices) frames.add(rect(side + i * (key + gap), key))
+            when (r - above) {
+                -2, -1, 0 -> for (i in row.indices) frames.add(rect(side + i * (key + gap), key))
                 1 -> if (row.size == 9) { val x0 = side + (key + gap) / 2; for (i in 0 until 9) frames.add(rect(x0 + i * (key + gap), key)) }
                      else for (i in row.indices) frames.add(rect(side + i * (key + gap), key))
                 2 -> {
@@ -413,6 +422,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
             if (k.kind == KeyKind.Return && returnIsBlue) { bg = Color.rgb(0, 122, 255); tint = Color.WHITE }
             if (k.kind == KeyKind.Return && returnIsDone) { bg = if (dark) Color.rgb(48, 209, 88) else Color.rgb(52, 199, 89); tint = Color.WHITE }
             if (k.kind == KeyKind.Language) tint = brand
+            if (ctrlOn && (k.kind as? KeyKind.Char)?.c == DevKeys.CTRL) { bg = brand; tint = Color.WHITE }   // Ctrl is on for the next letter
             if (cursorMode) bg = if (dark) Color.rgb(82, 82, 82) else Color.rgb(237, 237, 237)
             if (k.pressed) bg = pressedColor
             // the 1 dp shadow under each key (black at 0.10: the keys are light, like iOS 26)
@@ -426,7 +436,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
     }
 
     private fun label(kind: KeyKind): Pair<String?, Int?> = when (kind) {
-        is KeyKind.Char -> (if (shift != Shift.OFF && layer == Layer.LETTERS && kind.c.length == 1) kind.c.uppercase() else kind.c) to null
+        is KeyKind.Char -> (DevKeys.label(kind.c) ?: (if (shift != Shift.OFF && layer == Layer.LETTERS && kind.c.length == 1) kind.c.uppercase() else kind.c)) to null
         KeyKind.Shift -> null to (if (shift == Shift.LOCKED) R.drawable.ic_capslock else if (shift == Shift.ON) R.drawable.ic_shift_fill else R.drawable.ic_shift)
         KeyKind.Backspace -> null to R.drawable.ic_delete
         KeyKind.Space -> (if (cursorMode) "" else languageTitle) to null
@@ -452,7 +462,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         if (t.isNullOrEmpty()) return
         text.color = tint
         when (val kind = k.kind) {
-            is KeyKind.Char -> { text.typeface = Typeface.DEFAULT; text.textSize = (if (kind.c.length > 1) 16f else if (layer == Layer.NUMPAD) 26f else if (layer == Layer.LETTERS) 23f else 22f) * d }
+            is KeyKind.Char -> { text.typeface = Typeface.DEFAULT; text.textSize = (if (kind.c.length > 1) 16f else if (layer == Layer.NUMPAD) 26f else if (layer == Layer.LETTERS) 23f else 22f) * d; if (DevKeys.isDev(kind.c)) text.textSize = DevKeys.size(kind.c) * d }
             KeyKind.Space -> { text.typeface = Typeface.DEFAULT; text.textSize = 15 * d
                 val maxW = k.frame.width() - 8 * d; while (text.measureText(t) > maxW && text.textSize > 9 * d) text.textSize -= d }
             KeyKind.Language -> { text.typeface = semibold; text.textSize = 16 * d }
@@ -696,7 +706,7 @@ class KeyboardView(ctx: Context) : View(ctx) {
         val t = SystemClock.uptimeMillis()
         if (t - lastHaptic <= 40) return
         lastHaptic = t; Diag.haptics++
-        feedback.tick(this)
+        TypingFeel.tick(context, this, feedback)   // Settings > typing feel
     }
     private fun press(k: Key, late: Boolean = false) {
         k.pressed = true

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">開発者向けキー列</string>
+    <string name="dev_bar_tip">キーの上に1列追加します：Esc、Tab、Ctrl（タップしてから文字を押すと Ctrl+文字を送信）、矢印キー、/ - |。Termux やコード編集に便利です。</string>
+    <string name="typing_feel">打鍵の感触</string>
+    <string name="typing_feel_tip">キーをタップするたびの振動の強さを、弱から強まで調整します。中央は端末標準のタップ振動です。キーの振動をオンにしてください。</string>
+    <string name="feel_soft">弱</string>
+    <string name="feel_firm">強</string>
+</resources>

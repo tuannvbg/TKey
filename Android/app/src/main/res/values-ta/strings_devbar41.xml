@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">உருவாக்குநர் விசை வரிசை</string>
+    <string name="dev_bar_tip">விசைகளுக்கு மேலே ஒரு வரிசையைச் சேர்க்கிறது: Esc, Tab, Ctrl (அதைத் தட்டி, பின் ஒரு எழுத்தைத் தட்டினால் Ctrl+எழுத்து அனுப்பப்படும்), அம்புக்குறி விசைகள் மற்றும் / - |. Termux மற்றும் குறியீடு திருத்தத்தில் பயனுள்ளது.</string>
+    <string name="typing_feel">தட்டச்சு உணர்வு</string>
+    <string name="typing_feel_tip">ஒவ்வொரு விசைத் தொடுதலிலும் அதிர்வின் வலிமை, மென்மையிலிருந்து உறுதி வரை. நடு நிலை தொலைபேசியின் இயல்பு அதிர்வு. விசை அதிர்வு இயக்கத்தில் இருக்க வேண்டும்.</string>
+    <string name="feel_soft">மென்மை</string>
+    <string name="feel_firm">உறுதி</string>
+</resources>

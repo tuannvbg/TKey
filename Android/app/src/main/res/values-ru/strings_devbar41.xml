@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_bar">Ряд клавиш для разработчика</string>
+    <string name="dev_bar_tip">Добавляет ряд над клавишами: Esc, Tab, Ctrl (нажмите, затем букву — отправится Ctrl+буква), стрелки и / - |. Удобно в Termux и при правке кода.</string>
+    <string name="typing_feel">Ощущение набора</string>
+    <string name="typing_feel_tip">Сила вибрации при каждом нажатии клавиши, от мягкой до сильной. Средний шаг — штатный отклик телефона. Нужна включённая вибрация клавиш.</string>
+    <string name="feel_soft">Мягко</string>
+    <string name="feel_firm">Сильно</string>
+</resources>
