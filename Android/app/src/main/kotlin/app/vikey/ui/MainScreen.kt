@@ -401,10 +401,10 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     var spaceSnd by remember { mutableStateOf(prefs.getInt(Settings.SPACE_SOUND, 0)) }
                     var sndOpen by remember { mutableStateOf(false) }
                     LaunchedEffect(Unit) { app.vikey.ime.SpaceFeedback.prepare(ctx) }
-                    val sndNames = listOf(stringResource(R.string.space_snd_0), stringResource(R.string.space_snd_1), stringResource(R.string.space_snd_2), stringResource(R.string.space_snd_3), stringResource(R.string.space_snd_4), stringResource(R.string.space_snd_5))
+                    val sndNames = listOf(stringResource(R.string.space_snd_0), stringResource(R.string.space_snd_1), stringResource(R.string.space_snd_2), stringResource(R.string.space_snd_3), stringResource(R.string.space_snd_4), stringResource(R.string.space_snd_5), stringResource(R.string.space_snd_6), stringResource(R.string.space_snd_7), stringResource(R.string.space_snd_8), stringResource(R.string.space_snd_9), stringResource(R.string.space_snd_10), stringResource(R.string.space_snd_11))
                     Box {
                         Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { sndOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(sndNames[spaceSnd.coerceIn(0, 5)], maxLines = 1)
+                            Text(sndNames[spaceSnd.coerceIn(0, 11)], maxLines = 1)
                             Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         DropdownMenu(sndOpen, { sndOpen = false }) {
