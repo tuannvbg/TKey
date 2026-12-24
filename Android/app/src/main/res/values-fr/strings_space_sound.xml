@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="space_snd">Son de la barre d'espace</string>
-    <string name="space_snd_tip">Le son Ă©mis par la barre d'espace lorsque le retour est rĂ©glĂ© sur son.</string>
+    <string name="space_snd">Son de la barre d\'espace</string>
+    <string name="space_snd_tip">Le son Ă©mis par la barre d\'espace lorsque le retour est rĂ©glĂ© sur son.</string>
     <string name="space_snd_0">Bip</string>
     <string name="space_snd_1">Tape</string>
     <string name="space_snd_2">Bloc de bois</string>
-    <string name="space_snd_3">Goutte d'eau</string>
+    <string name="space_snd_3">Goutte d\'eau</string>
     <string name="space_snd_4">Clochette</string>
     <string name="space_snd_5">Pop</string>
 </resources>
