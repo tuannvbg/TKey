@@ -182,6 +182,12 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         v.style = VisualizerView.Style.values()[p.getInt(Settings.VISUALIZER, 0).coerceIn(0, 4)]
         v.mode = p.getInt(Settings.VISUALIZER_MODE, 0)
         v.themeIndex = p.getInt(Settings.VISUALIZER_THEME, 0)
+        v.season = when (p.getInt(Settings.VISUALIZER_SEASON, 0)) {
+            2 -> VisualizerView.Season.SNOW
+            4 -> VisualizerView.Season.FIREWORKS
+            5 -> VisualizerView.Season.BLOSSOM
+            else -> VisualizerView.Season.NONE
+        }
     }
 
     override fun onCreateInputView(): View {

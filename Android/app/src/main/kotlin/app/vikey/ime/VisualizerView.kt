@@ -36,7 +36,7 @@ class VisualizerView @JvmOverloads constructor(
         set(v) { field = v; invalidate() }
 
     var style: Style = Style.OFF
-        set(v) { if (field != v) { field = v; if (v == Style.OFF) stop() else start() } }
+        set(v) { if (field != v) { field = v; if (v == Style.OFF && season == Season.NONE) stop() else start() } }
     var themeIndex: Int = 0
         set(v) { field = v; shader = null; invalidate() }
 
@@ -216,7 +216,7 @@ class VisualizerView @JvmOverloads constructor(
 
     enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM }
     var season: Season = Season.NONE
-        set(value) { field = value; if (value != Season.NONE) start() }
+        set(value) { field = value; if (value != Season.NONE) start() else if (style == Style.OFF) stop() else invalidate() }
 
     fun pauseAnimation() { stop() }
     fun resumeAnimation() { if (style != Style.OFF || season != Season.NONE) start() }

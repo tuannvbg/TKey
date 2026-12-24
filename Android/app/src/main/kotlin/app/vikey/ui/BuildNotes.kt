@@ -33,6 +33,7 @@ object BuildNotes {
         "1.0.41" to R.string.bn_vni,
         "1.0.41" to R.string.bn_space_fb,
         "1.0.41" to R.string.bn_numrow_default,
+        "1.0.42" to R.string.bn_season_effects,
     )
     fun text(c: Context): String = lines.joinToString("\n") { (version, id) -> "• $version · ${c.getString(id)}" }
 
