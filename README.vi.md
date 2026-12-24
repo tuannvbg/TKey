@@ -40,10 +40,14 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối."><br><sub>Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối.</sub></p>
 
-## 🆕 Có gì mới ở 1.0.40
+## 🆕 Có gì mới ở 1.0.41
 
-- Chọn ngôn ngữ ứng dụng ngay trong TKey cho máy Android 12 trở xuống: "Theo ngôn ngữ máy" hoặc 1 trong 15 ngôn ngữ, áp dụng cho ứng dụng, bàn phím, ghi chú và gõ tắt.
-- Gợi ý cụm từ giờ bật sẵn: thanh gợi ý đưa ra từ đang gõ kèm từ hay đi sau nó.
+- Máy tính nhẩm trên thanh gợi ý, có thông báo lỗi dễ hiểu.
+- Công cụ đổi hoa/thường và bỏ dấu cho văn bản đang bôi đen.
+- Chọn ngôn ngữ riêng cho từng ứng dụng.
+- Chữ dài trên thanh gợi ý chạy ngang, ô cụm từ dài trượt được, thêm ô NOTE.
+- Thanh trượt "Cảm giác gõ" và hàng phím cho lập trình viên.
+- Kiểu gõ VNI.
 
 ## 📸 Ảnh chụp màn hình
 

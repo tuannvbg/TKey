@@ -1,6 +1,6 @@
 # 🗺️ TKey Roadmap & Ideas
 
-Cập nhật: 23/12/2026 · Bản mới nhất đã phát hành: **1.0.38** · Sắp phát hành: **1.0.39**
+Cập nhật: 24/12/2026 · Bản mới nhất đã phát hành: **1.0.40** · Sắp phát hành: **1.0.41**
 
 Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao diện đủ **15 ngôn ngữ**, một dòng ghi chú bản dựng (`bn_...`, cuối màn About), mục trong README/Pages và ảnh minh họa nếu cần.
 
@@ -29,15 +29,20 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 
 ---
 
-## 📋 1.0.40
-- [ ] 🧮 Máy tính nhẩm trên dải gợi ý (gõ `150000*3+25000=`)
-- [ ] 🛠️ Thanh phím cho lập trình viên (`Tab`, `{ }`, `[ ]`, `\`, `|`, `~`…), hợp với Termux
+## ✅ 1.0.41 · Đã làm, chờ phát hành
+- [x] 🧮 Máy tính nhẩm trên dải gợi ý, thông báo lỗi dễ hiểu; tuỳ chọn nói rõ phép tính sai ở đâu (tắt sẵn)
+- [x] 🔠 Đổi hoa/thường và 🅰️ bỏ dấu tiếng Việt cho văn bản bôi đen
+- [x] 📱 Ngôn ngữ riêng cho từng ứng dụng
+- [x] 🎞️ Chữ dài trên dải gợi ý chạy ngang, ô cụm từ dài trượt, ô NOTE
+- [x] 🕹️ Thanh trượt "Cảm giác gõ"
+- [x] 🛠️ Hàng phím cho lập trình viên
+- [x] ⌨️ Kiểu gõ **VNI**
+
+---
+
+## 📋 1.0.42
 - [ ] 🧭 Bảng điều hướng con trỏ: mũi tên, chọn tất cả, sao chép, cắt, dán, Home/End
-- [ ] 🔠 Đổi hoa/thường khi bôi đen
-- [ ] 🅰️ Bỏ dấu tiếng Việt một chạm
-- [ ] 🕹️ Thanh trượt độ trễ nhấn giữ và khoảng đệm đáy ("Cảm giác gõ")
 - [ ] 🔢 Nút chuyển numpad 3×4 từ trang số
-- [ ] 📱 Khóa ngôn ngữ theo từng ứng dụng (mở rộng danh sách tắt TKey)
 
 ---
 
@@ -57,7 +62,6 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 
 ## 🔭 1.2.x trở đi / cần cân nhắc
 - 🧩 Ý từ Laban Key: thanh công cụ gập được, tự thiết kế giao diện (màu, ảnh nền); chế độ thả nổi / trên cao (khó, đụng cửa sổ bàn phím)
-- ⌨️ Kiểu gõ **VNI** (phải thêm vào lõi bộ gõ, đụng các bài kiểm tra Engine rules)
 - 🎤 Nút micro (nhận diện giọng nói có thể dùng mạng, trái cam kết "không dùng mạng")
 - 𝐁 Chữ in đậm/nghiêng Unicode (trình đọc màn hình đọc sai, nhiều font lỗi)
 - 🔤 Nạp font emoji `.ttf` ngoài (rủi ro crash, giấy phép)

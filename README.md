@@ -40,10 +40,14 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android’s App permissions screen for TKey: no permissions allowed, none denied."><br><sub>Android’s App permissions screen for TKey: no permissions allowed, none denied.</sub></p>
 
-## 🆕 What’s new in 1.0.40
+## 🆕 What’s new in 1.0.41
 
-- App language for Android 12 and older: "Same as the phone" or one of 15 languages, for the app, keyboard, notes and shortcuts.
-- Phrase suggestions are now on by default: the strip offers the word you type together with the one that often follows.
+- A quick calculator on the strip, with friendly error messages.
+- Case and accent tools for selected text.
+- A language per app.
+- Long strip text scrolls sideways, long phrase cells slide, and there is a NOTE cell.
+- A "Typing feel" slider and a developer key row.
+- The VNI typing style.
 
 ## 📸 Screenshots
 
