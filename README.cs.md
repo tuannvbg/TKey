@@ -40,10 +40,14 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění."><br><sub>Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění.</sub></p>
 
-## 🆕 Novinky ve verzi 1.0.40
+## 🆕 Novinky ve verzi 1.0.41
 
-- Jazyk aplikace pro Android 12 a starší: „Podle telefonu“ nebo jeden z 15 jazyků – platí pro aplikaci, klávesnici, poznámky i zkratky.
-- Návrhy frází jsou nyní ve výchozím stavu zapnuté: lišta nabídne slovo spolu s tím, které často následuje.
+- Rychlá kalkulačka na liště návrhů s srozumitelnými chybovými hláškami.
+- Nástroje pro velikost písmen a diakritiku u vybraného textu.
+- Samostatný jazyk pro každou aplikaci.
+- Dlouhý text na liště se posouvá do strany, dlouhé fráze se posouvají a přibyla buňka NOTE.
+- Posuvník „Pocit z psaní“ a řada kláves pro vývojáře.
+- Styl psaní VNI.
 
 ## 📸 Snímky obrazovky
 

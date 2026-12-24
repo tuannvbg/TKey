@@ -1,6 +1,6 @@
 # 🗺️ TKey Roadmap & Ideas
 
-Cập nhật: 24/12/2026 · Bản mới nhất đã phát hành: **1.0.40** · Sắp phát hành: **1.0.41**
+Cập nhật: 24/12/2026 · Bản mới nhất đã phát hành: **1.0.41** · Sắp phát hành: **1.0.42**
 
 Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao diện đủ **15 ngôn ngữ**, một dòng ghi chú bản dựng (`bn_...`, cuối màn About), mục trong README/Pages và ảnh minh họa nếu cần.
 
@@ -29,7 +29,7 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 
 ---
 
-## ✅ 1.0.41 · Đã làm, chờ phát hành
+## ✅ Đã phát hành · 1.0.41
 - [x] 🧮 Máy tính nhẩm trên dải gợi ý, thông báo lỗi dễ hiểu; tuỳ chọn nói rõ phép tính sai ở đâu (tắt sẵn)
 - [x] 🔠 Đổi hoa/thường và 🅰️ bỏ dấu tiếng Việt cho văn bản bôi đen
 - [x] 📱 Ngôn ngữ riêng cho từng ứng dụng

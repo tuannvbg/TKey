@@ -40,10 +40,14 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée."><br><sub>Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée.</sub></p>
 
-## 🆕 Nouveautés de la 1.0.40
+## 🆕 Nouveautés de la 1.0.41
 
-- Langue de l’application pour Android 12 et versions antérieures : « Comme sur le téléphone » ou l’une des 15 langues – pour l’application, le clavier, les notes et les raccourcis.
-- Les suggestions d’expressions sont désormais activées par défaut : la barre propose le mot avec celui qui le suit souvent.
+- Calculatrice rapide sur la barre de suggestions, avec des messages d’erreur clairs.
+- Outils de casse et d’accents pour le texte sélectionné.
+- Une langue par application.
+- Le texte long de la barre défile sur le côté, les longues expressions glissent, et une cellule NOTE s’ajoute.
+- Un curseur « Sensation de frappe » et une rangée de touches pour développeurs.
+- Le style de saisie VNI.
 
 ## 📸 Captures d’écran
 

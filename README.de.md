@@ -40,10 +40,14 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert."><br><sub>Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert.</sub></p>
 
-## 🆕 Neu in 1.0.40
+## 🆕 Neu in 1.0.41
 
-- App-Sprache für Android 12 und älter: „Wie auf dem Telefon“ oder eine von 15 Sprachen – gilt für App, Tastatur, Notizen und Kürzel.
-- Phrasenvorschläge sind jetzt standardmäßig an: Die Leiste bietet ein Wort zusammen mit dem häufig folgenden an.
+- Schneller Taschenrechner in der Vorschlagsleiste mit verständlichen Fehlermeldungen.
+- Werkzeuge für Groß-/Kleinschreibung und Akzente bei markiertem Text.
+- Eine Sprache pro App.
+- Langer Text in der Leiste scrollt seitlich, lange Wendungen gleiten, dazu eine NOTE-Zelle.
+- Ein Regler „Tippgefühl“ und eine Tastenreihe für Entwickler.
+- Der Eingabestil VNI.
 
 ## 📸 Screenshots
 
