@@ -1,9 +1,19 @@
 <resources>
     <string name="visualizer">Hiệu ứng gõ phím</string>
-    <string name="visualizer_tip">Thanh màu nhảy theo tốc độ gõ. Mặc định tắt để không phân tâm.</string>
+    <string name="visualizer_tip">Dải màu trên mép trên bàn phím. Mặc định tắt.</string>
     <string name="vis_off">Tắt</string>
     <string name="vis_bars">Cột nhạc</string>
     <string name="vis_wave">Sóng</string>
-    <string name="vis_particles">Hạt</string>
-    <string name="vis_pulse">Vòng</string>
+    <string name="vis_particles">Gương</string>
+    <string name="vis_pulse">Chấm sáng</string>
+    <string name="visualizer_mode">Kiểu hiển thị</string>
+    <string name="visualizer_mode_tip">Default giữ hiệu ứng gọn trong dải đen; TKey nổi thành thanh nhạc bo tròn.</string>
+    <string name="vis_mode_default">Default</string>
+    <string name="vis_mode_tkey">TKey</string>
+    <string name="visualizer_theme">Bộ màu hiệu ứng</string>
+    <string name="visualizer_theme_tip">Bảng màu cho hiệu ứng.</string>
+    <string name="vis_theme_neon">Neon</string>
+    <string name="vis_theme_sunset">Hoàng hôn</string>
+    <string name="vis_theme_ocean">Đại dương</string>
+    <string name="vis_theme_rainbow">Cầu vồng</string>
 </resources>

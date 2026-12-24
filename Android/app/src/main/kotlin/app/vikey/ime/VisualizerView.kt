@@ -11,13 +11,14 @@ import android.view.Choreographer
 import android.view.View
 import kotlin.math.abs
 
-/** The typing visualizer: colourful spectrum bars that jump with typing speed.
- *  Off by default. Drawn as a thin band over the keyboard's top; kick() is called on each key. */
+/** The typing visualizer on the keyboard's top strip.
+ *  Two modes: Default (calm bars clipped in the dark strip) and TKey (a floating player pill).
+ *  Four looks and four colour themes. Off by default. */
 class VisualizerView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : View(context, attrs), Choreographer.FrameCallback {
 
-    enum class Style(val id: Int) { OFF(0), BARS(1), WAVE(2), PARTICLES(3), PULSE(4) }
+    enum class Style(val id: Int) { OFF(0), BARS(1), WAVE(2), MIRROR(3), DOTS(4) }
 
     companion object {
         private val THEMES = arrayOf(
@@ -28,6 +29,10 @@ class VisualizerView @JvmOverloads constructor(
         )
     }
 
+    /** 0 = Default (bars clipped inside the dark strip), 1 = TKey (a rounded player pill). */
+    var mode: Int = 0
+        set(v) { field = v; invalidate() }
+
     var style: Style = Style.OFF
         set(v) { if (field != v) { field = v; if (v == Style.OFF) stop() else start() } }
     var themeIndex: Int = 0
@@ -35,6 +40,7 @@ class VisualizerView @JvmOverloads constructor(
 
     private val bars = FloatArray(28)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x40000000 }
     private var shader: LinearGradient? = null
     private var last = 0L
     private var running = false
@@ -74,8 +80,7 @@ class VisualizerView @JvmOverloads constructor(
 
     private fun ensureShader() {
         if (shader != null && width > 0) return
-        val colors = THEMES[themeIndex % THEMES.size]
-        shader = LinearGradient(0f, 0f, width.toFloat(), 0f, colors, null, Shader.TileMode.CLAMP)
+        shader = LinearGradient(0f, 0f, width.toFloat(), 0f, THEMES[themeIndex % THEMES.size], null, Shader.TileMode.CLAMP)
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -83,35 +88,55 @@ class VisualizerView @JvmOverloads constructor(
         canvas.save()
         canvas.clipRect(0f, 0f, width.toFloat(), height.toFloat())
         ensureShader()
-        paint.shader = shader
         val n = bars.size
         val gap = width * 0.006f
         val bw = (width - gap * (n - 1)) / n
         val h = height.toFloat()
-
-        if (style == Style.WAVE) {
-            val path = Path()
-            for (i in 0 until n) {
-                val x = i * (bw + gap) + bw / 2
-                val y = h - bars[i].coerceIn(0f, 1f) * h
-                if (i == 0) path.moveTo(x, y) else {
-                    val px = (i - 1) * (bw + gap) + bw / 2
-                    val py = h - bars[i - 1].coerceIn(0f, 1f) * h
-                    path.quadTo((px + x) / 2, (py + y) / 2, x, y)
-                }
-            }
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = bw * 0.6f
-            paint.strokeCap = Paint.Cap.ROUND
-            canvas.drawPath(path, paint)
-            paint.style = Paint.Style.FILL
-        } else {
-            for (i in 0 until n) {
-                val bh = bars[i].coerceIn(0f, 1f) * h
+        val inset = if (mode == 1) h * 0.14f else 0f
+        if (mode == 1) canvas.drawRoundRect(0f, 0f, width.toFloat(), h, h / 2f, h / 2f, bgPaint)
+        val top0 = inset
+        val bot = h - inset
+        val bandH = bot - top0
+        val midY = (top0 + bot) / 2f
+        paint.shader = shader
+        when (style) {
+            Style.BARS -> for (i in 0 until n) {
+                val bh = bars[i].coerceIn(0f, 1f) * bandH
                 if (bh <= 0f) continue
                 val x = i * (bw + gap)
-                canvas.drawRoundRect(x, h - bh, x + bw, h, bw / 2, bw / 2, paint)
+                canvas.drawRoundRect(x, bot - bh, x + bw, bot, bw / 2, bw / 2, paint)
             }
+            Style.WAVE -> {
+                val path = Path()
+                for (i in 0 until n) {
+                    val x = i * (bw + gap) + bw / 2
+                    val y = bot - bars[i].coerceIn(0f, 1f) * bandH * 0.9f - bandH * 0.05f
+                    if (i == 0) path.moveTo(x, y) else {
+                        val px = (i - 1) * (bw + gap) + bw / 2
+                        val py = bot - bars[i - 1].coerceIn(0f, 1f) * bandH * 0.9f - bandH * 0.05f
+                        path.quadTo((px + x) / 2, (py + y) / 2, x, y)
+                    }
+                }
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = bw * 0.6f
+                paint.strokeCap = Paint.Cap.ROUND
+                canvas.drawPath(path, paint)
+                paint.style = Paint.Style.FILL
+            }
+            Style.MIRROR -> for (i in 0 until n) {
+                val bh = bars[i].coerceIn(0f, 1f) * bandH
+                if (bh <= 0f) continue
+                val x = i * (bw + gap)
+                canvas.drawRoundRect(x, midY - bh / 2f, x + bw, midY + bh / 2f, bw / 2, bw / 2, paint)
+            }
+            Style.DOTS -> for (i in 0 until n) {
+                val v = bars[i].coerceIn(0f, 1f)
+                val x = i * (bw + gap) + bw / 2
+                val r = bw * (0.25f + v * 0.35f)
+                val y = (bot - v * bandH * 0.8f - r).coerceIn(top0 + r, bot - r)
+                canvas.drawCircle(x, y, r, paint)
+            }
+            Style.OFF -> {}
         }
         paint.shader = null
         canvas.restore()

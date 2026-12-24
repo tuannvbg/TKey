@@ -1,9 +1,19 @@
 <resources>
     <string name="visualizer">Typing effect</string>
-    <string name="visualizer_tip">Colourful bars dance with your typing speed. Off by default so it never distracts.</string>
+    <string name="visualizer_tip">A spectrum band on the keyboard\'s top strip. Off by default.</string>
     <string name="vis_off">Off</string>
     <string name="vis_bars">Spectrum bars</string>
     <string name="vis_wave">Wave</string>
-    <string name="vis_particles">Particles</string>
-    <string name="vis_pulse">Pulse</string>
+    <string name="vis_particles">Mirror</string>
+    <string name="vis_pulse">Glowing dots</string>
+    <string name="visualizer_mode">Effect style</string>
+    <string name="visualizer_mode_tip">Default keeps it calm inside the dark strip; TKey floats it like a music-player pill.</string>
+    <string name="vis_mode_default">Default</string>
+    <string name="vis_mode_tkey">TKey</string>
+    <string name="visualizer_theme">Effect colours</string>
+    <string name="visualizer_theme_tip">The colour theme the effect uses.</string>
+    <string name="vis_theme_neon">Neon</string>
+    <string name="vis_theme_sunset">Sunset</string>
+    <string name="vis_theme_ocean">Ocean</string>
+    <string name="vis_theme_rainbow">Rainbow</string>
 </resources>

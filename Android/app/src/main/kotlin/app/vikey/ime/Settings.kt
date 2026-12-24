@@ -39,7 +39,8 @@ object Settings {
     const val SPACE_SOUND = "SpaceSound"   // which sound the space bar plays, 0..5
     const val SPACE_SOUND_EN = "SpaceSoundEn"
     const val VISUALIZER = "Visualizer"            // 0 off, 1 bars, 2 wave, 3 particles, 4 pulse
-    const val VISUALIZER_THEME = "VisualizerTheme" // 0 neon, 1 sunset, 2 ocean, 3 rainbow   // am phim cach khi go English
+    const val VISUALIZER_THEME = "VisualizerTheme" // 0 neon, 1 sunset, 2 ocean, 3 rainbow
+    const val VISUALIZER_MODE = "VisualizerMode"   // 0 default, 1 tkey   // am phim cach khi go English
     const val SPACE_LABEL = "SpaceLabel"   // Int: the name on the space bar. 0 TKey (default), 1 the typing language (Tiếng Việt / English)
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
     const val PHRASE_SUGGEST = "PhraseSuggest"   // while a word is typed, the strip offers it with the word that often follows ("bão táp"); on by default
