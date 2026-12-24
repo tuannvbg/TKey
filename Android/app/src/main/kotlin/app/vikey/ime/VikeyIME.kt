@@ -83,6 +83,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private fun str(id: Int): String = UiLocale.string(this, id)
 
     override fun onCreate() {
+        Settings.prefs(this).registerOnSharedPreferenceChangeListener(visPrefsListener)
         super.onCreate()
         driver = Driver()
         KBLog.init(this)
@@ -98,6 +99,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     }
     private val clipListener = android.content.ClipboardManager.OnPrimaryClipChangedListener { ClipStore.pull(this) }
     override fun onDestroy() {
+        Settings.prefs(this).unregisterOnSharedPreferenceChangeListener(visPrefsListener)
         handler.removeCallbacksAndMessages(null)
         try { (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).removePrimaryClipChangedListener(clipListener) } catch (_: Exception) {}
         if (BuildConfig.DEBUG) unregisterReceiver(debugReceiver); driver.close(); super.onDestroy()
@@ -167,6 +169,19 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     }
 
     private var visualizer: VisualizerView? = null
+
+
+    private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME) applyVisualizer()
+    }
+
+    private fun applyVisualizer() {
+        val v = visualizer ?: return
+        val p = Settings.prefs(this)
+        v.style = VisualizerView.Style.values()[p.getInt(Settings.VISUALIZER, 0).coerceIn(0, 4)]
+        v.mode = p.getInt(Settings.VISUALIZER_MODE, 0)
+        v.themeIndex = p.getInt(Settings.VISUALIZER_THEME, 0)
+    }
 
     override fun onCreateInputView(): View {
         KeyboardView.searchTop = null
