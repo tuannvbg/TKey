@@ -117,11 +117,15 @@ struct vKeyHookState {
 //#define IS_MARK_KEY(keyCode) (keyCode == KEY_S || keyCode == KEY_F || keyCode == KEY_R || keyCode == KEY_J || keyCode == KEY_X)
 #define CHR(index) (Uint16)TypingWord[index]
 //[ and ] are ơ / ư only in Telex; the Simple Telex styles type them as brackets (vTelexStyle, D56)
-#define IS_SPECIALKEY(keyCode) \
+#define IS_SPECIALKEY_TELEX(keyCode) \
         (keyCode == KEY_W || keyCode == KEY_E || keyCode == KEY_R || keyCode == KEY_O || \
          ((keyCode == KEY_LEFT_BRACKET || keyCode == KEY_RIGHT_BRACKET) && vTelexStyle == 0) || \
          keyCode == KEY_A || keyCode == KEY_S || keyCode == KEY_D || keyCode == KEY_F || keyCode == KEY_J || \
          keyCode == KEY_Z || keyCode == KEY_X)
+//VNI (vTelexStyle 3): the number keys are the special keys, the letters are plain
+#define IS_VNI_KEY(keyCode) (keyCode == KEY_0 || keyCode == KEY_1 || keyCode == KEY_2 || keyCode == KEY_3 || keyCode == KEY_4 || \
+                             keyCode == KEY_5 || keyCode == KEY_6 || keyCode == KEY_7 || keyCode == KEY_8 || keyCode == KEY_9)
+#define IS_SPECIALKEY(keyCode) (vTelexStyle == 3 ? IS_VNI_KEY(keyCode) : IS_SPECIALKEY_TELEX(keyCode))
 
 
 #define IS_NUMBER_KEY(code) (code == KEY_1 || code == KEY_2 || code == KEY_3 || code == KEY_4 || code == KEY_5 || code == KEY_6 || code == KEY_7 || code == KEY_8 || code == KEY_9 || code == KEY_0)

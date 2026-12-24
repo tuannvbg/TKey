@@ -52,10 +52,10 @@ void VikeyDriver::switchTo(int lang) { if (!autoSwitch) return; vLanguage = lang
 void VikeyDriver::updatePause(double now) {
     if (paused && now >= pauseUntil) {
         paused = false;
-        vAutoSwitchByTyping = autoSwitch ? 1 : 0;
+        vAutoSwitchByTyping = (autoSwitch && vTelexStyle != 3) ? 1 : 0;   //VNI: auto switch reads Telex keys, so it is off
         enCount = 0; enValid = false;      //the word being typed now wasn't followed from its start
     }
-    if (!paused) vAutoSwitchByTyping = autoSwitch ? 1 : 0;
+    if (!paused) vAutoSwitchByTyping = (autoSwitch && vTelexStyle != 3) ? 1 : 0;   //VNI: auto switch reads Telex keys, so it is off
 }
 
 void VikeyDriver::manualSwitch(double now) {

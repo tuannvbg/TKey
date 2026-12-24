@@ -146,7 +146,8 @@ void vAutoSwitchForget();
 extern int vTeencode;
 
 /** Telex style (D56): 0 = Telex, 1 = Simple Telex 1 ([ and ] are brackets, a lone w stays w),
- *  2 = Simple Telex 2 ([ and ] are brackets, a lone w is still ư). uw / ow / aw work in all three. Defined in Engine.cpp. */
+ *  2 = Simple Telex 2 ([ and ] are brackets, a lone w is still ư). uw / ow / aw work in all three.
+ *  3 = VNI (TKey): the number keys type the marks, [ and ] are brackets, auto switch is off. Defined in Engine.cpp. */
 extern int vTelexStyle;
 
 /**

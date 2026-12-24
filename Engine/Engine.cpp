@@ -1117,7 +1117,124 @@ void checkForStandaloneChar(const Uint16& data, const bool& isCaps, const Uint32
 }
 
 
+//VNI (vTelexStyle 3, TKey): the number keys do the work Telex's letter keys do. 1 2 3 4 5 are the tones (sắc huyền hỏi
+//ngã nặng), 6 makes â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 takes the tone off. A key that changes nothing stays the digit it is
+//("b5", "to6i7" aside), so numbers, codes and "mp3" are left alone: the spelling check turns the engine off for a word that
+//is no Vietnamese syllable. Every check is the Telex one, so the tone goes where Telex puts it.
+static void handleVniKey(const Uint16& data, const bool& isCaps) {
+    isChanged = false;
+    //0: remove the tone
+    if (data == KEY_0) {
+        removeMark();
+        if (!isChanged) insertKey(data, isCaps);
+        return;
+    }
+    //9: d -> đ
+    if (data == KEY_9) {
+        isCorect = false;
+        k = _index;
+        for (i = 0; i < _consonantD.size(); i++) {
+            if (_index < _consonantD[i].size())
+                continue;
+            isCorect = true;
+            checkCorrectVowel(_consonantD, i, k, KEY_D);
+            if (isCorect) {
+                isChanged = true;
+                insertD(KEY_D, isCaps);
+                break;
+            }
+        }
+        if (!isChanged) insertKey(data, isCaps);
+        return;
+    }
+    //1 2 3 4 5: the tones, checked like the Telex s f r x j
+    int m = data == KEY_1 ? 0 : data == KEY_2 ? 1 : data == KEY_3 ? 2 : data == KEY_4 ? 3 : data == KEY_5 ? 4 : -1;
+    if (m >= 0) {
+        static const Uint16 vniTelexKey[5] = {KEY_S, KEY_F, KEY_R, KEY_X, KEY_J};
+        static const Uint32 vniMask[5] = {MARK1_MASK, MARK2_MASK, MARK3_MASK, MARK4_MASK, MARK5_MASK};
+        for (auto& vowelEntry : _vowelForMark) {
+            vector<vector<Uint16>>& charset = vowelEntry.second;
+            isCorect = false;
+            k = _index;
+            for (l = 0; l < charset.size(); l++) {
+                if (_index < charset[l].size())
+                    continue;
+                isCorect = true;
+                checkCorrectVowel(charset, l, k, vniTelexKey[m]);
+                if (isCorect) {
+                    isChanged = true;
+                    insertMark(vniMask[m]);
+                    break;
+                }
+            }
+            if (isCorect)
+                break;
+        }
+        if (!isChanged) insertKey(data, isCaps);
+        return;
+    }
+    //6 (â ê ô, on the last a, e or o of the vowels), 7 (ơ ư) and 8 (ă): checked and made like the Telex doubled key and w
+    if (data == KEY_6 || data == KEY_7 || data == KEY_8) {
+        findAndCalculateVowel();
+        if (vowelCount > 0) {
+            if (data == KEY_6) {
+                for (int t = VEI; t >= (int)VSI && !isChanged; t--) {
+                    Uint16 v = CHR(t);
+                    if (v != KEY_A && v != KEY_E && v != KEY_O)
+                        continue;
+                    keyForAEO = v;
+                    vector<vector<Uint16>>& charset = _vowel[keyForAEO];
+                    isCorect = false;
+                    k = _index;
+                    for (i = 0; i < charset.size(); i++) {
+                        if (_index < charset[i].size())
+                            continue;
+                        isCorect = true;
+                        checkCorrectVowel(charset, i, k, keyForAEO);
+                        if (isCorect) {
+                            isChanged = true;
+                            insertAOE(keyForAEO, isCaps);
+                            break;
+                        }
+                    }
+                }
+            } else {
+                bool has = false;   //7 needs an o or u to put the horn on, 8 an a to put the breve on
+                for (int t = VSI; t <= (int)VEI; t++) {
+                    Uint16 v = CHR(t);
+                    if (data == KEY_8 ? v == KEY_A : (v == KEY_O || v == KEY_U))
+                        has = true;
+                }
+                if (has) {
+                    keyForAEO = KEY_W;
+                    vector<vector<Uint16>>& charset = _vowel[keyForAEO];
+                    isCorect = false;
+                    k = _index;
+                    for (i = 0; i < charset.size(); i++) {
+                        if (_index < charset[i].size())
+                            continue;
+                        isCorect = true;
+                        checkCorrectVowel(charset, i, k, KEY_W);
+                        if (isCorect) {
+                            isChanged = true;
+                            insertW(keyForAEO, isCaps);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (!isChanged) insertKey(data, isCaps);
+        return;
+    }
+    insertKey(data, isCaps);
+}
+
 void handleMainKey(const Uint16& data, const bool& isCaps) {
+    if (vTelexStyle == 3) {   //VNI: the number keys (TKey)
+        handleVniKey(data, isCaps);
+        return;
+    }
     //if is Z key, remove mark
     if (IS_KEY_Z(data)) {
         removeMark();
