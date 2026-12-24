@@ -13,6 +13,6 @@
     <string name="vis_blossom">桜</string>
     <string name="season_today">今日は%1$s</string>
     <string name="season_off_today">今日はオフ</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">入力時の季節エフェクト</string>
+    <string name="visualizer_season_tip">エフェクトを選ぶか、自動でカレンダーに合わせます。</string>
 </resources>

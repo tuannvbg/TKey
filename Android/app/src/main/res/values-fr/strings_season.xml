@@ -13,6 +13,6 @@
     <string name="vis_blossom">Cerisier en fleurs</string>
     <string name="season_today">Aujourd\'hui, c\'est %1$s</string>
     <string name="season_off_today">Désactiver aujourd\'hui</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">Effet saisonnier de frappe</string>
+    <string name="visualizer_season_tip">Choisissez un effet, ou Auto pour suivre le calendrier.</string>
 </resources>

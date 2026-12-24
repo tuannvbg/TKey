@@ -13,6 +13,6 @@
     <string name="vis_blossom">Třešňový květ</string>
     <string name="season_today">Dnes je %1$s</string>
     <string name="season_off_today">Dnes vypnout</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">Sezónní efekt při psaní</string>
+    <string name="visualizer_season_tip">Vyberte efekt nebo Auto pro sledování kalendáře.</string>
 </resources>

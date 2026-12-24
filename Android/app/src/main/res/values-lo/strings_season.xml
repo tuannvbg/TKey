@@ -13,6 +13,6 @@
     <string name="vis_blossom">ດອກຊາກຸຣະ</string>
     <string name="season_today">ມື້ນີ້ແມ່ນ %1$s</string>
     <string name="season_off_today">ປິດມື້ນີ້</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">ຜົນກະທົບຕາມລະດູການເມື່ອພິມ</string>
+    <string name="visualizer_season_tip">ເລືອກຜົນກະທົບ ຫຼື ອັດຕະໂນມັດ ເພື່ອຕາມປະຕິທິນ.</string>
 </resources>

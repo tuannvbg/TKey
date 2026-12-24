@@ -10,10 +10,12 @@ import android.util.AttributeSet
 import android.view.Choreographer
 import android.view.View
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
 /** The typing visualizer on the keyboard's top strip.
  *  Two modes: Default (calm bars clipped in the dark strip) and TKey (a floating player pill).
- *  Four looks and four colour themes. Off by default. */
+ *  Four looks and four colour themes, plus seasonal particles. Off by default. */
 class VisualizerView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : View(context, attrs), Choreographer.FrameCallback {
@@ -44,6 +46,7 @@ class VisualizerView @JvmOverloads constructor(
     private var shader: LinearGradient? = null
     private var last = 0L
     private var running = false
+    private var animT = 0f
 
     fun kick(strength: Float = 1f) {
         if (style == Style.OFF) return
@@ -73,6 +76,7 @@ class VisualizerView @JvmOverloads constructor(
         if (!running) return
         val dt = if (last == 0L) 0.016f else ((frameTimeNanos - last) / 1e9f).coerceAtMost(0.05f)
         last = frameTimeNanos
+        animT += dt
         for (i in bars.indices) bars[i] = (bars[i] - dt * 2.2f).coerceAtLeast(0f)
         invalidate()
         Choreographer.getInstance().postFrameCallback(this)
@@ -84,7 +88,8 @@ class VisualizerView @JvmOverloads constructor(
     }
 
     override fun onDraw(canvas: Canvas) {
-        if (style == Style.OFF || width == 0) return
+        if (width == 0) return
+        if (style == Style.OFF && season == Season.NONE) return
         canvas.save()
         canvas.clipRect(0f, 0f, width.toFloat(), height.toFloat())
         ensureShader()
@@ -93,7 +98,7 @@ class VisualizerView @JvmOverloads constructor(
         val bw = (width - gap * (n - 1)) / n
         val h = height.toFloat()
         // TKey sits above the suggestion words: it draws only in the top slice; Default uses the whole strip
-        val usableH = if (mode == 1) h * 0.42f else h   // raised by a third, to the keyboard's top edge
+        val usableH = if (mode == 1) h * 0.42f else h
         val inset = if (mode == 1) usableH * 0.14f else 0f
         if (mode == 1) canvas.drawRoundRect(0f, 0f, width.toFloat(), usableH, usableH / 2f, usableH / 2f, bgPaint)
         val top0 = inset
@@ -141,7 +146,72 @@ class VisualizerView @JvmOverloads constructor(
             Style.OFF -> {}
         }
         paint.shader = null
+        drawSeason(canvas)
         canvas.restore()
+    }
+
+    private fun drawSeason(canvas: Canvas) {
+        if (season == Season.NONE) return
+        val w = width.toFloat(); val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+        val unit = w * 0.004f
+        paint.shader = null
+        paint.style = Paint.Style.FILL
+        when (season) {
+            Season.SNOW -> {
+                for (i in 0 until 48) {
+                    val seed = i * 2654435761L
+                    val rx = ((seed ushr 8) and 0xFFFF).toFloat() / 65535f
+                    val rs = ((seed ushr 20) and 0xFF).toFloat() / 255f
+                    val speed = 0.06f + rs * 0.12f
+                    val y = ((animT * speed + rx) % 1f) * h
+                    val x = rx * w + sin(animT * (0.8f + rs) + i.toFloat()) * w * 0.01f
+                    val r = unit * (0.6f + rs * 0.9f)
+                    paint.color = 0xCCFFFFFF.toInt()
+                    canvas.drawCircle(x, y, r, paint)
+                }
+            }
+            Season.BLOSSOM -> {
+                val colors = intArrayOf(0xFFFFB7C5.toInt(), 0xFFFF8FA3.toInt(), 0xFFF48FB1.toInt())
+                for (i in 0 until 40) {
+                    val seed = i * 40503L
+                    val rx = ((seed ushr 8) and 0xFFFF).toFloat() / 65535f
+                    val rs = ((seed ushr 20) and 0xFF).toFloat() / 255f
+                    val speed = 0.05f + rs * 0.09f
+                    val y = ((animT * speed + rx) % 1f) * h
+                    val sway = sin(animT * (1.0f + rs) + i.toFloat())
+                    val x = rx * w + sway * w * 0.02f
+                    val size = unit * (0.9f + rs * 0.8f)
+                    paint.color = colors[i % colors.size]
+                    val save = canvas.save()
+                    canvas.translate(x, y)
+                    canvas.rotate(sway * 40f + i * 12f)
+                    canvas.drawOval(-size, -size * 0.6f, size, size * 0.6f, paint)
+                    canvas.restoreToCount(save)
+                }
+            }
+            Season.FIREWORKS -> {
+                val bursts = 3
+                val sparks = 18
+                val palette = THEMES[themeIndex % THEMES.size]
+                for (b in 0 until bursts) {
+                    val life = ((animT * 0.45f + b / bursts.toFloat()) % 1f)
+                    val cx = (0.18f + (((b * 7919) % 100) / 100f) * 0.64f) * w
+                    val cy = (0.28f + (((b * 104729) % 100) / 100f) * 0.42f) * h
+                    val r = life * h * 0.5f
+                    val alpha = ((1f - life) * 255f).toInt().coerceIn(0, 255)
+                    val base = palette[b % palette.size]
+                    paint.color = (alpha shl 24) or (base and 0x00FFFFFF)
+                    for (k in 0 until sparks) {
+                        val ang = k / sparks.toFloat() * 6.2831855f
+                        val px = cx + cos(ang) * r
+                        val py = cy + sin(ang) * r + life * life * h * 0.18f
+                        canvas.drawCircle(px, py, unit * 1.1f, paint)
+                    }
+                }
+            }
+            Season.NONE -> {}
+        }
     }
 
     enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM }

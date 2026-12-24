@@ -13,6 +13,6 @@
     <string name="vis_blossom">ផ្កាសាគូរ៉ា</string>
     <string name="season_today">ថ្ងៃនេះជា %1$s</string>
     <string name="season_off_today">បិទថ្ងៃនេះ</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">ឥទ្ធិពលរដូវពេលវាយអក្សរ</string>
+    <string name="visualizer_season_tip">ជ្រើសរើសឥទ្ធិពល ឬស្វ័យប្រវត្តិ ដើម្បីធ្វើតាមប្រតិទិន។</string>
 </resources>

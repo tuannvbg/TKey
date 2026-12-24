@@ -13,6 +13,6 @@
     <string name="vis_blossom">벚꽃</string>
     <string name="season_today">오늘은 %1$s</string>
     <string name="season_off_today">오늘 끄기</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">입력 시 계절 효과</string>
+    <string name="visualizer_season_tip">효과를 선택하거나 자동으로 달력을 따릅니다.</string>
 </resources>

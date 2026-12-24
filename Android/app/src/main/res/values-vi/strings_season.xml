@@ -13,6 +13,6 @@
     <string name="vis_blossom">Hoa anh đào</string>
     <string name="season_today">Hôm nay là %1$s</string>
     <string name="season_off_today">Tắt hôm nay</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">Hiệu ứng mùa khi gõ</string>
+    <string name="visualizer_season_tip">Chọn một hiệu ứng, hoặc Tự động để theo lịch.</string>
 </resources>

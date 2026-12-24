@@ -13,6 +13,6 @@
     <string name="vis_blossom">Kirschblüte</string>
     <string name="season_today">Heute ist %1$s</string>
     <string name="season_off_today">Heute aus</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">Saisoneffekt beim Tippen</string>
+    <string name="visualizer_season_tip">Wähle einen Effekt oder Auto, um dem Kalender zu folgen.</string>
 </resources>

@@ -13,6 +13,6 @@
     <string name="vis_blossom">Сакура</string>
     <string name="season_today">Сьогодні %1$s</string>
     <string name="season_off_today">Вимкнути сьогодні</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">Сезонний ефект під час введення</string>
+    <string name="visualizer_season_tip">Виберіть ефект або «Авто», щоб дотримуватися календаря.</string>
 </resources>

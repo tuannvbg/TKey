@@ -13,6 +13,6 @@
     <string name="vis_blossom">चेरी ब्लॉसम</string>
     <string name="season_today">आज %1$s है</string>
     <string name="season_off_today">आज बंद</string>
-    <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season">टाइप करते समय मौसमी प्रभाव</string>
+    <string name="visualizer_season_tip">कोई प्रभाव चुनें, या कैलेंडर के अनुसार चलने के लिए ऑटो चुनें।</string>
 </resources>
