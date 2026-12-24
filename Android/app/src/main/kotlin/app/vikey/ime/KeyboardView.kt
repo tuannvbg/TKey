@@ -98,8 +98,8 @@ class KeyboardView(ctx: Context) : View(ctx) {
         set(v) { if (field != v) { field = v; invalidate() } }
     var haptics = false
     var keySound = false   // the key click as well as the vibration
-    var spaceFeedback = 0   // space bar only: 0 off, 1 vibrate, 2 sound, 3 both
         set(v) { field = v; if (v) feedback.prepareSound() }
+    var spaceFeedback = 0   // space bar only: 0 off, 1 vibrate, 2 sound, 3 both
     var diagnostics: String? = null
         set(v) { field = v; invalidate() }
     var suggestions: List<Suggestion> = emptyList()
