@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">クリスマス</string>
+    <string name="holiday_newyear">新年</string>
+    <string name="holiday_tet">旧正月</string>
+    <string name="holiday_midautumn">中秋節</string>
+    <string name="holiday_nationalday">建国記念日</string>
+    <string name="holiday_valentine">バレンタインデー</string>
+    <string name="holiday_spring">春</string>
+    <string name="season_auto">自動</string>
+    <string name="vis_snow">雪</string>
+    <string name="vis_confetti">紙吹雪</string>
+    <string name="vis_fireworks">花火</string>
+    <string name="vis_blossom">桜</string>
+    <string name="season_today">今日は%1$s</string>
+    <string name="season_off_today">今日はオフ</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

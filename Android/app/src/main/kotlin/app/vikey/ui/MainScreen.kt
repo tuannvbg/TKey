@@ -1,4 +1,5 @@
 package app.vikey.ui
+import app.vikey.ime.SeasonalEffect
 
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -466,6 +467,34 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                             mdNames.forEachIndexed { i, n ->
                                 DropdownMenuItem({ Text(n) }, { md = i; prefs.edit().putInt(Settings.VISUALIZER_MODE, i).apply(); mdOpen = false }, leadingIcon = { if (md == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
                             }
+                        }
+                    }
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.visualizer_season, R.string.visualizer_season_tip, Modifier.weight(1f))
+                    var seas by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_SEASON, 0)) }
+                    var seasOpen by remember { mutableStateOf(false) }
+                    val seasNames = listOf(stringResource(R.string.season_auto), stringResource(R.string.vis_off), stringResource(R.string.vis_snow), stringResource(R.string.vis_confetti), stringResource(R.string.vis_fireworks), stringResource(R.string.vis_blossom))
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { seasOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(seasNames[seas.coerceIn(0, 5)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(seasOpen, { seasOpen = false }) {
+                            seasNames.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { seas = i; prefs.edit().putInt(Settings.VISUALIZER_SEASON, i).apply(); seasOpen = false }, leadingIcon = { if (seas == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
+                run {
+                    val hk = SeasonalEffect.activeKey(java.util.Calendar.getInstance())
+                    var dismissed by remember { mutableStateOf(hk != null && SeasonalEffect.dismissedToday(prefs, hk)) }
+                    if (hk != null && prefs.getInt(Settings.VISUALIZER_SEASON, 0) == 0 && !dismissed) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.season_today, stringResource(SeasonalEffect.nameResForKey(hk))), Modifier.weight(1f))
+                            Text(stringResource(R.string.season_off_today), Modifier.clickable { SeasonalEffect.dismissToday(prefs, hk); dismissed = true }.padding(8.dp), color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }

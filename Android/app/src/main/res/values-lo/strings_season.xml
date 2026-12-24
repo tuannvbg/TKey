@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">ຄຣິສມາດ</string>
+    <string name="holiday_newyear">ປີໃໝ່</string>
+    <string name="holiday_tet">ປີໃໝ່ຈີນ</string>
+    <string name="holiday_midautumn">ບຸນກາງດູດ</string>
+    <string name="holiday_nationalday">ວັນຊາດ</string>
+    <string name="holiday_valentine">ວັນວາເລນໄທ</string>
+    <string name="holiday_spring">ລະດູໃບໄມ້ປົ່ງ</string>
+    <string name="season_auto">ອັດຕະໂນມັດ</string>
+    <string name="vis_snow">ຫິມະ</string>
+    <string name="vis_confetti">ເຈ້ຍສີ</string>
+    <string name="vis_fireworks">ດອກໄຟ</string>
+    <string name="vis_blossom">ດອກຊາກຸຣະ</string>
+    <string name="season_today">ມື້ນີ້ແມ່ນ %1$s</string>
+    <string name="season_off_today">ປິດມື້ນີ້</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

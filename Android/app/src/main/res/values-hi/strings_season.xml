@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">क्रिसमस</string>
+    <string name="holiday_newyear">नया साल</string>
+    <string name="holiday_tet">चंद्र नव वर्ष</string>
+    <string name="holiday_midautumn">मध्य-शरद महोत्सव</string>
+    <string name="holiday_nationalday">राष्ट्रीय दिवस</string>
+    <string name="holiday_valentine">वेलेंटाइन डे</string>
+    <string name="holiday_spring">वसंत</string>
+    <string name="season_auto">ऑटो</string>
+    <string name="vis_snow">बर्फ</string>
+    <string name="vis_confetti">कॉन्फ़ेटी</string>
+    <string name="vis_fireworks">आतिशबाज़ी</string>
+    <string name="vis_blossom">चेरी ब्लॉसम</string>
+    <string name="season_today">आज %1$s है</string>
+    <string name="season_off_today">आज बंद</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

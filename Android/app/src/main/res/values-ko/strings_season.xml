@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">크리스마스</string>
+    <string name="holiday_newyear">새해</string>
+    <string name="holiday_tet">설날</string>
+    <string name="holiday_midautumn">추석</string>
+    <string name="holiday_nationalday">국경일</string>
+    <string name="holiday_valentine">밸런타인데이</string>
+    <string name="holiday_spring">봄</string>
+    <string name="season_auto">자동</string>
+    <string name="vis_snow">눈</string>
+    <string name="vis_confetti">색종이</string>
+    <string name="vis_fireworks">불꽃놀이</string>
+    <string name="vis_blossom">벚꽃</string>
+    <string name="season_today">오늘은 %1$s</string>
+    <string name="season_off_today">오늘 끄기</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">圣诞节</string>
+    <string name="holiday_newyear">新年</string>
+    <string name="holiday_tet">农历新年</string>
+    <string name="holiday_midautumn">中秋节</string>
+    <string name="holiday_nationalday">国庆节</string>
+    <string name="holiday_valentine">情人节</string>
+    <string name="holiday_spring">春天</string>
+    <string name="season_auto">自动</string>
+    <string name="vis_snow">雪</string>
+    <string name="vis_confetti">彩纸</string>
+    <string name="vis_fireworks">烟花</string>
+    <string name="vis_blossom">樱花</string>
+    <string name="season_today">今天是%1$s</string>
+    <string name="season_off_today">今天关闭</string>
+    <string name="visualizer_season">输入效果季节</string>
+    <string name="visualizer_season_tip">选择效果，或自动跟随日历。</string>
+</resources>

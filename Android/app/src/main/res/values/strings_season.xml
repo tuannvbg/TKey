@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">Christmas</string>
+    <string name="holiday_newyear">New Year</string>
+    <string name="holiday_tet">Lunar New Year</string>
+    <string name="holiday_midautumn">Mid-Autumn Festival</string>
+    <string name="holiday_nationalday">National Day</string>
+    <string name="holiday_valentine">Valentine's Day</string>
+    <string name="holiday_spring">Spring</string>
+    <string name="season_auto">Auto</string>
+    <string name="vis_snow">Snow</string>
+    <string name="vis_confetti">Confetti</string>
+    <string name="vis_fireworks">Fireworks</string>
+    <string name="vis_blossom">Cherry blossom</string>
+    <string name="season_today">Today is %1$s</string>
+    <string name="season_off_today">Off today</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

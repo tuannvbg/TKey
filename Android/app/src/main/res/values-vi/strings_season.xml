@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">Giáng sinh</string>
+    <string name="holiday_newyear">Năm mới</string>
+    <string name="holiday_tet">Tết Nguyên đán</string>
+    <string name="holiday_midautumn">Tết Trung thu</string>
+    <string name="holiday_nationalday">Quốc khánh</string>
+    <string name="holiday_valentine">Valentine</string>
+    <string name="holiday_spring">Mùa xuân</string>
+    <string name="season_auto">Tự động</string>
+    <string name="vis_snow">Tuyết</string>
+    <string name="vis_confetti">Confetti</string>
+    <string name="vis_fireworks">Pháo hoa</string>
+    <string name="vis_blossom">Hoa anh đào</string>
+    <string name="season_today">Hôm nay là %1$s</string>
+    <string name="season_off_today">Tắt hôm nay</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

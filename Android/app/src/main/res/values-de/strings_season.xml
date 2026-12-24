@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">Weihnachten</string>
+    <string name="holiday_newyear">Neujahr</string>
+    <string name="holiday_tet">Mondneujahr</string>
+    <string name="holiday_midautumn">Mittherbstfest</string>
+    <string name="holiday_nationalday">Nationalfeiertag</string>
+    <string name="holiday_valentine">Valentinstag</string>
+    <string name="holiday_spring">Frühling</string>
+    <string name="season_auto">Automatisch</string>
+    <string name="vis_snow">Schnee</string>
+    <string name="vis_confetti">Konfetti</string>
+    <string name="vis_fireworks">Feuerwerk</string>
+    <string name="vis_blossom">Kirschblüte</string>
+    <string name="season_today">Heute ist %1$s</string>
+    <string name="season_off_today">Heute aus</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">Vánoce</string>
+    <string name="holiday_newyear">Nový rok</string>
+    <string name="holiday_tet">Lunární nový rok</string>
+    <string name="holiday_midautumn">Svátek středu podzimu</string>
+    <string name="holiday_nationalday">Státní svátek</string>
+    <string name="holiday_valentine">Valentýn</string>
+    <string name="holiday_spring">Jaro</string>
+    <string name="season_auto">Auto</string>
+    <string name="vis_snow">Sníh</string>
+    <string name="vis_confetti">Konfety</string>
+    <string name="vis_fireworks">Ohňostroj</string>
+    <string name="vis_blossom">Třešňový květ</string>
+    <string name="season_today">Dnes je %1$s</string>
+    <string name="season_off_today">Dnes vypnout</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

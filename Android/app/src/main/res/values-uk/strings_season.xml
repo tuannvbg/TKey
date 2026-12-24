@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">Різдво</string>
+    <string name="holiday_newyear">Новий рік</string>
+    <string name="holiday_tet">Місячний Новий рік</string>
+    <string name="holiday_midautumn">Свято середини осені</string>
+    <string name="holiday_nationalday">День країни</string>
+    <string name="holiday_valentine">День Валентина</string>
+    <string name="holiday_spring">Весна</string>
+    <string name="season_auto">Авто</string>
+    <string name="vis_snow">Сніг</string>
+    <string name="vis_confetti">Конфеті</string>
+    <string name="vis_fireworks">Феєрверк</string>
+    <string name="vis_blossom">Сакура</string>
+    <string name="season_today">Сьогодні %1$s</string>
+    <string name="season_off_today">Вимкнути сьогодні</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

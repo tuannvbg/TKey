@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">கிறிஸ்துமஸ்</string>
+    <string name="holiday_newyear">புத்தாண்டு</string>
+    <string name="holiday_tet">சந்திர புத்தாண்டு</string>
+    <string name="holiday_midautumn">இலையுதிர் திருவிழா</string>
+    <string name="holiday_nationalday">தேசிய தினம்</string>
+    <string name="holiday_valentine">காதலர் தினம்</string>
+    <string name="holiday_spring">வசந்தம்</string>
+    <string name="season_auto">தானியங்கி</string>
+    <string name="vis_snow">பனி</string>
+    <string name="vis_confetti">வண்ணத்தாள்</string>
+    <string name="vis_fireworks">வானவேடிக்கை</string>
+    <string name="vis_blossom">செர்ரி மலர்</string>
+    <string name="season_today">இன்று %1$s</string>
+    <string name="season_off_today">இன்று அணை</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="holiday_christmas">បុណ្យណូអែល</string>
+    <string name="holiday_newyear">ចូលឆ្នាំថ្មី</string>
+    <string name="holiday_tet">ចូលឆ្នាំចិន</string>
+    <string name="holiday_midautumn">បុណ្យពាក់កណ្តាលរដូវស្លឹកឈើជ្រុះ</string>
+    <string name="holiday_nationalday">ទិវាជាតិ</string>
+    <string name="holiday_valentine">ទិវានារី</string>
+    <string name="holiday_spring">រដូវផ្ការីក</string>
+    <string name="season_auto">ស្វ័យប្រវត្តិ</string>
+    <string name="vis_snow">ព្រិល</string>
+    <string name="vis_confetti">ក្រដាសពណ៌</string>
+    <string name="vis_fireworks">កាំជ្រួច</string>
+    <string name="vis_blossom">ផ្កាសាគូរ៉ា</string>
+    <string name="season_today">ថ្ងៃនេះជា %1$s</string>
+    <string name="season_off_today">បិទថ្ងៃនេះ</string>
+    <string name="visualizer_season">Typing effect season</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+</resources>
