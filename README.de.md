@@ -49,6 +49,8 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 - Ein Regler „Tippgefühl“ und eine Tastenreihe für Entwickler.
 - Der Eingabestil VNI.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="VNI unter „Typing style“ wählen, neben Telex und Simple Telex."><br><sub>VNI unter „Typing style“ wählen, neben Telex und Simple Telex.</sub></p>
+
 ## 📸 Screenshots
 
 <table>

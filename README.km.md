@@ -49,6 +49,8 @@ TKey ត្រូវបានបង្កើតដោយ vibe-coding៖ អត�
 - របារគ្រាប់រំកិល «អារម្មណ៍វាយ» និងជួរគ្រាប់ចុចសម្រាប់អ្នកសរសេរកូដ។
 - របៀបវាយ VNI។
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="ជ្រើស VNI ក្នុង «Typing style» ជាមួយ Telex និង Simple Telex។"><br><sub>ជ្រើស VNI ក្នុង «Typing style» ជាមួយ Telex និង Simple Telex។</sub></p>
+
 ## 📸 រូបថតអេក្រង់
 
 <table>

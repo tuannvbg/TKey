@@ -49,6 +49,8 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 - Un curseur « Sensation de frappe » et une rangée de touches pour développeurs.
 - Le style de saisie VNI.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="Choisissez VNI dans « Typing style », à côté de Telex et Simple Telex."><br><sub>Choisissez VNI dans « Typing style », à côté de Telex et Simple Telex.</sub></p>
+
 ## 📸 Captures d’écran
 
 <table>

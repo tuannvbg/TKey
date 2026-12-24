@@ -49,6 +49,8 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 - A "Typing feel" slider and a developer key row.
 - The VNI typing style.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="Pick VNI in Typing style, next to Telex and Simple Telex."><br><sub>Pick VNI in Typing style, next to Telex and Simple Telex.</sub></p>
+
 ## 📸 Screenshots
 
 <table>

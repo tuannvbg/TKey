@@ -49,6 +49,8 @@ TKey vibe-coding மூலம் உருவானது: Kotlin க்கு�
 - «தட்டச்சு உணர்வு» ஸ்லைடர் மற்றும் டெவலப்பர் விசை வரிசை.
 - VNI தட்டச்சு பாணி.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="«Typing style» இல் Telex, Simple Telex உடன் VNI ஐத் தேர்ந்தெடுக்கவும்."><br><sub>«Typing style» இல் Telex, Simple Telex உடன் VNI ஐத் தேர்ந்தெடுக்கவும்.</sub></p>
+
 ## 📸 திரைப்பிடிப்புகள்
 
 <table>

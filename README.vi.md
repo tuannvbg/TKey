@@ -49,6 +49,8 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 - Thanh trượt "Cảm giác gõ" và hàng phím cho lập trình viên.
 - Kiểu gõ VNI.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="Chọn VNI trong mục Kiểu gõ (Typing style), cùng Telex và Simple Telex."><br><sub>Chọn VNI trong mục Kiểu gõ (Typing style), cùng Telex và Simple Telex.</sub></p>
+
 ## 📸 Ảnh chụp màn hình
 
 <table>

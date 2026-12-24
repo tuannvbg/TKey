@@ -49,6 +49,8 @@ TKey ສ້າງດ້ວຍ vibe-coding: ອະດີດນັກຂຽນໂ�
 - ແຖບເລື່ອນ «ຄວາມຮູ້ສຶກການພິມ» ແລະ ແຖວປຸ່ມສຳລັບນັກພັດທະນາ.
 - ຮູບແບບການພິມ VNI.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="ເລືອກ VNI ໃນ «Typing style» ຄຽງຄູ່ Telex ແລະ Simple Telex."><br><sub>ເລືອກ VNI ໃນ «Typing style» ຄຽງຄູ່ Telex ແລະ Simple Telex.</sub></p>
+
 ## 📸 ພາບໜ້າຈໍ
 
 <table>

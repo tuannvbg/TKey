@@ -49,6 +49,8 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 - Posuvník „Pocit z psaní“ a řada kláves pro vývojáře.
 - Styl psaní VNI.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="VNI vyberete v nabídce „Typing style“ vedle Telexu a Simple Telexu."><br><sub>VNI vyberete v nabídce „Typing style“ vedle Telexu a Simple Telexu.</sub></p>
+
 ## 📸 Snímky obrazovky
 
 <table>

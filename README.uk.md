@@ -49,6 +49,8 @@ TKey створено методом vibe-coding: колишній профес�
 - Повзунок «Відчуття набору» і ряд клавіш для програмістів.
 - Стиль набору VNI.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="Оберіть VNI в розділі «Typing style» поряд із Telex і Simple Telex."><br><sub>Оберіть VNI в розділі «Typing style» поряд із Telex і Simple Telex.</sub></p>
+
 ## 📸 Знімки екрана
 
 <table>

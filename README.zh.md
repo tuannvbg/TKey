@@ -49,6 +49,8 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 - 「打字手感」滑块和开发者按键行。
 - VNI 输入方式。
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="在「Typing style」中选择 VNI，与 Telex、Simple Telex 并列。"><br><sub>在「Typing style」中选择 VNI，与 Telex、Simple Telex 并列。</sub></p>
+
 ## 📸 截图
 
 <table>

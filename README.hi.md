@@ -49,6 +49,8 @@ TKey vibe-coding से बना है: एक पूर्व पेशेव
 - «टाइपिंग का एहसास» स्लाइडर और डेवलपर कुंजी पंक्ति।
 - VNI टाइपिंग शैली।
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="«Typing style» में Telex और Simple Telex के साथ VNI चुनें।"><br><sub>«Typing style» में Telex और Simple Telex के साथ VNI चुनें।</sub></p>
+
 ## 📸 स्क्रीनशॉट
 
 <table>

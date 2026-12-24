@@ -49,6 +49,8 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 - '타이핑 느낌' 슬라이더와 개발자용 키 줄.
 - VNI 입력 방식.
 
+<p align="center"><img src="docs/images/15-vni-typing-style.jpg" width="260" alt="'Typing style'에서 Telex, Simple Telex와 함께 VNI를 선택합니다."><br><sub>'Typing style'에서 Telex, Simple Telex와 함께 VNI를 선택합니다.</sub></p>
+
 ## 📸 스크린샷
 
 <table>
