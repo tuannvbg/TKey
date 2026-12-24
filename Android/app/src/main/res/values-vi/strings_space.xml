@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_fb">Phản hồi phím cách</string>
+    <string name="space_fb_tip">Rung hoặc phát tiếng khi nhấn phím cách, để biết khi bấm nhầm. Mặc định tắt.</string>
+    <string name="space_fb_off">Tắt</string>
+    <string name="space_fb_vibrate">Rung</string>
+    <string name="space_fb_sound">Tiếng</string>
+    <string name="space_fb_both">Rung + tiếng</string>
+</resources>

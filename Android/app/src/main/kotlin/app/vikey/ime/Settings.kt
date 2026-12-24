@@ -35,6 +35,7 @@ object Settings {
     const val ONE_HAND_SIDE = "OneHandSide"   // Int: the side it takes when turned on by holding the emoji key (1 left, default; 2 right)
     const val KEY_SIZE = "KeyboardSize"   // Int 0..4: the keys' height, 2 (the middle) is the default
     const val KEY_SOUND = "KeySound"   // the system key click with each key, as well as the vibration (with vibration off it always plays)
+    const val SPACE_FEEDBACK = "SpaceFeedback"   // 0 off, 1 vibrate, 2 sound, 3 both (space bar only)
     const val SPACE_LABEL = "SpaceLabel"   // Int: the name on the space bar. 0 TKey (default), 1 the typing language (Tiếng Việt / English)
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
     const val PHRASE_SUGGEST = "PhraseSuggest"   // while a word is typed, the strip offers it with the word that often follows ("bão táp"); on by default

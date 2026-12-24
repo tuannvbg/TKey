@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="space_fb">Space bar feedback</string>
+    <string name="space_fb_tip">Vibrate or play a sound when you press the space bar, so you notice a slip. Off by default.</string>
+    <string name="space_fb_off">Off</string>
+    <string name="space_fb_vibrate">Vibrate</string>
+    <string name="space_fb_sound">Sound</string>
+    <string name="space_fb_both">Vibrate + sound</string>
+</resources>

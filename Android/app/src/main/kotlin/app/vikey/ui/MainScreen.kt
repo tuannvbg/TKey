@@ -378,6 +378,24 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     }
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.space_fb, R.string.space_fb_tip, Modifier.weight(1f))
+                    var spaceFb by remember { mutableStateOf(prefs.getInt(Settings.SPACE_FEEDBACK, 0)) }
+                    var open by remember { mutableStateOf(false) }
+                    val names = listOf(stringResource(R.string.space_fb_off), stringResource(R.string.space_fb_vibrate), stringResource(R.string.space_fb_sound), stringResource(R.string.space_fb_both))
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(names[spaceFb.coerceIn(0, 3)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(open, { open = false }) {
+                            names.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { spaceFb = i; prefs.edit().putInt(Settings.SPACE_FEEDBACK, i).apply(); app.vikey.ime.SpaceFeedback.play(ctx, i); open = false }, leadingIcon = { if (spaceFb == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.number_row, R.string.number_row_tip, numberRow) { numberRow = it; save(Settings.NUMBER_ROW, it) }
                 ToggleRow(R.string.dev_bar, R.string.dev_bar_tip, devBar) { devBar = it; save(Settings.DEV_BAR, it) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
