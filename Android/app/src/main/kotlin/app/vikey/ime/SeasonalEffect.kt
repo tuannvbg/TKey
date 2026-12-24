@@ -2,6 +2,7 @@ package app.vikey.ime
 
 import android.content.SharedPreferences
 import java.util.Calendar
+import app.vikey.R
 
 /** Detects the holiday of a given day (solar and lunar) and which effect it turns on. */
 object SeasonalEffect {

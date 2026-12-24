@@ -144,6 +144,10 @@ class VisualizerView @JvmOverloads constructor(
         canvas.restore()
     }
 
+    enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM }
+    var season: Season = Season.NONE
+        set(value) { field = value; if (value != Season.NONE) start() }
+
     fun pauseAnimation() { stop() }
     fun resumeAnimation() { if (style != Style.OFF || season != Season.NONE) start() }
 
