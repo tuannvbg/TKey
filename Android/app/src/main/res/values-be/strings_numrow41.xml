@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">Радок лічбаў уключаны па змаўчанні</string>
+    <string name="bn_space_snd_15">Гук прабелу на ўсіх 15 мовах</string>
 </resources>

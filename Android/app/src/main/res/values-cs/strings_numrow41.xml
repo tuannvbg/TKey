@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">Číselná řada je ve výchozím stavu zapnutá</string>
+    <string name="bn_space_snd_15">Zvuk mezerníku ve všech 15 jazycích</string>
 </resources>

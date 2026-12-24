@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">La rangée de chiffres est activée par défaut</string>
+    <string name="bn_space_snd_15">Son de la barre d\'espace dans les 15 langues</string>
 </resources>

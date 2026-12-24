@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">数字キーの行が初期設定でオンになりました</string>
+    <string name="bn_space_snd_15">スペースバーのサウンドを全15言語で</string>
 </resources>

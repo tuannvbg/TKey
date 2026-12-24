@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">எண் வரிசை இயல்பாக இயக்கப்பட்டுள்ளது</string>
+    <string name="bn_space_snd_15">அனைத்து 15 மொழிகளிலும் ஸ்பேஸ் பார் ஒலி</string>
 </resources>

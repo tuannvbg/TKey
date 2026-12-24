@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">Hàng phím số bật sẵn mặc định</string>
+    <string name="bn_space_snd_15">Âm thanh phím cách đủ 15 ngôn ngữ</string>
 </resources>

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">Ряд цифр включён по умолчанию</string>
+    <string name="bn_space_snd_15">Звук пробела на всех 15 языках</string>
 </resources>

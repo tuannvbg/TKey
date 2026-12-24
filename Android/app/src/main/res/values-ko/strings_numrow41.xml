@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bn_numrow_default">숫자 줄이 기본으로 켜져 있습니다</string>
+    <string name="bn_space_snd_15">15개 언어 모두에서 스페이스 바 소리</string>
 </resources>
