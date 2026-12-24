@@ -51,6 +51,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var languageBeforeLock: Int? = null   // the language to go back to when the app in front is not one with a held language (AppLangLock)
     private var lockedApp = false   // the app in front holds a language: what is switched there is not saved as the user's own
     private var wordPrefix = StringBuilder()
+    private var vni = false   // Settings.TELEX_STYLE 3: the number keys type the marks (VNI)
     private val wordXs = ArrayList<Float>(); private val wordYs = ArrayList<Float>()
     private var wordCaps = 0
     private var candidates: List<Candidate> = emptyList()
@@ -180,7 +181,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         keyboard = KeyboardView(this)
         keyboard.listener = this
         // a password types exactly the key pressed: no guessing the letter from the word before it
-        keyboard.wordContext = { if (isPasswordField) null else wordPrefix.toString() to (driver.language == 1) }
+        keyboard.wordContext = { if (isPasswordField || (vni && driver.language == 1)) null else wordPrefix.toString() to (driver.language == 1) }
         keyboard.letterOdds = {   // a touch only looks them up: read between keys
             if (isPasswordField) null else englishLetterOdds(compute = false)?.let { it to false } ?: vietnameseKeyOdds(compute = false)?.let { it to true }
         }
@@ -323,6 +324,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.pauseAfterManual = if (b(Settings.PAUSE_AFTER_MANUAL)) 5.0 else 0.0
         driver.modernOrthography = b(Settings.MODERN_ORTHOGRAPHY)
         driver.telexStyle = p.getInt(Settings.TELEX_STYLE, 0)
+        vni = p.getInt(Settings.TELEX_STYLE, 0) == 3
         driver.spelling = b(Settings.SPELLING)
         driver.restoreIfInvalid = b(Settings.RESTORE_IF_INVALID)
         driver.applySettings()
@@ -547,6 +549,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
                     keyboard.lastTapPoint = null
                     wordXs.add(t.first); wordYs.add(t.second)
                     if (keyboard.layer == KeyboardView.Layer.LETTERS && keyboard.shift != KeyboardView.Shift.OFF) wordCaps++
+                } else if (vni && driver.language == 1 && ch.isDigit() && wordPrefix.isNotEmpty()) {
+                    // a VNI key (a tone or a mark) goes on with the word: the strip keeps reading it
                 } else clearWord()
                 var s = c
                 if (keyboard.layer == KeyboardView.Layer.LETTERS && keyboard.shift != KeyboardView.Shift.OFF) s = c.uppercase()
@@ -773,6 +777,23 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     /** The word before the cursor as it shows in the field (after Telex: "tôi" for "tooi"). */
     private val shownWord: String get() { val c = lastContext ?: ""; var i = c.length; while (i > 0 && c[i - 1].isLetter()) i--; return c.substring(i) }
+    /** The Telex keys of a Vietnamese word as shown ("việt" -> "vieetj"). VNI types numbers, not the Telex keys the strip's
+     *  engine and models read (Driver.candidates, Driver.completions), so in VNI the word on screen is turned back into them. */
+    private fun telexKeysOf(word: String): String {
+        val out = StringBuilder(); var tone = ""
+        for (ch in java.text.Normalizer.normalize(word.lowercase(), java.text.Normalizer.Form.NFD)) when (ch) {
+            '\u0302' -> if (out.isNotEmpty()) out.append(out.last())   // â ê ô: the letter twice
+            '\u0306', '\u031B' -> out.append('w')                      // ă ơ ư
+            '\u0301' -> tone = "s"
+            '\u0300' -> tone = "f"
+            '\u0309' -> tone = "r"
+            '\u0303' -> tone = "x"
+            '\u0323' -> tone = "j"
+            'đ' -> out.append("dd")
+            else -> out.append(ch)
+        }
+        return out.toString() + tone
+    }
     /** The text before the word being typed. */
     private val beforeWord: String get() { val c = lastContext ?: ""; return c.dropLast(shownWord.length) }
 
@@ -796,7 +817,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
      *  the words before; one reading per keystroke. */
     private var viOddsKey: String? = null; private var viOddsCache: DoubleArray? = null
     private fun vietnameseKeyOdds(compute: Boolean = true): DoubleArray? {
-        if (driver.language != 1 || emojiView?.searching == true || wordPrefix.isEmpty() || !SuggestLM.readyVI || SuggestLM.vietnamese.isEmpty) return null
+        if (vni || driver.language != 1 || emojiView?.searching == true || wordPrefix.isEmpty() || !SuggestLM.readyVI || SuggestLM.vietnamese.isEmpty) return null
         val key = beforeWord + "\u0001" + wordPrefix
         if (viOddsKey == key) return viOddsCache
         if (!compute) return null
@@ -810,6 +831,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     /** A touch between the bottom letters and the space bar: space when the word so far is a word (either language) and
      *  none goes on with `letter`. Not for Telex's x and z in Vietnamese mode (tones). */
     private fun wordEnds(letter: String): Boolean {
+        if (vni && driver.language == 1) return false   // VNI: wordPrefix isn't the word's Telex keys
         // the whole word: in English mode as shown (also letters typed before the keyboard opened), in Vietnamese mode its Telex keys
         val w = (if (driver.language == 0) shownWord else wordPrefix.toString()).lowercase()
         if (emojiView?.searching == true || w.length < 2 || !w.all { it.code < 128 && it.isLetter() } || (driver.language == 1 && (letter == "x" || letter == "z"))) return false
@@ -851,11 +873,12 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             if (candidates.isNotEmpty() || keyboard.suggestions.isNotEmpty()) { candidates = emptyList(); willCorrect = false; pendingFix = null; keyboard.suggestions = emptyList() }
             return
         }
-        val typed = wordPrefix.toString().lowercase()
+        val viaShown = vni && driver.language == 1   // VNI: the keys are numbers, so the strip reads the word on screen as Telex keys
+        val typed = if (viaShown) telexKeysOf(shownWord) else wordPrefix.toString().lowercase()
         val vi = driver.language == 1
         val rects = keyboard.keyRects
         if (rects.isEmpty) return
-        val touched = wordXs.none { it.isNaN() }   // keys typed without a touch (tests): key centres only
+        val touched = !viaShown && wordXs.none { it.isNaN() }   // keys typed without a touch (tests): key centres only
         candidates = Driver.candidates(typed, if (touched) wordXs.toFloatArray() else null, if (touched) wordYs.toFloatArray() else null, vi, rects, 6)
         // never auto-correct acronyms / names typed with capitals inside, or a word put back by backspace
         willCorrect = autoCorrectOn && wordCaps < 2 && keepWord != typed && wordPrefix.length >= 3 && Driver.shouldCorrect(typed, candidates)
