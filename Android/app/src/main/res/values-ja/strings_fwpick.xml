@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">花火のスタイル</string>
+    <string name="fw_pick_hint">祝日に使うスタイルを選びます。プレビューは常に英語です。</string>
+    <string name="fw_style_shapes">かたち花火（ハート・星・花）</string>
+    <string name="fw_style_typing">入力に合わせた花火（キーごとにロケット）</string>
+    <string name="fw_style_random">ランダム</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">வாணவேடிக்கை பாணி</string>
+    <string name="fw_pick_hint">விழா நாட்களுக்கான பாணியைத் தேர்ந்தெடுக்கவும். முன்னோட்டம் எப்போதும் ஆங்கிலத்தில்.</string>
+    <string name="fw_style_shapes">வடிவ வாணவேடிக்கை (இதயம், நட்சத்திரம், பூ)</string>
+    <string name="fw_style_typing">தட்டச்சு வாணவேடிக்கை (ஒவ்வொரு விசைக்கும் ராக்கெட்)</string>
+    <string name="fw_style_random">சீரற்றது</string>
+</resources>

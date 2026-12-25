@@ -173,7 +173,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (!shown) return@OnSharedPreferenceChangeListener
-        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
+        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
     }
 
     private fun applyVisualizer() {
@@ -186,7 +186,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         v.season = when (sv) {
             0 -> {
                 val hk = SeasonalEffect.activeKey(java.util.Calendar.getInstance())
-                if (hk != null && !SeasonalEffect.dismissedToday(p, hk)) SeasonalEffect.seasonFor(hk) else VisualizerView.Season.NONE
+                if (hk != null && !SeasonalEffect.dismissedToday(p, hk)) FireworksStyles.resolve(SeasonalEffect.seasonFor(hk), p) else VisualizerView.Season.NONE
             }
             2 -> VisualizerView.Season.SNOW
             3 -> VisualizerView.Season.CONFETTI

@@ -1,5 +1,6 @@
 package app.vikey.ui
 import app.vikey.ime.SeasonalEffect
+import app.vikey.ime.FireworksStyles
 
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -488,6 +489,14 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         }
                     }
                 }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                var fwOpen by remember { mutableStateOf(false) }
+                Row(Modifier.fillMaxWidth().clickable { fwOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.fw_pick_title), Modifier.weight(1f))
+                    Text(stringResource(FireworksStyles.nameRes(FireworksStyles.get(prefs))), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                    Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (fwOpen) FireworksStyleDialog(prefs) { fwOpen = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.visualizer_layer, R.string.visualizer_layer_tip, Modifier.weight(1f))

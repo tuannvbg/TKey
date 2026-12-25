@@ -49,6 +49,7 @@ class VisualizerView @JvmOverloads constructor(
     private var animT = 0f
 
     fun kick(strength: Float = 1f) {
+        if (season == Season.FIREWORKS_TYPING) spawnTap()
         if (style == Style.OFF) return
         val n = bars.size
         val center = n / 2
@@ -194,6 +195,8 @@ class VisualizerView @JvmOverloads constructor(
             Season.FIREWORKS -> drawFireworksBasic(canvas, w, h, unit)
             Season.FIREWORKS_GRAND -> drawFireworks(canvas, w, h, unit)
             Season.FIREWORKS_TKEY -> drawFireworksTkey(canvas, w, h, unit)
+            Season.FIREWORKS_SHAPES -> drawFireworksShapes(canvas, w, h, unit)
+            Season.FIREWORKS_TYPING -> drawFireworksTyping(canvas, w, h, unit)
             Season.CONFETTI -> {
                 val colors = intArrayOf(0xFFFF4081.toInt(), 0xFFFFEB3B.toInt(), 0xFF00E5FF.toInt(), 0xFF76FF03.toInt(), 0xFFFF9800.toInt(), 0xFFB388FF.toInt())
                 for (i in 0 until 44) {
@@ -342,6 +345,131 @@ class VisualizerView @JvmOverloads constructor(
         txtPaint.textAlign = Paint.Align.CENTER
     }
 
+
+    // ---- more fireworks: shapes, and a rocket per key press ----
+    var autoDemo = false
+    private val tapT = FloatArray(6) { -1f }
+    private val tapX = FloatArray(6)
+    private val tapC = IntArray(6)
+    private var lastAuto = 0f
+    private val shp = FloatArray(2)
+    private val burstCols = intArrayOf(0xFFFFD54F.toInt(), 0xFFFF5252.toInt(), 0xFF69F0AE.toInt(), 0xFF40C4FF.toInt(),
+        0xFFE040FB.toInt(), 0xFFFFAB40.toInt(), 0xFFFFFFFF.toInt())
+
+    private fun spawnTap() {
+        if (width <= 0) return
+        var slot = 0
+        for (i in tapT.indices) {
+            if (tapT[i] < 0f) { slot = i; break }
+            if (tapT[i] < tapT[slot]) slot = i
+        }
+        tapT[slot] = animT
+        tapX[slot] = width * (0.08f + 0.84f * Math.random().toFloat())
+        tapC[slot] = burstCols[(Math.random() * burstCols.size).toInt() % burstCols.size]
+    }
+
+    private fun drawFireworksTyping(canvas: Canvas, w: Float, h: Float, unit: Float) {
+        if (autoDemo && animT - lastAuto > 0.9f) { lastAuto = animT; spawnTap() }
+        val band = h * 0.42f
+        for (i in tapT.indices) {
+            if (tapT[i] < 0f) continue
+            val life = (animT - tapT[i]) / 1.5f
+            if (life >= 1f) { tapT[i] = -1f; continue }
+            val cx = tapX[i]
+            val cy = band * 0.55f
+            if (life < 0.22f) {
+                val p = life / 0.22f
+                val e = 1f - (1f - p) * (1f - p)
+                val y0 = h * 0.7f
+                val ry = y0 + (cy - y0) * e
+                paint.color = 0xFFFFE082.toInt()
+                canvas.drawCircle(cx, ry, unit * 1.3f, paint)
+                for (k in 1..4) {
+                    paint.color = ((190 - k * 38) shl 24) or 0x00FFE082
+                    canvas.drawCircle(cx, ry + k * unit * 2.2f, unit * (1.2f - k * 0.2f), paint)
+                }
+            } else {
+                val q = (life - 0.22f) / 0.78f
+                val r = (1f - (1f - q) * (1f - q) * (1f - q)) * band * 1.1f
+                val alpha = (Math.pow((1f - q).toDouble(), 1.2) * 235.0).toInt().coerceIn(0, 255)
+                val size = unit * 1.8f * (1f - q * 0.45f)
+                paint.color = (alpha shl 24) or (tapC[i] and 0x00FFFFFF)
+                for (k in 0 until 16) {
+                    val ang = k / 16f * 6.2831855f
+                    val sx = cx + cos(ang) * r * 1.5f
+                    val sy = cy + sin(ang) * r + q * q * band * 0.3f
+                    canvas.drawCircle(sx, sy, size, paint)
+                    canvas.drawCircle(sx - cos(ang) * size * 2.2f, sy - sin(ang) * size * 2.2f, size * 0.6f, paint)
+                }
+            }
+        }
+    }
+
+    private fun shapePoint(kind: Int, k: Int, n: Int, out: FloatArray) {
+        val t = k / n.toFloat() * 6.2831855f
+        when (kind) {
+            0 -> {
+                val s = sin(t)
+                out[0] = 16f * s * s * s / 17f
+                out[1] = -(13f * cos(t) - 5f * cos(2f * t) - 2f * cos(3f * t) - cos(4f * t)) / 17f
+            }
+            1 -> {
+                val v = k / n.toFloat() * 10f
+                val seg = v.toInt() % 10
+                val f = v - v.toInt()
+                val a0 = seg * 0.62831855f - 1.5707964f
+                val a1 = (seg + 1) * 0.62831855f - 1.5707964f
+                val r0 = if (seg % 2 == 0) 1f else 0.42f
+                val r1 = if ((seg + 1) % 2 == 0) 1f else 0.42f
+                out[0] = cos(a0) * r0 + (cos(a1) * r1 - cos(a0) * r0) * f
+                out[1] = sin(a0) * r0 + (sin(a1) * r1 - sin(a0) * r0) * f
+            }
+            else -> {
+                val r = 0.35f + 0.65f * abs(cos(2.5f * t))
+                out[0] = cos(t) * r
+                out[1] = sin(t) * r
+            }
+        }
+    }
+
+    /** Bursts that open into a heart, a star or a flower, in the top slice. */
+    private fun drawFireworksShapes(canvas: Canvas, w: Float, h: Float, unit: Float) {
+        val band = h * 0.42f
+        val period = 3.4f
+        val cols = intArrayOf(0xFFFF4081.toInt(), 0xFFFFD54F.toInt(), 0xFFF48FB1.toInt())
+        for (b in 0 until 3) {
+            val u = animT / period + b / 3f
+            val round = kotlin.math.floor(u).toInt()
+            val life = u - round
+            val seed = round * 41 + b * 613 + 11
+            val kind = (rnd(seed + 7) * 3f).toInt().coerceIn(0, 2)
+            val cx = (0.15f + 0.7f * rnd(seed + 1)) * w
+            val cy = band * 0.55f
+            val s = band * (0.7f + 0.25f * rnd(seed + 2))
+            val col = cols[kind]
+            if (life < 0.18f) {
+                val p = life / 0.18f
+                val e = 1f - (1f - p) * (1f - p)
+                val y0 = h * 0.7f
+                val ry = y0 + (cy - y0) * e
+                paint.color = 0xFFFFE082.toInt()
+                canvas.drawCircle(cx, ry, unit * 1.3f, paint)
+            } else {
+                val q = (life - 0.18f) / 0.82f
+                val f = (q / 0.45f).coerceIn(0f, 1f)
+                val e = 1f - (1f - f) * (1f - f) * (1f - f)
+                val a = if (q < 0.6f) 1f else ((1f - q) / 0.4f).coerceIn(0f, 1f)
+                val fall = q * q * band * 0.25f
+                paint.color = ((a * 255f).toInt() shl 24) or (col and 0x00FFFFFF)
+                val n = 34
+                for (k in 0 until n) {
+                    shapePoint(kind, k, n, shp)
+                    canvas.drawCircle(cx + shp[0] * s * e, cy + shp[1] * s * e + fall, unit * 1.7f, paint)
+                }
+            }
+        }
+    }
+
     private fun drawFireworksBasic(canvas: Canvas, w: Float, h: Float, unit: Float) {
         val bursts = 3
         val sparks = 18
@@ -439,7 +567,7 @@ class VisualizerView @JvmOverloads constructor(
         if (w <= 0f || h <= 0f) return
         val big = bigText; val gr = greeting
         if (big == null && gr == null) return
-        if (season == Season.FIREWORKS_TKEY) { drawTkeyText(canvas, w, h, big, gr); return }
+        if (season == Season.FIREWORKS_TKEY || season == Season.FIREWORKS_SHAPES || season == Season.FIREWORKS_TYPING) { drawTkeyText(canvas, w, h, big, gr); return }
         val unit = w * 0.004f
         val cyc = animT % 10f
         paint.shader = null
@@ -493,7 +621,7 @@ class VisualizerView @JvmOverloads constructor(
         }
     }
 
-    enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM, CONFETTI, FIREWORKS_GRAND, FIREWORKS_TKEY }
+    enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM, CONFETTI, FIREWORKS_GRAND, FIREWORKS_TKEY, FIREWORKS_SHAPES, FIREWORKS_TYPING }
     var season: Season = Season.NONE
         set(value) { field = value; if (value != Season.NONE) start() else if (style == Style.OFF) stop() else invalidate() }
 

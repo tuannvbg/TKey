@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">आतिशबाजी की शैली</string>
+    <string name="fw_pick_hint">त्योहारों के लिए शैली चुनें। पूर्वावलोकन हमेशा अंग्रेज़ी में है।</string>
+    <string name="fw_style_shapes">आकार वाली आतिशबाजी (दिल, तारा, फूल)</string>
+    <string name="fw_style_typing">टाइपिंग आतिशबाजी (हर कुंजी पर रॉकेट)</string>
+    <string name="fw_style_random">यादृच्छिक</string>
+</resources>

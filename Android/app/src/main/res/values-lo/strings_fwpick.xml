@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">ແບບດອກໄມ້ໄຟ</string>
+    <string name="fw_pick_hint">ເລືອກແບບສຳລັບວັນບຸນ. ຕົວຢ່າງແມ່ນພາສາອັງກິດສະເໝີ.</string>
+    <string name="fw_style_shapes">ດອກໄມ້ໄຟຮູບຮ່າງ (ຫົວໃຈ ດາວ ດອກໄມ້)</string>
+    <string name="fw_style_typing">ດອກໄມ້ໄຟຕາມການພິມ (ຈະຫລວດຕໍ່ປຸ່ມ)</string>
+    <string name="fw_style_random">ສຸ່ມ</string>
+</resources>

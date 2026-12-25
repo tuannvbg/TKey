@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">Fireworks style</string>
+    <string name="fw_pick_hint">Choose the style used on holidays. The preview is always in English.</string>
+    <string name="fw_style_shapes">Shape fireworks (heart, star, flower)</string>
+    <string name="fw_style_typing">Typing fireworks (a rocket per key)</string>
+    <string name="fw_style_random">Random</string>
+</resources>

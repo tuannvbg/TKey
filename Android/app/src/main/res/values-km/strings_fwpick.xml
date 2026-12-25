@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">ប្រភេទកាំជ្រួច</string>
+    <string name="fw_pick_hint">ជ្រើសរើសប្រភេទសម្រាប់ថ្ងៃបុណ្យ។ ការមើលជាមុនជាភាសាអង់គ្លេសជានិច្ច។</string>
+    <string name="fw_style_shapes">កាំជ្រួចរូបរាង (បេះដូង ផ្កាយ ផ្កា)</string>
+    <string name="fw_style_typing">កាំជ្រួចតាមការវាយ (រ៉ុក្កែតមួយក្នុងមួយគ្រាប់ចុច)</string>
+    <string name="fw_style_random">ចៃដន្យ</string>
+</resources>

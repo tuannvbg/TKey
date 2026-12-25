@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">Стиль фейерверка</string>
+    <string name="fw_pick_hint">Выберите стиль для праздников. Предпросмотр всегда на английском.</string>
+    <string name="fw_style_shapes">Фейерверк-фигуры (сердце, звезда, цветок)</string>
+    <string name="fw_style_typing">Фейерверк при наборе (ракета на клавишу)</string>
+    <string name="fw_style_random">Случайный</string>
+</resources>

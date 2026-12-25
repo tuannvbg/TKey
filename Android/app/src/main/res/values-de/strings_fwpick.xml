@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">Feuerwerksstil</string>
+    <string name="fw_pick_hint">Wähle den Stil für Feiertage. Die Vorschau ist immer auf Englisch.</string>
+    <string name="fw_style_shapes">Formen-Feuerwerk (Herz, Stern, Blume)</string>
+    <string name="fw_style_typing">Tipp-Feuerwerk (eine Rakete pro Taste)</string>
+    <string name="fw_style_random">Zufällig</string>
+</resources>

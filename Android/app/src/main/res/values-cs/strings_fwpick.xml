@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">Styl ohňostroje</string>
+    <string name="fw_pick_hint">Vyberte styl pro svátky. Náhled je vždy anglicky.</string>
+    <string name="fw_style_shapes">Ohňostroj tvarů (srdce, hvězda, květ)</string>
+    <string name="fw_style_typing">Ohňostroj při psaní (raketa na klávesu)</string>
+    <string name="fw_style_random">Náhodný</string>
+</resources>
