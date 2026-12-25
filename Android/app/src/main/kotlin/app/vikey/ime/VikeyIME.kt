@@ -194,6 +194,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             5 -> VisualizerView.Season.BLOSSOM
             else -> VisualizerView.Season.NONE
         }
+        val nowC = java.util.Calendar.getInstance()
+        val fk = if (sv == 0) SeasonalEffect.activeKey(nowC)?.takeIf { !SeasonalEffect.dismissedToday(p, it) } else null
+        v.greeting = fk?.let { SeasonalEffect.greeting(it, UiLocale.language(this)) }
+        v.bigText = fk?.let { SeasonalEffect.yearText(it, nowC) }
     }
 
     override fun onCreateInputView(): View {

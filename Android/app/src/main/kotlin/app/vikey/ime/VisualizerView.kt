@@ -147,6 +147,7 @@ class VisualizerView @JvmOverloads constructor(
         }
         paint.shader = null
         drawSeason(canvas)
+        drawFestiveText(canvas)
         canvas.restore()
     }
 
@@ -190,26 +191,7 @@ class VisualizerView @JvmOverloads constructor(
                     canvas.restoreToCount(save)
                 }
             }
-            Season.FIREWORKS -> {
-                val bursts = 3
-                val sparks = 18
-                val palette = THEMES[themeIndex % THEMES.size]
-                for (b in 0 until bursts) {
-                    val life = ((animT * 0.45f + b / bursts.toFloat()) % 1f)
-                    val cx = (0.18f + (((b * 7919) % 100) / 100f) * 0.64f) * w
-                    val cy = (0.28f + (((b * 104729) % 100) / 100f) * 0.42f) * h
-                    val r = life * h * 0.5f
-                    val alpha = ((1f - life) * 255f).toInt().coerceIn(0, 255)
-                    val base = palette[b % palette.size]
-                    paint.color = (alpha shl 24) or (base and 0x00FFFFFF)
-                    for (k in 0 until sparks) {
-                        val ang = k / sparks.toFloat() * 6.2831855f
-                        val px = cx + cos(ang) * r
-                        val py = cy + sin(ang) * r + life * life * h * 0.18f
-                        canvas.drawCircle(px, py, unit * 1.1f, paint)
-                    }
-                }
-            }
+            Season.FIREWORKS -> drawFireworks(canvas, w, h, unit)
             Season.CONFETTI -> {
                 val colors = intArrayOf(0xFFFF4081.toInt(), 0xFFFFEB3B.toInt(), 0xFF00E5FF.toInt(), 0xFF76FF03.toInt(), 0xFFFF9800.toInt(), 0xFFB388FF.toInt())
                 for (i in 0 until 44) {
@@ -229,6 +211,152 @@ class VisualizerView @JvmOverloads constructor(
                 }
             }
             Season.NONE -> {}
+        }
+    }
+
+
+    // ---- festive layer: the year in sparks and the greeting ----
+    var greeting: String? = null
+        set(v) { field = v; if (v != null) start(); invalidate() }
+    var bigText: String? = null
+        set(v) { if (field != v) { field = v; textPts = null; if (v != null) start(); invalidate() } }
+    private var textPts: FloatArray? = null
+    private var textW = 0f
+    private val txtPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textAlign = Paint.Align.CENTER
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
+    }
+
+    private fun rnd(n: Int): Float {
+        var x = n * 1103515245 + 12345
+        x = x xor (x ushr 15); x *= 0x2c1b3c6d; x = x xor (x ushr 12); x *= 0x297a2d39; x = x xor (x ushr 15)
+        return (x and 0xFFFF) / 65535f
+    }
+
+    private fun drawFireworks(canvas: Canvas, w: Float, h: Float, unit: Float) {
+        val palette = intArrayOf(0xFFFFD54F.toInt(), 0xFFFF5252.toInt(), 0xFF69F0AE.toInt(), 0xFF40C4FF.toInt(),
+            0xFFE040FB.toInt(), 0xFFFFAB40.toInt(), 0xFFFFFFFF.toInt())
+        val bursts = 6
+        val period = 2.4f
+        for (b in 0 until bursts) {
+            val u = animT / period + b / bursts.toFloat()
+            val round = kotlin.math.floor(u).toInt()
+            val life = u - round
+            val seed = round * 31 + b * 977
+            val cx = (0.08f + 0.84f * rnd(seed + 1)) * w
+            val cy = (0.18f + 0.5f * rnd(seed + 2)) * h
+            val base = palette[(rnd(seed + 3) * palette.size).toInt() % palette.size]
+            if (life < 0.22f) {
+                val p = life / 0.22f
+                val e = 1f - (1f - p) * (1f - p)
+                val ry = h + (cy - h) * e
+                paint.color = 0xFFFFE082.toInt()
+                canvas.drawCircle(cx, ry, unit * 1.3f, paint)
+                for (k in 1..5) {
+                    paint.color = ((200 - k * 34) shl 24) or 0x00FFE082
+                    canvas.drawCircle(cx, ry + k * unit * 2.4f, unit * (1.2f - k * 0.15f), paint)
+                }
+            } else {
+                val q = (life - 0.22f) / 0.78f
+                val r = (1f - (1f - q) * (1f - q)) * h * (0.75f + 0.5f * rnd(seed + 4))
+                val alpha = (Math.pow((1f - q).toDouble(), 1.2) * 255.0).toInt().coerceIn(0, 255)
+                val size = unit * 1.3f * (1f - q * 0.5f)
+                val sparks = 24
+                paint.color = (alpha shl 24) or (base and 0x00FFFFFF)
+                for (k in 0 until sparks) {
+                    val ang = k / sparks.toFloat() * 6.2831855f
+                    canvas.drawCircle(cx + cos(ang) * r * 1.5f, cy + sin(ang) * r + q * q * h * 0.25f, size, paint)
+                }
+                paint.color = (alpha shl 24) or 0x00FFFFFF
+                for (k in 0 until 12) {
+                    val ang = (k + 0.5f) / 12f * 6.2831855f
+                    canvas.drawCircle(cx + cos(ang) * r * 0.8f, cy + sin(ang) * r * 0.55f + q * q * h * 0.2f, size * 0.8f, paint)
+                }
+            }
+        }
+    }
+
+    private fun buildTextPoints() {
+        val s = bigText ?: return
+        val th = (height * 0.8f).coerceAtLeast(24f)
+        txtPaint.textSize = th
+        val tw = txtPaint.measureText(s)
+        val bw = (tw + 8f).toInt().coerceAtLeast(8)
+        val bh = (th * 1.25f).toInt().coerceAtLeast(8)
+        val bmp = android.graphics.Bitmap.createBitmap(bw, bh, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        txtPaint.color = 0xFFFFFFFF.toInt()
+        c.drawText(s, bw / 2f, th * 0.95f, txtPaint)
+        val pts = ArrayList<Float>()
+        var y = 0
+        while (y < bh) {
+            var x = 0
+            while (x < bw) {
+                if ((bmp.getPixel(x, y) ushr 24) > 128) { pts.add(x.toFloat()); pts.add(y.toFloat()) }
+                x += 3
+            }
+            y += 3
+        }
+        bmp.recycle()
+        textW = bw.toFloat()
+        textPts = pts.toFloatArray()
+    }
+
+    private fun drawFestiveText(canvas: Canvas) {
+        val w = width.toFloat(); val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+        val big = bigText; val gr = greeting
+        if (big == null && gr == null) return
+        val unit = w * 0.004f
+        val cyc = animT % 10f
+        paint.shader = null
+        paint.style = Paint.Style.FILL
+        if (big != null && cyc < 6f) {
+            if (textPts == null) buildTextPoints()
+            val pts = textPts ?: return
+            val cx = w / 2f; val cy = h / 2f
+            if (cyc < 1f) {
+                val e = 1f - (1f - cyc) * (1f - cyc)
+                val ry = h + (cy - h) * e
+                paint.color = 0xFFFFE082.toInt()
+                canvas.drawCircle(cx, ry, unit * 1.5f, paint)
+                for (k in 1..6) {
+                    paint.color = ((220 - k * 32) shl 24) or 0x00FFE082
+                    canvas.drawCircle(cx, ry + k * unit * 2.4f, unit * (1.3f - k * 0.15f), paint)
+                }
+            } else {
+                val e = ((cyc - 1f) / 1.4f).coerceIn(0f, 1f)
+                val ease = 1f - (1f - e) * (1f - e) * (1f - e)
+                val fade = if (cyc > 5.2f) ((6f - cyc) / 0.8f).coerceIn(0f, 1f) else 1f
+                val ox = w / 2f - textW / 2f
+                val oy = h / 2f - 0.59f * (h * 0.8f)
+                val cols = intArrayOf(0xFFFFD54F.toInt(), 0xFFFF8A65.toInt(), 0xFFFFF59D.toInt())
+                for (i in 0 until pts.size / 2) {
+                    val tx = ox + pts[2 * i]; val ty = oy + pts[2 * i + 1]
+                    val x = cx + (tx - cx) * ease
+                    val y = cy + (ty - cy) * ease
+                    val tw = 0.65f + 0.35f * sin(animT * 7f + i)
+                    val a = (255f * fade * tw).toInt().coerceIn(0, 255)
+                    paint.color = (a shl 24) or (cols[i % 3] and 0x00FFFFFF)
+                    canvas.drawCircle(x, y, unit * 1.0f, paint)
+                }
+            }
+        }
+        if (gr != null) {
+            val s0: Float; val s1: Float
+            if (big == null) { s0 = 0.6f; s1 = 9.6f } else { s0 = 6.2f; s1 = 9.9f }
+            if (cyc in s0..s1) {
+                val a = minOf((cyc - s0) / 0.5f, (s1 - cyc) / 0.5f).coerceIn(0f, 1f)
+                txtPaint.textSize = h * 0.46f
+                val tw = txtPaint.measureText(gr)
+                if (tw > w * 0.94f) txtPaint.textSize = txtPaint.textSize * (w * 0.94f / tw)
+                val fm = txtPaint.fontMetrics
+                val base = h / 2f - (fm.ascent + fm.descent) / 2f
+                txtPaint.setShadowLayer(unit * 3f, 0f, 0f, ((a * 255f).toInt() shl 24) or 0x00FFC107)
+                txtPaint.color = ((a * 255f).toInt() shl 24) or 0x00FFF59D
+                canvas.drawText(gr, w / 2f, base, txtPaint)
+                txtPaint.clearShadowLayer()
+            }
         }
     }
 
