@@ -254,6 +254,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val layerPref = Settings.prefs(this).getInt(Settings.VISUALIZER_LAYER, 0)
         // a season effect (a festival day, or one the user picked) takes its own band above the keys; the strip layer is for the music bars
         val layer = if (v.season != VisualizerView.Season.NONE && layerPref == 0) 2 else layerPref
+        v.showFestiveText = layer != 1
         val band = (48 * d).toInt()
         (k.layoutParams as? FrameLayout.LayoutParams)?.let {
             it.topMargin = if (layer == 2 && (v.style != VisualizerView.Style.OFF || v.season != VisualizerView.Season.NONE)) band else 0   // no effect: no empty band

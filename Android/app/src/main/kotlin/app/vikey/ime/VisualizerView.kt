@@ -148,7 +148,7 @@ class VisualizerView @JvmOverloads constructor(
         }
         paint.shader = null
         drawSeason(canvas)
-        drawFestiveText(canvas)
+        if (showFestiveText) drawFestiveText(canvas)
         canvas.restore()
     }
 
@@ -219,6 +219,9 @@ class VisualizerView @JvmOverloads constructor(
 
 
     // ---- festive layer: the year in sparks and the greeting ----
+    var showFestiveText = true
+        set(value) { field = value; invalidate() }
+
     var greeting: String? = null
         set(v) { field = v; if (v != null) start(); invalidate() }
     var bigText: String? = null
