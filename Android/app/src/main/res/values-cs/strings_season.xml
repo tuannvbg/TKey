@@ -14,7 +14,7 @@
     <string name="season_today">Dnes je %1$s</string>
     <string name="season_off_today">Dnes vypnout</string>
     <string name="visualizer_season">Sezónní efekt při psaní</string>
-    <string name="visualizer_season_tip">Vyberte efekt nebo Auto pro sledování kalendáře.</string>
+    <string name="visualizer_season_tip">Vyberte efekt nebo Auto pro sledování kalendáře. Přání se řídí jazykem aplikace. Pokud telefon dané písmo nezobrazí, objeví se místo něj anglicky.</string>
     <string name="visualizer_layer">Vrstva částic</string>
     <string name="visualizer_layer_strip">Panel návrhů</string>
     <string name="visualizer_layer_full">Celá klávesnice</string>

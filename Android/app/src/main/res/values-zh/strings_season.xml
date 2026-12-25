@@ -14,7 +14,7 @@
     <string name="season_today">今天是%1$s</string>
     <string name="season_off_today">今天关闭</string>
     <string name="visualizer_season">输入效果季节</string>
-    <string name="visualizer_season_tip">选择效果，或自动跟随日历。</string>
+    <string name="visualizer_season_tip">选择效果，或自动跟随日历。 问候语跟随应用语言。如果手机无法显示该文字，则改用英文显示。</string>
     <string name="visualizer_layer">粒子图层</string>
     <string name="visualizer_layer_strip">建议栏</string>
     <string name="visualizer_layer_full">整个键盘</string>

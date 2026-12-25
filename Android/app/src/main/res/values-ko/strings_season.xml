@@ -14,7 +14,7 @@
     <string name="season_today">오늘은 %1$s</string>
     <string name="season_off_today">오늘 끄기</string>
     <string name="visualizer_season">입력 시 계절 효과</string>
-    <string name="visualizer_season_tip">효과를 선택하거나 자동으로 달력을 따릅니다.</string>
+    <string name="visualizer_season_tip">효과를 선택하거나 자동으로 달력을 따릅니다. 인사말은 앱 언어를 따릅니다. 휴대폰이 해당 문자를 표시하지 못하면 영어로 표시됩니다.</string>
     <string name="visualizer_layer">입자 레이어</string>
     <string name="visualizer_layer_strip">추천 표시줄</string>
     <string name="visualizer_layer_full">전체 키보드</string>

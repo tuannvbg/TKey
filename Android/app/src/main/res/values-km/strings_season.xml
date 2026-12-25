@@ -14,7 +14,7 @@
     <string name="season_today">ថ្ងៃនេះជា %1$s</string>
     <string name="season_off_today">បិទថ្ងៃនេះ</string>
     <string name="visualizer_season">ឥទ្ធិពលរដូវពេលវាយអក្សរ</string>
-    <string name="visualizer_season_tip">ជ្រើសរើសឥទ្ធិពល ឬស្វ័យប្រវត្តិ ដើម្បីធ្វើតាមប្រតិទិន។</string>
+    <string name="visualizer_season_tip">ជ្រើសរើសឥទ្ធិពល ឬស្វ័យប្រវត្តិ ដើម្បីធ្វើតាមប្រតិទិន។ ពាក្យជូនពរប្រើភាសាកម្មវិធី។ បើទូរសព្ទបង្ហាញអក្សរនោះមិនបាន វានឹងបង្ហាញជាភាសាអង់គ្លេសជំនួស។</string>
     <string name="visualizer_layer">ស្រទាប់ភាគល្អិត</string>
     <string name="visualizer_layer_strip">របារសំណូមពរ</string>
     <string name="visualizer_layer_full">ក្តារចុចទាំងមូល</string>

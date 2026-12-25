@@ -14,7 +14,7 @@
     <string name="season_today">Сьогодні %1$s</string>
     <string name="season_off_today">Вимкнути сьогодні</string>
     <string name="visualizer_season">Сезонний ефект під час введення</string>
-    <string name="visualizer_season_tip">Виберіть ефект або «Авто», щоб дотримуватися календаря.</string>
+    <string name="visualizer_season_tip">Виберіть ефект або «Авто», щоб дотримуватися календаря. Привітання йде мовою застосунку. Якщо телефон не може показати це письмо, воно з’явиться англійською.</string>
     <string name="visualizer_layer">Шар частинок</string>
     <string name="visualizer_layer_strip">Смуга підказок</string>
     <string name="visualizer_layer_full">Уся клавіатура</string>

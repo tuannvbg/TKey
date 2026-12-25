@@ -14,7 +14,7 @@
     <string name="season_today">Today is %1$s</string>
     <string name="season_off_today">Off today</string>
     <string name="visualizer_season">Typing effect season</string>
-    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar.</string>
+    <string name="visualizer_season_tip">Pick an effect, or Auto to follow the calendar. The greeting follows the app language. If your phone can’t display that script, it appears in English instead.</string>
     <string name="visualizer_layer">Particle layer</string>
     <string name="visualizer_layer_strip">Suggestion strip</string>
     <string name="visualizer_layer_full">Full keyboard</string>

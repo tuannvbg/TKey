@@ -48,6 +48,24 @@ object SeasonalEffect {
         return m[lang] ?: m["en"]
     }
 
+    /** True when this phone's fonts have the letters of the text (so the greeting will not show as boxes). */
+    fun canDraw(text: String): Boolean {
+        val p = android.graphics.Paint()
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i); i += Character.charCount(cp)
+            if (!Character.isLetter(cp)) continue
+            if (!p.hasGlyph(String(Character.toChars(cp)))) return false
+        }
+        return true
+    }
+
+    /** The greeting in the language when the phone can draw it, else the English one. */
+    fun greetingDrawable(key: String, lang: String): String? {
+        val g = greeting(key, lang) ?: return null
+        return if (canDraw(g)) g else greeting(key, "en")
+    }
+
     fun nameResForKey(key: String): Int = when (key) {
         "christmas" -> R.string.holiday_christmas
         "newyear" -> R.string.holiday_newyear
