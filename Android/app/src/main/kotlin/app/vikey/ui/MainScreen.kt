@@ -240,6 +240,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 ToggleRow(R.string.restore, R.string.restore_tip, restore, enabled = spelling) { restore = it; save(Settings.RESTORE_IF_INVALID, it) }
                 ToggleRow(R.string.smart_marks, R.string.smart_marks_tip, smartMarks) { smartMarks = it; save(Settings.SMART_MARKS, it) }
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.smart_warn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                    OutlinedButton({ smartMarks = false; save(Settings.SMART_MARKS, false); lessonOpen = true }) { Text(stringResource(R.string.smart_learn_btn)) }
                     Text(stringResource(R.string.smart_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     var roomOpen by remember { mutableStateOf(false) }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -249,7 +251,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     if (roomOpen) SmartRoomScreen(telexStyle, smartMarks, { st ->
                         telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply()
                         if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
-                    }, { smartMarks = true; save(Settings.SMART_MARKS, true) }, { openFeedback(ctx) }) { roomOpen = false }
+                    }, { smartMarks = true; save(Settings.SMART_MARKS, true) }, { openFeedback(ctx) },
+                        { smartMarks = false; save(Settings.SMART_MARKS, false); roomOpen = false; lessonOpen = true }) { roomOpen = false }
                 }
             }
             Spacer(Modifier.height(16.dp))

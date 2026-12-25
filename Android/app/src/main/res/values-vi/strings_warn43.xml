@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ Chưa biết gõ Telex hoặc VNI? Bạn không nên thử tính năng này vì nó làm hỏng cách gõ chuẩn và dễ gây rối. Hãy học gõ chuẩn trước.</string>
+    <string name="smart_learn_btn">Vào học gõ chuẩn</string>
+</resources>

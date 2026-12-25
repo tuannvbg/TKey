@@ -54,7 +54,7 @@
     <string name="acknowledgements">ការទទួលស្គាល់</string>
     <string name="send_feedback">ផ្ញើមតិកែលម្អ</string>
     <string name="version">កំណែ</string>
-    <string name="footer">ផ្អែកលើ Vikey របស់ Tony Dinh ហើយ Vikey ផ្អែកលើគម្រោងកូដចំហ OpenKey របស់ Tuyen Mai។ TKey ជាសាខាឯករាជ្យដោយ Tuấn Nguyễn (tuannvbg)។ មុខងារថ្មីៗ (កំណត់ចំណាំ ប្រវត្តិក្តារបន្ទះ ផ្លូវកាត់ ការណែនាំសញ្ញាអារម្មណ៍ ការនាំចេញ/នាំចូល ប៊ូតុងការកំណត់នៅលើក្តារចុច និងកម្មវិធីដែលបិទ TKey) ត្រូវបានសរសេរដោយមានជំនួយពី Perplexity AI។ កូដចំហក្រោមអាជ្ញាប័ណ្ណ GPL-3.0។</string>
+    <string name="footer">ផ្អែកលើ Vikey របស់ Tony Dinh ហើយ Vikey ផ្អែកលើគម្រោងកូដចំហ OpenKey របស់ Tuyen Mai។ TKey ជាសាខាឯករាជ្យដោយ Tuấn Nguyễn (tuannvbg)។ មុខងារថ្មីៗ (កំណត់ចំណាំ ប្រវត្តិក្តារបន្ទះ ផ្លូវកាត់ ការណែនាំសញ្ញាអារម្មណ៍ ការនាំចេញ/នាំចូល ប៊ូតុងការកំណត់នៅលើក្តារចុច និងកម្មវិធីដែលបិទ TKey) ត្រូវបានសរសេរដោយមានជំនួយពី Perplexity AI។ កូដចំហក្រោមអាជ្ញាប័ណ្ណ GPL-3.0។ មុខងារទាំងអស់ត្រូវបានសាកល្បង និងដោះស្រាយកំហុសដោយដៃលើទូរសព្ទពិត។</string>
     <string name="onb_start">ចាប់ផ្តើម</string>
     <string name="onb_continue">បន្ត</string>
     <string name="onb_later">ពេលក្រោយ</string>

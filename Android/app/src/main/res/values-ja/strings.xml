@@ -54,7 +54,7 @@
     <string name="acknowledgements">謝辞</string>
     <string name="send_feedback">フィードバックを送る</string>
     <string name="version">バージョン</string>
-    <string name="footer">Tony Dinh の Vikey をもとにしており、Vikey は Tuyen Mai のオープンソースプロジェクト OpenKey をもとにしています。TKey は Tuấn Nguyễn(tuannvbg)による独立したブランチです。新機能(メモ、クリップボード履歴、ショートカット、絵文字候補、書き出し/読み込み、キーボード上の設定ボタン、TKey を使わないアプリ)は Perplexity AI と一緒にバイブコーディングしたものです。GPL-3.0 ライセンスのオープンソースです。</string>
+    <string name="footer">Tony Dinh の Vikey をもとにしており、Vikey は Tuyen Mai のオープンソースプロジェクト OpenKey をもとにしています。TKey は Tuấn Nguyễn(tuannvbg)による独立したブランチです。新機能(メモ、クリップボード履歴、ショートカット、絵文字候補、書き出し/読み込み、キーボード上の設定ボタン、TKey を使わないアプリ)は Perplexity AI と一緒にバイブコーディングしたものです。GPL-3.0 ライセンスのオープンソースです。 すべての機能は、実機で手作業でテストし、デバッグしています。</string>
     <string name="onb_start">はじめる</string>
     <string name="onb_continue">続ける</string>
     <string name="onb_later">あとで</string>

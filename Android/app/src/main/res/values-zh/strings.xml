@@ -54,7 +54,7 @@
     <string name="acknowledgements">致谢</string>
     <string name="send_feedback">发送反馈</string>
     <string name="version">版本</string>
-    <string name="footer">基于 Tony Dinh 的 Vikey,而 Vikey 又基于 Tuyen Mai 的开源项目 OpenKey。TKey 是 Tuấn Nguyễn(tuannvbg)开发的独立分支。新功能(笔记、剪贴板历史、快捷输入、表情建议、导出/导入、键盘上的设置按钮,以及暂停使用 TKey 的应用)由 Perplexity AI 辅助快速编写。以 GPL-3.0 许可证开源。</string>
+    <string name="footer">基于 Tony Dinh 的 Vikey,而 Vikey 又基于 Tuyen Mai 的开源项目 OpenKey。TKey 是 Tuấn Nguyễn(tuannvbg)开发的独立分支。新功能(笔记、剪贴板历史、快捷输入、表情建议、导出/导入、键盘上的设置按钮,以及暂停使用 TKey 的应用)由 Perplexity AI 辅助快速编写。以 GPL-3.0 许可证开源。 每项功能都在真机上手动测试并调试。</string>
     <string name="onb_start">开始使用</string>
     <string name="onb_continue">继续</string>
     <string name="onb_later">稍后</string>

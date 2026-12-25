@@ -54,7 +54,7 @@
     <string name="acknowledgements">Danksagungen</string>
     <string name="send_feedback">Feedback senden</string>
     <string name="version">Version</string>
-    <string name="footer">Basiert auf Vikey von Tony Dinh, das auf dem Open-Source-Projekt OpenKey von Tuyen Mai beruht. TKey ist ein unabhängiger Zweig von Tuấn Nguyễn (tuannvbg). Die neuen Funktionen (Notizen, Zwischenablage-Verlauf, Kürzel, Emoji-Vorschläge, Export/Import, eine Einstellungstaste auf der Tastatur und Apps ohne TKey) wurden mit Perplexity AI programmiert. Open Source unter der GPL-3.0-Lizenz.</string>
+    <string name="footer">Basiert auf Vikey von Tony Dinh, das auf dem Open-Source-Projekt OpenKey von Tuyen Mai beruht. TKey ist ein unabhängiger Zweig von Tuấn Nguyễn (tuannvbg). Die neuen Funktionen (Notizen, Zwischenablage-Verlauf, Kürzel, Emoji-Vorschläge, Export/Import, eine Einstellungstaste auf der Tastatur und Apps ohne TKey) wurden mit Perplexity AI programmiert. Open Source unter der GPL-3.0-Lizenz. Jede Funktion wird von Hand auf einem echten Telefon getestet und debuggt.</string>
     <string name="onb_start">Los geht’s</string>
     <string name="onb_continue">Weiter</string>
     <string name="onb_later">Später</string>

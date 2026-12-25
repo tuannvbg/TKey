@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ अभी Telex या VNI नहीं आता? इसे न आज़माएँ: यह मानक टाइपिंग को बिगाड़ता है और उलझा सकता है। पहले मानक टाइपिंग सीखें।</string>
+    <string name="smart_learn_btn">मानक टाइपिंग सीखें</string>
+</resources>

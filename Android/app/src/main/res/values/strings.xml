@@ -57,7 +57,7 @@
     <string name="acknowledgements">Acknowledgements</string>
     <string name="send_feedback">Send feedback</string>
     <string name="version">Version</string>
-    <string name="footer">Based on Vikey by Tony Dinh, which is based on the open-source OpenKey project by Tuyen Mai. TKey is an independent branch by Tuấn Nguyễn (tuannvbg). The new features (notes, clipboard history, shortcuts, emoji suggestions, export/import, a settings button on the keyboard and apps where TKey is off) were vibe-coded with Perplexity AI. Open source under the GPL-3.0 license.</string>
+    <string name="footer">Based on Vikey by Tony Dinh, which is based on the open-source OpenKey project by Tuyen Mai. TKey is an independent branch by Tuấn Nguyễn (tuannvbg). The new features (notes, clipboard history, shortcuts, emoji suggestions, export/import, a settings button on the keyboard and apps where TKey is off) were vibe-coded with Perplexity AI. Open source under the GPL-3.0 license. Every feature is tested and debugged by hand on a real phone.</string>
 
     <string name="onb_start">Get started</string>
     <string name="onb_continue">Continue</string>

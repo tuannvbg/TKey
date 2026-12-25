@@ -44,7 +44,7 @@ private val roomLines = listOf(
 /** The try-out room for Auto-close marks: type each line, get a score (the share of lines right), the time and the speed.
  *  It is open to everyone, also to people who type Telex or VNI well: it is an experiment and the feedback button is here. */
 @Composable
-fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmart: () -> Unit, onFeedback: () -> Unit, onBack: () -> Unit) {
+fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmart: () -> Unit, onFeedback: () -> Unit, onLearn: () -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
     var index by remember { mutableIntStateOf(0) }
@@ -84,6 +84,12 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                     item {
                         Text(stringResource(R.string.room_intro), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(stringResource(R.string.smart_warn), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                            OutlinedButton({ onLearn() }) { Text(stringResource(R.string.smart_learn_btn)) }
+                        }
                     }
                     item {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -54,7 +54,7 @@
     <string name="acknowledgements">आभार</string>
     <string name="send_feedback">प्रतिक्रिया भेजें</string>
     <string name="version">संस्करण</string>
-    <string name="footer">Tony Dinh के Vikey पर आधारित, जो Tuyen Mai के ओपन-सोर्स प्रोजेक्ट OpenKey पर आधारित है। TKey, Tuấn Nguyễn (tuannvbg) की एक स्वतंत्र शाखा है। नई सुविधाएँ (नोट्स, क्लिपबोर्ड इतिहास, शॉर्टकट, इमोजी सुझाव, एक्सपोर्ट/इम्पोर्ट, कीबोर्ड पर सेटिंग्स बटन और वे ऐप जहाँ TKey बंद है) Perplexity AI के साथ vibe-coding से बनाई गईं। GPL-3.0 लाइसेंस के तहत ओपन सोर्स।</string>
+    <string name="footer">Tony Dinh के Vikey पर आधारित, जो Tuyen Mai के ओपन-सोर्स प्रोजेक्ट OpenKey पर आधारित है। TKey, Tuấn Nguyễn (tuannvbg) की एक स्वतंत्र शाखा है। नई सुविधाएँ (नोट्स, क्लिपबोर्ड इतिहास, शॉर्टकट, इमोजी सुझाव, एक्सपोर्ट/इम्पोर्ट, कीबोर्ड पर सेटिंग्स बटन और वे ऐप जहाँ TKey बंद है) Perplexity AI के साथ vibe-coding से बनाई गईं। GPL-3.0 लाइसेंस के तहत ओपन सोर्स। हर सुविधा को असली फ़ोन पर हाथ से परखा और डीबग किया जाता है।</string>
     <string name="onb_start">शुरू करें</string>
     <string name="onb_continue">जारी रखें</string>
     <string name="onb_later">बाद में</string>

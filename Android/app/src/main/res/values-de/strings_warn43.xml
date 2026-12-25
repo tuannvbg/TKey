@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ Du kannst Telex oder VNI noch nicht? Probier das bitte nicht aus: Es stört die Standardeingabe und kann verwirren. Lerne zuerst die Standardeingabe.</string>
+    <string name="smart_learn_btn">Standardeingabe lernen</string>
+</resources>

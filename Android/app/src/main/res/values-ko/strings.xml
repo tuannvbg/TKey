@@ -54,7 +54,7 @@
     <string name="acknowledgements">감사의 말</string>
     <string name="send_feedback">의견 보내기</string>
     <string name="version">버전</string>
-    <string name="footer">Tony Dinh의 Vikey를 바탕으로 하며, Vikey는 Tuyen Mai의 오픈소스 프로젝트 OpenKey를 바탕으로 합니다. TKey는 Tuấn Nguyễn(tuannvbg)이 만든 독립 브랜치입니다. 새 기능(메모, 클립보드 기록, 단축 입력, 이모지 추천, 내보내기/가져오기, 키보드의 설정 버튼, TKey를 끄는 앱)은 Perplexity AI와 함께 바이브 코딩했습니다. GPL-3.0 라이선스의 오픈소스입니다.</string>
+    <string name="footer">Tony Dinh의 Vikey를 바탕으로 하며, Vikey는 Tuyen Mai의 오픈소스 프로젝트 OpenKey를 바탕으로 합니다. TKey는 Tuấn Nguyễn(tuannvbg)이 만든 독립 브랜치입니다. 새 기능(메모, 클립보드 기록, 단축 입력, 이모지 추천, 내보내기/가져오기, 키보드의 설정 버튼, TKey를 끄는 앱)은 Perplexity AI와 함께 바이브 코딩했습니다. GPL-3.0 라이선스의 오픈소스입니다. 모든 기능은 실제 휴대폰에서 직접 테스트하고 디버그합니다.</string>
     <string name="onb_start">시작하기</string>
     <string name="onb_continue">계속</string>
     <string name="onb_later">나중에</string>
