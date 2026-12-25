@@ -46,6 +46,28 @@ Nền tảng: A = Android, I = iOS, D = Windows, macOS, Linux (máy tính)
 
 ## Ý tưởng mới (ghi nhanh, sắp xếp sau)
 
+### Mùa lễ hội mở rộng: đại sứ văn hóa (ghi 25/12/2026, brainstorm cùng Gemini)
+
+Tầm nhìn: TKey đưa văn hóa Việt Nam ra quốc tế. Khi người dùng gõ bằng ngôn ngữ khác, lễ Việt Nam hiện kèm lời chúc bằng chính ngôn ngữ đó.
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Phạm vi lễ hội | ý tưởng | Dropdown trên đầu màn Lễ hội và pháo hoa: Tất cả (Việt Nam, quốc tế, quốc khánh) / Chỉ lễ Việt Nam / Tắt. Giữ nguyên công tắc từng lễ. |
+| Quốc khánh nước bạn | ý tưởng | Mặc định **tắt**. Người dùng tự chọn nước, không đoán theo ngôn ngữ (tiếng Anh dùng ở Mỹ, Anh, Ấn Độ, Úc; Tamil ở Ấn Độ, Sri Lanka, Singapore). Ngày đã đối chiếu: Belarus 3/7, Campuchia 9/11, Séc 28/10, Lào 2/12; Nhật 11/2 là Ngày Kiến quốc; Hàn 15/8 là Ngày Giải phóng (Quốc khánh chính thức của Hàn là 3/10). |
+| Cờ và emoji trong lời chúc | ý tưởng | Máy có glyph thì dùng emoji của font; máy không có thì vẽ hình bằng mã (xem mục dưới). Làm cả cho bản Windows sau này, vì Windows không có cờ emoji. |
+| Mô tả ngắn từng lễ | ý tưởng | Một dòng dưới mỗi thẻ trong màn Lễ hội và pháo hoa (thay cho "bấm vào dải để xem ý nghĩa", vì dải nằm chung vùng hàng gợi ý, dễ bấm nhầm). |
+| Tạm dừng khi bật tiết kiệm pin | ý tưởng | Đọc `PowerManager.isPowerSaveMode`; dừng animation, giữ chữ. |
+| Hình riêng cho từng lễ | ý tưởng | Đèn lồng và trăng Trung thu, bong bóng 1/6, hoa sen, trống đồng Giỗ Tổ, sao vàng 30/4. Vẽ bằng mã, làm dần từ 1.0.44. |
+| Lời chúc ngắn | ý tưởng | Tối đa khoảng 40 ký tự; rút gọn các câu dài. |
+
+#### Cờ và emoji: máy nào không có thì vẽ bằng mã
+
+- Lời chúc ghi emoji như một ký hiệu (ví dụ cờ theo mã quốc gia, đèn lồng, bong bóng), không gõ thẳng ký tự emoji vào chuỗi.
+- Khi vẽ: hỏi `Paint.hasGlyph` cho từng ký hiệu (kết quả lưu lại theo chuỗi). Có glyph thì vẽ emoji của font như thường. Không có thì vẽ hình bằng canvas ở đúng chỗ đó.
+- Hình dự phòng làm theo thứ tự: cờ Việt Nam chính xác (nền đỏ, sao vàng năm cánh), rồi 🎆 🏮 🎈 🌸 ❄️ bằng nét vẽ đơn giản, rồi các cờ khác chỉ khi vẽ đúng được.
+- Hàm kiểm tra font hiện tại (`canDraw`) chỉ xét chữ cái, nên chưa bắt được emoji thiếu; cần mở rộng.
+
+
 Cập nhật 25/12/2026. Ý nào được chọn thì chuyển sang `ROADMAP.md`.
 
 - Hiệu ứng riêng cho từng ngày lễ: lồng đèn Trung thu, tim Valentine, cờ đỏ sao vàng ngày 2/9.

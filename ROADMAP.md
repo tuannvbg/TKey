@@ -71,6 +71,15 @@ Ngày 25/12/2026. Gộp từ nhánh `dev`, build xanh trên GitHub Actions.
 
 ---
 
+## 📋 1.0.43 · Mùa lễ hội mở rộng (dự kiến)
+- [ ] 🎚️ Phạm vi lễ hội: Tất cả / Chỉ lễ Việt Nam / Tắt
+- [ ] 🏳️ Cờ và emoji trong lời chúc: dùng emoji của máy, máy thiếu thì vẽ hình bằng mã (bắt đầu từ cờ Việt Nam)
+- [ ] 📝 Mô tả ngắn cho từng lễ trong màn Lễ hội và pháo hoa
+- [ ] 🔋 Tạm dừng hiệu ứng khi bật tiết kiệm pin
+- [ ] 🎌 Quốc khánh nước bạn (mặc định tắt, người dùng tự chọn nước)
+
+---
+
 ## 🗓️ 1.1.x
 - [ ] 🗑️ Vuốt phím xóa theo từ + Hoàn tác
 - [ ] 🗂️ Tự động sao lưu JSON (cần chọn thư mục một lần qua SAF, không ghi thẳng vào `Documents`)
