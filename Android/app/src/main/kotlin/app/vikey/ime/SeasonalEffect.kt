@@ -65,6 +65,41 @@ object SeasonalEffect {
         return if (canDraw(g)) g else greeting(key, "en")
     }
 
+    private val WISHES: Map<String, List<String>> = mapOf(
+        "vi" to listOf("Sức khỏe", "Bình an", "Thành công", "Thịnh vượng", "Hạnh phúc"),
+        "en" to listOf("Health", "Peace", "Success", "Prosperity", "Happiness"),
+        "be" to listOf("Здароўе", "Спакой", "Поспех", "Росквіт", "Шчасце"),
+        "cs" to listOf("Zdraví", "Pokoj", "Úspěch", "Prosperita", "Štěstí"),
+        "de" to listOf("Gesundheit", "Frieden", "Erfolg", "Wohlstand", "Glück"),
+        "fr" to listOf("Santé", "Paix", "Succès", "Prospérité", "Bonheur"),
+        "hi" to listOf("स्वास्थ्य", "शांति", "सफलता", "समृद्धि", "खुशी"),
+        "ja" to listOf("健康", "平和", "成功", "繁栄", "幸せ"),
+        "km" to listOf("សុខភាព", "សន្តិភាព", "ជោគជ័យ", "ភាពរុងរឿង", "សុភមង្គល"),
+        "ko" to listOf("건강", "평화", "성공", "번영", "행복"),
+        "lo" to listOf("ສຸຂະພາບ", "ສັນຕິພາບ", "ຄວາມສຳເລັດ", "ຄວາມຈະເລີນຮຸ່ງເຮືອງ", "ຄວາມສຸກ"),
+        "ru" to listOf("Здоровье", "Мир", "Успех", "Процветание", "Счастье"),
+        "ta" to listOf("ஆரோக்கியம்", "அமைதி", "வெற்றி", "செழிப்பு", "மகிழ்ச்சி"),
+        "uk" to listOf("Здоров’я", "Мир", "Успіх", "Процвітання", "Щастя"),
+        "zh" to listOf("健康", "平安", "成功", "繁荣", "幸福"),
+    )
+
+    /** The greeting, then wishes (health, peace, success...) in the language: the effect shows them one after another. */
+    fun greetingList(key: String, lang: String): List<String>? {
+        val main = greetingDrawable(key, lang) ?: return null
+        val l = if (canDraw(main) && greeting(key, lang) == main) lang else "en"
+        val out = ArrayList<String>()
+        out.add(main)
+        if (key == "newyear" || key == "tet" || key == "christmas") {
+            if (key == "tet" && l == "vi") { out.add("Vạn sự như ý"); out.add("An khang thịnh vượng") }
+            WISHES[l]?.let { out.addAll(it) }
+        }
+        return out
+    }
+
+    /** The zodiac animal of a lunar year (2027 is the goat). */
+    fun zodiacEmoji(year: Int): String =
+        listOf("🐀", "🐂", "🐅", "🐇", "🐉", "🐍", "🐎", "🐐", "🐒", "🐓", "🐕", "🐖")[((year - 4) % 12 + 12) % 12]
+
     fun nameResForKey(key: String): Int = when (key) {
         "christmas" -> R.string.holiday_christmas
         "newyear" -> R.string.holiday_newyear

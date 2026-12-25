@@ -259,7 +259,8 @@ class VisualizerView @JvmOverloads constructor(
             val seed = round * 37 + b * 811 + 5
             val cx = (0.08f + 0.84f * rnd(seed + 1)) * w
             val cy = band * (0.30f + 0.45f * rnd(seed + 2))
-            val base = palette[(rnd(seed + 3) * palette.size).toInt() % palette.size]
+            val pal = if (tone != 0) toneCols else palette
+            val base = pal[(rnd(seed + 3) * pal.size).toInt() % pal.size]
             if (life < 0.2f) {
                 val p = life / 0.2f
                 val e = 1f - (1f - p) * (1f - p)
@@ -297,6 +298,8 @@ class VisualizerView @JvmOverloads constructor(
     private fun drawTkeyText(canvas: Canvas, w: Float, h: Float, big: String?, gr: String?) {
         val cycLen = 9f
         val idx = kotlin.math.floor(animT / cycLen).toInt()
+        val gl = greetingList
+        val gtext = if (gl != null && gl.isNotEmpty()) gl[idx % gl.size] else gr
         val cyc = animT - idx * cycLen
         val band = h * 0.42f
         val env = minOf(cyc / 1.1f, (cycLen - cyc) / 1.0f).coerceIn(0f, 1f)
@@ -309,7 +312,7 @@ class VisualizerView @JvmOverloads constructor(
         txtPaint.textAlign = Paint.Align.LEFT
         if (big != null) { txtPaint.textSize = ts * 1.05f; yearW = txtPaint.measureText(big) }
         for (side in 0..1) {
-            val text = (if (side == 0) gr else big) ?: continue
+            val text = (if (side == 0) gtext else big) ?: continue
             var size = if (side == 0) ts else ts * 1.05f
             txtPaint.textSize = size
             var tw = txtPaint.measureText(text)
@@ -436,13 +439,15 @@ class VisualizerView @JvmOverloads constructor(
     private fun drawFireworksShapes(canvas: Canvas, w: Float, h: Float, unit: Float) {
         val band = h * 0.42f
         val period = 3.4f
-        val cols = intArrayOf(0xFFFF4081.toInt(), 0xFFFFD54F.toInt(), 0xFFF48FB1.toInt())
+        val cols = intArrayOf(0xFFFF4081.toInt(), 0xFFFFD54F.toInt(), 0xFFF48FB1.toInt(), 0xFFFFD600.toInt(), 0xFFFF80AB.toInt(), 0xFFFFFFFF.toInt())
         for (b in 0 until 3) {
             val u = animT / period + b / 3f
             val round = kotlin.math.floor(u).toInt()
             val life = u - round
             val seed = round * 41 + b * 613 + 11
-            val kind = (rnd(seed + 7) * 3f).toInt().coerceIn(0, 2)
+            val pick = (rnd(seed + 7) * 3f).toInt().coerceIn(0, 2)
+            val kind0 = if (shapeTheme == 1) 3 + pick else pick
+            val kind = if (kind0 == 5 && zodiac == null) 1 else kind0
             val cx = (0.15f + 0.7f * rnd(seed + 1)) * w
             val cy = band * 0.55f
             val s = band * (0.7f + 0.25f * rnd(seed + 2))
@@ -461,10 +466,108 @@ class VisualizerView @JvmOverloads constructor(
                 val a = if (q < 0.6f) 1f else ((1f - q) / 0.4f).coerceIn(0f, 1f)
                 val fall = q * q * band * 0.25f
                 paint.color = ((a * 255f).toInt() shl 24) or (col and 0x00FFFFFF)
-                val n = 34
-                for (k in 0 until n) {
-                    shapePoint(kind, k, n, shp)
-                    canvas.drawCircle(cx + shp[0] * s * e, cy + shp[1] * s * e + fall, unit * 1.7f, paint)
+                if (kind == 5) drawZodiac(canvas, cx, cy, s * e, fall, a, unit)
+                else {
+                    val n = 34
+                    for (k in 0 until n) {
+                        shapePoint(kind, k, n, shp)
+                        canvas.drawCircle(cx + shp[0] * s * e, cy + shp[1] * s * e + fall, unit * 1.7f, paint)
+                    }
+                }
+            }
+        }
+    }
+
+
+    // ---- Tet shapes (apricot blossom, peach blossom, the year's zodiac), tone, countdown, rotating wishes ----
+    var greetingList: List<String>? = null
+    var tone = 0
+    var shapeTheme = 0
+    var countdownTo = 0L
+    private val toneCols = intArrayOf(0xFFFFD54F.toInt(), 0xFFFFC107.toInt(), 0xFFFF5252.toInt(), 0xFFFFFFFF.toInt(), 0xFFFF8A65.toInt())
+    var zodiac: String? = null
+        set(v) { if (field != v) { field = v; zPts = null; zCols = null } }
+    private var zPts: FloatArray? = null
+    private var zCols: IntArray? = null
+
+    private fun buildZodiac() {
+        val z = zodiac
+        if (z == null) { zPts = FloatArray(0); zCols = IntArray(0); return }
+        val sz = 64
+        val bmp = android.graphics.Bitmap.createBitmap(sz, sz, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.textSize = sz * 0.8f
+        p.textAlign = Paint.Align.CENTER
+        val fm = p.fontMetrics
+        c.drawText(z, sz / 2f, sz / 2f - (fm.ascent + fm.descent) / 2f, p)
+        val pts = ArrayList<Float>()
+        val cs = ArrayList<Int>()
+        var y = 0
+        while (y < sz) {
+            var x = 0
+            while (x < sz) {
+                val px = bmp.getPixel(x, y)
+                if ((px ushr 24) > 128 && (x + y) % 4 == 0) {
+                    pts.add((x - sz / 2f) / (sz / 2f)); pts.add((y - sz / 2f) / (sz / 2f)); cs.add(px)
+                }
+                x += 2
+            }
+            y += 2
+        }
+        bmp.recycle()
+        zPts = pts.toFloatArray()
+        zCols = cs.toIntArray()
+    }
+
+    private fun drawZodiac(canvas: Canvas, cx: Float, cy: Float, s: Float, fall: Float, a: Float, unit: Float) {
+        if (zPts == null) buildZodiac()
+        val pts = zPts ?: return
+        val cs = zCols ?: return
+        val al = (a * 255f).toInt().coerceIn(0, 255)
+        for (i in cs.indices) {
+            paint.color = (al shl 24) or (cs[i] and 0x00FFFFFF)
+            canvas.drawCircle(cx + pts[2 * i] * s, cy + pts[2 * i + 1] * s + fall, unit * 1.6f, paint)
+        }
+    }
+
+    /** The last 10 seconds before midnight on New Year's Eve: a big number at the right; at 0 a salvo of fireworks. */
+    private fun drawCountdown(canvas: Canvas, w: Float, h: Float) {
+        val target = countdownTo
+        if (target <= 0L) return
+        val ms = target - System.currentTimeMillis()
+        val unit = w * 0.004f
+        paint.shader = null
+        paint.style = Paint.Style.FILL
+        if (ms in 1L..10000L) {
+            val secs = ((ms + 999L) / 1000L).toInt()
+            val frac = (ms % 1000L) / 1000f
+            val band = h * 0.42f
+            txtPaint.textAlign = Paint.Align.CENTER
+            txtPaint.textSize = band * 1.3f
+            val fm = txtPaint.fontMetrics
+            val alpha = ((0.35f + 0.65f * frac) * 255f).toInt().coerceIn(0, 255)
+            txtPaint.setShadowLayer(unit * 3f, 0f, 0f, (alpha shl 24) or 0x00FF6F00)
+            txtPaint.color = (alpha shl 24) or 0x00FFD54F
+            canvas.drawText(secs.toString(), w * 0.86f, h / 2f - (fm.ascent + fm.descent) / 2f, txtPaint)
+            txtPaint.clearShadowLayer()
+        } else if (ms <= 0L && ms > -9000L) {
+            val e = -ms / 1000f
+            for (b in 0 until 12) {
+                val lt = (e - b * 0.7f) / 1.8f
+                if (lt < 0f || lt > 1f) continue
+                val cx = (0.08f + 0.84f * rnd(b * 17 + 3)) * w
+                val cy = h * (0.25f + 0.4f * rnd(b * 17 + 5))
+                val r = (1f - (1f - lt) * (1f - lt) * (1f - lt)) * h * 1.1f
+                val alpha = (Math.pow((1f - lt).toDouble(), 1.2) * 240.0).toInt().coerceIn(0, 255)
+                val size = unit * 2f * (1f - lt * 0.45f)
+                paint.color = (alpha shl 24) or (burstCols[b % burstCols.size] and 0x00FFFFFF)
+                for (k in 0 until 28) {
+                    val ang = k / 28f * 6.2831855f
+                    val sx = cx + cos(ang) * r * 1.5f
+                    val sy = cy + sin(ang) * r + lt * lt * h * 0.3f
+                    canvas.drawCircle(sx, sy, size, paint)
+                    canvas.drawCircle(sx - cos(ang) * size * 2.2f, sy - sin(ang) * size * 2.2f, size * 0.6f, paint)
                 }
             }
         }
@@ -503,7 +606,8 @@ class VisualizerView @JvmOverloads constructor(
             val seed = round * 31 + b * 977
             val cx = (0.08f + 0.84f * rnd(seed + 1)) * w
             val cy = (0.18f + 0.5f * rnd(seed + 2)) * h
-            val base = palette[(rnd(seed + 3) * palette.size).toInt() % palette.size]
+            val pal = if (tone != 0) toneCols else palette
+            val base = pal[(rnd(seed + 3) * pal.size).toInt() % pal.size]
             if (life < 0.22f) {
                 val p = life / 0.22f
                 val e = 1f - (1f - p) * (1f - p)
@@ -565,6 +669,7 @@ class VisualizerView @JvmOverloads constructor(
     private fun drawFestiveText(canvas: Canvas) {
         val w = width.toFloat(); val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        drawCountdown(canvas, w, h)
         val big = bigText; val gr = greeting
         if (big == null && gr == null) return
         if (season == Season.FIREWORKS_TKEY || season == Season.FIREWORKS_SHAPES || season == Season.FIREWORKS_TYPING) { drawTkeyText(canvas, w, h, big, gr); return }

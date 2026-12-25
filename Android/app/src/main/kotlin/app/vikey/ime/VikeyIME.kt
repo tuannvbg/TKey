@@ -204,6 +204,12 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             v.greeting = SeasonalEffect.greetingDrawable("newyear", UiLocale.language(this))
             v.bigText = SeasonalEffect.yearText("newyear", nowC)
         }
+        v.greetingList = (if (sv == 6 || sv == 7) "newyear" else fk)?.let { SeasonalEffect.greetingList(it, UiLocale.language(this)) }
+        v.tone = if (fk == "newyear" || fk == "tet") 1 else 0
+        v.shapeTheme = if (fk == "tet") 1 else 0
+        v.zodiac = if (fk == "tet") SeasonalEffect.yearText("tet", nowC)?.toIntOrNull()?.let { SeasonalEffect.zodiacEmoji(it) }?.takeIf { android.graphics.Paint().hasGlyph(it) } else null
+        val nyEnd = java.util.Calendar.getInstance().apply { set(nowC.get(java.util.Calendar.YEAR) + 1, 0, 1, 0, 0, 0); set(java.util.Calendar.MILLISECOND, 0) }
+        v.countdownTo = if (fk == "newyear" && nowC.get(java.util.Calendar.MONTH) == 11) nyEnd.timeInMillis else 0L
     }
 
     override fun onCreateInputView(): View {
