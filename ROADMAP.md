@@ -90,6 +90,25 @@ Ngày 25/12/2026. Gộp từ nhánh `dev`, build xanh trên GitHub Actions.
 
 ---
 
+## 🎁 Ý đã chốt (25/12/2026) · xếp vào các bản sau 1.0.44
+Ưu tiên làm sớm: **nút chúc nhanh**, **gõ từ khóa ra hiệu ứng**, **chia sẻ cấu hình**.
+- [ ] 💌 **Nút chúc nhanh ngày lễ**: đúng ngày lễ, dải gợi ý có ô "Chúc" chèn lời chúc theo ngôn ngữ đang gõ, kèm cờ hoặc emoji lễ
+- [ ] ⌨️ **Gõ từ khóa ra hiệu ứng ngắn**: "mưa", "Tết", "sinh nhật"...
+- [ ] 📤 **Chia sẻ cấu hình** (theme, hiệu ứng, gõ tắt) bằng file hoặc mã ngắn, nhập trên máy bạn bè, không cần mạng
+- [ ] ⏳ **Đếm ngược ngày thường** ("Còn 12 ngày nữa là Tết"), có thể tắt
+- [ ] 🎂 **Ngày riêng của người dùng** (sinh nhật, kỷ niệm): đến ngày thì nổ pháo hoặc confetti. Chỉ lưu trên máy
+- [ ] 🔊 **Âm thanh đi kèm hiệu ứng** (mưa nhẹ, sấm xa, pháo nhỏ), tạo bằng code, mặc định tắt, theo chế độ im lặng của máy
+- [ ] 🎨 **Theme theo mùa**: gợi ý trong dịp lễ, không tự đổi khi người dùng chưa đồng ý
+- [ ] 🌙 **Gõ tắt ngày âm** `{lunar}` bên cạnh `{date}`, `{time}`
+- **Kiểm tra ngày sinh khi nhập** (logic chốt): chỉ cần ngày và tháng để có hiệu ứng, **năm là tùy chọn**; kiểm tra tuổi chỉ khi người dùng nhập năm.
+  - Ngày trong tương lai: không nhận.
+  - Trên 90 tuổi: hỏi xác nhận ("Bạn chắc chứ?").
+  - Trên 100 tuổi: cảnh báo mạnh hơn, buộc xác nhận lần nữa.
+  - Trên 122 tuổi: không nhận, vì cao hơn mức cao nhất đã được xác minh (Jeanne Calment, 122 năm 164 ngày).
+  - Chuỗi cảnh báo đủ 15 ngôn ngữ; không lưu gì ra ngoài máy.
+
+---
+
 ## 🗓️ 1.1.x
 - [ ] 🗑️ Vuốt phím xóa theo từ + Hoàn tác
 - [ ] 🗂️ Tự động sao lưu JSON (cần chọn thư mục một lần qua SAF, không ghi thẳng vào `Documents`)

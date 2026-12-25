@@ -85,6 +85,19 @@ Cập nhật 25/12/2026. Ý nào được chọn thì chuyển sang `ROADMAP.md`
 | Hiệu ứng nắng, mưa, giông, bão, bình minh, hoàng hôn | ý tưởng | Ý của Tuấn Nguyễn. Gom lại sáu hiệu ứng (sấm, chớp và giông là một). Xem mục 1.0.44 trong `ROADMAP.md`. |
 | Bình minh và hoàng hôn tự bật theo giờ | ý tưởng | Tùy chọn, **mặc định tắt** (anh Tuấn chốt). Tính xấp xỉ theo ngày, không cần quyền vị trí; lễ hội được ưu tiên hơn. |
 | Chớp an toàn cho mắt | ý tưởng | Thưa, dịu, không nhấp nháy dồn; tắt khi giảm chuyển động hoặc tiết kiệm pin. |
+### Ý đã chốt ngày 25/12/2026 (ý của Tuấn Nguyễn và Perplexity AI)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Nút chúc nhanh ngày lễ | ý tưởng | Ô "Chúc" trên dải gợi ý đúng ngày lễ, chèn lời chúc theo ngôn ngữ gõ, kèm cờ hoặc emoji lễ. Ưu tiên làm sớm. |
+| Gõ từ khóa ra hiệu ứng ngắn | ý tưởng | "mưa", "Tết", "sinh nhật". Ưu tiên làm sớm. |
+| Chia sẻ cấu hình | ý tưởng | Theme, hiệu ứng, gõ tắt; file hoặc mã ngắn, nhập trên máy bạn bè. Ưu tiên làm sớm. |
+| Đếm ngược ngày thường | ý tưởng | "Còn N ngày nữa là Tết"; dùng lại bộ đếm ngược năm mới; có thể tắt. |
+| Ngày riêng của người dùng | ý tưởng | Sinh nhật, kỷ niệm; đến ngày thì nổ pháo hoặc confetti; chỉ lưu trên máy. Năm sinh là tùy chọn. |
+| Kiểm tra ngày sinh | ý tưởng | Trên 90 tuổi: xác nhận. Trên 100: cảnh báo mạnh, xác nhận lần hai. Trên 122: không nhận (kỷ lục đã xác minh là Jeanne Calment, 122 năm 164 ngày). Ngày tương lai: không nhận. Do Tuấn Nguyễn đề ra. |
+| Âm thanh đi kèm hiệu ứng | ý tưởng | Mưa nhẹ, sấm xa, pháo nhỏ; tạo bằng code; mặc định tắt; theo chế độ im lặng. |
+| Theme theo mùa | ý tưởng | Gợi ý trong dịp lễ, không tự đổi khi chưa được đồng ý. |
+| Gõ tắt ngày âm `{lunar}` | ý tưởng | Dùng lại phần tính lịch âm đã có cho lễ hội. |
 ## Đề xuất sau khi rà code 1.0.37 (23/12/2026)
 
 Đã rà `tkey-android-code.zip`. Đã có sẵn trong code (không cần làm lại): gõ tắt (`ShortcutStore`), lịch sử clipboard có ghim (`ClipStore`, 30 mục, ghim 10), từ đã học có màn quản lý (`LearnedWordsDialog`), theme bàn phím, ghi chú, và các công tắc xuất nhập cho ghi chú, gõ tắt, từ đã học.
