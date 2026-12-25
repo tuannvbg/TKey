@@ -169,6 +169,7 @@ Byte _spellingEndIndex = 0;
  *  "ừk"). Idea from VietTelex (MIT). "wá" isn't possible in Telex: w is ư. */
 int vTeencode = 1;   //on by default (Tony, 2026-10-31)
 int vTelexStyle = 0;  //Telex (D56); 1 and 2 are the Simple Telex styles from OpenKey
+int vSmartMarks = 0;  //TKey: ê, ươ and uô close by themselves in tiêng, được, cuộc (smartClose); off by default
 #include "TeencodeData.h"
 static bool _teenRule = false;   //this word is valid only by a teencode rule: kept at its end only if it's a known word
 /** Is the word in TypingWord a known teencode word? (letters with ^ / +, tone digit last; see build_teencode.py) */
@@ -324,6 +325,16 @@ void checkSpelling(const bool& forceCheckVowel=false) {
     //cout<<"spelling: "<<(_spellingOK ? "OK": "Err")<<endl<<endl;
 }
 
+static bool _smartPending = false;   //a letter was just typed: checkGrammar may close the vowels of the rhyme (vSmartMarks)
+static int _smartU = -1;             //where the u of a ươ / uô the engine chose itself sits in the word (-1: none)
+static int _smartFirst = -1;         //the first letter smartUndo gave back (the screen still shows it closed)
+static int _smartAutoN = 0;          //the marks the engine put on by itself in this word (smartSet), so smartUndo can take them back
+static int _smartAutoIdx[4];
+static Uint32 _smartAutoBits[4];
+static void smartUndo();
+static bool smartClose();
+static void smartRedecide(const Uint32& markMask);
+
 void checkGrammar(const int& deltaBackSpace) {
     if (_index <= 1 || _index >= MAX_BUFF)
         return;
@@ -353,6 +364,12 @@ void checkGrammar(const int& deltaBackSpace) {
         }
     }
     
+    //TKey smart marks: ie, ye, uou and uo before a final consonant close by themselves
+    if (_smartPending) {
+        _smartPending = false;
+        if (smartClose()) isCheckedGrammar = true;
+    }
+
     //check mark
     if (_index >= 2) {
         for (i = l; i <= VEI; i++) {
@@ -529,6 +546,9 @@ void startNewSession() {
     _stateIndex = 0;
     _statesLost = false;
     _longWordHelper.clear();
+    _smartU = -1;
+    _smartAutoN = 0;
+    _smartPending = false;
 }
 
 void checkCorrectVowel(vector<vector<Uint16>>& charset, int& i, int& k, const Uint16& markKey) {
@@ -827,6 +847,7 @@ void insertMark(const Uint32& markMask, const bool& canModifyFlag) {
     hBPC = hNCC = 0;
     
     findAndCalculateVowel();
+    if (canModifyFlag) smartRedecide(markMask);   //TKey smart marks: the tone may decide between uô and ươ (xuống / xương)
     VWSM = 0;
     
     //detect mark position
@@ -1557,6 +1578,184 @@ static bool asRawWord(const Uint32* keys, const int& count, char* out) {
     }
     out[count] = 0;
     return true;
+}
+
+//TKey smart marks (vSmartMarks): the vowels of a few rhymes close by themselves, so the mark keys are not needed for them.
+//  ie / ye before a final consonant is always iê / yê (tiêng, việc, nhiêu, yêu): closed at once.
+//  uou is always ươu (rượu, hươu): closed at once.
+//  uo before c i m n ng p t is uô or ươ (cuộc / được, cuối / người, muốn / vườn, xuống / đường): the word list decides, by the
+//  tone when there is one (xuong1 is xuống, xuong alone is xương), and the choice is looked at again when the tone key comes.
+//Marks typed by hand are never touched: only a plain ie, ye, uou or uo is closed, and a ươ / uô this code chose itself may change.
+static void smartSet(const int& idx, const Uint32& bits) {
+    TypingWord[idx] |= bits;
+    if (_smartAutoN < 4) { _smartAutoIdx[_smartAutoN] = idx; _smartAutoBits[_smartAutoN] = bits; _smartAutoN++; }
+}
+
+/** A key that shapes a vowel (a e o w, or 6 7 8 in VNI) came after the engine closed a rhyme by itself: take the closing back
+ *  first, so the key works on the plain letters as it always did (nuoc + w is nước, not an undo). */
+static void smartUndo() {
+    _smartFirst = -1;
+    for (int k = 0; k < _smartAutoN; k++) {
+        int x = _smartAutoIdx[k];
+        if (x < _index && (TypingWord[x] & _smartAutoBits[k]) == _smartAutoBits[k]) {
+            TypingWord[x] &= ~_smartAutoBits[k];
+            if (_smartFirst < 0 || x < _smartFirst) _smartFirst = x;
+        }
+    }
+    _smartAutoN = 0;
+    _smartU = -1;
+}
+
+/** After the shaping key was handled on the plain letters: the screen still shows the closed rhyme, so send the letters from the
+ *  first one taken back again (the key itself only sent the part it changed). */
+static void smartResend(const int& indexBefore) {
+    int from = _smartFirst;
+    _smartFirst = -1;
+    if (from < 0 || from >= indexBefore) return;
+    if (hCode == vWillProcess && _index == indexBefore) {   //the key changed a letter in place and sent only that part
+        if (from >= _index - hBPC) return;   //it already sent that far back
+        hBPC = _index - from;
+        for (int x = _index - 1; x >= from; x--) hData[_index - 1 - x] = GET(TypingWord[x]);
+        hNCC = hBPC;
+    } else if (hCode == vDoNothing && _index == indexBefore + 1) {   //the key was only added (dietary: the a after diet)
+        hCode = vWillProcess;
+        hBPC = indexBefore - from;
+        hNCC = _index - from;
+        for (int x = _index - 1; x >= from; x--) hData[_index - 1 - x] = GET(TypingWord[x]);
+    }
+}
+
+static int smartToneOfWord() {
+    for (int x = 0; x < _index; x++) {
+        switch (TypingWord[x] & MARK_MASK) {
+            case MARK1_MASK: return 1; case MARK2_MASK: return 2; case MARK3_MASK: return 3;
+            case MARK4_MASK: return 4; case MARK5_MASK: return 5;
+        }
+    }
+    return 0;
+}
+
+/** The key of the word as the word list has it (asWordKey), with the u and o at uIdx and oIdx made as variant says: 1 ươ, 2 uô. */
+static bool smartKey(char* out, const int& uIdx, const int& oIdx, const int& variant, const int& tone) {
+    static const char toneLetter[6] = {0, 's', 'f', 'r', 'x', 'j'};
+    int n = 0;
+    for (int x = 0; x < _index; x++) {
+        Uint32 t = TypingWord[x];
+        char c = asLetterOf(t);
+        if (c == 0 || n + 3 >= AS_KEY_LEN) return false;
+        out[n++] = c;
+        bool circ = (t & TONE_MASK) != 0, horn = (t & TONEW_MASK) != 0;
+        if (x == uIdx || x == oIdx) {
+            circ = horn = false;
+            if (variant == 1) horn = true;
+            else if (variant == 2 && x == oIdx) circ = true;
+        }
+        if (circ && (c == 'a' || c == 'e' || c == 'o' || c == 'd')) out[n++] = c;
+        else if (horn && (c == 'a' || c == 'o' || c == 'u')) out[n++] = 'w';
+    }
+    if (tone > 0) out[n++] = toneLetter[tone];
+    out[n] = 0;
+    return true;
+}
+
+/** A plain uo (or the ươ / uô this code chose) in front of c i m n ng p t: ươ or uô by the word list. VSI is the first vowel
+ *  of the word (the caller found it); toneMask is the tone about to be put on (0: the key typed was a letter). */
+static bool smartPickUO(const Uint32& toneMask) {
+    int last = _index - 1;
+    int u = -1;
+    bool quU = false;
+    for (int t = 1; t <= 2 && u < 0; t++) {   //the tail after uo: one letter, or ng
+        int c = last - t - 1;
+        bool qu = c >= 1 && CHR(c - 1) == KEY_Q;   //quốc: the u belongs to qu and only the o takes the circumflex
+        if (c >= 0 && (c >= VSI || (qu && c + 1 >= VSI)) && CHR(c) == KEY_U && CHR(c + 1) == KEY_O) {
+            Uint16 a = CHR(c + 2), b = t == 2 ? CHR(c + 3) : 0;
+            bool ok = t == 1 ? (a == KEY_C || a == KEY_I || a == KEY_M || a == KEY_N || a == KEY_P || a == KEY_T) : (a == KEY_N && b == KEY_G);
+            if (ok) { u = c; quU = qu; }
+        }
+    }
+    if (u < 0) return false;
+    int o = u + 1;
+    Uint32 mu = TypingWord[u] & (TONE_MASK | TONEW_MASK), mo = TypingWord[o] & (TONE_MASK | TONEW_MASK);
+    if (quU && mu) return false;
+    int cur = (!mu && !mo) ? 0 : ((mu == TONEW_MASK && mo == TONEW_MASK) ? 1 : ((!mu && mo == TONE_MASK) ? 2 : -1));
+    if (cur < 0 || (cur > 0 && _smartU != u)) return false;   //typed by hand: leave it
+    int tone = 0;
+    switch (toneMask & MARK_MASK) {
+        case MARK1_MASK: tone = 1; break; case MARK2_MASK: tone = 2; break; case MARK3_MASK: tone = 3; break;
+        case MARK4_MASK: tone = 4; break; case MARK5_MASK: tone = 5; break;
+        default: tone = smartToneOfWord();
+    }
+    asInitLetters();
+    char key[AS_KEY_LEN];
+    int exact[3] = {AS_MISSING, AS_MISSING, AS_MISSING}, loose[3] = {AS_MISSING, AS_MISSING, AS_MISSING};
+    for (int v = quU ? 2 : 1; v <= 2; v++) {
+        if (smartKey(key, u, o, v, tone)) exact[v] = asVietnameseScore(key);
+        if (tone == 0) {   //no tone yet: if neither is a word as it is, the best of the toned ones
+            for (int tn = 1; tn <= 5; tn++)
+                if (smartKey(key, u, o, v, tn)) { int s = asVietnameseScore(key); if (s != AS_MISSING && s > loose[v]) loose[v] = s; }
+        }
+    }
+    const int* s = exact;
+    if (exact[1] == AS_MISSING && exact[2] == AS_MISSING) s = loose;
+    if (s[1] == AS_MISSING && s[2] == AS_MISSING) return false;   //not a word either way: leave it
+    int pick = (s[1] != AS_MISSING && (s[2] == AS_MISSING || s[1] >= s[2])) ? 1 : 2;
+    if (pick == cur) return false;
+    TypingWord[u] &= ~(TONE_MASK | TONEW_MASK);
+    TypingWord[o] &= ~(TONE_MASK | TONEW_MASK);
+    _smartAutoN = 0;
+    if (pick == 1) { smartSet(u, TONEW_MASK); smartSet(o, TONEW_MASK); }
+    else smartSet(o, TONE_MASK);
+    _smartU = u;
+    return true;
+}
+
+/** A letter was just typed: close the vowels of the rhyme, if it is one (VSI / VEI are the word's vowels, found by the caller). */
+static bool smartClose() {
+    if (!vSmartMarks || tempDisableKey || _index < 3) return false;
+    int last = _index - 1;
+    //a rhyme closed earlier and a letter that no Vietnamese ending has (dietary, lieutenant, hyena): take the closing back
+    if (_smartAutoN > 0) {
+        int lastAuto = -1;
+        for (int k = 0; k < _smartAutoN; k++) if (_smartAutoIdx[k] > lastAuto) lastAuto = _smartAutoIdx[k];
+        int t = last - lastAuto;
+        if (lastAuto >= 0 && t >= 1) {
+            Uint16 a = CHR(lastAuto + 1), b = t == 2 ? CHR(lastAuto + 2) : 0;
+            bool ok = t == 1 ? (a == KEY_C || a == KEY_I || a == KEY_M || a == KEY_N || a == KEY_P || a == KEY_T || a == KEY_U)
+                             : (t == 2 && a == KEY_N && b == KEY_G);
+            if (!ok) {
+                for (int k = 0; k < _smartAutoN; k++) {
+                    int x = _smartAutoIdx[k];
+                    if (x < _index) TypingWord[x] &= ~_smartAutoBits[k];
+                    if (x < l) l = x;   //checkGrammar sends the word back from l: the screen still shows these closed
+                }
+                _smartAutoN = 0;
+                _smartU = -1;
+                return true;
+            }
+        }
+    }
+    //ie / ye + c m n p t, ng or u: iê / yê
+    for (int t = 1; t <= 2; t++) {
+        int e = last - t;
+        if (e - 1 < VSI || CHR(e) != KEY_E || (CHR(e - 1) != KEY_I && CHR(e - 1) != KEY_Y)) continue;
+        Uint16 a = CHR(e + 1), b = t == 2 ? CHR(e + 2) : 0;
+        bool ok = t == 1 ? (a == KEY_C || a == KEY_M || a == KEY_N || a == KEY_P || a == KEY_T || a == KEY_U) : (a == KEY_N && b == KEY_G);
+        if (!ok || (TypingWord[e] & (TONE_MASK | TONEW_MASK)) || (TypingWord[e - 1] & (TONE_MASK | TONEW_MASK))) continue;
+        smartSet(e, TONE_MASK);
+        return true;
+    }
+    //uou: ươu
+    if (CHR(last) == KEY_U && last - 2 >= VSI && CHR(last - 1) == KEY_O && CHR(last - 2) == KEY_U &&
+        !((TypingWord[last - 1] | TypingWord[last - 2]) & (TONE_MASK | TONEW_MASK))) {
+        smartSet(last - 2, TONEW_MASK);
+        smartSet(last - 1, TONEW_MASK);
+        return true;
+    }
+    return smartPickUO(0);
+}
+
+static void smartRedecide(const Uint32& markMask) {
+    if (vSmartMarks && !tempDisableKey) smartPickUO(markMask);
 }
 
 static inline bool asEnabled() {
@@ -2476,6 +2675,7 @@ void vKeyHandleEvent(const vKeyEvent& event,
             saveSpecialChar();
         }
 
+        _smartPending = false;
         insertState(data, _isCaps); //save state
         
         if (!IS_SPECIALKEY(data) || tempDisableKey) { //do nothing
@@ -2484,11 +2684,17 @@ void vKeyHandleEvent(const vKeyEvent& event,
             hNCC = 0;
             hExt = 3; //normal key
             insertKey(data, _isCaps);
+            _smartPending = vSmartMarks != 0 && !tempDisableKey;   //checkGrammar closes the rhyme, if it is one
         } else { //check and update key
             //restore state
             hCode = vDoNothing;
             hExt = 3; //normal key
+            if (vSmartMarks && _smartAutoN > 0 && (data == KEY_A || data == KEY_E || data == KEY_O || data == KEY_W ||
+                (vTelexStyle >= 3 && (data == KEY_6 || data == KEY_7 || data == KEY_8)))) smartUndo();   //TKey smart marks
+            int smartIndexBefore = _index;
             handleMainKey(data, _isCaps);
+            if (_smartFirst >= 0) smartResend(smartIndexBefore);
+            if (vSmartMarks && hCode == vDoNothing && !tempDisableKey) _smartPending = true;   //a key that only added a letter: smartClose looks at the ending (smartPending = true;   //TKey)
             //auto switch: the same tone key pressed twice undoes the tone, a strong sign of English
             if (hCode == vRestore && asEnabled() && IS_MARK_KEY(data)) {
                 vAutoSwitchRequest = 0;
