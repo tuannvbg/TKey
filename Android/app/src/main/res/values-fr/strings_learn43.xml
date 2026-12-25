@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex et Simple Telex 2 : un w seul donne ư. Simple Telex 1 : un w seul reste w. Dans les trois, uw, ow et aw donnent ư, ơ et ă. Sur le clavier du téléphone, [ et ] restent toujours des crochets. VNI : les chiffres saisissent les signes (1–5 tons, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 supprime le ton). Telex + VNI : les deux fonctionnent dans le même mot.</string>
+    <string name="learn_title">Apprendre à taper en vietnamien</string>
+    <string name="learn_intro">Choisissez un style, puis tapez chaque ligne. Les touches à presser sont indiquées dessous.</string>
+    <string name="learn_marks">Signes</string>
+    <string name="learn_tones">Tons</string>
+    <string name="learn_type_this">Tapez ceci</string>
+    <string name="learn_keys">Touches</string>
+    <string name="learn_field_hint">Tapez ici</string>
+    <string name="learn_good">Bien joué !</string>
+    <string name="learn_next">Suivant</string>
+    <string name="learn_again">Effacer</string>
+    <string name="learn_finish">Toutes les leçons sont terminées. Bien tapé !</string>
+    <string name="learn_need_tkey">Choisissez TKey comme clavier pour vous exercer ici.</string>
+    <string name="learn_switch_msg">Cette leçon demande le style Telex + VNI, qui accepte les deux.</string>
+    <string name="learn_switch_btn">Changer</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">Style de saisie Telex + VNI : les deux types de touches fonctionnent dans le même mot</string>
+    <string name="bn_learn">Apprendre à taper en vietnamien : s’exercer au Telex et au VNI dans les Réglages</string>
+</resources>

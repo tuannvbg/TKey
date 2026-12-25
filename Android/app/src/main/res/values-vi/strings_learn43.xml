@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex và Telex đơn giản 2: w đứng riêng ra ư. Telex đơn giản 1: w đứng riêng vẫn là w. Cả ba kiểu đều gõ uw, ow, aw ra ư, ơ, ă. Trên bàn phím điện thoại, [ và ] luôn là dấu ngoặc. VNI: phím số gõ dấu (1–5 là thanh, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 bỏ dấu thanh). Telex + VNI: dùng được cả hai trong cùng một từ.</string>
+    <string name="learn_title">Học gõ tiếng Việt</string>
+    <string name="learn_intro">Chọn kiểu gõ rồi gõ từng dòng. Các phím cần bấm hiện ngay bên dưới.</string>
+    <string name="learn_marks">Dấu chữ</string>
+    <string name="learn_tones">Dấu thanh</string>
+    <string name="learn_type_this">Hãy gõ</string>
+    <string name="learn_keys">Phím</string>
+    <string name="learn_field_hint">Gõ vào đây</string>
+    <string name="learn_good">Giỏi lắm!</string>
+    <string name="learn_next">Tiếp</string>
+    <string name="learn_again">Xóa</string>
+    <string name="learn_finish">Bạn đã hoàn thành mọi bài. Gõ rất tốt!</string>
+    <string name="learn_need_tkey">Hãy chọn TKey làm bàn phím để tập tại đây.</string>
+    <string name="learn_switch_msg">Bài này cần kiểu gõ Telex + VNI, dùng được cả hai kiểu.</string>
+    <string name="learn_switch_btn">Chuyển</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">Kiểu gõ Telex + VNI: gõ được cả hai loại phím trong cùng một từ</string>
+    <string name="bn_learn">Học gõ tiếng Việt: tập Telex và VNI ngay trong Cài đặt</string>
+</resources>

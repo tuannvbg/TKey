@@ -121,6 +121,18 @@ Dùng bộ 366 câu tục ngữ, ca dao và danh ngôn (`quotes_vi`) để hiệ
 
 ---
 
+## ⌨️ Telex + VNI và Học gõ (nhánh `vni`, 26/12/2026)
+- [x] Kiểu gõ **Telex + VNI**: phím chữ theo Telex, phím số theo VNI, gõ lẫn trong cùng một từ (engine `vTelexStyle` 4). Kiểu cũ không đổi: 6.000 dòng gõ ngẫu nhiên cho kết quả giống hệt trước
+- [x] Bộ thử `Android/Tests/hybrid` (`sh Android/Tests/hybrid/run.sh`): gõ Telex, VNI và kết hợp qua engine thật, gồm cả các dòng của màn học gõ
+- [x] Mô tả kiểu gõ trong Cài đặt nhắc đủ VNI và Telex + VNI, 15 ngôn ngữ
+- [x] Mục **Học gõ tiếng Việt** trong Cài đặt: chọn Telex hoặc VNI, 19 dòng từ chữ có dấu, dấu thanh đến câu ngắn, phím cần bấm hiện ngay dưới, ô tập thật bằng bàn phím TKey; nếu kiểu gõ đang chọn không hợp thì một chạm chuyển sang Telex + VNI
+- [ ] Thử trên máy thật: gõ lẫn cả câu, bật tắt Tự chuyển Anh/Việt, thanh gợi ý; ca nào sai thì thêm vào `cases.tsv`
+- [ ] Bài **Gõ kết hợp** trong màn học (`Viet65`, `Viet6j`, `Vieetj` đều ra Việt)
+- Còn tồn tại như VNI: `A4` ra `Ã`, `O2` ra `Ò`. Cân nhắc luật riêng nếu gặp nhiều
+- Gõ hai dấu cùng loại bằng hai kiểu thì hủy nhau (như Telex gõ `aaa`)
+
+---
+
 ## 🗓️ 1.1.x
 - [ ] 🗑️ Vuốt phím xóa theo từ + Hoàn tác
 - [ ] 🗂️ Tự động sao lưu JSON (cần chọn thư mục một lần qua SAF, không ghi thẳng vào `Documents`)

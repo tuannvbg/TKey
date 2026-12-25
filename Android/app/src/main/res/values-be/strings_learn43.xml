@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex і Simple Telex 2: адзінокае w дае ư. Simple Telex 1: адзінокае w застаецца w. Ва ўсіх трох uw, ow і aw даюць ư, ơ і ă. На клавіятуры тэлефона [ і ] заўсёды застаюцца дужкамі. VNI: лічбы ўводзяць знакі (1–5 — тоны, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 здымае тон). Telex + VNI: абодва спосабы працуюць у адным слове.</string>
+    <string name="learn_title">Вучымся друкаваць па-в’етнамску</string>
+    <string name="learn_intro">Абярыце стыль і набірайце кожны радок. Клавішы для націску паказаны пад ім.</string>
+    <string name="learn_marks">Знакі</string>
+    <string name="learn_tones">Тоны</string>
+    <string name="learn_type_this">Набярыце</string>
+    <string name="learn_keys">Клавішы</string>
+    <string name="learn_field_hint">Пішыце тут</string>
+    <string name="learn_good">Выдатна!</string>
+    <string name="learn_next">Далей</string>
+    <string name="learn_again">Ачысціць</string>
+    <string name="learn_finish">Усе ўрокі пройдзены. Выдатны набор!</string>
+    <string name="learn_need_tkey">Абярыце TKey як клавіятуру, каб практыкавацца тут.</string>
+    <string name="learn_switch_msg">Для гэтага ўрока патрэбны стыль Telex + VNI, які прымае абодва.</string>
+    <string name="learn_switch_btn">Пераключыць</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">Стыль Telex + VNI: абодва тыпы клавіш працуюць у адным слове</string>
+    <string name="bn_learn">Вучымся друкаваць па-в’етнамску: практыка Telex і VNI у Наладах</string>
+</resources>

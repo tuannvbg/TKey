@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex и Simple Telex 2: одиночная w вводит ư. Simple Telex 1: одиночная w остаётся w. Во всех трёх uw, ow и aw вводят ư, ơ и ă. На клавиатуре телефона [ и ] всегда остаются скобками. VNI: цифровые клавиши ставят знаки (1–5 — тоны, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 убирает тон). Telex + VNI: оба способа работают в одном слове.</string>
+    <string name="learn_title">Учимся печатать по-вьетнамски</string>
+    <string name="learn_intro">Выберите стиль и набирайте каждую строку. Нужные клавиши показаны под ней.</string>
+    <string name="learn_marks">Знаки</string>
+    <string name="learn_tones">Тоны</string>
+    <string name="learn_type_this">Наберите</string>
+    <string name="learn_keys">Клавиши</string>
+    <string name="learn_field_hint">Пишите здесь</string>
+    <string name="learn_good">Отлично!</string>
+    <string name="learn_next">Далее</string>
+    <string name="learn_again">Очистить</string>
+    <string name="learn_finish">Все уроки пройдены. Отличный набор!</string>
+    <string name="learn_need_tkey">Выберите TKey своей клавиатурой, чтобы тренироваться здесь.</string>
+    <string name="learn_switch_msg">Для этого урока нужен стиль Telex + VNI, который принимает оба.</string>
+    <string name="learn_switch_btn">Переключить</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">Стиль ввода Telex + VNI: оба вида клавиш работают в одном слове</string>
+    <string name="bn_learn">Учимся печатать по-вьетнамски: практика Telex и VNI в настройках</string>
+</resources>

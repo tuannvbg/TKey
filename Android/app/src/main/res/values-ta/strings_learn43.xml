@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex மற்றும் Simple Telex 2: தனி w ư ஐ உருவாக்கும். Simple Telex 1: தனி w, w ஆகவே இருக்கும். மூன்றிலும் uw, ow, aw ஆகியவை ư, ơ, ă ஐ உருவாக்கும். தொலைபேசி விசைப்பலகையில் [ மற்றும் ] எப்போதும் அடைப்புக்குறிகளே. VNI: எண் விசைகள் குறிகளை தட்டச்சிடும் (1–5 ஒலிக்குறிகள், 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 ஒலிக்குறியை நீக்கும்). Telex + VNI: ஒரே சொல்லில் இரண்டும் வேலை செய்யும்.</string>
+    <string name="learn_title">வியட்நாமிய தட்டச்சு கற்க</string>
+    <string name="learn_intro">ஒரு பாணியைத் தேர்ந்து ஒவ்வொரு வரியையும் தட்டச்சிடுங்கள். அழுத்த வேண்டிய விசைகள் அதன் கீழே காட்டப்படும்.</string>
+    <string name="learn_marks">குறிகள்</string>
+    <string name="learn_tones">ஒலிக்குறிகள்</string>
+    <string name="learn_type_this">இதைத் தட்டச்சிடுங்கள்</string>
+    <string name="learn_keys">விசைகள்</string>
+    <string name="learn_field_hint">இங்கே தட்டச்சிடுங்கள்</string>
+    <string name="learn_good">அருமை!</string>
+    <string name="learn_next">அடுத்து</string>
+    <string name="learn_again">அழி</string>
+    <string name="learn_finish">எல்லா பாடங்களும் முடிந்தன. நன்றாக தட்டச்சிட்டீர்கள்!</string>
+    <string name="learn_need_tkey">இங்கே பயிற்சி செய்ய TKey ஐ உங்கள் விசைப்பலகையாகத் தேர்ந்தெடுங்கள்.</string>
+    <string name="learn_switch_msg">இந்தப் பாடத்திற்கு இரண்டையும் ஏற்கும் Telex + VNI பாணி தேவை.</string>
+    <string name="learn_switch_btn">மாற்று</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">தட்டச்சு பாணி Telex + VNI: ஒரே சொல்லில் இருவகை விசைகளும் வேலை செய்யும்</string>
+    <string name="bn_learn">வியட்நாமிய தட்டச்சு கற்க: அமைப்புகளில் Telex மற்றும் VNI பயிற்சி</string>
+</resources>

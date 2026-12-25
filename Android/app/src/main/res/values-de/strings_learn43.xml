@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex und Simple Telex 2: Ein einzelnes w ergibt ư. Simple Telex 1: Ein einzelnes w bleibt w. In allen drei ergeben uw, ow und aw ư, ơ und ă. Auf der Handytastatur sind [ und ] immer Klammern. VNI: Die Zifferntasten setzen die Zeichen (1–5 Töne, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 entfernt den Ton). Telex + VNI: Beides funktioniert im selben Wort.</string>
+    <string name="learn_title">Vietnamesisch tippen lernen</string>
+    <string name="learn_intro">Wähle einen Stil und tippe jede Zeile. Die zu drückenden Tasten stehen darunter.</string>
+    <string name="learn_marks">Zeichen</string>
+    <string name="learn_tones">Töne</string>
+    <string name="learn_type_this">Tippe das</string>
+    <string name="learn_keys">Tasten</string>
+    <string name="learn_field_hint">Hier tippen</string>
+    <string name="learn_good">Gut gemacht!</string>
+    <string name="learn_next">Weiter</string>
+    <string name="learn_again">Löschen</string>
+    <string name="learn_finish">Alle Lektionen geschafft. Gut getippt!</string>
+    <string name="learn_need_tkey">Wähle TKey als Tastatur, um hier zu üben.</string>
+    <string name="learn_switch_msg">Diese Lektion braucht den Stil Telex + VNI, der beides annimmt.</string>
+    <string name="learn_switch_btn">Wechseln</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">Eingabestil Telex + VNI: Beide Tastenarten funktionieren im selben Wort</string>
+    <string name="bn_learn">Vietnamesisch tippen lernen: Telex und VNI in den Einstellungen üben</string>
+</resources>

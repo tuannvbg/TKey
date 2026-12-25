@@ -22,3 +22,80 @@
 4	1	this is a test	this is a test
 4	0	Viet65 Nam	Việt Nam
 4	0	Vieetj Nam	Việt Nam
+# lessons (Learn Vietnamese typing): each line of the screen, typed in Telex, VNI and Telex + VNI
+0	1	aw	ă
+3	1	a8	ă
+4	1	aw	ă
+4	1	a8	ă
+0	1	aa	â
+3	1	a6	â
+4	1	aa	â
+4	1	a6	â
+0	1	ee	ê
+3	1	e6	ê
+4	1	ee	ê
+4	1	e6	ê
+0	1	oo	ô
+3	1	o6	ô
+4	1	oo	ô
+4	1	o6	ô
+0	1	ow	ơ
+3	1	o7	ơ
+4	1	ow	ơ
+4	1	o7	ơ
+0	1	uw	ư
+3	1	u7	ư
+4	1	uw	ư
+4	1	u7	ư
+0	1	dd	đ
+3	1	d9	đ
+4	1	dd	đ
+4	1	d9	đ
+0	1	mas	má
+3	1	ma1	má
+4	1	mas	má
+4	1	ma1	má
+0	1	maf	mà
+3	1	ma2	mà
+4	1	maf	mà
+4	1	ma2	mà
+0	1	mar	mả
+3	1	ma3	mả
+4	1	mar	mả
+4	1	ma3	mả
+0	1	max	mã
+3	1	ma4	mã
+4	1	max	mã
+4	1	ma4	mã
+0	1	maj	mạ
+3	1	ma5	mạ
+4	1	maj	mạ
+4	1	ma5	mạ
+0	1	tieengs	tiếng
+3	1	tie6ng1	tiếng
+4	1	tieengs	tiếng
+4	1	tie6ng1	tiếng
+0	1	Vieetj	Việt
+3	1	Vie6t5	Việt
+4	1	Vieetj	Việt
+4	1	Vie6t5	Việt
+0	1	Vieetj Nam	Việt Nam
+3	1	Vie6t5 Nam	Việt Nam
+4	1	Vieetj Nam	Việt Nam
+4	1	Vie6t5 Nam	Việt Nam
+0	1	dduwowngf	đường
+3	1	d9u7o7ng2	đường
+4	1	dduwowngf	đường
+4	1	d9u7o7ng2	đường
+0	1	Xin chaof	Xin chào
+3	1	Xin chao2	Xin chào
+4	1	Xin chaof	Xin chào
+4	1	Xin chao2	Xin chào
+0	1	Carm own	Cảm ơn
+3	1	Ca3m o7n	Cảm ơn
+4	1	Carm own	Cảm ơn
+4	1	Ca3m o7n	Cảm ơn
+0	1	Chucs muwngf nawm mowis	Chúc mừng năm mới
+3	1	Chuc1 mu7ng2 na8m mo7i1	Chúc mừng năm mới
+4	1	Chucs muwngf nawm mowis	Chúc mừng năm mới
+4	1	Chuc1 mu7ng2 na8m mo7i1	Chúc mừng năm mới

@@ -193,7 +193,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
             SectionTitle(stringResource(R.string.sec_vietnamese))
             Card {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Tip(R.string.telex_style, R.string.telex_style_tip, Modifier.weight(1f))
+                    Tip(R.string.telex_style, R.string.telex_style_tip2, Modifier.weight(1f))
                     var open by remember { mutableStateOf(false) }
                     val names = listOf("Telex", stringResource(R.string.telex_simple1), stringResource(R.string.telex_simple2), "VNI", "Telex + VNI")
                     Box {
@@ -208,6 +208,16 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         }
                     }
                 }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                var lessonOpen by remember { mutableStateOf(false) }
+                Row(Modifier.fillMaxWidth().clickable { lessonOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.learn_title), Modifier.weight(1f))
+                    Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (lessonOpen) TypingLessonScreen(telexStyle, { st ->
+                    telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply()
+                    if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
+                }) { lessonOpen = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.tone_placement, R.string.tone_placement_tip, Modifier.weight(1f))
