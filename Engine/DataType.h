@@ -125,7 +125,8 @@ struct vKeyHookState {
 //VNI (vTelexStyle 3): the number keys are the special keys, the letters are plain
 #define IS_VNI_KEY(keyCode) (keyCode == KEY_0 || keyCode == KEY_1 || keyCode == KEY_2 || keyCode == KEY_3 || keyCode == KEY_4 || \
                              keyCode == KEY_5 || keyCode == KEY_6 || keyCode == KEY_7 || keyCode == KEY_8 || keyCode == KEY_9)
-#define IS_SPECIALKEY(keyCode) (vTelexStyle == 3 ? IS_VNI_KEY(keyCode) : IS_SPECIALKEY_TELEX(keyCode))
+//Telex + VNI (vTelexStyle 4, TKey): both sets of keys are special; the number keys work as VNI, the letters as Telex
+#define IS_SPECIALKEY(keyCode) (vTelexStyle == 3 ? IS_VNI_KEY(keyCode) : (vTelexStyle == 4 ? (IS_VNI_KEY(keyCode) || IS_SPECIALKEY_TELEX(keyCode)) : IS_SPECIALKEY_TELEX(keyCode)))
 
 
 #define IS_NUMBER_KEY(code) (code == KEY_1 || code == KEY_2 || code == KEY_3 || code == KEY_4 || code == KEY_5 || code == KEY_6 || code == KEY_7 || code == KEY_8 || code == KEY_9 || code == KEY_0)

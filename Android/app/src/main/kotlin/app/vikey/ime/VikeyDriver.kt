@@ -48,7 +48,7 @@ class Driver {
     var autoSwitch = true
     var pauseAfterManual = 5.0
     var modernOrthography = true
-    var telexStyle = 0   // D56: 0 Telex, 1 Simple Telex 1, 2 Simple Telex 2
+    var telexStyle = 0   // D56: 0 Telex, 1 Simple Telex 1, 2 Simple Telex 2, 3 VNI, 4 Telex + VNI
     var spelling = true
     var restoreIfInvalid = true
     var language: Int

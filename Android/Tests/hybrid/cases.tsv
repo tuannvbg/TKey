@@ -1,0 +1,24 @@
+# style	auto	keys	expected   (style: 0 Telex, 3 VNI, 4 Telex + VNI; auto: auto switch on/off; '<' is Backspace)
+0	1	Vieetj Nam	Việt Nam
+0	1	Viet65 Nam	Viet65 Nam
+3	1	Viet65 Nam	Việt Nam
+3	1	Vieetj Nam	Vieetj Nam
+4	1	Vieetj Nam	Việt Nam
+4	1	Viet65 Nam	Việt Nam
+4	1	Viet6j	Việt
+4	1	Vie6tj	Việt
+4	1	Vieet5	Việt
+4	1	hoa2s	hoá
+4	1	hoas2	hoà
+4	1	toan1	toán
+4	1	d9ang	đang
+4	1	ddang	đang
+4	1	Tuwowng	Tương
+4	1	Toi6 la2 Vie65t Nam	Tôi là Việt Nam
+4	1	viet6j<	việ
+4	1	mp3 va 4k	mp3 va 4k
+4	1	Nam 2027 la nam	Nam 2027 la nam
+4	1	covid19	covid19
+4	1	this is a test	this is a test
+4	0	Viet65 Nam	Việt Nam
+4	0	Vieetj Nam	Việt Nam

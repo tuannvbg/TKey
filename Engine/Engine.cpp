@@ -1231,7 +1231,7 @@ static void handleVniKey(const Uint16& data, const bool& isCaps) {
 }
 
 void handleMainKey(const Uint16& data, const bool& isCaps) {
-    if (vTelexStyle == 3) {   //VNI: the number keys (TKey)
+    if (vTelexStyle == 3 || (vTelexStyle == 4 && IS_VNI_KEY(data))) {   //VNI: the number keys (TKey); style 4 (Telex + VNI) takes them too
         handleVniKey(data, isCaps);
         return;
     }

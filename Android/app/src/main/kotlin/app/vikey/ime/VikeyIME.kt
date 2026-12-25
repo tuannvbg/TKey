@@ -51,7 +51,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var languageBeforeLock: Int? = null   // the language to go back to when the app in front is not one with a held language (AppLangLock)
     private var lockedApp = false   // the app in front holds a language: what is switched there is not saved as the user's own
     private var wordPrefix = StringBuilder()
-    private var vni = false   // Settings.TELEX_STYLE 3: the number keys type the marks (VNI)
+    private var vni = false   // Settings.TELEX_STYLE 3 (VNI) or 4 (Telex + VNI): the number keys type marks, so the strip reads the word on screen
     private val wordXs = ArrayList<Float>(); private val wordYs = ArrayList<Float>()
     private var wordCaps = 0
     private var candidates: List<Candidate> = emptyList()
@@ -405,7 +405,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.pauseAfterManual = if (b(Settings.PAUSE_AFTER_MANUAL)) 5.0 else 0.0
         driver.modernOrthography = b(Settings.MODERN_ORTHOGRAPHY)
         driver.telexStyle = p.getInt(Settings.TELEX_STYLE, 0)
-        vni = p.getInt(Settings.TELEX_STYLE, 0) == 3
+        vni = p.getInt(Settings.TELEX_STYLE, 0).let { it == 3 || it == 4 }
         driver.spelling = b(Settings.SPELLING)
         driver.restoreIfInvalid = b(Settings.RESTORE_IF_INVALID)
         driver.applySettings()

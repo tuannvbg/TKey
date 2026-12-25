@@ -60,7 +60,7 @@ JNIEXPORT void JNICALL Java_app_vikey_ime_VikeyDriver_configure(JNIEnv*, jclass,
     vCheckSpelling = spelling; vSetCheckSpelling(); vRestoreIfWrongSpelling = restore; vUseModernOrthography = modern;
 }
 JNIEXPORT void JNICALL Java_app_vikey_ime_VikeyDriver_setTelexStyle(JNIEnv*, jclass, jint style) {
-    vTelexStyle = (int)style;   //0 Telex, 1 and 2 Simple Telex, 3 VNI (3)
+    vTelexStyle = (int)style;   //0 Telex, 1 and 2 Simple Telex, 3 VNI, 4 Telex + VNI
 }   // D56
 JNIEXPORT jstring JNICALL Java_app_vikey_ime_VikeyDriver_typeChar(JNIEnv* env, jclass, jlong h, jchar c, jdouble now) {
     Uint16 key; bool shift;
