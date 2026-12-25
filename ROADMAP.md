@@ -1,6 +1,6 @@
 # 🗺️ TKey Roadmap & Ideas
 
-Cập nhật: 24/12/2026 · Bản mới nhất đã phát hành: **1.0.41** · Sắp phát hành: **1.0.42**
+Cập nhật: 25/12/2026 · Bản mới nhất đã phát hành: **1.0.41** · Đã đẩy lên nhánh `dev` (chờ phát hành): **1.0.42, 1.0.43** · Kế tiếp: **1.0.44**
 
 Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao diện đủ **15 ngôn ngữ**, một dòng ghi chú bản dựng (`bn_...`, cuối màn About), mục trong README/Pages và ảnh minh họa nếu cần.
 
@@ -40,9 +40,23 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 
 ---
 
-## 📋 1.0.42
-- [ ] 🧭 Bảng điều hướng con trỏ: mũi tên, chọn tất cả, sao chép, cắt, dán, Home/End
-- [ ] 🔢 Nút chuyển numpad 3×4 từ trang số
+## 🚧 1.0.42 · Xong, chờ phát hành
+- [x] ❄️ **Hiệu ứng mùa khi gõ**: Tuyết, Pháo hoa, Hoa anh đào, Confetti; **Tự động** theo lịch dương và âm (Giáng sinh, Năm mới, Tết, Valentine, Trung thu, Quốc khánh, mùa xuân); nút "Tắt hôm nay"
+- [x] 🎚️ Vùng hiệu ứng: dải gợi ý / toàn bàn phím / tràn lên trên
+
+## 🚧 1.0.43 · Xong, chờ phát hành
+- [x] 🎆 **Hiệu ứng ngày lễ**: dàn pháo hoa nhiều đợt (tên lửa, vòng nổ), số năm (2027) xếp bằng tia lửa vào Tết Dương lịch (29/12–2/1) và Tết Âm lịch (29 tháng Chạp–mùng 3)
+- [x] 💬 **Lời chúc theo ngôn ngữ giao diện**, 15 ngôn ngữ, cho Giáng sinh, Năm mới, Tết, Valentine, Trung thu, Quốc khánh, mùa xuân
+- [x] 🔤 Sửa nhỏ (chưa nâng phiên bản): máy thiếu font của ngôn ngữ đang chọn thì lời chúc hiện bằng tiếng Anh, có ghi chú ở Cài đặt
+- [ ] 🧪 Cần thử trên máy: pin, độ rõ của số năm trên dải 52dp, nhờ người bản ngữ xem lại câu tiếng Khmer, Lào, Tamil
+
+---
+
+## 📋 1.0.44 · Đề xuất, chờ anh Tuấn chốt
+- [ ] 🧭 Bảng điều hướng con trỏ: mũi tên, chọn tất cả, sao chép, cắt, dán, Home/End (chuyển từ 1.0.42)
+- [ ] 🔢 Nút chuyển numpad 3×4 từ trang số (chuyển từ 1.0.42)
+- [ ] ⏳ Tự xóa clipboard chưa ghim theo giờ (đưa lên từ 1.1.x)
+- [ ] 🛡️ Danh sách từ ngoại lệ không bỏ dấu (đưa lên từ 1.1.x)
 
 ---
 
@@ -51,8 +65,6 @@ Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao
 - [ ] 🗂️ Tự động sao lưu JSON (cần chọn thư mục một lần qua SAF, không ghi thẳng vào `Documents`)
 - [ ] 🔑 Chip dán nhanh OTP/link (thiết kế riêng để không lộ nội dung nhạy cảm)
 - [ ] ✂️ Tách số, link, mã đơn từ tin nhắn dài trong Clipboard
-- [ ] ⏳ Tự xóa clipboard chưa ghim theo giờ
-- [ ] 🛡️ Danh sách từ ngoại lệ không bỏ dấu
 - [ ] 🖼️ Ảnh nền bàn phím (chỉnh mờ, tối) · 🎨 Màu theo hình nền (Android 12+)
 - [ ] 👓 Chế độ chữ to, tương phản cao
 - [ ] 📊 Thống kê gõ cục bộ · ♻️ Đặt lại từng phần

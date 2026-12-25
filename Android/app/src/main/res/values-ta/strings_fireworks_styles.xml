@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="vis_fireworks_basic">அடிப்படை வாணவேடிக்கை</string>
-    <string name="vis_fireworks_grand">புதிய பாணி வாணவேடிக்கை</string>
+    <string name="vis_fireworks_grand">மேம்பட்ட வாணவேடிக்கை</string>
+    <string name="vis_fireworks_tkey">TKey வாணவேடிக்கை</string>
 </resources>

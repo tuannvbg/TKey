@@ -193,6 +193,7 @@ class VisualizerView @JvmOverloads constructor(
             }
             Season.FIREWORKS -> drawFireworksBasic(canvas, w, h, unit)
             Season.FIREWORKS_GRAND -> drawFireworks(canvas, w, h, unit)
+            Season.FIREWORKS_TKEY -> drawFireworksTkey(canvas, w, h, unit)
             Season.CONFETTI -> {
                 val colors = intArrayOf(0xFFFF4081.toInt(), 0xFFFFEB3B.toInt(), 0xFF00E5FF.toInt(), 0xFF76FF03.toInt(), 0xFFFF9800.toInt(), 0xFFB388FF.toInt())
                 for (i in 0 until 44) {
@@ -234,6 +235,112 @@ class VisualizerView @JvmOverloads constructor(
         return (x and 0xFFFF) / 65535f
     }
 
+
+
+    private fun bounce(t: Float): Float {
+        val x = t.coerceIn(0f, 1f)
+        return if (x < 0.7f) { val k = x / 0.7f; k * k } else { val k = (x - 0.7f) / 0.3f; 1f - 0.12f * sin(k * 3.1415927f) }
+    }
+
+    /** TKey fireworks: bursts and rockets stay in the top slice, so the suggestion words stay readable. */
+    private fun drawFireworksTkey(canvas: Canvas, w: Float, h: Float, unit: Float) {
+        val palette = intArrayOf(0xFFFFD54F.toInt(), 0xFFFF5252.toInt(), 0xFF69F0AE.toInt(), 0xFF40C4FF.toInt(),
+            0xFFE040FB.toInt(), 0xFFFFAB40.toInt(), 0xFFFFFFFF.toInt())
+        val band = h * 0.42f
+        val bursts = 4
+        val period = 2.6f
+        for (b in 0 until bursts) {
+            val u = animT / period + b / bursts.toFloat()
+            val round = kotlin.math.floor(u).toInt()
+            val life = u - round
+            val seed = round * 37 + b * 811 + 5
+            val cx = (0.08f + 0.84f * rnd(seed + 1)) * w
+            val cy = band * (0.30f + 0.45f * rnd(seed + 2))
+            val base = palette[(rnd(seed + 3) * palette.size).toInt() % palette.size]
+            if (life < 0.2f) {
+                val p = life / 0.2f
+                val e = 1f - (1f - p) * (1f - p)
+                val y0 = h * 0.62f
+                val ry = y0 + (cy - y0) * e
+                paint.color = 0xFFFFE082.toInt()
+                canvas.drawCircle(cx, ry, unit * 1.3f, paint)
+                for (k in 1..4) {
+                    paint.color = ((190 - k * 38) shl 24) or 0x00FFE082
+                    canvas.drawCircle(cx, ry + k * unit * 2.2f, unit * (1.2f - k * 0.2f), paint)
+                }
+            } else {
+                val q = (life - 0.2f) / 0.8f
+                val r = (1f - (1f - q) * (1f - q) * (1f - q)) * band * (0.9f + 0.5f * rnd(seed + 4))
+                val alpha = (Math.pow((1f - q).toDouble(), 1.2) * 235.0).toInt().coerceIn(0, 255)
+                val size = unit * 1.8f * (1f - q * 0.45f)
+                paint.color = (alpha shl 24) or (base and 0x00FFFFFF)
+                for (k in 0 until 20) {
+                    val ang = k / 20f * 6.2831855f
+                    val sx = cx + cos(ang) * r * 1.6f
+                    val sy = cy + sin(ang) * r + q * q * band * 0.35f
+                    canvas.drawCircle(sx, sy, size, paint)
+                    canvas.drawCircle(sx - cos(ang) * size * 2.2f, sy - sin(ang) * size * 2.2f, size * 0.6f, paint)
+                }
+                paint.color = (alpha shl 24) or 0x00FFFFFF
+                for (k in 0 until 10) {
+                    val ang = (k + 0.5f) / 10f * 6.2831855f
+                    canvas.drawCircle(cx + cos(ang) * r * 0.9f, cy + sin(ang) * r * 0.55f + q * q * band * 0.3f, size * 0.75f, paint)
+                }
+            }
+        }
+    }
+
+    /** TKey fireworks text: the greeting top left, the year top right, each with a random entrance every 9 seconds. */
+    private fun drawTkeyText(canvas: Canvas, w: Float, h: Float, big: String?, gr: String?) {
+        val cycLen = 9f
+        val idx = kotlin.math.floor(animT / cycLen).toInt()
+        val cyc = animT - idx * cycLen
+        val band = h * 0.42f
+        val env = minOf(cyc / 1.1f, (cycLen - cyc) / 1.0f).coerceIn(0f, 1f)
+        if (env <= 0f) return
+        val unit = w * 0.004f
+        val ts = band * 0.8f
+        val margin = w * 0.03f
+        paint.shader = null
+        var yearW = 0f
+        txtPaint.textAlign = Paint.Align.LEFT
+        if (big != null) { txtPaint.textSize = ts * 1.05f; yearW = txtPaint.measureText(big) }
+        for (side in 0..1) {
+            val text = (if (side == 0) gr else big) ?: continue
+            var size = if (side == 0) ts else ts * 1.05f
+            txtPaint.textSize = size
+            var tw = txtPaint.measureText(text)
+            val room = if (side == 0 && big != null) w - yearW - margin * 3f else w - margin * 2f
+            if (tw > room) { size *= room / tw; txtPaint.textSize = size; tw = room }
+            val fm = txtPaint.fontMetrics
+            val baseY = band / 2f - (fm.ascent + fm.descent) / 2f
+            val x0 = if (side == 0) margin else w - margin - tw
+            val ef = (rnd(idx * 13 + side * 5 + 3) * 6f).toInt().coerceIn(0, 5)
+            val e = 1f - (1f - env) * (1f - env)
+            var dx = 0f; var dy = 0f; var sc = 1f; var a = env
+            when (ef) {
+                0 -> dy = (1f - e) * band * 0.7f
+                1 -> dx = (1f - e) * (if (side == 0) -w * 0.4f else w * 0.4f)
+                2 -> dy = -(1f - bounce(env)) * band
+                3 -> a = minOf(1f, (cycLen - cyc) / 1.0f).coerceIn(0f, 1f)
+                4 -> a = env * (0.65f + 0.35f * sin(animT * 6f + side))
+                else -> sc = 0.4f + 0.6f * e
+            }
+            val alpha = (a.coerceIn(0f, 1f) * 255f).toInt()
+            val save = canvas.save()
+            canvas.clipRect(0f, 0f, w, band * 1.05f)
+            if (ef == 3) canvas.clipRect(x0 - 2f, 0f, x0 + tw * (cyc / 1.4f).coerceIn(0f, 1f) + 2f, band * 1.05f)
+            canvas.translate(dx, dy)
+            canvas.scale(sc, sc, x0 + tw / 2f, band / 2f)
+            val glow = if (side == 0) 0x00FFC107 else 0x00FF6F00
+            txtPaint.setShadowLayer(unit * 3f, 0f, 0f, (alpha shl 24) or glow)
+            txtPaint.color = (alpha shl 24) or (if (side == 0) 0x00FFF59D else 0x00FFD54F)
+            canvas.drawText(text, x0, baseY, txtPaint)
+            txtPaint.clearShadowLayer()
+            canvas.restoreToCount(save)
+        }
+        txtPaint.textAlign = Paint.Align.CENTER
+    }
 
     private fun drawFireworksBasic(canvas: Canvas, w: Float, h: Float, unit: Float) {
         val bursts = 3
@@ -332,6 +439,7 @@ class VisualizerView @JvmOverloads constructor(
         if (w <= 0f || h <= 0f) return
         val big = bigText; val gr = greeting
         if (big == null && gr == null) return
+        if (season == Season.FIREWORKS_TKEY) { drawTkeyText(canvas, w, h, big, gr); return }
         val unit = w * 0.004f
         val cyc = animT % 10f
         paint.shader = null
@@ -385,7 +493,7 @@ class VisualizerView @JvmOverloads constructor(
         }
     }
 
-    enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM, CONFETTI, FIREWORKS_GRAND }
+    enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM, CONFETTI, FIREWORKS_GRAND, FIREWORKS_TKEY }
     var season: Season = Season.NONE
         set(value) { field = value; if (value != Season.NONE) start() else if (style == Style.OFF) stop() else invalidate() }
 

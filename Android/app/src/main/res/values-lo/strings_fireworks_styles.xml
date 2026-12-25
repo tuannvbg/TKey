@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="vis_fireworks_basic">ດອກໄມ້ໄຟແບບພື້ນຖານ</string>
-    <string name="vis_fireworks_grand">ດອກໄມ້ໄຟແບບໃໝ່</string>
+    <string name="vis_fireworks_grand">ດອກໄມ້ໄຟຂັ້ນສູງ</string>
+    <string name="vis_fireworks_tkey">ດອກໄມ້ໄຟ TKey</string>
 </resources>

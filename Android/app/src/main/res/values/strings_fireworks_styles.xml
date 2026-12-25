@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="vis_fireworks_basic">Basic fireworks</string>
-    <string name="vis_fireworks_grand">New-style fireworks</string>
+    <string name="vis_fireworks_grand">Advanced fireworks</string>
+    <string name="vis_fireworks_tkey">TKey fireworks</string>
 </resources>

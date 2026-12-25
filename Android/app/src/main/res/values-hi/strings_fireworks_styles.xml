@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="vis_fireworks_basic">सरल आतिशबाजी</string>
-    <string name="vis_fireworks_grand">नए अंदाज़ की आतिशबाजी</string>
+    <string name="vis_fireworks_grand">उन्नत आतिशबाजी</string>
+    <string name="vis_fireworks_tkey">TKey आतिशबाजी</string>
 </resources>

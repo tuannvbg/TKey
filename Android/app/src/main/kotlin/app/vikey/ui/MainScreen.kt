@@ -475,10 +475,10 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     Tip(R.string.visualizer_season, R.string.visualizer_season_tip, Modifier.weight(1f))
                     var seas by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_SEASON, 0)) }
                     var seasOpen by remember { mutableStateOf(false) }
-                    val seasNames = listOf(stringResource(R.string.season_auto), stringResource(R.string.vis_off), stringResource(R.string.vis_snow), stringResource(R.string.vis_confetti), stringResource(R.string.vis_fireworks_basic), stringResource(R.string.vis_blossom), stringResource(R.string.vis_fireworks_grand))
+                    val seasNames = listOf(stringResource(R.string.season_auto), stringResource(R.string.vis_off), stringResource(R.string.vis_snow), stringResource(R.string.vis_confetti), stringResource(R.string.vis_fireworks_basic), stringResource(R.string.vis_blossom), stringResource(R.string.vis_fireworks_grand), stringResource(R.string.vis_fireworks_tkey))
                     Box {
                         Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { seasOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(seasNames[seas.coerceIn(0, 6)], maxLines = 1)
+                            Text(seasNames[seas.coerceIn(0, 7)], maxLines = 1)
                             Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         DropdownMenu(seasOpen, { seasOpen = false }) {

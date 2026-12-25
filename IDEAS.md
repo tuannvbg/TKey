@@ -12,6 +12,8 @@ Nền tảng: A = Android, I = iOS, D = Windows, macOS, Linux (máy tính)
 | Theme bàn phím | chờ thử (1.0.36) | A, I | Tự động + 10 màu; chọn trong Cài đặt và nút áo ở khung emoji. Trên máy tính chỉ áp dụng cho cửa sổ Cài đặt. |
 | Hàng phím số bật tắt | chờ thử (1.0.36) | A, I | Bật trong Cài đặt; các trang 123 và ký hiệu giữ hàng số như Laban Key. Không dùng khi xoay ngang. |
 | Cờ quốc gia trong tìm emoji | xong | A | Gõ "Việt Nam", "Vietnam", "VN" đều ra 🇻🇳. |
+| Hiệu ứng mùa khi gõ | chờ thử (1.0.42) | A | Tuyết, Pháo hoa, Hoa anh đào, Confetti; **Tự động** theo lịch dương và âm; nút "Tắt hôm nay"; chọn vùng hiệu ứng (dải gợi ý, toàn bàn phím, tràn lên trên). Đã thấy tuyết chạy đúng trên máy ngày 25/12. |
+| Hiệu ứng ngày lễ + lời chúc | chờ thử (1.0.43) | A | Dàn pháo hoa nhiều đợt, số năm (2027) xếp bằng tia lửa vào Tết Dương lịch (29/12–2/1) và Tết Âm lịch; lời chúc theo ngôn ngữ giao diện, 15 ngôn ngữ. Máy thiếu font thì lời chúc hiện tiếng Anh kèm ghi chú ở Cài đặt (sửa nhỏ, chưa nâng phiên bản). |
 
 ## Đang chờ làm trên Android
 
@@ -44,7 +46,15 @@ Nền tảng: A = Android, I = iOS, D = Windows, macOS, Linux (máy tính)
 
 ## Ý tưởng mới (ghi nhanh, sắp xếp sau)
 
--
+Cập nhật 25/12/2026. Ý nào được chọn thì chuyển sang `ROADMAP.md`.
+
+- Hiệu ứng riêng cho từng ngày lễ: lồng đèn Trung thu, tim Valentine, cờ đỏ sao vàng ngày 2/9.
+- Đếm ngược tới Giao thừa trên dải gợi ý (29–31/12).
+- Sinh nhật người dùng tự nhập (lưu trên máy): bắn pháo hoa và chúc mừng.
+- Hiệu ứng tự giảm khung hình hoặc tắt khi pin yếu / chế độ tiết kiệm pin (cần đo pin sau vài ngày chạy 1.0.43).
+- Cho bật/tắt từng ngày lễ; thêm lời chúc cho ngày lễ khác (Phục sinh, Diwali, Chuseok...), nhờ người bản ngữ kiểm lời dịch.
+- Nhờ người bản ngữ xem lại lời chúc tiếng Khmer, Lào, Tamil.
+- Chip dán nhanh OTP/link, thiết kế để không lộ nội dung nhạy cảm (đã có trong `ROADMAP.md`, 1.1.x).
 
 ## Đề xuất sau khi rà code 1.0.37 (23/12/2026)
 
