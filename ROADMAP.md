@@ -4,6 +4,17 @@ Cập nhật: 25/12/2026 · Bản mới nhất đã phát hành: **1.0.41** · �
 
 Mỗi tính năng người dùng nhìn thấy được phải kèm: chuỗi giao diện đủ **15 ngôn ngữ**, một dòng ghi chú bản dựng (`bn_...`, cuối màn About), mục trong README/Pages và ảnh minh họa nếu cần.
 
+## Đã phát hành 1.0.42 — Lễ hội và pháo hoa
+Ngày 25/12/2026. Gộp từ nhánh `dev`, build xanh trên GitHub Actions.
+
+- Pháo hoa TKey: pháo nở theo nhịp gõ, chữ nhỏ ở hai góc trên để không che hàng gợi ý.
+- Bộ chọn kiểu pháo hoa trong Cài đặt: Cơ bản, Nâng cao, TKey, Ngẫu nhiên, có khung xem thử chạy thật.
+- Màn Lễ hội và pháo hoa: mỗi lễ một thẻ có xem thử và công tắc bật/tắt riêng.
+- 18 lễ hội: Tết và đếm ngược Giao thừa, Năm mới, Giáng sinh, Valentine, 8/3, Giỗ Tổ 10/3 âm, 30/4, 1/5, 1/6, Vu Lan, Trung thu, 2/9, 20/10, 20/11, 22/12, 27/7, 24/11, mùa xuân.
+- Hình Tết: hoa mai, hoa đào và con giáp của năm, màu vàng đỏ.
+- Lời chúc 15 ngôn ngữ cho từng lễ, tự chọn bản tiếng Anh khi font máy không vẽ được chữ.
+- Chuỗi giao diện mới đủ 15 ngôn ngữ, kèm `check_strings.py` kiểm tra XML và `%s` trước khi push.
+
 ---
 
 ## ✅ Đã phát hành · 1.0.38
