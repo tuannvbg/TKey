@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="bn_season_effects">Seasonal typing effects: snow, cherry blossom, fireworks on the keyboard</string>
+    <string name="bn_fest_1">Праздники и фейерверк: 18 праздников Вьетнама и мира, у каждого поздравление на 15 языках</string>
+    <string name="bn_fest_2">Тет: цветы абрикоса и персика, животное года и обратный отсчёт до Нового года</string>
+    <string name="bn_fest_3">Стили фейерверка: простой, расширенный, TKey и случайный, с предпросмотром в настройках</string>
+    <string name="bn_fest_4">Экран праздников: предпросмотр и переключатель для каждого праздника</string>
 </resources>

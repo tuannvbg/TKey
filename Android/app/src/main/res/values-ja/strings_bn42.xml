@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="bn_season_effects">Seasonal typing effects: snow, cherry blossom, fireworks on the keyboard</string>
+    <string name="bn_fest_1">祝祭と花火：ベトナムと世界の18の祝祭、それぞれ15言語の挨拶付き</string>
+    <string name="bn_fest_2">テト：杏と桃の花、干支の動物、年末からのカウントダウン</string>
+    <string name="bn_fest_3">花火のスタイル：基本、上級、TKey、ランダム。設定でプレビューできます</string>
+    <string name="bn_fest_4">祝祭画面：祝祭ごとのプレビューとオン／オフ切り替え</string>
 </resources>

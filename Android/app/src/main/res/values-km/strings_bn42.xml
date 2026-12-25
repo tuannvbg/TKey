@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="bn_season_effects">Seasonal typing effects: snow, cherry blossom, fireworks on the keyboard</string>
+    <string name="bn_fest_1">បុណ្យ និងកាំជ្រួច៖ បុណ្យ ១៨ នៅវៀតណាម និងពិភពលោក មានពាក្យជូនពរ ១៥ ភាសា</string>
+    <string name="bn_fest_2">តេត៖ ផ្កាម៉ៃ ផ្កាទាវ សត្វឆ្នាំ និងការរាប់ថយក្រោយចូលឆ្នាំថ្មី</string>
+    <string name="bn_fest_3">រចនាប័ទ្មកាំជ្រួច៖ មូលដ្ឋាន កម្រិតខ្ពស់ TKey និងចៃដន្យ មើលជាមុនបានក្នុងការកំណត់</string>
+    <string name="bn_fest_4">អេក្រង់បុណ្យ៖ ការមើលជាមុន និងកុងតាក់សម្រាប់បុណ្យនីមួយៗ</string>
 </resources>

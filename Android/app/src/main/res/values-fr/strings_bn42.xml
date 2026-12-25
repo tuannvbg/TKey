@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="bn_season_effects">Seasonal typing effects: snow, cherry blossom, fireworks on the keyboard</string>
+    <string name="bn_fest_1">Fêtes et feux d’artifice : 18 fêtes du Vietnam et du monde, chacune avec un vœu en 15 langues</string>
+    <string name="bn_fest_2">Tết : fleurs d’abricotier et de pêcher, l’animal du zodiaque et le compte à rebours du Nouvel An</string>
+    <string name="bn_fest_3">Styles de feux d’artifice : simple, avancé, TKey et aléatoire, avec aperçu dans les réglages</string>
+    <string name="bn_fest_4">L’écran des fêtes : un aperçu et un interrupteur pour chaque fête</string>
 </resources>

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="bn_season_effects">Hiệu ứng mùa khi gõ: tuyết, hoa anh đào, pháo hoa ngay trên bàn phím</string>
+    <string name="bn_fest_1">Lễ hội và pháo hoa: 18 lễ Việt Nam và thế giới, mỗi lễ một lời chúc 15 ngôn ngữ</string>
+    <string name="bn_fest_2">Hình Tết: hoa mai, hoa đào, con giáp và đếm ngược Giao thừa trên dải</string>
+    <string name="bn_fest_3">Kiểu pháo hoa: Cơ bản, Nâng cao, TKey và Ngẫu nhiên, xem thử ngay trong Cài đặt</string>
+    <string name="bn_fest_4">Màn lễ hội: mỗi lễ có khung xem thử và công tắc bật/tắt</string>
 </resources>
