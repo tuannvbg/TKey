@@ -191,6 +191,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             2 -> VisualizerView.Season.SNOW
             3 -> VisualizerView.Season.CONFETTI
             4 -> VisualizerView.Season.FIREWORKS
+            6 -> VisualizerView.Season.FIREWORKS_GRAND
             5 -> VisualizerView.Season.BLOSSOM
             else -> VisualizerView.Season.NONE
         }
@@ -198,6 +199,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val fk = if (sv == 0) SeasonalEffect.activeKey(nowC)?.takeIf { !SeasonalEffect.dismissedToday(p, it) } else null
         v.greeting = fk?.let { SeasonalEffect.greeting(it, UiLocale.language(this)) }
         v.bigText = fk?.let { SeasonalEffect.yearText(it, nowC) }
+        if (sv == 6) {
+            v.greeting = SeasonalEffect.greetingDrawable("newyear", UiLocale.language(this))
+            v.bigText = SeasonalEffect.yearText("newyear", nowC)
+        }
     }
 
     override fun onCreateInputView(): View {

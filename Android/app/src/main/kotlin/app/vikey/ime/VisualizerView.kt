@@ -191,7 +191,8 @@ class VisualizerView @JvmOverloads constructor(
                     canvas.restoreToCount(save)
                 }
             }
-            Season.FIREWORKS -> drawFireworks(canvas, w, h, unit)
+            Season.FIREWORKS -> drawFireworksBasic(canvas, w, h, unit)
+            Season.FIREWORKS_GRAND -> drawFireworks(canvas, w, h, unit)
             Season.CONFETTI -> {
                 val colors = intArrayOf(0xFFFF4081.toInt(), 0xFFFFEB3B.toInt(), 0xFF00E5FF.toInt(), 0xFF76FF03.toInt(), 0xFFFF9800.toInt(), 0xFFB388FF.toInt())
                 for (i in 0 until 44) {
@@ -233,6 +234,28 @@ class VisualizerView @JvmOverloads constructor(
         return (x and 0xFFFF) / 65535f
     }
 
+
+    private fun drawFireworksBasic(canvas: Canvas, w: Float, h: Float, unit: Float) {
+        val bursts = 3
+        val sparks = 18
+        val palette = THEMES[themeIndex % THEMES.size]
+        for (b in 0 until bursts) {
+            val life = ((animT * 0.45f + b / bursts.toFloat()) % 1f)
+            val cx = (0.18f + (((b * 7919) % 100) / 100f) * 0.64f) * w
+            val cy = (0.28f + (((b * 104729) % 100) / 100f) * 0.42f) * h
+            val r = life * h * 0.5f
+            val alpha = ((1f - life) * 255f).toInt().coerceIn(0, 255)
+            val base = palette[b % palette.size]
+            paint.color = (alpha shl 24) or (base and 0x00FFFFFF)
+            for (k in 0 until sparks) {
+                val ang = k / sparks.toFloat() * 6.2831855f
+                val px = cx + cos(ang) * r
+                val py = cy + sin(ang) * r + life * life * h * 0.18f
+                canvas.drawCircle(px, py, unit * 1.1f, paint)
+            }
+        }
+    }
+
     private fun drawFireworks(canvas: Canvas, w: Float, h: Float, unit: Float) {
         val palette = intArrayOf(0xFFFFD54F.toInt(), 0xFFFF5252.toInt(), 0xFF69F0AE.toInt(), 0xFF40C4FF.toInt(),
             0xFFE040FB.toInt(), 0xFFFFAB40.toInt(), 0xFFFFFFFF.toInt())
@@ -258,14 +281,16 @@ class VisualizerView @JvmOverloads constructor(
                 }
             } else {
                 val q = (life - 0.22f) / 0.78f
-                val r = (1f - (1f - q) * (1f - q)) * h * (0.75f + 0.5f * rnd(seed + 4))
+                val r = (1f - (1f - q) * (1f - q) * (1f - q)) * h * (0.9f + 0.6f * rnd(seed + 4))
                 val alpha = (Math.pow((1f - q).toDouble(), 1.2) * 255.0).toInt().coerceIn(0, 255)
-                val size = unit * 1.3f * (1f - q * 0.5f)
+                val size = unit * 2.0f * (1f - q * 0.45f)
                 val sparks = 24
                 paint.color = (alpha shl 24) or (base and 0x00FFFFFF)
                 for (k in 0 until sparks) {
                     val ang = k / sparks.toFloat() * 6.2831855f
-                    canvas.drawCircle(cx + cos(ang) * r * 1.5f, cy + sin(ang) * r + q * q * h * 0.25f, size, paint)
+                    val sx = cx + cos(ang) * r * 1.5f; val sy = cy + sin(ang) * r + q * q * h * 0.25f
+                    canvas.drawCircle(sx, sy, size, paint)
+                    canvas.drawCircle(sx - cos(ang) * size * 2.2f, sy - sin(ang) * size * 2.2f, size * 0.6f, paint)
                 }
                 paint.color = (alpha shl 24) or 0x00FFFFFF
                 for (k in 0 until 12) {
@@ -360,7 +385,7 @@ class VisualizerView @JvmOverloads constructor(
         }
     }
 
-    enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM, CONFETTI }
+    enum class Season { NONE, SNOW, FIREWORKS, BLOSSOM, CONFETTI, FIREWORKS_GRAND }
     var season: Season = Season.NONE
         set(value) { field = value; if (value != Season.NONE) start() else if (style == Style.OFF) stop() else invalidate() }
 

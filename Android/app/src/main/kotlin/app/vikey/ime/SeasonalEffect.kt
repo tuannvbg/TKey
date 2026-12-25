@@ -26,7 +26,8 @@ object SeasonalEffect {
 
     fun seasonFor(key: String?): VisualizerView.Season = when (key) {
         "christmas" -> VisualizerView.Season.SNOW
-        "newyear", "tet", "nationalday" -> VisualizerView.Season.FIREWORKS
+        "newyear", "tet" -> VisualizerView.Season.FIREWORKS_GRAND
+        "nationalday" -> VisualizerView.Season.FIREWORKS
         "valentine", "midautumn", "spring" -> VisualizerView.Season.BLOSSOM
         else -> VisualizerView.Season.NONE
     }
