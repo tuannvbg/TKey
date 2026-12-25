@@ -173,7 +173,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (!shown) return@OnSharedPreferenceChangeListener
-        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key.startsWith(Festivals.PREFIX) || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
+        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key?.startsWith(Festivals.PREFIX) == true || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
     }
 
     private fun applyVisualizer() {
