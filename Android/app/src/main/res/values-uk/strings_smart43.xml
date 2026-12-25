@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">Автозакриття знаків (бета)</string>
+    <string name="smart_marks_tip">ie, ye та uou самі стають iê, yê та ươu (tiếng, việc, rượu). Для uo перед c, i, m, n, ng, p, t список слів вибирає uô або ươ (cuộc, được, xuống, xương), а набраний тон може змінити вибір. Знаки, набрані вручну, ніколи не змінюються. Не підходить для письма без діакритики.</string>
+    <string name="bn_smart">Автозакриття знаків (бета): iê, ươ та uô закриваються самі, як у tieng1, duocj, cuoc5</string>
+    <string name="smart_note">Це експеримент TKey. Навіть якщо ви вже добре друкуєте в Telex чи VNI, спробуйте: ті самі слова, але менше клавіш. Щось не влаштувало? Розкажіть нам 🤷</string>
+    <string name="smart_room_btn">Кімната проб</string>
+    <string name="room_title">Кімната проб</string>
+    <string name="room_intro">Набирайте кожен рядок із увімкненим автозакриттям знаків у Telex, VNI або в обох. Оцінка — частка правильних рядків.</string>
+    <string name="room_need_on">Для кімнати проб потрібно ввімкнути автозакриття знаків.</string>
+    <string name="room_turn_on">Увімкнути</string>
+    <string name="room_result">Оцінка: %1$d / 100</string>
+    <string name="room_summary">Правильно %1$d із %2$d рядків · %3$d с · %4$d знаків на хвилину</string>
+    <string name="room_skip">Пропустити</string>
+    <string name="room_again">Ще раз</string>
+</resources>

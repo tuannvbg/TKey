@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">ປິດເຄື່ອງໝາຍອັດຕະໂນມັດ (ເບຕ້າ)</string>
+    <string name="smart_marks_tip">ie, ye ແລະ uou ກາຍເປັນ iê, yê ແລະ ươu ເອງ (tiếng, việc, rượu). ສຳລັບ uo ກ່ອນ c, i, m, n, ng, p, t ລາຍການຄຳສັບຈະເລືອກ uô ຫຼື ươ (cuộc, được, xuống, xương) ແລະ ວັນນະຍຸດທີ່ພິມອາດປ່ຽນການເລືອກ. ເຄື່ອງໝາຍທີ່ພິມເອງຈະບໍ່ຖືກປ່ຽນ. ບໍ່ເໝາະສຳລັບການຂຽນບໍ່ມີເຄື່ອງໝາຍ.</string>
+    <string name="bn_smart">ປິດເຄື່ອງໝາຍອັດຕະໂນມັດ (ເບຕ້າ): iê, ươ, uô ປິດເອງ ເຊັ່ນ tieng1, duocj, cuoc5</string>
+    <string name="smart_note">ນີ້ແມ່ນການທົດລອງຂອງ TKey. ເຖິງແມ່ນວ່າທ່ານພິມ Telex ຫຼື VNI ເກັ່ງແລ້ວ ກໍຂໍເຊີນລອງ: ຄຳດຽວກັນ ແຕ່ໃຊ້ປຸ່ມໜ້ອຍລົງ. ຍັງບໍ່ພໍໃຈບໍ? ບອກພວກເຮົາໄດ້ 🤷</string>
+    <string name="smart_room_btn">ຫ້ອງທົດລອງ</string>
+    <string name="room_title">ຫ້ອງທົດລອງ</string>
+    <string name="room_intro">ພິມແຕ່ລະແຖວເມື່ອເປີດການປິດເຄື່ອງໝາຍອັດຕະໂນມັດ ດ້ວຍ Telex, VNI ຫຼືທັງສອງ. ຄະແນນຄືສ່ວນຂອງແຖວທີ່ຖືກ.</string>
+    <string name="room_need_on">ຫ້ອງທົດລອງຕ້ອງເປີດການປິດເຄື່ອງໝາຍອັດຕະໂນມັດ.</string>
+    <string name="room_turn_on">ເປີດ</string>
+    <string name="room_result">ຄະແນນ: %1$d / 100</string>
+    <string name="room_summary">ຖືກ %1$d ຈາກ %2$d ແຖວ · %3$d ວິນາທີ · %4$d ຕົວອັກສອນຕໍ່ນາທີ</string>
+    <string name="room_skip">ຂ້າມ</string>
+    <string name="room_again">ຫຼິ້ນອີກ</string>
+</resources>

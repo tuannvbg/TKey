@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">記号の自動閉じ（ベータ）</string>
+    <string name="smart_marks_tip">ie、ye、uou は自動で iê、yê、ươu になります（tiếng、việc、rượu）。c、i、m、n、ng、p、t の前の uo は、単語リストが uô か ươ を選びます（cuộc、được、xuống、xương）。入力した声調で選択が変わることもあります。手で入力した記号は決して変更されません。アクセントなしで書く場合には向きません。</string>
+    <string name="bn_smart">記号の自動閉じ（ベータ）：iê・ươ・uô が自動で閉じます（tieng1、duocj、cuoc5 など）</string>
+    <string name="smart_note">これは TKey の実験機能です。Telex や VNI をすでに使いこなしていても、ぜひ試してください。同じ言葉を少ないキーで入力できます。まだ満足できない点があれば教えてください 🤷</string>
+    <string name="smart_room_btn">お試しルーム</string>
+    <string name="room_title">お試しルーム</string>
+    <string name="room_intro">記号の自動閉じをオンにして、Telex・VNI・両方のどれでも各行を入力します。スコアは正解した行の割合です。</string>
+    <string name="room_need_on">お試しルームには、記号の自動閉じをオンにする必要があります。</string>
+    <string name="room_turn_on">オンにする</string>
+    <string name="room_result">スコア：%1$d / 100</string>
+    <string name="room_summary">%2$d 行中 %1$d 行正解 · %3$d 秒 · 毎分 %4$d 文字</string>
+    <string name="room_skip">スキップ</string>
+    <string name="room_again">もう一度</string>
+</resources>

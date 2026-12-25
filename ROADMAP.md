@@ -133,6 +133,16 @@ Dùng bộ 366 câu tục ngữ, ca dao và danh ngôn (`quotes_vi`) để hiệ
 
 ---
 
+## 🧪 Tự đóng mũ (thử nghiệm, nhánh `vni`, 26/12/2026)
+- [x] Công tắc **Tự đóng mũ** (mặc định tắt): `ie`, `ye`, `uou` tự thành `iê`, `yê`, `ươu`; `uo` trước c i m n ng p t thành `uô` hay `ươ` theo bảng từ, và dấu thanh gõ sau có thể đổi lựa chọn (`xuong1` ra xuống, `xuong` ra xương). Dấu tự tay gõ không bao giờ bị đổi; từ tiếng Anh (`dietary`, `lieutenant`) trả về nguyên bản
+- [x] Đo trên 349 câu: gõ bình thường kết quả giống hệt khi tắt (0 câu khác ở 9 cách gõ); bỏ hết dấu mũ và râu thì đúng 99,8% số từ, còn nhầm khi cả hai dạng đều là từ thật (chuong ra chương, cuoc ra cước)
+- [x] Dưới công tắc có lời mời mọi người, cả người đã giỏi Telex hoặc VNI, vào thử, nút Góp ý, và **Phòng gõ thử**: 10 dòng, điểm là tỉ lệ dòng đúng, thời gian và số chữ mỗi phút
+- [ ] Thử trên máy thật, nhất là khi bật Tự chuyển Anh/Việt; ca nào sai thì thêm vào `cases.tsv`
+- [ ] Gõ không dấu thanh vẫn ra `viêt`, `nươc`; cân nhắc hoàn lại khi hết từ nếu từ không có trong bảng
+- [ ] Luật tiếp theo trong đặc tả Smart (lớp 3 trở đi): tốc ký phụ âm cuối `g`, `h`, `k`, phụ âm đầu `f`, `j`, `w`, phím `z` đa năng
+
+---
+
 ## 🗓️ 1.1.x
 - [ ] 🗑️ Vuốt phím xóa theo từ + Hoàn tác
 - [ ] 🗂️ Tự động sao lưu JSON (cần chọn thư mục một lần qua SAF, không ghi thẳng vào `Documents`)

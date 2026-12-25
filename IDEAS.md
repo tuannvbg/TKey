@@ -111,6 +111,12 @@ Cập nhật 25/12/2026. Ý nào được chọn thì chuyển sang `ROADMAP.md`
 |---|---|---|
 | Kiểu gõ Telex + VNI | chờ thử (nhánh `vni`) | Có tiền lệ ở VKey, AVIM, Sigma. Đã có bộ thử trong `Android/Tests/hybrid`. |
 | Mục Học gõ tiếng Việt trong Cài đặt | chờ thử (nhánh `vni`) | Chọn Telex hoặc VNI, gõ từng dòng, thấy phím cần bấm. Một chạm chuyển sang Telex + VNI nếu kiểu đang chọn không hợp. Bài Gõ kết hợp để sau. |
+### Tự đóng mũ và Phòng gõ thử (26/12/2026, ý của Tuấn Nguyễn)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Tự đóng mũ (Smart Telex, Smart VNI lớp 1 và 2) | chờ thử (nhánh `vni`) | Từ bảng đặc tả; sửa lại vì `uo` có hai dạng thật, chọn theo bảng từ. |
+| Phòng gõ thử có điểm | chờ thử (nhánh `vni`) | 10 dòng, điểm theo tỉ lệ dòng đúng, kèm thời gian và tốc độ. Có thể thêm nhiều bộ dòng và bảng điểm cao. |
 ## Đề xuất sau khi rà code 1.0.37 (23/12/2026)
 
 Đã rà `tkey-android-code.zip`. Đã có sẵn trong code (không cần làm lại): gõ tắt (`ShortcutStore`), lịch sử clipboard có ghim (`ClipStore`, 30 mục, ghim 10), từ đã học có màn quản lý (`LearnedWordsDialog`), theme bàn phím, ghi chú, và các công tắc xuất nhập cho ghi chú, gõ tắt, từ đã học.

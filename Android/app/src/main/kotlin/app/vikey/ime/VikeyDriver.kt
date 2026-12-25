@@ -49,13 +49,14 @@ class Driver {
     var pauseAfterManual = 5.0
     var modernOrthography = true
     var telexStyle = 0   // D56: 0 Telex, 1 Simple Telex 1, 2 Simple Telex 2, 3 VNI, 4 Telex + VNI
+    var smartMarks = false   // Settings.SMART_MARKS
     var spelling = true
     var restoreIfInvalid = true
     var language: Int
         get() = VikeyDriver.language(h)
         set(v) = VikeyDriver.setLanguage(h, v)
 
-    fun applySettings() { VikeyDriver.configure(h, autoSwitch, pauseAfterManual, spelling, restoreIfInvalid, modernOrthography); VikeyDriver.setTelexStyle(telexStyle) }
+    fun applySettings() { VikeyDriver.configure(h, autoSwitch, pauseAfterManual, spelling, restoreIfInvalid, modernOrthography); VikeyDriver.setTelexStyle(telexStyle + if (smartMarks) 10 else 0) }
     private fun edit(s: String) = Edit(s[0].code, s.substring(2), s[1].code == 1)
     /** One character typed: letters, digits, punctuation, " " or "\n". Anything the engine doesn't know passes through. */
     fun typeCharacter(s: String, now: Double): Edit {

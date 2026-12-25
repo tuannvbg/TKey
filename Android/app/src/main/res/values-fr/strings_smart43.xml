@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">Fermeture auto des signes (bêta)</string>
+    <string name="smart_marks_tip">ie, ye et uou deviennent d’eux-mêmes iê, yê et ươu (tiếng, việc, rượu). Pour uo devant c, i, m, n, ng, p, t, la liste de mots choisit uô ou ươ (cuộc, được, xuống, xương) et le ton tapé peut changer ce choix. Les signes tapés à la main ne sont jamais modifiés. Pas adapté à l’écriture sans accents.</string>
+    <string name="bn_smart">Fermeture auto des signes (bêta) : iê, ươ et uô se ferment seuls, comme tieng1, duocj, cuoc5</string>
+    <string name="smart_note">C’est une expérience de TKey. Même si vous tapez déjà bien en Telex ou en VNI, essayez : les mêmes mots avec moins de touches. Pas encore convaincu ? Dites-le-nous 🤷</string>
+    <string name="smart_room_btn">Salle d’essai</string>
+    <string name="room_title">Salle d’essai</string>
+    <string name="room_intro">Tapez chaque ligne avec la fermeture auto des signes activée, en Telex, VNI ou les deux. Le score est la part de lignes justes.</string>
+    <string name="room_need_on">La salle d’essai demande que la fermeture auto des signes soit activée.</string>
+    <string name="room_turn_on">Activer</string>
+    <string name="room_result">Score : %1$d / 100</string>
+    <string name="room_summary">%1$d lignes justes sur %2$d · %3$d s · %4$d caractères par minute</string>
+    <string name="room_skip">Passer</string>
+    <string name="room_again">Rejouer</string>
+</resources>

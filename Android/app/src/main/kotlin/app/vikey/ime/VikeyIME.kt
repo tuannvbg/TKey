@@ -405,6 +405,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.pauseAfterManual = if (b(Settings.PAUSE_AFTER_MANUAL)) 5.0 else 0.0
         driver.modernOrthography = b(Settings.MODERN_ORTHOGRAPHY)
         driver.telexStyle = p.getInt(Settings.TELEX_STYLE, 0)
+        driver.smartMarks = b(Settings.SMART_MARKS)
         vni = p.getInt(Settings.TELEX_STYLE, 0).let { it == 3 || it == 4 }
         driver.spelling = b(Settings.SPELLING)
         driver.restoreIfInvalid = b(Settings.RESTORE_IF_INVALID)

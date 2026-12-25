@@ -99,3 +99,57 @@
 3	1	Chuc1 mu7ng2 na8m mo7i1	Chúc mừng năm mới
 4	1	Chucs muwngf nawm mowis	Chúc mừng năm mới
 4	1	Chuc1 mu7ng2 na8m mo7i1	Chúc mừng năm mới
+# smart marks (vSmartMarks): style 10 + Telex style, 13 = VNI, 14 = Telex + VNI; ie, ye, uou and uo close by themselves; typed marks and English words stay
+10	1	duocj	dược
+10	1	truongf	trường
+10	1	nguoif	người
+10	1	ruouj	rượu
+10	1	vuotj	vượt
+10	1	tiengs	tiếng
+10	1	viecj	việc
+10	1	nhieuf	nhiều
+10	1	viets	viết
+10	1	tieps	tiếp
+10	1	muons	muốn
+10	1	xuongs	xuống
+10	1	xuong	xương
+10	1	cuocj	cuộc
+10	1	cuois	cuối
+10	1	tuoir	tuổi
+10	1	luon	luôn
+10	1	yeu	yêu
+10	1	quocs	quốc
+10	1	nuocws	nước
+10	1	nuocs	nước
+10	1	chuongo	chuông
+10	1	tieengs	tiếng
+10	1	duwowcj	dược
+10	1	Vietj Nam	Việt Nam
+10	1	dietary go	dietary go
+10	1	lieutenant go	lieutenant go
+10	1	hyena go	hyena go
+10	1	file go	file go
+10	1	work go	work go
+10	1	client go	client go
+10	1	science go	science go
+10	1	quiet go	quiet go
+13	1	tieng1	tiếng
+13	1	muon1	muốn
+13	1	cuoc5	cuộc
+13	1	xuong1	xuống
+13	1	xuong	xương
+13	1	truong2	trường
+13	1	d9uoc5	được
+13	1	nguoi2	người
+13	1	ruou5	rượu
+13	1	Viet5 Nam	Việt Nam
+13	1	buon2	buồn
+13	1	nuoc71	nước
+13	1	tieng61	tiếng
+13	1	nuoc7	nươc
+14	1	Vietj Nam	Việt Nam
+14	1	Viet65 Nam	Việt Nam
+14	1	tieng1	tiếng
+14	1	cuocj	cuộc
+14	1	xuong1	xuống
+14	1	hoa2s	hoá

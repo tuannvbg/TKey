@@ -25,6 +25,7 @@ static bool keyFor(char16_t c, Uint16& key, bool& shift) {
     return false;
 }
 static std::string typeKeys(int style, int autosw, const std::string& keys, std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>& cv) {
+    vSmartMarks = style >= 10 ? 1 : 0; style %= 10;   // 10, 13, 14: Telex, VNI, Telex + VNI with Auto-close marks
     vTelexStyle = style; vCheckSpelling = 1; vSetCheckSpelling(); vRestoreIfWrongSpelling = 1; vUseModernOrthography = 1; vLanguage = 1;
     VikeyDriver d; d.pauseAfterManual = 0; d.autoSwitch = autosw != 0; vTelexStyle = style;
     std::u16string field, in = cv.from_bytes(keys);

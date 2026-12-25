@@ -65,6 +65,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var telexStyle by remember { mutableStateOf(prefs.getInt(Settings.TELEX_STYLE, 0)) }
     var spelling by remember { pref(Settings.SPELLING) }
     var restore by remember { pref(Settings.RESTORE_IF_INVALID) }
+    var smartMarks by remember { pref(Settings.SMART_MARKS) }
     var autoCap by remember { pref(Settings.AUTO_CAPITALIZE) }
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
@@ -236,7 +237,20 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.spelling, R.string.spelling_tip, spelling) { spelling = it; save(Settings.SPELLING, it) }
-                ToggleRow(R.string.restore, R.string.restore_tip, restore, enabled = spelling, last = true) { restore = it; save(Settings.RESTORE_IF_INVALID, it) }
+                ToggleRow(R.string.restore, R.string.restore_tip, restore, enabled = spelling) { restore = it; save(Settings.RESTORE_IF_INVALID, it) }
+                ToggleRow(R.string.smart_marks, R.string.smart_marks_tip, smartMarks) { smartMarks = it; save(Settings.SMART_MARKS, it) }
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.smart_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    var roomOpen by remember { mutableStateOf(false) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button({ roomOpen = true }) { Text(stringResource(R.string.smart_room_btn)) }
+                        OutlinedButton({ openFeedback(ctx) }) { Text(stringResource(R.string.send_feedback)) }
+                    }
+                    if (roomOpen) SmartRoomScreen(telexStyle, smartMarks, { st ->
+                        telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply()
+                        if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
+                    }, { smartMarks = true; save(Settings.SMART_MARKS, true) }, { openFeedback(ctx) }) { roomOpen = false }
+                }
             }
             Spacer(Modifier.height(16.dp))
         }

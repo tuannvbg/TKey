@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">चिह्न स्वतः बंद (बीटा)</string>
+    <string name="smart_marks_tip">ie, ye और uou अपने आप iê, yê और ươu बन जाते हैं (tiếng, việc, rượu)। c, i, m, n, ng, p, t से पहले uo के लिए शब्द-सूची uô या ươ चुनती है (cuộc, được, xuống, xương), और आपका टाइप किया स्वर चुनाव बदल सकता है। हाथ से टाइप किए चिह्न कभी नहीं बदलते। बिना चिह्न लिखने के लिए उपयुक्त नहीं।</string>
+    <string name="bn_smart">चिह्न स्वतः बंद (बीटा): iê, ươ और uô अपने आप बंद होते हैं, जैसे tieng1, duocj, cuoc5</string>
+    <string name="smart_note">यह TKey का एक प्रयोग है। आप Telex या VNI अच्छी तरह टाइप करते हों, तब भी आज़माएँ: वही शब्द, कम कुंजियों में। अभी संतुष्ट नहीं? हमें बताइए 🤷</string>
+    <string name="smart_room_btn">अभ्यास कक्ष</string>
+    <string name="room_title">अभ्यास कक्ष</string>
+    <string name="room_intro">चिह्न स्वतः बंद चालू रखकर हर पंक्ति टाइप करें, Telex, VNI या दोनों में। स्कोर सही पंक्तियों का अनुपात है।</string>
+    <string name="room_need_on">अभ्यास कक्ष के लिए चिह्न स्वतः बंद चालू होना चाहिए।</string>
+    <string name="room_turn_on">चालू करें</string>
+    <string name="room_result">स्कोर: %1$d / 100</string>
+    <string name="room_summary">%2$d में से %1$d पंक्तियाँ सही · %3$d सेकंड · प्रति मिनट %4$d अक्षर</string>
+    <string name="room_skip">छोड़ें</string>
+    <string name="room_again">फिर से</string>
+</resources>

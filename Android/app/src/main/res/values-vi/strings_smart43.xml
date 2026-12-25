@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">Tự đóng mũ (thử nghiệm)</string>
+    <string name="smart_marks_tip">ie, ye và uou tự thành iê, yê và ươu (tiếng, việc, rượu). Với uo đứng trước c, i, m, n, ng, p, t, bảng từ chọn uô hay ươ (cuộc, được, xuống, xương) và dấu thanh bạn gõ có thể đổi lựa chọn đó. Dấu bạn tự gõ không bao giờ bị đổi. Không hợp để viết không dấu.</string>
+    <string name="bn_smart">Tự đóng mũ (thử nghiệm): iê, ươ, uô tự đóng, như tieng1, duocj, cuoc5</string>
+    <string name="smart_note">Đây là thử nghiệm của TKey. Dù bạn đã gõ Telex hay VNI rất giỏi, vẫn mời vào trải nghiệm: cùng một chữ mà bớt phím phải bấm. Nếu chưa hài lòng 🤷 hãy góp ý cho TKey nhé!</string>
+    <string name="smart_room_btn">Phòng gõ thử</string>
+    <string name="room_title">Phòng gõ thử</string>
+    <string name="room_intro">Gõ từng dòng khi bật Tự đóng mũ, bằng Telex, VNI hoặc cả hai. Điểm là tỉ lệ dòng bạn gõ đúng.</string>
+    <string name="room_need_on">Phòng gõ thử cần bật Tự đóng mũ.</string>
+    <string name="room_turn_on">Bật</string>
+    <string name="room_result">Điểm: %1$d / 100</string>
+    <string name="room_summary">Đúng %1$d/%2$d dòng · %3$d giây · %4$d chữ mỗi phút</string>
+    <string name="room_skip">Bỏ qua</string>
+    <string name="room_again">Chơi lại</string>
+</resources>
