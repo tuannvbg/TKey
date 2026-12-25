@@ -98,6 +98,13 @@ Cập nhật 25/12/2026. Ý nào được chọn thì chuyển sang `ROADMAP.md`
 | Âm thanh đi kèm hiệu ứng | ý tưởng | Mưa nhẹ, sấm xa, pháo nhỏ; tạo bằng code; mặc định tắt; theo chế độ im lặng. |
 | Theme theo mùa | ý tưởng | Gợi ý trong dịp lễ, không tự đổi khi chưa được đồng ý. |
 | Gõ tắt ngày âm `{lunar}` | ý tưởng | Dùng lại phần tính lịch âm đã có cho lễ hội. |
+### Câu hay trên bàn phím (26/12/2026, ý của Tuấn Nguyễn)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Hiện tục ngữ, ca dao, danh ngôn ngẫu nhiên trên dải hiệu ứng | ý tưởng | Tùy chọn trong Cài đặt, mặc định tắt. Chung khung và lớp chữ với lời chúc lễ hội; lễ hội được ưu tiên. |
+| Câu của ngày và chế độ ngẫu nhiên | ý tưởng | Câu của ngày theo ngày dương (366 câu); ngẫu nhiên dùng túi xáo. Lọc theo loại câu. |
+| Bộ 366 câu `quotes_vi` | đang soạn | Tục ngữ và ca dao ghi nguồn dân gian; danh ngôn của tác giả đã mất trên 50 năm, tự dịch. Còn 21 câu cần kiểm tra nguồn gốc. |
 ## Đề xuất sau khi rà code 1.0.37 (23/12/2026)
 
 Đã rà `tkey-android-code.zip`. Đã có sẵn trong code (không cần làm lại): gõ tắt (`ShortcutStore`), lịch sử clipboard có ghim (`ClipStore`, 30 mục, ghim 10), từ đã học có màn quản lý (`LearnedWordsDialog`), theme bàn phím, ghi chú, và các công tắc xuất nhập cho ghi chú, gõ tắt, từ đã học.

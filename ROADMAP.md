@@ -109,6 +109,18 @@ Ngày 25/12/2026. Gộp từ nhánh `dev`, build xanh trên GitHub Actions.
 
 ---
 
+## 💬 Câu hay trên bàn phím (ý của anh Tuấn, 26/12/2026) · cùng đợt với Lịch âm dương
+Dùng bộ 366 câu tục ngữ, ca dao và danh ngôn (`quotes_vi`) để hiện trên dải hiệu ứng, cùng khung với lời chúc lễ hội. **Tùy chọn trong Cài đặt, mặc định tắt.**
+- [ ] 🔘 Công tắc **Câu hay trên bàn phím** trong phần hiệu ứng; chọn **Câu của ngày** (theo ngày dương, 366 câu) hoặc **Ngẫu nhiên**; lọc theo **Tục ngữ và ca dao / Danh ngôn / Cả hai**
+- [ ] 🎞️ Vẽ bằng cùng lớp chữ của lời chúc lễ hội, màu dịu hơn; đổi câu mờ dần, mỗi lần mở bàn phím một câu, để mở lâu thì khoảng 30 giây đổi
+- [ ] 🔀 Ngẫu nhiên kiểu **túi xáo**: hết cả bộ mới lặp lại; ngày thì cố định theo ngày
+- Quy tắc ưu tiên: lễ hội luôn trước (đúng ngày lễ chỉ hiện lời chúc). Chỉ hiện khi **Vùng hiệu ứng** là Tự động hoặc Tràn lên trên; không hiện ở Dải gợi ý (nhường chỗ cho gợi ý từ) và không hiện ở Toàn bàn phím. Tự động chỉ mở dải riêng khi có hiệu ứng mùa hoặc câu hay.
+- Câu dài (khoảng 14 câu trên 80 ký tự; dài nhất 126) xuống hai dòng và thu nhỏ chữ, hoặc chạy ngang như chữ dài trên dải gợi ý. Danh ngôn kèm tên tác giả ở dòng nhỏ.
+- Bản đầu chỉ có tiếng Việt: chỉ hiện mục này khi giao diện là tiếng Việt, các ngôn ngữ khác thêm bộ câu riêng sau. Không ghi lại câu đã hiện, không dùng mạng.
+- Cùng bộ câu dùng cho ô **Câu của ngày** trong màn Lịch.
+
+---
+
 ## 🗓️ 1.1.x
 - [ ] 🗑️ Vuốt phím xóa theo từ + Hoàn tác
 - [ ] 🗂️ Tự động sao lưu JSON (cần chọn thư mục một lần qua SAF, không ghi thẳng vào `Documents`)
