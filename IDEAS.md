@@ -78,6 +78,13 @@ Cập nhật 25/12/2026. Ý nào được chọn thì chuyển sang `ROADMAP.md`
 - Nhờ người bản ngữ xem lại lời chúc tiếng Khmer, Lào, Tamil.
 - Chip dán nhanh OTP/link, thiết kế để không lộ nội dung nhạy cảm (đã có trong `ROADMAP.md`, 1.1.x).
 
+### Thời tiết và bầu trời (25/12/2026)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Hiệu ứng nắng, mưa, giông, bão, bình minh, hoàng hôn | ý tưởng | Ý của Tuấn Nguyễn. Gom lại sáu hiệu ứng (sấm, chớp và giông là một). Xem mục 1.0.44 trong `ROADMAP.md`. |
+| Bình minh và hoàng hôn tự bật theo giờ | ý tưởng | Tùy chọn, **mặc định tắt** (anh Tuấn chốt). Tính xấp xỉ theo ngày, không cần quyền vị trí; lễ hội được ưu tiên hơn. |
+| Chớp an toàn cho mắt | ý tưởng | Thưa, dịu, không nhấp nháy dồn; tắt khi giảm chuyển động hoặc tiết kiệm pin. |
 ## Đề xuất sau khi rà code 1.0.37 (23/12/2026)
 
 Đã rà `tkey-android-code.zip`. Đã có sẵn trong code (không cần làm lại): gõ tắt (`ShortcutStore`), lịch sử clipboard có ghim (`ClipStore`, 30 mục, ghim 10), từ đã học có màn quản lý (`LearnedWordsDialog`), theme bàn phím, ghi chú, và các công tắc xuất nhập cho ghi chú, gõ tắt, từ đã học.

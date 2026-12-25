@@ -80,6 +80,16 @@ Ngày 25/12/2026. Gộp từ nhánh `dev`, build xanh trên GitHub Actions.
 
 ---
 
+## 🌦️ 1.0.44 · Thời tiết và bầu trời (dự kiến, sau phần cờ và Quốc khánh của 1.0.43)
+- [ ] ☀️ **Nắng**: quầng sáng ấm, tia sáng nhẹ, hạt bụi vàng
+- [ ] 🌧️ **Mưa**: vạch mưa rơi chéo nhẹ, gợn nước ở đáy dải
+- [ ] 🌅 **Bình minh** và 🌇 **Hoàng hôn**: dải màu chuyển, mặt trời nhô hoặc chìm. Bật tự động theo giờ trong ngày là tùy chọn, **mặc định tắt**; người dùng tự bật. Tính xấp xỉ theo ngày, không cần quyền vị trí
+- [ ] ⛈️ **Giông** (mưa, sấm, chớp) và 🌀 **Bão** (mưa xiên, lá bay, nền tối dần): làm đợt sau, sau khi thử chớp đã dịu mắt
+- Quy tắc: TKey không có Internet nên không biết thời tiết thật; đây là chủ đề người dùng tự chọn, không phải dự báo. Chớp thưa và dịu (không nhấp nháy dồn), tắt khi bật giảm chuyển động hoặc tiết kiệm pin. Vẽ trong dải riêng phía trên hàng gợi ý; lễ hội luôn được ưu tiên hơn.
+- Giao diện: mục riêng **Thời tiết và bầu trời** trong màn Lễ hội và pháo hoa, thẻ xem thử và công tắc như lễ hội. Chuỗi đủ 15 ngôn ngữ.
+
+---
+
 ## 🗓️ 1.1.x
 - [ ] 🗑️ Vuốt phím xóa theo từ + Hoàn tác
 - [ ] 🗂️ Tự động sao lưu JSON (cần chọn thư mục một lần qua SAF, không ghi thẳng vào `Documents`)
