@@ -1,6 +1,7 @@
 package app.vikey.ui
 import app.vikey.ime.SeasonalEffect
 import app.vikey.ime.FireworksStyles
+import app.vikey.ime.Festivals
 
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -492,11 +493,11 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 var fwOpen by remember { mutableStateOf(false) }
                 Row(Modifier.fillMaxWidth().clickable { fwOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.fw_pick_title), Modifier.weight(1f))
-                    Text(stringResource(FireworksStyles.nameRes(FireworksStyles.get(prefs))), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                    Text(stringResource(R.string.fest_title), Modifier.weight(1f))
+                    Text(stringResource(FireworksStyles.nameRes(FireworksStyles.get(prefs))), Modifier.widthIn(max = 170.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                if (fwOpen) FireworksStyleDialog(prefs) { fwOpen = false }
+                if (fwOpen) FestivalScreen(prefs) { fwOpen = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.visualizer_layer, R.string.visualizer_layer_tip, Modifier.weight(1f))
@@ -520,7 +521,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     var dismissed by remember { mutableStateOf(hk != null && SeasonalEffect.dismissedToday(prefs, hk)) }
                     if (hk != null && prefs.getInt(Settings.VISUALIZER_SEASON, 0) == 0 && !dismissed) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.season_today, stringResource(SeasonalEffect.nameResForKey(hk))), Modifier.weight(1f))
+                            Text(stringResource(R.string.season_today, Festivals.title(LocalContext.current, hk)), Modifier.weight(1f))
                             Text(stringResource(R.string.season_off_today), Modifier.clickable { SeasonalEffect.dismissToday(prefs, hk); dismissed = true }.padding(8.dp), color = MaterialTheme.colorScheme.primary)
                         }
                     }

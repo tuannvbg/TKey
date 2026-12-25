@@ -9,27 +9,9 @@ import app.vikey.R
 object SeasonalEffect {
     private const val DISMISS = "SeasonDismissed"
 
-    fun activeKey(c: Calendar): String? {
-        val m = c.get(Calendar.MONTH); val d = c.get(Calendar.DAY_OF_MONTH); val y = c.get(Calendar.YEAR)
-        if (m == 11 && d in 20..26) return "christmas"
-        if ((m == 11 && d >= 29) || (m == 0 && d <= 2)) return "newyear"
-        if (m == 1 && d == 14) return "valentine"
-        if (m == 8 && d == 2) return "nationalday"
-        if (m == 2) return "spring"
-        val lunar = LunarCalendar.convertSolar2Lunar(d, m + 1, y)
-        val ld = lunar[0]; val lm = lunar[1]
-        if (lm == 1 && ld in 1..3) return "tet"
-        if (lm == 12 && ld >= 29) return "tet"
-        if (lm == 8 && ld == 15) return "midautumn"
-        return null
-    }
+    fun activeKey(c: Calendar): String? = Festivals.active(c)
 
-    fun seasonFor(key: String?): VisualizerView.Season = when (key) {
-        "christmas" -> VisualizerView.Season.SNOW
-        "newyear", "tet", "nationalday" -> VisualizerView.Season.FIREWORKS_TKEY
-        "valentine", "midautumn", "spring" -> VisualizerView.Season.BLOSSOM
-        else -> VisualizerView.Season.NONE
-    }
+    fun seasonFor(key: String?): VisualizerView.Season = Festivals.byId(key)?.season ?: VisualizerView.Season.NONE
 
     /** The year shown in sparks: the coming solar year for the new year, the lunar new year's year for Tet. */
     fun yearText(key: String, c: Calendar): String? = when (key) {
@@ -43,7 +25,7 @@ object SeasonalEffect {
 
     /** The greeting of the holiday in the language (a language code such as "vi"); English when there is none. */
     fun greeting(key: String, lang: String): String? {
-        val m = GREETINGS[key] ?: return null
+        val m = GREETINGS[key] ?: return Festivals.greeting(key, lang)
         return m[lang] ?: m["en"]
     }
 
@@ -89,7 +71,7 @@ object SeasonalEffect {
         val l = if (canDraw(main) && greeting(key, lang) == main) lang else "en"
         val out = ArrayList<String>()
         out.add(main)
-        if (key == "newyear" || key == "tet" || key == "christmas") {
+        if (Festivals.byId(key)?.wishes == true) {
             if (key == "tet" && l == "vi") { out.add("Vạn sự như ý"); out.add("An khang thịnh vượng") }
             WISHES[l]?.let { out.addAll(it) }
         }

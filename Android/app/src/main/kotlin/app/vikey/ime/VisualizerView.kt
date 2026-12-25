@@ -449,8 +449,8 @@ class VisualizerView @JvmOverloads constructor(
             val kind0 = if (shapeTheme == 1) 3 + pick else pick
             val kind = if (kind0 == 5 && zodiac == null) 1 else kind0
             val cx = (0.15f + 0.7f * rnd(seed + 1)) * w
-            val cy = band * 0.55f
-            val s = band * (0.7f + 0.25f * rnd(seed + 2))
+            val cy = h * 0.34f
+            val s = band * (0.85f + 0.2f * rnd(seed + 2))
             val col = cols[kind]
             if (life < 0.18f) {
                 val p = life / 0.18f
@@ -672,7 +672,7 @@ class VisualizerView @JvmOverloads constructor(
         drawCountdown(canvas, w, h)
         val big = bigText; val gr = greeting
         if (big == null && gr == null) return
-        if (season == Season.FIREWORKS_TKEY || season == Season.FIREWORKS_SHAPES || season == Season.FIREWORKS_TYPING) { drawTkeyText(canvas, w, h, big, gr); return }
+        if (season != Season.FIREWORKS_GRAND) { drawTkeyText(canvas, w, h, big, gr); return }
         val unit = w * 0.004f
         val cyc = animT % 10f
         paint.shader = null

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">Festivals & fireworks</string>
+    <string name="fest_list">Festivals of the year</string>
+    <string name="fest_hint">Turn each festival on or off. Previews are always in English.</string>
+</resources>

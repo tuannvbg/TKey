@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">Svátky a ohňostroj</string>
+    <string name="fest_list">Svátky během roku</string>
+    <string name="fest_hint">Každý svátek lze zapnout či vypnout. Náhledy jsou vždy anglicky.</string>
+</resources>

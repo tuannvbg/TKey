@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="fw_pick_title">Fireworks style</string>
-    <string name="fw_pick_hint">Choose the style used on holidays. The preview is always in English.</string>
-    <string name="fw_style_shapes">Shape fireworks (heart, star, flower)</string>
-    <string name="fw_style_typing">Typing fireworks (a rocket per key)</string>
-    <string name="fw_style_random">Random</string>
+    <string name="fw_pick_title">Kiểu pháo hoa</string>
+    <string name="fw_pick_hint">Chọn kiểu dùng cho các ngày lễ. Bản xem thử luôn bằng tiếng Anh.</string>
+    <string name="fw_style_shapes">Pháo hoa hình (tim, sao, hoa)</string>
+    <string name="fw_style_typing">Pháo hoa theo nhịp gõ (mỗi phím một tên lửa)</string>
+    <string name="fw_style_random">Ngẫu nhiên</string>
 </resources>

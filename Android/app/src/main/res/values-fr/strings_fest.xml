@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">Fêtes et feux d’artifice</string>
+    <string name="fest_list">Fêtes de l’année</string>
+    <string name="fest_hint">Activez ou désactivez chaque fête. Les aperçus sont toujours en anglais.</string>
+</resources>

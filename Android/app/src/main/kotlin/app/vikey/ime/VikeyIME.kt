@@ -173,7 +173,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (!shown) return@OnSharedPreferenceChangeListener
-        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
+        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key.startsWith(Festivals.PREFIX) || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
     }
 
     private fun applyVisualizer() {
@@ -182,6 +182,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         v.style = VisualizerView.Style.values()[p.getInt(Settings.VISUALIZER, 0).coerceIn(0, 4)]
         v.mode = p.getInt(Settings.VISUALIZER_MODE, 0)
         v.themeIndex = p.getInt(Settings.VISUALIZER_THEME, 0)
+        Festivals.refresh(p)
         val sv = p.getInt(Settings.VISUALIZER_SEASON, 0)
         v.season = when (sv) {
             0 -> {
@@ -205,9 +206,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             v.bigText = SeasonalEffect.yearText("newyear", nowC)
         }
         v.greetingList = (if (sv == 6 || sv == 7) "newyear" else fk)?.let { SeasonalEffect.greetingList(it, UiLocale.language(this)) }
-        v.tone = if (fk == "newyear" || fk == "tet") 1 else 0
-        v.shapeTheme = if (fk == "tet") 1 else 0
-        v.zodiac = if (fk == "tet") SeasonalEffect.yearText("tet", nowC)?.toIntOrNull()?.let { SeasonalEffect.zodiacEmoji(it) }?.takeIf { android.graphics.Paint().hasGlyph(it) } else null
+        v.tone = Festivals.byId(fk)?.tone ?: 0
+        v.shapeTheme = Festivals.byId(fk)?.shapeTheme ?: 0
+        v.zodiac = if (Festivals.byId(fk)?.shapeTheme == 1) SeasonalEffect.yearText("tet", nowC)?.toIntOrNull()?.let { SeasonalEffect.zodiacEmoji(it) }?.takeIf { android.graphics.Paint().hasGlyph(it) } else null
         val nyEnd = java.util.Calendar.getInstance().apply { set(nowC.get(java.util.Calendar.YEAR) + 1, 0, 1, 0, 0, 0); set(java.util.Calendar.MILLISECOND, 0) }
         v.countdownTo = if (fk == "newyear" && nowC.get(java.util.Calendar.MONTH) == 11) nyEnd.timeInMillis else 0L
     }
