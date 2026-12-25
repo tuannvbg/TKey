@@ -176,9 +176,8 @@ class VisualizerView @JvmOverloads constructor(
             Season.BLOSSOM -> {
                 val colors = intArrayOf(0xFFFFB7C5.toInt(), 0xFFFF8FA3.toInt(), 0xFFF48FB1.toInt())
                 for (i in 0 until 40) {
-                    val seed = i * 40503L
-                    val rx = ((seed ushr 8) and 0xFFFF).toFloat() / 65535f
-                    val rs = ((seed ushr 20) and 0xFF).toFloat() / 255f
+                    val rx = rnd(i * 17 + 3)
+                    val rs = rnd(i * 17 + 9)
                     val speed = 0.05f + rs * 0.09f
                     val y = ((animT * speed + rx) % 1f) * h
                     val sway = sin(animT * (1.0f + rs) + i.toFloat())
@@ -200,9 +199,8 @@ class VisualizerView @JvmOverloads constructor(
             Season.CONFETTI -> {
                 val colors = intArrayOf(0xFFFF4081.toInt(), 0xFFFFEB3B.toInt(), 0xFF00E5FF.toInt(), 0xFF76FF03.toInt(), 0xFFFF9800.toInt(), 0xFFB388FF.toInt())
                 for (i in 0 until 44) {
-                    val seed = i * 69069L + 12345L
-                    val rx = ((seed ushr 8) and 0xFFFF).toFloat() / 65535f
-                    val rs = ((seed ushr 20) and 0xFF).toFloat() / 255f
+                    val rx = rnd(i * 17 + 3)
+                    val rs = rnd(i * 17 + 9)
                     val speed = 0.10f + rs * 0.14f
                     val y = ((animT * speed + rx) % 1f) * h
                     val x = rx * w + sin(animT * (1.2f + rs) + i.toFloat()) * w * 0.015f

@@ -188,7 +188,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         v.season = when (sv) {
             0 -> {
                 val hk = SeasonalEffect.activeKey(java.util.Calendar.getInstance())
-                if (hk != null && !SeasonalEffect.dismissedToday(p, hk)) FireworksStyles.resolve(SeasonalEffect.seasonFor(hk), p) else VisualizerView.Season.NONE
+                if (hk != null && !SeasonalEffect.dismissedToday(p, hk)) FireworksStyles.resolve(SeasonalEffect.seasonFor(hk), p, Festivals.byId(hk)?.shapesOK ?: true) else VisualizerView.Season.NONE
             }
             2 -> VisualizerView.Season.SNOW
             3 -> VisualizerView.Season.CONFETTI

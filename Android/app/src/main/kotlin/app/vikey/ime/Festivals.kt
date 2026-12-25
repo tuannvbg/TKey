@@ -12,6 +12,7 @@ class Festival(
     val shapeTheme: Int = 0,    // 1: Tet shapes (apricot and peach blossom, the zodiac)
     val showYear: Boolean = false,
     val wishes: Boolean = false,
+    val shapesOK: Boolean = false,   // heart, star and flower fireworks may be used (festive days only; never a solemn day)
     val legacy: Boolean = false,   // its name and greeting come from the older tables (SeasonalEffect)
     val matches: (month: Int, day: Int, lunar: IntArray) -> Boolean,
 )
@@ -25,10 +26,10 @@ object Festivals {
     val all: List<Festival> = listOf(
         Festival("army", VisualizerView.Season.FIREWORKS_TKEY, tone = 1) { m, d, _ -> m == 11 && d == 22 },
         Festival("christmas", VisualizerView.Season.SNOW, wishes = true, legacy = true) { m, d, _ -> m == 11 && d in 20..26 },
-        Festival("newyear", VisualizerView.Season.FIREWORKS_TKEY, tone = 1, showYear = true, wishes = true, legacy = true) { m, d, _ -> (m == 11 && d >= 29) || (m == 0 && d <= 2) },
-        Festival("tet", VisualizerView.Season.FIREWORKS_TKEY, tone = 1, shapeTheme = 1, showYear = true, wishes = true, legacy = true) { _, _, l -> (l[1] == 1 && l[0] in 1..3) || (l[1] == 12 && l[0] >= 29) },
-        Festival("valentine", VisualizerView.Season.BLOSSOM, legacy = true) { m, d, _ -> m == 1 && d == 14 },
-        Festival("womens_day", VisualizerView.Season.BLOSSOM) { m, d, _ -> m == 2 && d == 8 },
+        Festival("newyear", VisualizerView.Season.FIREWORKS_TKEY, tone = 1, showYear = true, wishes = true, shapesOK = true, legacy = true) { m, d, _ -> (m == 11 && d >= 29) || (m == 0 && d <= 2) },
+        Festival("tet", VisualizerView.Season.FIREWORKS_TKEY, tone = 1, shapeTheme = 1, showYear = true, wishes = true, shapesOK = true, legacy = true) { _, _, l -> (l[1] == 1 && l[0] in 1..3) || (l[1] == 12 && l[0] >= 29) },
+        Festival("valentine", VisualizerView.Season.FIREWORKS_SHAPES, shapesOK = true, legacy = true) { m, d, _ -> m == 1 && d == 14 },
+        Festival("womens_day", VisualizerView.Season.FIREWORKS_SHAPES, shapesOK = true) { m, d, _ -> m == 2 && d == 8 },
         Festival("hungking", VisualizerView.Season.FIREWORKS_TKEY, tone = 1) { _, _, l -> l[1] == 3 && l[0] == 10 },
         Festival("liberation", VisualizerView.Season.FIREWORKS_TKEY, tone = 1) { m, d, _ -> m == 3 && d == 30 },
         Festival("labour", VisualizerView.Season.CONFETTI) { m, d, _ -> m == 4 && d == 1 },

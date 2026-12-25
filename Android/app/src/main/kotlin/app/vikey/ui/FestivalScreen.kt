@@ -64,7 +64,6 @@ fun FestivalScreen(prefs: SharedPreferences, onBack: () -> Unit) {
                             if (id != FireworksStyles.RANDOM) {
                                 FxPreview {
                                     greeting = "Happy New Year"; bigText = "2027"
-                                    greetingList = SeasonalEffect.greetingList("newyear", "en")
                                     tone = 1
                                     season = FireworksStyles.season(id)
                                 }
@@ -100,10 +99,10 @@ fun FestivalScreen(prefs: SharedPreferences, onBack: () -> Unit) {
 
 private fun VisualizerView.applyFestival(f: Festival, prefs: SharedPreferences) {
     greeting = SeasonalEffect.greeting(f.id, "en")
-    greetingList = SeasonalEffect.greetingList(f.id, "en")
+    greetingList = null   // a preview holds the greeting still
     bigText = if (f.showYear) "2027" else null
     tone = f.tone
     shapeTheme = f.shapeTheme
     zodiac = if (f.shapeTheme == 1) SeasonalEffect.zodiacEmoji(2027) else null
-    season = FireworksStyles.resolve(f.season, prefs)
+    season = FireworksStyles.resolve(f.season, prefs, f.shapesOK)
 }

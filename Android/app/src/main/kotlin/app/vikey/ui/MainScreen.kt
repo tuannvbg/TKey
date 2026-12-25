@@ -494,7 +494,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 var fwOpen by remember { mutableStateOf(false) }
                 Row(Modifier.fillMaxWidth().clickable { fwOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.fest_title), Modifier.weight(1f))
-                    Text(stringResource(FireworksStyles.nameRes(FireworksStyles.get(prefs))), Modifier.widthIn(max = 170.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    Text(stringResource(FireworksStyles.nameRes(FireworksStyles.get(prefs))), Modifier.widthIn(max = 170.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.End)
                     Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (fwOpen) FestivalScreen(prefs) { fwOpen = false }

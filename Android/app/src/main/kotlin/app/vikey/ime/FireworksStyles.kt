@@ -29,9 +29,11 @@ object FireworksStyles {
     }
 
     /** The calendar asks for the holiday fireworks (the TKey style is that marker): give the style the user picked. */
-    fun resolve(s: VisualizerView.Season, p: SharedPreferences): VisualizerView.Season {
+    fun resolve(s: VisualizerView.Season, p: SharedPreferences, shapesOK: Boolean = true): VisualizerView.Season {
         if (s != VisualizerView.Season.FIREWORKS_TKEY) return s
         val id = get(p)
-        return if (id == RANDOM) season((0..4).random()) else season(id)
+        val r = if (id == RANDOM) season((0..4).random()) else season(id)
+        // hearts and stars do not belong on a solemn day: it gets the TKey fireworks instead
+        return if (r == VisualizerView.Season.FIREWORKS_SHAPES && !shapesOK) VisualizerView.Season.FIREWORKS_TKEY else r
     }
 }
