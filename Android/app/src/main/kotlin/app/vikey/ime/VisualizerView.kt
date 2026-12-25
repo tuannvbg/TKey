@@ -249,7 +249,7 @@ class VisualizerView @JvmOverloads constructor(
     private fun drawFireworksTkey(canvas: Canvas, w: Float, h: Float, unit: Float) {
         val palette = intArrayOf(0xFFFFD54F.toInt(), 0xFFFF5252.toInt(), 0xFF69F0AE.toInt(), 0xFF40C4FF.toInt(),
             0xFFE040FB.toInt(), 0xFFFFAB40.toInt(), 0xFFFFFFFF.toInt())
-        val band = h * 0.42f
+        val band = h * BAND
         val bursts = 4
         val period = 2.6f
         for (b in 0 until bursts) {
@@ -260,13 +260,13 @@ class VisualizerView @JvmOverloads constructor(
             val cx = (0.08f + 0.84f * rnd(seed + 1)) * w
             val cy = band * (0.30f + 0.45f * rnd(seed + 2))
             val pal = if (tone != 0) toneCols else palette
-            val base = pal[(rnd(seed + 3) * pal.size).toInt() % pal.size]
+            val base = fx(pal[(rnd(seed + 3) * pal.size).toInt() % pal.size])
             if (life < 0.2f) {
                 val p = life / 0.2f
                 val e = 1f - (1f - p) * (1f - p)
                 val y0 = h * 0.62f
                 val ry = y0 + (cy - y0) * e
-                paint.color = 0xFFFFE082.toInt()
+                paint.color = if (onLight) 0xFFF9A825.toInt() else 0xFFFFE082.toInt()
                 canvas.drawCircle(cx, ry, unit * 1.3f, paint)
                 for (k in 1..4) {
                     paint.color = ((190 - k * 38) shl 24) or 0x00FFE082
@@ -285,7 +285,7 @@ class VisualizerView @JvmOverloads constructor(
                     canvas.drawCircle(sx, sy, size, paint)
                     canvas.drawCircle(sx - cos(ang) * size * 2.2f, sy - sin(ang) * size * 2.2f, size * 0.6f, paint)
                 }
-                paint.color = (alpha shl 24) or 0x00FFFFFF
+                paint.color = (alpha shl 24) or (if (onLight) 0x003949AB else 0x00FFFFFF)
                 for (k in 0 until 10) {
                     val ang = (k + 0.5f) / 10f * 6.2831855f
                     canvas.drawCircle(cx + cos(ang) * r * 0.9f, cy + sin(ang) * r * 0.55f + q * q * band * 0.3f, size * 0.75f, paint)
@@ -301,7 +301,7 @@ class VisualizerView @JvmOverloads constructor(
         val gl = greetingList
         val gtext = if (gl != null && gl.isNotEmpty()) gl[idx % gl.size] else gr
         val cyc = animT - idx * cycLen
-        val band = h * 0.42f
+        val band = h * BAND
         val env = minOf(cyc / 1.1f, (cycLen - cyc) / 1.0f).coerceIn(0f, 1f)
         if (env <= 0f) return
         val unit = w * 0.004f
@@ -334,13 +334,13 @@ class VisualizerView @JvmOverloads constructor(
             }
             val alpha = (a.coerceIn(0f, 1f) * 255f).toInt()
             val save = canvas.save()
-            canvas.clipRect(0f, 0f, w, band * 1.05f)
-            if (ef == 3) canvas.clipRect(x0 - 2f, 0f, x0 + tw * (cyc / 1.4f).coerceIn(0f, 1f) + 2f, band * 1.05f)
+            canvas.clipRect(0f, 0f, w, band * 1.3f)
+            if (ef == 3) canvas.clipRect(x0 - 2f, 0f, x0 + tw * (cyc / 1.4f).coerceIn(0f, 1f) + 2f, band * 1.3f)
             canvas.translate(dx, dy)
             canvas.scale(sc, sc, x0 + tw / 2f, band / 2f)
-            val glow = if (side == 0) 0x00FFC107 else 0x00FF6F00
+            val glow = if (onLight) 0x00FFFFFF else if (side == 0) 0x00FFC107 else 0x00FF6F00
             txtPaint.setShadowLayer(unit * 3f, 0f, 0f, (alpha shl 24) or glow)
-            txtPaint.color = (alpha shl 24) or (if (side == 0) 0x00FFF59D else 0x00FFD54F)
+            txtPaint.color = (alpha shl 24) or (if (onLight) (if (side == 0) 0x00E65100 else 0x00B71C1C) else if (side == 0) 0x00FFF59D else 0x00FFD54F)
             canvas.drawText(text, x0, baseY, txtPaint)
             txtPaint.clearShadowLayer()
             canvas.restoreToCount(save)
@@ -482,6 +482,23 @@ class VisualizerView @JvmOverloads constructor(
     // ---- Tet shapes (apricot blossom, peach blossom, the year's zodiac), tone, countdown, rotating wishes ----
     var greetingList: List<String>? = null
     var tone = 0
+    /** True on a light keyboard theme: the sparks and the text take deeper colours so they show. */
+    var onLight = false
+    private val BAND = 0.42f   // the share of the strip the bursts and the text use
+    private fun fx(c: Int): Int {
+        if (!onLight) return c
+        return when (c) {
+            0xFFFFFFFF.toInt() -> 0xFF3949AB.toInt()
+            0xFFFFD54F.toInt() -> 0xFFF57F17.toInt()
+            0xFFFFC107.toInt() -> 0xFFEF6C00.toInt()
+            0xFFFFAB40.toInt() -> 0xFFE65100.toInt()
+            0xFF69F0AE.toInt() -> 0xFF00A152.toInt()
+            0xFF40C4FF.toInt() -> 0xFF0277BD.toInt()
+            0xFFE040FB.toInt() -> 0xFF8E24AA.toInt()
+            0xFFFF8A65.toInt() -> 0xFFD84315.toInt()
+            else -> c
+        }
+    }
     var shapeTheme = 0
     var countdownTo = 0L
     private val toneCols = intArrayOf(0xFFFFD54F.toInt(), 0xFFFFC107.toInt(), 0xFFFF5252.toInt(), 0xFFFFFFFF.toInt(), 0xFFFF8A65.toInt())

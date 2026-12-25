@@ -183,6 +183,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         v.mode = p.getInt(Settings.VISUALIZER_MODE, 0)
         v.themeIndex = p.getInt(Settings.VISUALIZER_THEME, 0)
         Festivals.refresh(p)
+        if (::keyboard.isInitialized) { val bg = keyboard.background; v.onLight = (0.299 * android.graphics.Color.red(bg) + 0.587 * android.graphics.Color.green(bg) + 0.114 * android.graphics.Color.blue(bg)) / 255.0 > 0.55 }
         val sv = p.getInt(Settings.VISUALIZER_SEASON, 0)
         v.season = when (sv) {
             0 -> {
@@ -250,7 +251,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val v = visualizer ?: return
         val k = keyboard ?: return
         val d = resources.displayMetrics.density
-        val layer = Settings.prefs(this).getInt(Settings.VISUALIZER_LAYER, 0)
+        val layerPref = Settings.prefs(this).getInt(Settings.VISUALIZER_LAYER, 0)
+        // a season effect (a festival day, or one the user picked) takes its own band above the keys; the strip layer is for the music bars
+        val layer = if (v.season != VisualizerView.Season.NONE && layerPref == 0) 2 else layerPref
         val band = (48 * d).toInt()
         (k.layoutParams as? FrameLayout.LayoutParams)?.let {
             it.topMargin = if (layer == 2 && (v.style != VisualizerView.Style.OFF || v.season != VisualizerView.Season.NONE)) band else 0   // no effect: no empty band
