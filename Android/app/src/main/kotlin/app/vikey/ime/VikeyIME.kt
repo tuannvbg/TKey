@@ -253,7 +253,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         val layer = Settings.prefs(this).getInt(Settings.VISUALIZER_LAYER, 0)
         val band = (48 * d).toInt()
         (k.layoutParams as? FrameLayout.LayoutParams)?.let {
-            it.topMargin = if (layer == 2) band else 0
+            it.topMargin = if (layer == 2 && (v.style != VisualizerView.Style.OFF || v.season != VisualizerView.Season.NONE)) band else 0   // no effect: no empty band
             k.layoutParams = it
         }
         val lp = FrameLayout.LayoutParams(
@@ -353,6 +353,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         shown = true
         if (!::keyboard.isInitialized) return
         applyVisualizer()
+        applyVisualizerLayout()
         visualizer?.resumeAnimation()
         keyboard.animatesLanguage = true
         SuggestLM.warmUp(vietnameseFirst = driver.language == 1) { scheduleSuggestions() }
