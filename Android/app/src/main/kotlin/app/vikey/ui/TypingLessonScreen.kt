@@ -46,9 +46,13 @@ private val lessons = listOf(
 /** Learn Vietnamese typing: pick Telex or VNI and type each line; the keys to press show under it. Practising needs a
  *  style that takes those keys: Telex + VNI takes both, so one tap can switch to it ([onStyle] saves it). */
 @Composable
-fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onRoom: () -> Unit, onBack: () -> Unit) {
+fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onRestoreStyle: (Int) -> Unit, onRoom: () -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
     PortraitOnSmallScreens()   // a small phone is held upright here: sideways there is no room for the card above the keyboard
+    val startStyle = remember { style }   // leaving the lessons puts this typing style back
+    DisposableEffect(Unit) {
+        onDispose { onRestoreStyle(startStyle) }
+    }
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
     var index by remember { mutableIntStateOf(0) }
     var typed by remember { mutableStateOf("") }
@@ -70,6 +74,7 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onRoom: () -> Unit, o
     // the keyboard reads the typing style when an input starts: hide it and bring it back so the new style is the one it types with
     fun restartInput() { field?.let { f -> f.clearFocus(); imm().hideSoftInputFromWindow(f.windowToken, 0); f.postDelayed({ f.requestFocus(); imm().showSoftInput(f, 0) }, 250) } }
     LaunchedEffect(Unit) { onStyle(if (tab == 1) 3 else 0) }   // standard typing from the first line: plain Telex, or plain VNI if VNI was on
+    LaunchedEffect(field) { field?.let { f -> f.postDelayed({ f.requestFocus(); imm().showSoftInput(f, 0) }, 200) } }
 
     Dialog(onDismissRequest = onBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {

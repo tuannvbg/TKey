@@ -78,6 +78,7 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onRest
     // the keyboard reads the typing style when an input starts: hide it and bring it back so the new style is the one it types with
     fun restartInput() { field?.let { f -> f.clearFocus(); imm().hideSoftInputFromWindow(f.windowToken, 0); f.postDelayed({ f.requestFocus(); imm().showSoftInput(f, 0) }, 250) } }
     fun focusField() { field?.let { it.requestFocus(); imm().showSoftInput(it, 0) } }
+    LaunchedEffect(field) { field?.let { f -> f.postDelayed({ f.requestFocus(); imm().showSoftInput(f, 0) }, 200) } }
     fun next(correct: Boolean) {
         if (correct) right += 1
         index += 1

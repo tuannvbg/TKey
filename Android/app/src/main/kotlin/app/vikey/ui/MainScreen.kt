@@ -230,7 +230,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).putInt(Settings.LANGUAGE, 1).apply()
                     if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
                     if (smartMarks) { smartMarks = false; save(Settings.SMART_MARKS, false) }   // the lessons are standard typing
-                }, { lessonOpen = false; roomOpen = true }) { lessonOpen = false }
+                }, { st -> telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply() }, { lessonOpen = false; roomOpen = true }) { lessonOpen = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.tone_placement, R.string.tone_placement_tip, Modifier.weight(1f))
