@@ -423,7 +423,10 @@ class KeyboardView(ctx: Context) : View(ctx) {
             for ((i, l) in lines.withIndex()) c.drawText(l, W / 2, (12 + i * 14) * d, text)
         } }
         statusText?.let { s -> if (statusH(compact) > 0f && layer != Layer.NUMPAD) {
-            text.color = secondary; text.typeface = Typeface.DEFAULT; text.textSize = 10.5f * d
+            val bg = background
+            val contrast = androidx.core.graphics.ColorUtils.calculateContrast(fg, bg or (0xff shl 24))
+            text.color = if (contrast >= 4.5) fg else if (androidx.core.graphics.ColorUtils.calculateLuminance(bg) >= 0.179) Color.BLACK else Color.WHITE
+            text.typeface = Typeface.DEFAULT; text.textSize = 10.5f * d
             val align = text.textAlign; text.textAlign = Paint.Align.LEFT
             val line = android.text.TextUtils.ellipsize(s, android.text.TextPaint(text), W - 16 * d, android.text.TextUtils.TruncateAt.END).toString()
             c.drawText(line, 8 * d, ((if (Diag.on) 40f else 0f) + STATUS_H - 4f) * d, text)

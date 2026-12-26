@@ -1,0 +1,6 @@
+<resources>
+    <string name="style_lang_title">选择输入方式时</string>
+    <string name="style_lang_vi">切换到越南语</string>
+    <string name="style_lang_keep">保持 EN/VI 不变</string>
+    <string name="bn_style_lang_choice">选择输入方式时: 切换到越南语 / 保持 EN/VI 不变</string>
+</resources>

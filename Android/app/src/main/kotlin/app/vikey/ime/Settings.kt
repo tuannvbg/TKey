@@ -23,6 +23,7 @@ object Settings {
     const val SUGGESTIONS = "Suggestions"
     const val AUTO_CORRECT = "AutoCorrect"
     const val LANGUAGE = "Language"
+    const val STYLE_SWITCH_VI = "StyleSwitchVi"
     const val DID_ONBOARD = "didOnboard"
     const val EMOJI_TONE = "emojiTone"
     const val CLIP_HISTORY = "ClipHistory"   // keep a history of what the user copies (for the clipboard tab)

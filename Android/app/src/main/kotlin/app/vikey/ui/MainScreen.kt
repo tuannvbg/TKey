@@ -67,6 +67,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var restore by remember { pref(Settings.RESTORE_IF_INVALID) }
     var smartMarks by remember { pref(Settings.SMART_MARKS) }
     var typingStatus by remember { pref(Settings.TYPING_STATUS) }
+    var styleSwitchVi by remember { mutableStateOf(prefs.getBoolean(Settings.STYLE_SWITCH_VI, true)) }
     var autoCap by remember { pref(Settings.AUTO_CAPITALIZE) }
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
@@ -205,7 +206,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         }
                         DropdownMenu(open, { open = false }) {
                             names.forEachIndexed { i, n ->
-                                DropdownMenuItem({ Text(n) }, { telexStyle = i; prefs.edit().putInt(Settings.TELEX_STYLE, i).putInt(Settings.LANGUAGE, 1).apply(); if ((i == 3 || i == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }; open = false }, leadingIcon = { if (telexStyle == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                                DropdownMenuItem({ Text(n) }, { telexStyle = i; prefs.edit().putInt(Settings.TELEX_STYLE, i).also { e -> if (styleSwitchVi) { e.putInt(Settings.LANGUAGE, 1) } }.apply(); if ((i == 3 || i == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }; open = false }, leadingIcon = { if (telexStyle == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
                             }
                         }
                     }
@@ -241,6 +242,24 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.spelling, R.string.spelling_tip, spelling) { spelling = it; save(Settings.SPELLING, it) }
                 ToggleRow(R.string.restore, R.string.restore_tip, restore, enabled = spelling) { restore = it; save(Settings.RESTORE_IF_INVALID, it) }
+                var styleLanguageMenu by remember { mutableStateOf(false) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.style_lang_title), modifier = Modifier.weight(1f))
+                    Box(Modifier.weight(1f)) {
+                        TextButton(onClick = { styleLanguageMenu = true }) {
+                            Text(stringResource(if (styleSwitchVi) R.string.style_lang_vi else R.string.style_lang_keep))
+                        }
+                        DropdownMenu(expanded = styleLanguageMenu, onDismissRequest = { styleLanguageMenu = false }) {
+                            listOf(true to R.string.style_lang_vi, false to R.string.style_lang_keep).forEach { (switch, label) ->
+                                DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = {
+                                    styleSwitchVi = switch
+                                    save(Settings.STYLE_SWITCH_VI, switch)
+                                    styleLanguageMenu = false
+                                }, leadingIcon = { if (styleSwitchVi == switch) Icon(Icons.Outlined.Check, null) })
+                            }
+                        }
+                    }
+                }
                 ToggleRow(R.string.typing_status, R.string.typing_status_tip, typingStatus) { typingStatus = it; save(Settings.TYPING_STATUS, it) }
                 ToggleRow(R.string.smart_marks, R.string.smart_marks_tip, smartMarks) { smartMarks = it; save(Settings.SMART_MARKS, it) }
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
