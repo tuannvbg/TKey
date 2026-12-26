@@ -204,7 +204,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         }
                         DropdownMenu(open, { open = false }) {
                             names.forEachIndexed { i, n ->
-                                DropdownMenuItem({ Text(n) }, { telexStyle = i; prefs.edit().putInt(Settings.TELEX_STYLE, i).apply(); if ((i == 3 || i == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }; open = false }, leadingIcon = { if (telexStyle == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                                DropdownMenuItem({ Text(n) }, { telexStyle = i; prefs.edit().putInt(Settings.TELEX_STYLE, i).putInt(Settings.LANGUAGE, 1).apply(); if ((i == 3 || i == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }; open = false }, leadingIcon = { if (telexStyle == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
                             }
                         }
                     }
@@ -217,7 +217,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (lessonOpen) TypingLessonScreen(telexStyle, { st ->
-                    telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply()
+                    telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).putInt(Settings.LANGUAGE, 1).apply()
                     if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
                     if (smartMarks) { smartMarks = false; save(Settings.SMART_MARKS, false) }   // the lessons are standard typing
                 }, { lessonOpen = false; roomOpen = true }) { lessonOpen = false }
@@ -250,7 +250,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         OutlinedButton({ openFeedback(ctx) }) { Text(stringResource(R.string.send_feedback)) }
                     }
                     if (roomOpen) SmartRoomScreen(telexStyle, smartMarks, { st ->
-                        telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply()
+                        telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).putInt(Settings.LANGUAGE, 1).apply()
                         if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
                     }, { smartMarks = true; save(Settings.SMART_MARKS, true) }, { openFeedback(ctx) },
                         { smartMarks = false; save(Settings.SMART_MARKS, false); roomOpen = false; lessonOpen = true }) { roomOpen = false }

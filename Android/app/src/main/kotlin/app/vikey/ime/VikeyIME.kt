@@ -172,6 +172,10 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
 
     private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == Settings.LANGUAGE && ::driver.isInitialized && !lockedApp) {   // the app switched the language (a typing style was picked)
+            val l = Settings.prefs(this).getInt(Settings.LANGUAGE, 1)
+            if (l != driver.language) { driver.language = l; driver.resetContext(); clearWord(); if (shown && ::keyboard.isInitialized) refresh() }
+        }
         if (!shown) return@OnSharedPreferenceChangeListener
         if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key?.startsWith(Festivals.PREFIX) == true || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
     }
