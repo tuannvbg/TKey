@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">위에서 고른 효과 아래에 입력 방식 줄을 표시합니다. 직접 고른 효과에만 적용되며, 「자동」이나 끔 상태에는 적용되지 않습니다. 명절마다 별도의 스위치가 있습니다.</string>
+    <string name="bn_season_status">직접 고른 효과: 고른 효과 아래에 입력 방식 줄을 표시하는 스위치(기본값은 켜짐)</string>
+</resources>

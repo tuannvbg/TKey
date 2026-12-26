@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">Affiche la ligne du style de saisie sous l’effet choisi ci-dessus. Cela ne concerne que l’effet que vous avez choisi vous-même, pas Auto ni Désactivé. Chaque fête a son propre réglage.</string>
+    <string name="bn_season_status">Effet choisi : un réglage pour la ligne du style de saisie sous l’effet que vous choisissez (activé par défaut)</string>
+</resources>

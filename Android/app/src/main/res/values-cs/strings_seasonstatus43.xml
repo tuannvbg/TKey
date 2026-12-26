@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">Zobrazí řádek se stylem psaní pod efektem, který jste vybrali výše. Platí jen pro efekt, který jste zvolili sami, ne pro Auto nebo Vypnuto. Každý svátek má vlastní přepínač.</string>
+    <string name="bn_season_status">Vlastní efekt: přepínač řádku se stylem psaní pod efektem, který zvolíte (ve výchozím stavu zapnuto)</string>
+</resources>

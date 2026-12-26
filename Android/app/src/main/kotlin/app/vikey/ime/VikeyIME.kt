@@ -176,7 +176,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val l = Settings.prefs(this).getInt(Settings.LANGUAGE, 1)
             if (l != driver.language) { driver.language = l; driver.resetContext(); clearWord(); if (shown && ::keyboard.isInitialized) refresh() }
         }
-        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS || key == Settings.SMART_TRIAL || key?.startsWith(Festivals.STATUS_PREFIX) == true) {
+        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS || key == Settings.SMART_TRIAL || key == Settings.SEASON_STATUS || key?.startsWith(Festivals.STATUS_PREFIX) == true) {
             typingStatusWanted = Settings.prefs(this).getBoolean(Settings.TYPING_STATUS, true); statusLabel = typingStatusLabel(); updateStatus()
         }
         if (!shown) return@OnSharedPreferenceChangeListener
@@ -474,11 +474,13 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var statusLabel: String? = null
     private var festKeyShown: String? = null   // the festival whose effect is on the keyboard now (null: none, or an effect the user picked)
 
-    /** The typing-style line shows only while typing Vietnamese (English has no style to tell). Under a festive effect it follows that festival's own switch (on by default); under an effect the user picked it stays off. */
+    /** The typing-style line shows only while typing Vietnamese (English has no style to tell). Under a festive effect it follows that festival's own switch (on by default); under an effect the user picked it follows the switch under the season row (on by default). */
     private fun updateStatus() {
         if (!::keyboard.isInitialized) return
         val festive = (visualizer?.season ?: VisualizerView.Season.NONE) != VisualizerView.Season.NONE
-        val festOk = festive && festKeyShown?.let { Festivals.statusOn(Settings.prefs(this), it) } == true
+        val sp = Settings.prefs(this)
+        val festOk = festive && (festKeyShown?.let { Festivals.statusOn(sp, it) }
+            ?: (sp.getInt(Settings.VISUALIZER_SEASON, 0) >= 2 && sp.getBoolean(Settings.SEASON_STATUS, true)))
         val on = typingStatusWanted && (!festive || festOk)
         val changed = KeyboardView.statusOn != on
         KeyboardView.statusOn = on

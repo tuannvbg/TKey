@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">在上方所选特效下显示输入方式一行。仅适用于你自己选择的特效，选择“自动”或关闭时不适用。每个节日有各自的开关。</string>
+    <string name="bn_season_status">自选特效：可开关所选特效下的输入方式一行（默认开启）</string>
+</resources>

@@ -524,9 +524,9 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     }
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
+                var seas by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_SEASON, 0)) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.visualizer_season, R.string.visualizer_season_tip, Modifier.weight(1f))
-                    var seas by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_SEASON, 0)) }
                     var seasOpen by remember { mutableStateOf(false) }
                     val seasNames = listOf(stringResource(R.string.season_auto), stringResource(R.string.vis_off), stringResource(R.string.vis_snow), stringResource(R.string.vis_confetti), stringResource(R.string.vis_fireworks_basic), stringResource(R.string.vis_blossom), stringResource(R.string.vis_fireworks_grand), stringResource(R.string.vis_fireworks_tkey))
                     Box {
@@ -542,6 +542,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     }
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
+                var seasStatus by remember { mutableStateOf(prefs.getBoolean(Settings.SEASON_STATUS, true)) }
+                ToggleRow(R.string.typing_status, R.string.season_status_tip, seasStatus, enabled = seas >= 2) { seasStatus = it; prefs.edit().putBoolean(Settings.SEASON_STATUS, it).apply() }
                 var fwOpen by remember { mutableStateOf(false) }
                 Row(Modifier.fillMaxWidth().clickable { fwOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.fest_title), Modifier.weight(1f))

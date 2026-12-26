@@ -12,6 +12,7 @@ object Settings {
     const val TYPING_STATUS = "TypingStatus"   // true: a line at the keyboard's top left says which typing style is on; on by default
     const val SMART_MARKS = "SmartMarks"   // true: ê, ươ and uô close by themselves (tiengs gives tiếng); an experiment, off by default
     const val SMART_TRIAL = "SmartTrial"   // true only while the try-out room is open; set by the room, never by the user
+    const val SEASON_STATUS = "SeasonStatus"   // true: the typing-style line also shows under an effect the user picked (season row); on by default
     const val SPELLING = "Spelling"
     const val RESTORE_IF_INVALID = "RestoreIfInvalidWord"
     const val ENGLISH_FOR_WEB_FIELDS = "EnglishForWebFields"

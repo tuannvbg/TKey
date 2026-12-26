@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">上で選んだエフェクトの下に入力スタイルの行を表示します。自分で選んだエフェクトにのみ適用され、「自動」やオフでは適用されません。祝祭ごとに専用のスイッチがあります。</string>
+    <string name="bn_season_status">選んだエフェクト：選んだエフェクトの下に入力スタイルの行を表示するスイッチ（初期設定はオン）</string>
+</resources>
