@@ -218,6 +218,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 if (lessonOpen) TypingLessonScreen(telexStyle, { st ->
                     telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply()
                     if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
+                    if (smartMarks) { smartMarks = false; save(Settings.SMART_MARKS, false) }   // the lessons are standard typing
                 }) { lessonOpen = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {

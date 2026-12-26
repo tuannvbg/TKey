@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_standard_note">这些课程使用标准输入：TKey 会按所选标签把输入方式设为 Telex 或 VNI，并关闭自动闭合符号。</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_standard_note">このレッスンは標準の入力を使います。選んだタブに合わせて TKey が入力スタイルを Telex または VNI にし、記号の自動閉じをオフにします。</string>
+</resources>

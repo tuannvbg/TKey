@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_standard_note">Les leçons utilisent la saisie standard : TKey règle le style sur Telex ou VNI selon l’onglet choisi et désactive la fermeture auto des signes.</string>
+</resources>

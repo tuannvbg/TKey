@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_standard_note">Уроки используют стандартный набор: TKey сам ставит стиль Telex или VNI по выбранной вкладке и выключает автозакрытие знаков.</string>
+</resources>

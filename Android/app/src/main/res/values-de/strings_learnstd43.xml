@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_standard_note">Die Lektionen nutzen die Standardeingabe: TKey stellt den Eingabestil passend zum gewählten Tab auf Telex oder VNI und schaltet das automatische Schließen aus.</string>
+</resources>

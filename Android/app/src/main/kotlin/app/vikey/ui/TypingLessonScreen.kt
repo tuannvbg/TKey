@@ -56,7 +56,6 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
         android.provider.Settings.Secure.getString(ctx.contentResolver, android.provider.Settings.Secure.DEFAULT_INPUT_METHOD)
             ?.startsWith(ctx.packageName) == true
     }
-    val usable = if (tab == 0) style != 3 else (style == 3 || style == 4)
     val lesson = lessons.getOrNull(index)
     val done = lesson != null && typed.trim() == lesson.target
     val onSurface = MaterialTheme.colorScheme.onSurface.toArgb()
@@ -64,6 +63,9 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
     val hintText = stringResource(R.string.learn_field_hint)
     fun imm() = ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
     fun focusField() { field?.let { it.requestFocus(); imm().showSoftInput(it, 0) } }
+    // the keyboard reads the typing style when an input starts: hide it and bring it back so the new style is the one it types with
+    fun restartInput() { field?.let { f -> f.clearFocus(); imm().hideSoftInputFromWindow(f.windowToken, 0); f.postDelayed({ f.requestFocus(); imm().showSoftInput(f, 0) }, 250) } }
+    LaunchedEffect(Unit) { onStyle(if (tab == 1) 3 else 0) }   // standard typing from the first line: plain Telex, or plain VNI if VNI was on
 
     Dialog(onDismissRequest = onBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -83,7 +85,7 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
                                 val on = tab == i
                                 Box(Modifier.clip(RoundedCornerShape(8.dp))
                                     .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
-                                    .clickable { tab = i; field?.setText("") }
+                                    .clickable { tab = i; onStyle(if (i == 1) 3 else 0); field?.setText(""); restartInput() }
                                     .padding(horizontal = 16.dp, vertical = 8.dp)) {
                                     Text(name, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                                         fontWeight = FontWeight.SemiBold)
@@ -91,14 +93,9 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
                             }
                         }
                     }
-                    if (!usable) item {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(stringResource(R.string.learn_switch_msg), color = MaterialTheme.colorScheme.error)
-                            Button({
-                                onStyle(4)
-                                field?.let { it.clearFocus(); imm().hideSoftInputFromWindow(it.windowToken, 0) }
-                            }) { Text(stringResource(R.string.learn_switch_btn)) }
-                        }
+                    item {
+                        Text(stringResource(R.string.learn_standard_note), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (!tkeyOn) item {
                         Text(stringResource(R.string.learn_need_tkey), color = MaterialTheme.colorScheme.error)
