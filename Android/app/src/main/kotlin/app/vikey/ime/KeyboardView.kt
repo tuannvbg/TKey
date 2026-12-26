@@ -103,10 +103,10 @@ class KeyboardView(ctx: Context) : View(ctx) {
     var spaceSound = 0   // space bar sound: 0 beep, 1 tap, 2 wood, 3 drop, 4 chime, 5 pop
     var spaceSoundEn = 0   // am phim cach khi go English (cung danh sach)
     var diagnostics: String? = null
+        set(v) { field = v; invalidate() }
     /** The typing style, in words ("Typing style: Telex"); null when the line is off. */
     var statusText: String? = null
         set(v) { if (field != v) { field = v; invalidate() } }
-        set(v) { field = v; invalidate() }
     var suggestions: List<Suggestion> = emptyList()
         set(v) {
             if (field == v) return
