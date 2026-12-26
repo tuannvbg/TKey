@@ -48,6 +48,7 @@ private val lessons = listOf(
 @Composable
 fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
+    PortraitOnSmallScreens()   // a small phone is held upright here: sideways there is no room for the card above the keyboard
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
     var index by remember { mutableIntStateOf(0) }
     var typed by remember { mutableStateOf("") }
@@ -106,8 +107,12 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
                                 if (lesson == null) {
                                     Text(stringResource(R.string.learn_finish), style = MaterialTheme.typography.titleMedium)
                                 } else {
-                                    Text(stringResource(R.string.learn_progress, index + 1, lessons.size), style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(stringResource(R.string.learn_progress, index + 1, lessons.size), style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                                        if (done) Text(stringResource(R.string.learn_good), color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
+                                        else TextButton({ field?.setText(""); focusField() }) { Text(stringResource(R.string.learn_again)) }
+                                    }
                                     Text(stringResource(R.string.learn_type_this), style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     Text(lesson.target, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
@@ -116,6 +121,8 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
                                         Text(if (tab == 0) lesson.telex else lesson.vni, fontFamily = FontFamily.Monospace,
                                             fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                                     }
+                                    // the field and its button on one line: the button stays above the keyboard
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
                                     AndroidView(
                                         factory = { c ->
                                             EditText(c).apply {
@@ -133,17 +140,16 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
                                                 field = this
                                             }
                                         },
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Modifier.weight(1f)
                                     )
-                                    if (done) {
-                                        Text(stringResource(R.string.learn_good), color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
-                                        Button({
-                                            index += 1
-                                            field?.setText("")
-                                            focusField()
-                                        }) { Text(stringResource(R.string.learn_next)) }
-                                    } else {
-                                        OutlinedButton({ field?.setText(""); focusField() }) { Text(stringResource(R.string.learn_again)) }
+                                        if (done) {
+                                            Spacer(Modifier.width(8.dp))
+                                            Button({
+                                                index += 1
+                                                field?.setText("")
+                                                focusField()
+                                            }) { Text(stringResource(R.string.learn_next)) }
+                                        }
                                     }
                                 }
                             }

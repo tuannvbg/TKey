@@ -46,6 +46,7 @@ private val roomLines = listOf(
 @Composable
 fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmart: () -> Unit, onFeedback: () -> Unit, onLearn: () -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
+    PortraitOnSmallScreens()   // a small phone is held upright here: sideways there is no room for the card above the keyboard
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
     var index by remember { mutableIntStateOf(0) }
     var typed by remember { mutableStateOf("") }
@@ -145,8 +146,12 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                                         OutlinedButton({ onFeedback() }) { Text(stringResource(R.string.send_feedback)) }
                                     }
                                 } else {
-                                    Text(stringResource(R.string.learn_progress, index + 1, roomLines.size), style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(stringResource(R.string.learn_progress, index + 1, roomLines.size), style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                                        if (done) Text(stringResource(R.string.learn_good), color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
+                                        else TextButton({ field?.setText(""); focusField() }) { Text(stringResource(R.string.learn_again)) }
+                                    }
                                     Text(stringResource(R.string.learn_type_this), style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     Text(line.target, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
@@ -155,6 +160,8 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                                         Text(if (tab == 0) line.telex else line.vni, fontFamily = FontFamily.Monospace,
                                             fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                                     }
+                                    // the field and its button on one line: the button stays above the keyboard
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
                                     AndroidView(
                                         factory = { c ->
                                             EditText(c).apply {
@@ -175,14 +182,13 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                                                 field = this
                                             }
                                         },
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Modifier.weight(1f)
                                     )
-                                    if (done) {
-                                        Text(stringResource(R.string.learn_good), color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
-                                        Button({ next(true) }) { Text(stringResource(R.string.learn_next)) }
-                                    } else {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            OutlinedButton({ field?.setText(""); focusField() }) { Text(stringResource(R.string.learn_again)) }
+                                        if (done) {
+                                            Spacer(Modifier.width(8.dp))
+                                            Button({ next(true) }) { Text(stringResource(R.string.learn_next)) }
+                                        } else {
+                                            Spacer(Modifier.width(8.dp))
                                             OutlinedButton({ next(false) }) { Text(stringResource(R.string.room_skip)) }
                                         }
                                     }
