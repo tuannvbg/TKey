@@ -67,7 +67,13 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var restore by remember { pref(Settings.RESTORE_IF_INVALID) }
     var smartMarks by remember { pref(Settings.SMART_MARKS) }
     val trialCtx = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.LaunchedEffect(Unit) { Settings.prefs(trialCtx).edit().putBoolean(Settings.SMART_TRIAL, false).apply() }   // a trial left behind by a crash
+    androidx.compose.runtime.LaunchedEffect(Unit) {   // a trial left behind by a crash: switch it off and put the typing style back
+        val tp = Settings.prefs(trialCtx)
+        val backup = tp.getInt(Settings.TRIAL_STYLE, -1)
+        val e = tp.edit().putBoolean(Settings.SMART_TRIAL, false).remove(Settings.TRIAL_STYLE)
+        if (backup >= 0) { e.putInt(Settings.TELEX_STYLE, backup); telexStyle = backup }
+        e.apply()
+    }
     var typingStatus by remember { pref(Settings.TYPING_STATUS) }
     var styleSwitchVi by remember { mutableStateOf(prefs.getBoolean(Settings.STYLE_SWITCH_VI, true)) }
     var autoCap by remember { pref(Settings.AUTO_CAPITALIZE) }
@@ -275,7 +281,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     if (roomOpen) SmartRoomScreen(telexStyle, smartMarks, { st ->
                         telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).putInt(Settings.LANGUAGE, 1).apply()
                         if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
-                    }, { smartMarks = true; save(Settings.SMART_MARKS, true) }, { openFeedback(ctx) },
+                    }, { st -> telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply() }, { smartMarks = true; save(Settings.SMART_MARKS, true) }, { openFeedback(ctx) },
                         { smartMarks = false; save(Settings.SMART_MARKS, false); roomOpen = false; lessonOpen = true }) { roomOpen = false }
                 }
             }

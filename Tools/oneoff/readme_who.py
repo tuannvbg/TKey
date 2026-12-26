@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Thêm mục "Ai làm gì" (Vikey / TKey) và câu "thử trên máy thật" vào 15 README.
-Chỉ chèn, không đụng ảnh/video/bảng có sẵn. Chạy lại nhiều lần vẫn an toàn.
-Dùng:  python3 patch_readme_who.py [thư mục chứa README, mặc định .]
+"""Add the "Who built what" section (Vikey / TKey) and the "tested on a real phone" sentence to the 15 READMEs.
+Insert only: existing images, videos and tables are left alone. Safe to run again.
+Usage:  python3 readme_who.py [folder with the READMEs, default .]
 """
 import sys, pathlib
 
@@ -339,18 +339,18 @@ def main():
     for code, d in L.items():
         p = root / fname(code)
         if not p.exists():
-            print("THIEU   ", p); continue
+            print("MISSING ", p); continue
         t = p.read_text(encoding="utf-8")
         nl = "\r\n" if "\r\n" in t else "\n"
         lines = t.replace("\r\n", "\n").split("\n")
         notes = []
         for marker, prefix, blk in ((M1, "## 🤝", block1(d)), (M2, "## 🤖", block2(d))):
             if marker in "\n".join(lines):
-                notes.append("co san"); continue
+                notes.append("already there"); continue
             res = insert_at_section_end(lines, prefix, blk)
             if res is None:
-                notes.append("KHONG THAY " + prefix); continue
-            lines = res; notes.append("da chen")
+                notes.append("HEADING NOT FOUND " + prefix); continue
+            lines = res; notes.append("inserted")
         new = nl.join(lines)
         if new != t.replace("\r\n", "\n").replace("\n", nl):
             p.write_text(new, encoding="utf-8", newline="")

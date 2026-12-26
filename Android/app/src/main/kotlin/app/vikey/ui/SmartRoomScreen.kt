@@ -44,13 +44,17 @@ private val roomLines = listOf(
 /** The try-out room for Auto-close marks: type each line, get a score (the share of lines right), the time and the speed.
  *  It is open to everyone, also to people who type Telex or VNI well: it is an experiment and the feedback button is here. */
 @Composable
-fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmart: () -> Unit, onFeedback: () -> Unit, onLearn: () -> Unit, onBack: () -> Unit) {
+fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onRestoreStyle: (Int) -> Unit, onSmart: () -> Unit, onFeedback: () -> Unit, onLearn: () -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
     PortraitOnSmallScreens()   // a small phone is held upright here: sideways there is no room for the card above the keyboard
+    val startStyle = remember { style }   // the room may change the typing style for the demo; leaving it puts this one back
     DisposableEffect(Unit) {   // the room turns Auto-close marks on for itself only
         val trialPrefs = app.vikey.ime.Settings.prefs(ctx)
-        trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, true).apply()
-        onDispose { trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, false).apply() }
+        trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, true).putInt(app.vikey.ime.Settings.TRIAL_STYLE, startStyle).apply()
+        onDispose {
+            trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, false).remove(app.vikey.ime.Settings.TRIAL_STYLE).apply()
+            onRestoreStyle(startStyle)
+        }
     }
     val turnOnLabel = stringResource(R.string.room_turn_on_named, stringResource(R.string.smart_marks).replace(Regex("\\s*[（(].*$"), ""))
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
@@ -71,6 +75,8 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
     val muted = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
     val hintText = stringResource(R.string.learn_field_hint)
     fun imm() = ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    // the keyboard reads the typing style when an input starts: hide it and bring it back so the new style is the one it types with
+    fun restartInput() { field?.let { f -> f.clearFocus(); imm().hideSoftInputFromWindow(f.windowToken, 0); f.postDelayed({ f.requestFocus(); imm().showSoftInput(f, 0) }, 250) } }
     fun focusField() { field?.let { it.requestFocus(); imm().showSoftInput(it, 0) } }
     fun next(correct: Boolean) {
         if (correct) right += 1
@@ -104,7 +110,12 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                                 val on = tab == i
                                 Box(Modifier.clip(RoundedCornerShape(8.dp))
                                     .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
-                                    .clickable { tab = i; field?.setText("") }
+                                    .clickable {
+                                        tab = i; field?.setText("")
+                                        val need = if (i == 1) 3 else 0   // plain VNI, or plain Telex: one tap, as in the lessons
+                                        val fits = if (i == 1) (style == 3 || style == 4) else style != 3
+                                        if (!fits) { onStyle(need); restartInput() }
+                                    }
                                     .padding(horizontal = 16.dp, vertical = 8.dp)) {
                                     Text(name, color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                                         fontWeight = FontWeight.SemiBold)
