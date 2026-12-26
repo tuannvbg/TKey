@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">Zkoušíte to jen v této místnosti, venku to zatím zapnuté není 😊 Podívejte se, jestli se vám líbí!</string>
+    <string name="room_like_msg">Líbí se vám to? 😄 Zapněte automatické uzavírání značek a používejte to doopravdy!</string>
+    <string name="bn_room_trial">Zkušební místnost: vyzkoušejte automatické uzavírání značek, i když je vypnuté; mimo místnost se nic nemění, dokud ho nezapnete</string>
+</resources>

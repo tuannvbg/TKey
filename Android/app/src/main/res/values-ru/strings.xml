@@ -54,7 +54,7 @@
     <string name="acknowledgements">Благодарности</string>
     <string name="send_feedback">Отправить отзыв</string>
     <string name="version">Версия</string>
-    <string name="footer">Основано на Vikey авторства Tony Dinh, а та — на открытом проекте OpenKey авторства Tuyen Mai. TKey — независимая ветка от Tuấn Nguyễn (tuannvbg). Новые функции (заметки, история буфера обмена, быстрые фразы, подсказки эмодзи, экспорт и импорт, кнопка настроек на клавиатуре и приложения без TKey) созданы с помощью Perplexity AI. Открытый код под лицензией GPL-3.0.</string>
+    <string name="footer">Основано на Vikey авторства Tony Dinh, а та — на открытом проекте OpenKey авторства Tuyen Mai. TKey — независимая ветка от Tuấn Nguyễn (tuannvbg). Новые функции (заметки, история буфера обмена, быстрые фразы, подсказки эмодзи, экспорт и импорт, кнопка настроек на клавиатуре и приложения без TKey) созданы с помощью Perplexity AI. Открытый код под лицензией GPL-3.0. Каждая функция проверяется и отлаживается вручную на настоящем телефоне.</string>
     <string name="onb_start">Начать</string>
     <string name="onb_continue">Продолжить</string>
     <string name="onb_later">Позже</string>

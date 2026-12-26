@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vis_fireworks_basic">기본 불꽃놀이</string>
+    <string name="vis_fireworks_grand">고급 불꽃놀이</string>
+    <string name="vis_fireworks_tkey">TKey 불꽃놀이</string>
+</resources>

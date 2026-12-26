@@ -33,6 +33,23 @@ object BuildNotes {
         "1.0.41" to R.string.bn_vni,
         "1.0.41" to R.string.bn_space_fb,
         "1.0.41" to R.string.bn_numrow_default,
+        "1.0.42" to R.string.bn_fest_1,
+        "1.0.42" to R.string.bn_fest_2,
+        "1.0.42" to R.string.bn_fest_3,
+        "1.0.42" to R.string.bn_fest_4,
+        "1.0.42" to R.string.bn_season_effects,
+        "1.0.42" to R.string.bn_festive,
+        "1.0.42" to R.string.bn_hybrid,
+        "1.0.42" to R.string.bn_learn,
+        "1.0.42" to R.string.bn_smart,
+        "1.0.42" to R.string.bn_status,
+        "1.0.42" to R.string.bn_style_lang_choice,
+        "1.0.42" to R.string.bn_room_trial,
+        "1.0.42" to R.string.bn_style_vi,
+        "1.0.42" to R.string.bn_learn_done,
+        "1.0.42" to R.string.bn_practice_layout,
+        "1.0.42" to R.string.bn_fest_status,
+        "1.0.42" to R.string.bn_season_status,
     )
     fun text(c: Context): String = lines.joinToString("\n") { (version, id) -> "• $version · ${c.getString(id)}" }
 

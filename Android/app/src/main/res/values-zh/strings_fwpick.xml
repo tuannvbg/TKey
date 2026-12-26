@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fw_pick_title">烟花样式</string>
+    <string name="fw_pick_hint">选择节日使用的样式。预览始终为英文。</string>
+    <string name="fw_style_shapes">图形烟花（爱心、星星、花）</string>
+    <string name="fw_style_typing">跟随输入的烟花（每键一枚火箭）</string>
+    <string name="fw_style_random">随机</string>
+</resources>

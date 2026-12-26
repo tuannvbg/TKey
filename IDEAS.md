@@ -12,6 +12,8 @@ Nền tảng: A = Android, I = iOS, D = Windows, macOS, Linux (máy tính)
 | Theme bàn phím | chờ thử (1.0.36) | A, I | Tự động + 10 màu; chọn trong Cài đặt và nút áo ở khung emoji. Trên máy tính chỉ áp dụng cho cửa sổ Cài đặt. |
 | Hàng phím số bật tắt | chờ thử (1.0.36) | A, I | Bật trong Cài đặt; các trang 123 và ký hiệu giữ hàng số như Laban Key. Không dùng khi xoay ngang. |
 | Cờ quốc gia trong tìm emoji | xong | A | Gõ "Việt Nam", "Vietnam", "VN" đều ra 🇻🇳. |
+| Hiệu ứng mùa khi gõ | chờ thử (1.0.42) | A | Tuyết, Pháo hoa, Hoa anh đào, Confetti; **Tự động** theo lịch dương và âm; nút "Tắt hôm nay"; chọn vùng hiệu ứng (dải gợi ý, toàn bàn phím, tràn lên trên). Đã thấy tuyết chạy đúng trên máy ngày 25/12. |
+| Hiệu ứng ngày lễ + lời chúc | chờ thử (1.0.43) | A | Dàn pháo hoa nhiều đợt, số năm (2027) xếp bằng tia lửa vào Tết Dương lịch (29/12–2/1) và Tết Âm lịch; lời chúc theo ngôn ngữ giao diện, 15 ngôn ngữ. Máy thiếu font thì lời chúc hiện tiếng Anh kèm ghi chú ở Cài đặt (sửa nhỏ, chưa nâng phiên bản). |
 
 ## Đang chờ làm trên Android
 
@@ -44,8 +46,77 @@ Nền tảng: A = Android, I = iOS, D = Windows, macOS, Linux (máy tính)
 
 ## Ý tưởng mới (ghi nhanh, sắp xếp sau)
 
--
+### Mùa lễ hội mở rộng: đại sứ văn hóa (ghi 25/12/2026, brainstorm cùng Gemini)
 
+Tầm nhìn: TKey đưa văn hóa Việt Nam ra quốc tế. Khi người dùng gõ bằng ngôn ngữ khác, lễ Việt Nam hiện kèm lời chúc bằng chính ngôn ngữ đó.
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Phạm vi lễ hội | ý tưởng | Dropdown trên đầu màn Lễ hội và pháo hoa: Tất cả (Việt Nam, quốc tế, quốc khánh) / Chỉ lễ Việt Nam / Tắt. Giữ nguyên công tắc từng lễ. |
+| Quốc khánh nước bạn | ý tưởng | Mặc định **tắt**. Người dùng tự chọn nước, không đoán theo ngôn ngữ (tiếng Anh dùng ở Mỹ, Anh, Ấn Độ, Úc; Tamil ở Ấn Độ, Sri Lanka, Singapore). Ngày đã đối chiếu: Belarus 3/7, Campuchia 9/11, Séc 28/10, Lào 2/12; Nhật 11/2 là Ngày Kiến quốc; Hàn 15/8 là Ngày Giải phóng (Quốc khánh chính thức của Hàn là 3/10). |
+| Cờ và emoji trong lời chúc | ý tưởng | Máy có glyph thì dùng emoji của font; máy không có thì vẽ hình bằng mã (xem mục dưới). Làm cả cho bản Windows sau này, vì Windows không có cờ emoji. |
+| Mô tả ngắn từng lễ | ý tưởng | Một dòng dưới mỗi thẻ trong màn Lễ hội và pháo hoa (thay cho "bấm vào dải để xem ý nghĩa", vì dải nằm chung vùng hàng gợi ý, dễ bấm nhầm). |
+| Tạm dừng khi bật tiết kiệm pin | ý tưởng | Đọc `PowerManager.isPowerSaveMode`; dừng animation, giữ chữ. |
+| Hình riêng cho từng lễ | ý tưởng | Đèn lồng và trăng Trung thu, bong bóng 1/6, hoa sen, trống đồng Giỗ Tổ, sao vàng 30/4. Vẽ bằng mã, làm dần từ 1.0.44. |
+| Lời chúc ngắn | ý tưởng | Tối đa khoảng 40 ký tự; rút gọn các câu dài. |
+
+#### Cờ và emoji: máy nào không có thì vẽ bằng mã
+
+- Lời chúc ghi emoji như một ký hiệu (ví dụ cờ theo mã quốc gia, đèn lồng, bong bóng), không gõ thẳng ký tự emoji vào chuỗi.
+- Khi vẽ: hỏi `Paint.hasGlyph` cho từng ký hiệu (kết quả lưu lại theo chuỗi). Có glyph thì vẽ emoji của font như thường. Không có thì vẽ hình bằng canvas ở đúng chỗ đó.
+- Hình dự phòng làm theo thứ tự: cờ Việt Nam chính xác (nền đỏ, sao vàng năm cánh), rồi 🎆 🏮 🎈 🌸 ❄️ bằng nét vẽ đơn giản, rồi các cờ khác chỉ khi vẽ đúng được.
+- Hàm kiểm tra font hiện tại (`canDraw`) chỉ xét chữ cái, nên chưa bắt được emoji thiếu; cần mở rộng.
+
+
+Cập nhật 25/12/2026. Ý nào được chọn thì chuyển sang `ROADMAP.md`.
+
+- Hiệu ứng riêng cho từng ngày lễ: lồng đèn Trung thu, tim Valentine, cờ đỏ sao vàng ngày 2/9.
+- Đếm ngược tới Giao thừa trên dải gợi ý (29–31/12).
+- Sinh nhật người dùng tự nhập (lưu trên máy): bắn pháo hoa và chúc mừng.
+- Hiệu ứng tự giảm khung hình hoặc tắt khi pin yếu / chế độ tiết kiệm pin (cần đo pin sau vài ngày chạy 1.0.43).
+- Cho bật/tắt từng ngày lễ; thêm lời chúc cho ngày lễ khác (Phục sinh, Diwali, Chuseok...), nhờ người bản ngữ kiểm lời dịch.
+- Nhờ người bản ngữ xem lại lời chúc tiếng Khmer, Lào, Tamil.
+- Chip dán nhanh OTP/link, thiết kế để không lộ nội dung nhạy cảm (đã có trong `ROADMAP.md`, 1.1.x).
+
+### Thời tiết và bầu trời (25/12/2026)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Hiệu ứng nắng, mưa, giông, bão, bình minh, hoàng hôn | ý tưởng | Ý của Tuấn Nguyễn. Gom lại sáu hiệu ứng (sấm, chớp và giông là một). Xem mục 1.0.44 trong `ROADMAP.md`. |
+| Bình minh và hoàng hôn tự bật theo giờ | ý tưởng | Tùy chọn, **mặc định tắt** (anh Tuấn chốt). Tính xấp xỉ theo ngày, không cần quyền vị trí; lễ hội được ưu tiên hơn. |
+| Chớp an toàn cho mắt | ý tưởng | Thưa, dịu, không nhấp nháy dồn; tắt khi giảm chuyển động hoặc tiết kiệm pin. |
+### Ý đã chốt ngày 25/12/2026 (ý của Tuấn Nguyễn và Perplexity AI)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Nút chúc nhanh ngày lễ | ý tưởng | Ô "Chúc" trên dải gợi ý đúng ngày lễ, chèn lời chúc theo ngôn ngữ gõ, kèm cờ hoặc emoji lễ. Ưu tiên làm sớm. |
+| Gõ từ khóa ra hiệu ứng ngắn | ý tưởng | "mưa", "Tết", "sinh nhật". Ưu tiên làm sớm. |
+| Chia sẻ cấu hình | ý tưởng | Theme, hiệu ứng, gõ tắt; file hoặc mã ngắn, nhập trên máy bạn bè. Ưu tiên làm sớm. |
+| Đếm ngược ngày thường | ý tưởng | "Còn N ngày nữa là Tết"; dùng lại bộ đếm ngược năm mới; có thể tắt. |
+| Ngày riêng của người dùng | ý tưởng | Sinh nhật, kỷ niệm; đến ngày thì nổ pháo hoặc confetti; chỉ lưu trên máy. Năm sinh là tùy chọn. |
+| Kiểm tra ngày sinh | ý tưởng | Trên 90 tuổi: xác nhận. Trên 100: cảnh báo mạnh, xác nhận lần hai. Trên 122: không nhận (kỷ lục đã xác minh là Jeanne Calment, 122 năm 164 ngày). Ngày tương lai: không nhận. Do Tuấn Nguyễn đề ra. |
+| Âm thanh đi kèm hiệu ứng | ý tưởng | Mưa nhẹ, sấm xa, pháo nhỏ; tạo bằng code; mặc định tắt; theo chế độ im lặng. |
+| Theme theo mùa | ý tưởng | Gợi ý trong dịp lễ, không tự đổi khi chưa được đồng ý. |
+| Gõ tắt ngày âm `{lunar}` | ý tưởng | Dùng lại phần tính lịch âm đã có cho lễ hội. |
+### Câu hay trên bàn phím (26/12/2026, ý của Tuấn Nguyễn)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Hiện tục ngữ, ca dao, danh ngôn ngẫu nhiên trên dải hiệu ứng | ý tưởng | Tùy chọn trong Cài đặt, mặc định tắt. Chung khung và lớp chữ với lời chúc lễ hội; lễ hội được ưu tiên. |
+| Câu của ngày và chế độ ngẫu nhiên | ý tưởng | Câu của ngày theo ngày dương (366 câu); ngẫu nhiên dùng túi xáo. Lọc theo loại câu. |
+| Bộ 366 câu `quotes_vi` | đang soạn | Tục ngữ và ca dao ghi nguồn dân gian; danh ngôn của tác giả đã mất trên 50 năm, tự dịch. Còn 21 câu cần kiểm tra nguồn gốc. |
+### Telex + VNI và Học gõ (26/12/2026, ý của Tuấn Nguyễn)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Kiểu gõ Telex + VNI | chờ thử (nhánh `vni`) | Có tiền lệ ở VKey, AVIM, Sigma. Đã có bộ thử trong `Android/Tests/hybrid`. |
+| Mục Học gõ tiếng Việt trong Cài đặt | chờ thử (nhánh `vni`) | Chọn Telex hoặc VNI, gõ từng dòng, thấy phím cần bấm. Một chạm chuyển sang Telex + VNI nếu kiểu đang chọn không hợp. Bài Gõ kết hợp để sau. |
+### Tự đóng mũ và Phòng gõ thử (26/12/2026, ý của Tuấn Nguyễn)
+
+| Ý tưởng | Trạng thái | Ghi chú |
+|---|---|---|
+| Tự đóng mũ (Smart Telex, Smart VNI lớp 1 và 2) | chờ thử (nhánh `vni`) | Từ bảng đặc tả; sửa lại vì `uo` có hai dạng thật, chọn theo bảng từ. |
+| Phòng gõ thử có điểm | chờ thử (nhánh `vni`) | 10 dòng, điểm theo tỉ lệ dòng đúng, kèm thời gian và tốc độ. Có thể thêm nhiều bộ dòng và bảng điểm cao. |
 ## Đề xuất sau khi rà code 1.0.37 (23/12/2026)
 
 Đã rà `tkey-android-code.zip`. Đã có sẵn trong code (không cần làm lại): gõ tắt (`ShortcutStore`), lịch sử clipboard có ghim (`ClipStore`, 30 mục, ghim 10), từ đã học có màn quản lý (`LearnedWordsDialog`), theme bàn phím, ghi chú, và các công tắc xuất nhập cho ghi chú, gõ tắt, từ đã học.

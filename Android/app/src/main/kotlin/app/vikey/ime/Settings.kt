@@ -8,7 +8,12 @@ object Settings {
     const val AUTO_SWITCH = "AutoSwitchByTyping"
     const val PAUSE_AFTER_MANUAL = "PauseAutoAfterManual"
     const val MODERN_ORTHOGRAPHY = "ModernOrthography"
-    const val TELEX_STYLE = "TelexStyle"   // Int: 0 Telex, 1 Simple Telex 1, 2 Simple Telex 2 (D56)
+    const val TELEX_STYLE = "TelexStyle"   // Int: 0 Telex, 1 Simple Telex 1, 2 Simple Telex 2 (D56), 3 VNI, 4 Telex + VNI
+    const val TYPING_STATUS = "TypingStatus"   // true: a line at the keyboard's top left says which typing style is on; on by default
+    const val SMART_MARKS = "SmartMarks"   // true: ê, ươ and uô close by themselves (tiengs gives tiếng); an experiment, off by default
+    const val SMART_TRIAL = "SmartTrial"   // true only while the try-out room is open; set by the room, never by the user
+    const val TRIAL_STYLE = "TrialStyleBackup"   // Int: the typing style to put back when the try-out room closes (the room may change it for the demo); absent when no room is open
+    const val SEASON_STATUS = "SeasonStatus"   // true: the typing-style line also shows under an effect the user picked (season row); on by default
     const val SPELLING = "Spelling"
     const val RESTORE_IF_INVALID = "RestoreIfInvalidWord"
     const val ENGLISH_FOR_WEB_FIELDS = "EnglishForWebFields"
@@ -21,6 +26,7 @@ object Settings {
     const val SUGGESTIONS = "Suggestions"
     const val AUTO_CORRECT = "AutoCorrect"
     const val LANGUAGE = "Language"
+    const val STYLE_SWITCH_VI = "StyleSwitchVi"
     const val DID_ONBOARD = "didOnboard"
     const val EMOJI_TONE = "emojiTone"
     const val CLIP_HISTORY = "ClipHistory"   // keep a history of what the user copies (for the clipboard tab)
@@ -42,6 +48,7 @@ object Settings {
     const val VISUALIZER_THEME = "VisualizerTheme" // 0 neon, 1 sunset, 2 ocean, 3 rainbow
     const val VISUALIZER_MODE = "VisualizerMode"   // 0 default, 1 tkey
     const val VISUALIZER_SEASON = "VisualizerSeason"   // 0 auto, 1 off, 2 snow, 3 confetti, 4 fireworks, 5 blossom
+    const val VISUALIZER_LAYER = "VisualizerLayer"   // 0 suggestion strip, 1 full keyboard, 2 above keyboard
     // am phim cach khi go English
     const val SPACE_LABEL = "SpaceLabel"   // Int: the name on the space bar. 0 TKey (default), 1 the typing language (Tiếng Việt / English)
     const val EXPORT_LEARNED = "ExportLearned"   // export/import includes the learned words
@@ -60,7 +67,7 @@ object Settings {
 
     val defaults = mapOf(
         NUMBER_ROW to true,
-        AUTO_SWITCH to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
+        AUTO_SWITCH to true, TYPING_STATUS to true, PAUSE_AFTER_MANUAL to true, MODERN_ORTHOGRAPHY to true, SPELLING to true,
         RESTORE_IF_INVALID to true, ENGLISH_FOR_WEB_FIELDS to true, SUGGEST_IN_WEB to false, PHRASE_SUGGEST to true, STRIP_SETTINGS to true, AUTO_CAPITALIZE to true, DOUBLE_SPACE_PERIOD to true,
         NOTES_STAY to true, EXPORT_NOTES to true, EXPORT_SHORTCUTS to true, CLIP_HISTORY to true, EMOJI_SUGGEST to true, EMOJI_SEARCH to true, EMOJI_REPLACE to false, HAPTICS to true, DIAGNOSTICS to false, SUGGESTIONS to true, AUTO_CORRECT to true, LEARN_WORDS to true, RESPECT_INCOGNITO to false, KEY_SOUND to false, EXPORT_LEARNED to true,
     )

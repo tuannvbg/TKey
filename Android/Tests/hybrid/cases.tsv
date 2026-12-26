@@ -1,0 +1,155 @@
+# style	auto	keys	expected   (style: 0 Telex, 3 VNI, 4 Telex + VNI; auto: auto switch on/off; '<' is Backspace)
+0	1	Vieetj Nam	Việt Nam
+0	1	Viet65 Nam	Viet65 Nam
+3	1	Viet65 Nam	Việt Nam
+3	1	Vieetj Nam	Vieetj Nam
+4	1	Vieetj Nam	Việt Nam
+4	1	Viet65 Nam	Việt Nam
+4	1	Viet6j	Việt
+4	1	Vie6tj	Việt
+4	1	Vieet5	Việt
+4	1	hoa2s	hoá
+4	1	hoas2	hoà
+4	1	toan1	toán
+4	1	d9ang	đang
+4	1	ddang	đang
+4	1	Tuwowng	Tương
+4	1	Toi6 la2 Vie65t Nam	Tôi là Việt Nam
+4	1	viet6j<	việ
+4	1	mp3 va 4k	mp3 va 4k
+4	1	Nam 2027 la nam	Nam 2027 la nam
+4	1	covid19	covid19
+4	1	this is a test	this is a test
+4	0	Viet65 Nam	Việt Nam
+4	0	Vieetj Nam	Việt Nam
+# lessons (Learn Vietnamese typing): each line of the screen, typed in Telex, VNI and Telex + VNI
+0	1	aw	ă
+3	1	a8	ă
+4	1	aw	ă
+4	1	a8	ă
+0	1	aa	â
+3	1	a6	â
+4	1	aa	â
+4	1	a6	â
+0	1	ee	ê
+3	1	e6	ê
+4	1	ee	ê
+4	1	e6	ê
+0	1	oo	ô
+3	1	o6	ô
+4	1	oo	ô
+4	1	o6	ô
+0	1	ow	ơ
+3	1	o7	ơ
+4	1	ow	ơ
+4	1	o7	ơ
+0	1	uw	ư
+3	1	u7	ư
+4	1	uw	ư
+4	1	u7	ư
+0	1	dd	đ
+3	1	d9	đ
+4	1	dd	đ
+4	1	d9	đ
+0	1	mas	má
+3	1	ma1	má
+4	1	mas	má
+4	1	ma1	má
+0	1	maf	mà
+3	1	ma2	mà
+4	1	maf	mà
+4	1	ma2	mà
+0	1	mar	mả
+3	1	ma3	mả
+4	1	mar	mả
+4	1	ma3	mả
+0	1	max	mã
+3	1	ma4	mã
+4	1	max	mã
+4	1	ma4	mã
+0	1	maj	mạ
+3	1	ma5	mạ
+4	1	maj	mạ
+4	1	ma5	mạ
+0	1	tieengs	tiếng
+3	1	tie6ng1	tiếng
+4	1	tieengs	tiếng
+4	1	tie6ng1	tiếng
+0	1	Vieetj	Việt
+3	1	Vie6t5	Việt
+4	1	Vieetj	Việt
+4	1	Vie6t5	Việt
+0	1	Vieetj Nam	Việt Nam
+3	1	Vie6t5 Nam	Việt Nam
+4	1	Vieetj Nam	Việt Nam
+4	1	Vie6t5 Nam	Việt Nam
+0	1	dduwowngf	đường
+3	1	d9u7o7ng2	đường
+4	1	dduwowngf	đường
+4	1	d9u7o7ng2	đường
+0	1	Xin chaof	Xin chào
+3	1	Xin chao2	Xin chào
+4	1	Xin chaof	Xin chào
+4	1	Xin chao2	Xin chào
+0	1	Carm own	Cảm ơn
+3	1	Ca3m o7n	Cảm ơn
+4	1	Carm own	Cảm ơn
+4	1	Ca3m o7n	Cảm ơn
+0	1	Chucs muwngf nawm mowis	Chúc mừng năm mới
+3	1	Chuc1 mu7ng2 na8m mo7i1	Chúc mừng năm mới
+4	1	Chucs muwngf nawm mowis	Chúc mừng năm mới
+4	1	Chuc1 mu7ng2 na8m mo7i1	Chúc mừng năm mới
+# smart marks (vSmartMarks): style 10 + Telex style, 13 = VNI, 14 = Telex + VNI; ie, ye, uou and uo close by themselves; typed marks and English words stay
+10	1	duocj	dược
+10	1	truongf	trường
+10	1	nguoif	người
+10	1	ruouj	rượu
+10	1	vuotj	vượt
+10	1	tiengs	tiếng
+10	1	viecj	việc
+10	1	nhieuf	nhiều
+10	1	viets	viết
+10	1	tieps	tiếp
+10	1	muons	muốn
+10	1	xuongs	xuống
+10	1	xuong	xương
+10	1	cuocj	cuộc
+10	1	cuois	cuối
+10	1	tuoir	tuổi
+10	1	luon	luôn
+10	1	yeu	yêu
+10	1	quocs	quốc
+10	1	nuocws	nước
+10	1	nuocs	nước
+10	1	chuongo	chuông
+10	1	tieengs	tiếng
+10	1	duwowcj	dược
+10	1	Vietj Nam	Việt Nam
+10	1	dietary go	dietary go
+10	1	lieutenant go	lieutenant go
+10	1	hyena go	hyena go
+10	1	file go	file go
+10	1	work go	work go
+10	1	client go	client go
+10	1	science go	science go
+10	1	quiet go	quiet go
+13	1	tieng1	tiếng
+13	1	muon1	muốn
+13	1	cuoc5	cuộc
+13	1	xuong1	xuống
+13	1	xuong	xương
+13	1	truong2	trường
+13	1	d9uoc5	được
+13	1	nguoi2	người
+13	1	ruou5	rượu
+13	1	Viet5 Nam	Việt Nam
+13	1	buon2	buồn
+13	1	nuoc71	nước
+13	1	tieng61	tiếng
+13	1	nuoc7	nươc
+14	1	Vietj Nam	Việt Nam
+14	1	Viet65 Nam	Việt Nam
+14	1	tieng1	tiếng
+14	1	cuocj	cuộc
+14	1	xuong1	xuống
+14	1	hoa2s	hoá

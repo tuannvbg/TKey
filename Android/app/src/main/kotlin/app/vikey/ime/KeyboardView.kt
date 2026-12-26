@@ -104,6 +104,9 @@ class KeyboardView(ctx: Context) : View(ctx) {
     var spaceSoundEn = 0   // am phim cach khi go English (cung danh sach)
     var diagnostics: String? = null
         set(v) { field = v; invalidate() }
+    /** The typing style, in words ("Typing style: Telex"); null when the line is off. */
+    var statusText: String? = null
+        set(v) { if (field != v) { field = v; invalidate() } }
     var suggestions: List<Suggestion> = emptyList()
         set(v) {
             if (field == v) return
@@ -149,7 +152,11 @@ class KeyboardView(ctx: Context) : View(ctx) {
         /** Settings › keyboard size: the keys' height against the measured one (1 at the middle step). */
         var heightScale = 1f
         val tallKeys get() = portraitWidth >= 428
-        fun diagH(compact: Boolean) = if (Diag.on) (if (compact) 30f else 40f) else 0f
+        /** The typing-style line (Settings > show typing style): a band above the strip, not on landscape phones. */
+        var statusOn = false
+        const val STATUS_H = 14f
+        fun statusH(compact: Boolean) = if (statusOn && barOn && !compact && searchTop == null) STATUS_H else 0f
+        fun diagH(compact: Boolean) = (if (Diag.on) (if (compact) 30f else 40f) else 0f) + statusH(compact)
         data class Metrics(val top: Float, val keyH: Float, val pitch: Float, val bottom: Float)
         fun metrics(compact: Boolean): Metrics {
             val keyH = (if (tallKeys) 45f else 43f) * heightScale; val pitch = (if (tallKeys) 56f else 54f) * heightScale
@@ -414,6 +421,16 @@ class KeyboardView(ctx: Context) : View(ctx) {
             text.color = secondary; text.typeface = Typeface.MONOSPACE; text.textSize = 11 * d
             val lines = it.split("\n")
             for ((i, l) in lines.withIndex()) c.drawText(l, W / 2, (12 + i * 14) * d, text)
+        } }
+        statusText?.let { s -> if (statusH(compact) > 0f && layer != Layer.NUMPAD) {
+            val bg = background
+            val contrast = androidx.core.graphics.ColorUtils.calculateContrast(fg, bg or (0xff shl 24))
+            text.color = if (contrast >= 4.5) fg else if (androidx.core.graphics.ColorUtils.calculateLuminance(bg) >= 0.179) Color.BLACK else Color.WHITE
+            text.typeface = Typeface.DEFAULT; text.textSize = 10.5f * d
+            val align = text.textAlign; text.textAlign = Paint.Align.LEFT
+            val line = android.text.TextUtils.ellipsize(s, android.text.TextPaint(text), W - 16 * d, android.text.TextUtils.TruncateAt.END).toString()
+            c.drawText(line, 8 * d, ((if (Diag.on) 40f else 0f) + STATUS_H - 4f) * d, text)
+            text.textAlign = align
         } }
         val r = 8.5f * d
         for (k in keys) {

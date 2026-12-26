@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">Lễ hội và pháo hoa</string>
+    <string name="fest_list">Lễ hội trong năm</string>
+    <string name="fest_hint">Bật hoặc tắt từng lễ hội. Bản xem thử luôn bằng tiếng Anh.</string>
+</resources>

@@ -149,6 +149,7 @@ extern int vTeencode;
  *  2 = Simple Telex 2 ([ and ] are brackets, a lone w is still ư). uw / ow / aw work in all three.
  *  3 = VNI (TKey): the number keys type the marks, [ and ] are brackets, auto switch is off. Defined in Engine.cpp. */
 extern int vTelexStyle;
+extern int vSmartMarks;   //TKey: 1 = ê, ươ and uô close by themselves (tiêng, được, cuộc)
 
 /**
  * Call at the end of the first English word after a doubled tone key switched to English (D18).

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">Du premier coup, sans effacer : %1$d / %2$d lignes</string>
+    <string name="learn_msg_top">Un tour parfait, aucune ligne effacée ! 🥳 Prêt pour la salle d’essai ? ⏭️</string>
+    <string name="learn_msg_ok">Toutes les leçons sont faites, bravo ! 🎉 Certaines lignes ont demandé un deuxième essai, c’est ainsi que les doigts apprennent 💪 Recommencez quand vous voulez, ou passez à la salle d’essai ⏭️</string>
+    <string name="learn_restart">Recommencer</string>
+</resources>

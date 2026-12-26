@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">选择输入方式后，键盘立即切换为越南语</string>
+    <string name="bn_learn_done">打字学习使用标准 Telex 或 VNI，结束时给出总结：不用清除就打对的行数，可重新开始或去试打室</string>
+    <string name="bn_practice_layout">练习界面：输入框与“下一个”按钮在同一行，小屏手机保持竖屏</string>
+</resources>

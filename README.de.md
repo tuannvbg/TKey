@@ -15,6 +15,32 @@
 - TKey ist nicht mit den Vikey-Autoren verbunden und ersetzt Vikey nicht. Beide Apps lassen sich nebeneinander installieren (TKey nutzt eine eigene App-ID, `io.github.tuannvbg.tkey`).
 - Wenn du die Original-App möchtest, nutze Vikey auf [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Wer was gemacht hat
+
+Das lässt sich im Git-Verlauf prüfen: Der letzte Vikey-Commit vor dem Start von TKey ist `ccfce22`; alles danach stammt von TKey.
+
+**Von Vikey übernommen**
+
+- Eingabe-Engine mit Telex und Simple Telex
+- Automatischer Wechsel Englisch/Vietnamesisch und „Englisch für Web und E-Mail“
+- Rechtschreibprüfung, Taste zurückgeben bei ungültigem Wort, moderne Tonsetzung (hoà/hòa)
+- Wortvorschläge, Autokorrektur, automatische Großschreibung
+- Haptisches Feedback und Punkt durch doppeltes Leerzeichen
+- Umgang mit Teencode, Code und Slang; Emoji-Panel mit zweisprachiger Suche
+
+**Von TKey hinzugefügt**
+
+- Notizen, Zwischenablage-Verlauf, Textkürzel
+- Emojis in der Vorschlagsleiste, Phrasenvorschläge, gelernte Wörter, Taschenrechner, Werkzeug für Groß-/Kleinschreibung und Diakritika
+- Eingabearten VNI und gemischt, Tipp-Lektionen, Übungsraum, automatischer Zirkumflex (experimentell)
+- Designs, Zahlenreihe, Entwicklerreihe, Tastengröße, Einhandmodus
+- Taste neben der Leertaste (bei Vikey nur „Tastatur wechseln“; TKey ergänzt Punkt, TKey-Einstellungen, Notizen), Tastentöne und Tippgefühl
+- Tippeffekte, Saisoneffekte, Feste und Feuerwerk
+- Apps, in denen TKey aus ist, Sprache pro App, JSON-Export und -Import
+- 15 Oberflächensprachen, keine Internet-Berechtigung
+
 ## 💡 Warum TKey
 
 Ich nutze Vikey jeden Tag und wollte noch ein paar Dinge direkt auf der Tastatur: schnelle Notizen, einen Blick auf das gerade Kopierte, Kürzel für häufige Phrasen und Emoji-Vorschläge. TKey wurde genau dafür gemacht.
@@ -22,6 +48,10 @@ Ich nutze Vikey jeden Tag und wollte noch ein paar Dinge direkt auf der Tastatur
 ## 🤖 Per Vibe-Coding gebaut
 
 TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei Kotlin, beschrieb Ideen und Logik, testete auf einem echten Gerät und suchte Fehler, während [Perplexity AI](https://www.perplexity.ai) den Code schrieb, auf Basis von Vikey von Tony Dinh. Ich empfehle allen, Vibe-Coding auszuprobieren, weil es zeigt, wie sehr sich KI verbessert, aber wer baut, muss weiterhin testen und für das Ergebnis geradestehen.
+
+<!-- tested-on-real-phone -->
+
+Jede TKey-Funktion wird vor der Veröffentlichung von Tuấn Nguyễn auf einem echten Telefon getestet und selbst debuggt; Perplexity AI hilft beim Schreiben von Code und Dokumentation.
 
 ## ✨ Neue Funktionen
 
@@ -39,6 +69,34 @@ TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei
 | 🔒 Keine Internet-Berechtigung | TKey fordert von Android keine Internet-Berechtigung an, daher kann nichts von dem, was Sie tippen, Ihr Gerät verlassen. Notizen, Kürzel und gelernte Wörter bleiben auf dem Telefon. Prüfen Sie es unter Android-Einstellungen › Apps › TKey › Berechtigungen. |
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert."><br><sub>Android-Bildschirm „App-Berechtigungen“ für TKey: keine Berechtigung erteilt, keine verweigert.</sub></p>
+
+<!-- tkey-news-1.0.42 -->
+## Neu in Version 1.0.42
+
+Wählen Sie Telex, VNI oder den gemischten Stil **Telex + VNI** (beides gleichzeitig). Eine Zeile auf der Tastatur zeigt die aktive Methode. Die Auswahl in den Einstellungen schaltet auf Vietnamesisch um, oder Sie behalten den aktuellen EN/VI-Modus.
+
+Die experimentelle Option **automatisches Schließen** schließt iê, ươ und uô von selbst (tieng1 ergibt tiếng). Probieren Sie sie im Übungsraum auch im ausgeschalteten Zustand und schalten Sie sie nur ein, wenn sie Ihnen gefällt. Wer Telex oder VNI noch nicht kennt, beginnt mit den Lektionen.
+
+## 🆕 Was ist neu in 1.0.42
+
+🎬 **Demovideo**: [Komplettes Walkthrough-Video zu TKey 1.0.42 ansehen (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Tippstil-Umschalter & adaptive Statuszeile**: Schnellmenü für Telex, Simple Telex 1 & 2, VNI und Telex + VNI; adaptive Statusanzeige über der Tastatur.
+- **Vietnamesisch-Tippen lernen**: 19 interaktive Übungen mit Tastenhinweisen, automatischem Fokus und Wiederherstellung des Stils beim Verlassen.
+- **Probierstube für automatische Akzente**: Komplexe Diphthonge (`tiếng`, `người`, `rượu`) ohne manuelle Dachzeichen üben; schneller Wechsel zwischen Telex und VNI.
+- **Feste & Großes Feuerwerk**: 18 Feste mit funkelndem Feuerwerk, goldenem Glanztext und Festtagsgrüßen in 15 Sprachen.
+- **Statuszeile je Fest umschaltbar**: Steuern Sie die Tippstilanzeige individuell für jedes Fest und jede Jahreszeit.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Neujahrsfeuerwerk 2027 in TKey"><br><sub>Feuerwerkseffekte und Festtagsgrüße in TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Tippen lernen"><br><sub>Tippen lernen</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Probierstube (Telex)"><br><sub>Probierstube (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Probierstube (VNI)"><br><sub>Probierstube (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Statusanzeige & VNI"><br><sub>Statusanzeige & VNI</sub></td>
+</tr>
+</table>
 
 ## 🆕 Neu in 1.0.41
 

@@ -1,0 +1,6 @@
+<resources>
+    <string name="style_lang_title">入力方式を選んだとき</string>
+    <string name="style_lang_vi">ベトナム語に切り替える</string>
+    <string name="style_lang_keep">EN/VI を維持する</string>
+    <string name="bn_style_lang_choice">入力方式を選んだとき: ベトナム語に切り替える / EN/VI を維持する</string>
+</resources>

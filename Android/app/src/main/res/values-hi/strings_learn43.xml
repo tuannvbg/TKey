@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex और Simple Telex 2: अकेला w ư लिखता है। Simple Telex 1: अकेला w, w ही रहता है। तीनों में uw, ow और aw से ư, ơ और ă बनते हैं। फ़ोन कीबोर्ड पर [ और ] हमेशा कोष्ठक रहते हैं। VNI: संख्या कुंजियाँ चिह्न लगाती हैं (1–5 स्वर, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 स्वर हटाता है)। Telex + VNI: दोनों एक ही शब्द में चलते हैं।</string>
+    <string name="learn_title">वियतनामी टाइपिंग सीखें</string>
+    <string name="learn_intro">एक शैली चुनें और हर पंक्ति टाइप करें। दबाने वाली कुंजियाँ उसके नीचे दिखाई गई हैं।</string>
+    <string name="learn_marks">चिह्न</string>
+    <string name="learn_tones">स्वर</string>
+    <string name="learn_type_this">यह टाइप करें</string>
+    <string name="learn_keys">कुंजियाँ</string>
+    <string name="learn_field_hint">यहाँ टाइप करें</string>
+    <string name="learn_good">बहुत बढ़िया!</string>
+    <string name="learn_next">आगे</string>
+    <string name="learn_again">मिटाएँ</string>
+    <string name="learn_finish">सभी पाठ पूरे हुए। बढ़िया टाइपिंग!</string>
+    <string name="learn_need_tkey">यहाँ अभ्यास करने के लिए TKey को अपना कीबोर्ड चुनें।</string>
+    <string name="learn_switch_msg">इस पाठ के लिए Telex + VNI शैली चाहिए, जो दोनों स्वीकार करती है।</string>
+    <string name="learn_switch_btn">बदलें</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">टाइपिंग शैली Telex + VNI: एक ही शब्द में दोनों तरह की कुंजियाँ काम करती हैं</string>
+    <string name="bn_learn">वियतनामी टाइपिंग सीखें: सेटिंग्स में Telex और VNI का अभ्यास</string>
+</resources>

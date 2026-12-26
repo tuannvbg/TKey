@@ -54,7 +54,7 @@
     <string name="acknowledgements">ຄຳຂອບໃຈ</string>
     <string name="send_feedback">ສົ່ງຄຳຕິຊົມ</string>
     <string name="version">ເວີຊັນ</string>
-    <string name="footer">ອີງຕາມ Vikey ຂອງ Tony Dinh ເຊິ່ງອີງຕາມໂຄງການໂອເພນຊອດ OpenKey ຂອງ Tuyen Mai. TKey ແມ່ນສາຂາອິດສະຫຼະໂດຍ Tuấn Nguyễn (tuannvbg). ຄຸນສົມບັດໃໝ່ (ບັນທຶກ, ປະຫວັດຄລິບບອດ, ທາງລັດ, ຄຳແນະນຳອີໂມຈິ, ສົ່ງອອກ/ນຳເຂົ້າ, ປຸ່ມການຕັ້ງຄ່າໃນແປ້ນພິມ ແລະ ແອັບທີ່ປິດ TKey) ຂຽນດ້ວຍການຊ່ວຍເຫຼືອຂອງ Perplexity AI. ໂອເພນຊອດພາຍໃຕ້ໃບອະນຸຍາດ GPL-3.0.</string>
+    <string name="footer">ອີງຕາມ Vikey ຂອງ Tony Dinh ເຊິ່ງອີງຕາມໂຄງການໂອເພນຊອດ OpenKey ຂອງ Tuyen Mai. TKey ແມ່ນສາຂາອິດສະຫຼະໂດຍ Tuấn Nguyễn (tuannvbg). ຄຸນສົມບັດໃໝ່ (ບັນທຶກ, ປະຫວັດຄລິບບອດ, ທາງລັດ, ຄຳແນະນຳອີໂມຈິ, ສົ່ງອອກ/ນຳເຂົ້າ, ປຸ່ມການຕັ້ງຄ່າໃນແປ້ນພິມ ແລະ ແອັບທີ່ປິດ TKey) ຂຽນດ້ວຍການຊ່ວຍເຫຼືອຂອງ Perplexity AI. ໂອເພນຊອດພາຍໃຕ້ໃບອະນຸຍາດ GPL-3.0. ທຸກຄຸນສົມບັດຖືກທົດສອບ ແລະ ແກ້ຂໍ້ຜິດພາດດ້ວຍມືຢູ່ເທິງໂທລະສັບຈິງ.</string>
     <string name="onb_start">ເລີ່ມຕົ້ນ</string>
     <string name="onb_continue">ສືບຕໍ່</string>
     <string name="onb_later">ພາຍຫຼັງ</string>

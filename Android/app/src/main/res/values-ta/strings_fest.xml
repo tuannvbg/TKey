@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">விழாக்கள் &amp; வாணவேடிக்கை</string>
+    <string name="fest_list">ஆண்டின் விழாக்கள்</string>
+    <string name="fest_hint">ஒவ்வொரு விழாவையும் இயக்கவும் அல்லது நிறுத்தவும். முன்னோட்டம் எப்போதும் ஆங்கிலத்தில்.</string>
+</resources>

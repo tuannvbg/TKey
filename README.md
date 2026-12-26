@@ -15,6 +15,32 @@
 - TKey is not affiliated with the Vikey authors and does not replace Vikey. The two apps install side by side (TKey uses its own application ID, `io.github.tuannvbg.tkey`).
 - If you want the original app, use Vikey at [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Who built what
+
+You can verify this in the git history: the last Vikey commit before TKey started is `ccfce22`; everything after it is TKey.
+
+**From Vikey (inherited)**
+
+- Typing engine with Telex and Simple Telex
+- Auto English/Vietnamese switching and “English for web, email”
+- Spell check, restore the key when the word is invalid, modern tone placement (hoà/hòa)
+- Word suggestions, auto-correct, auto-capitalise
+- Haptic feedback and the double-space period
+- Teencode, code and slang handling; emoji panel with bilingual search
+
+**Added by TKey**
+
+- Notes, clipboard history and text shortcuts
+- Emoji on the suggestion strip, phrase suggestions, learned words, calculator, case and diacritics tool
+- VNI and mixed typing styles, Typing lessons, Practice room, automatic circumflex (experimental)
+- Themes, number row, developer row, key size, one-handed mode
+- The key beside the space bar (Vikey only had “switch keyboard”; TKey adds period, TKey settings, notes), key sounds and typing feel
+- Typing effects, seasonal effects, festivals and fireworks
+- Apps that turn TKey off, per-app language, JSON export and import
+- 15 interface languages, no Internet permission
+
 ## 💡 Why TKey
 
 I use Vikey every day and wanted a few more things right on the keyboard: quick notes, a look back at what I just copied, text shortcuts for phrases I use often, and emoji suggestions. TKey was made to meet exactly those needs.
@@ -22,6 +48,10 @@ I use Vikey every day and wanted a few more things right on the keyboard: quick 
 ## 🤖 Made by vibe-coding
 
 TKey is vibe-coded: a former professional programmer who is new to Kotlin described the ideas and logic, tested on a real device and debugged, while [Perplexity AI](https://www.perplexity.ai) wrote the code, on top of Vikey by Tony Dinh. I encourage everyone to try vibe-coding, because it shows how much AI is improving, but the person building still has to test and take responsibility for the result.
+
+<!-- tested-on-real-phone -->
+
+Every TKey feature is tested on a real phone and debugged by Tuấn Nguyễn before release; Perplexity AI helps write the code and documentation.
 
 ## ✨ Added features
 
@@ -39,6 +69,34 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 | 🔒 No Internet permission | TKey does not ask Android for the Internet permission, so nothing you type can leave your device. Notes, shortcuts and learned words stay on the phone. You can check it in Android Settings › Apps › TKey › Permissions. |
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android’s App permissions screen for TKey: no permissions allowed, none denied."><br><sub>Android’s App permissions screen for TKey: no permissions allowed, none denied.</sub></p>
+
+<!-- tkey-news-1.0.42 -->
+## What’s new in 1.0.42
+
+Pick one of three typing styles: Telex, VNI, or the mixed **Telex + VNI** style (use both at once). A "Typing style" line on the keyboard shows which one is active, so you no longer have to guess. Choosing a style in Settings switches to Vietnamese, or you can keep the current EN/VI mode.
+
+The experimental **Auto-close marks** option closes iê, ươ and uô by itself (tieng1 gives tiếng), saving key presses. Try it in the try-out room even while it is off, and turn it on only if you like it. If you don’t know Telex or VNI yet, start with the typing lessons.
+
+## 🆕 What’s new in 1.0.42
+
+🎬 **Video walkthrough**: [Watch the full onboarding and feature walkthrough of TKey 1.0.42 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Typing style switcher & Adaptive status**: Quick menu for Telex, Simple Telex 1 & 2, VNI, and Telex + VNI; adaptive status line above the keyboard.
+- **Learn Vietnamese typing (`TypingLessonScreen`)**: 19 interactive practice lines with live key guides, auto-focus on enter, and automatic typing style restoration on exit.
+- **Auto-close marks try-out room (`SmartRoomScreen`)**: Practice typing complex diphthongs (`tiếng`, `người`, `rượu`) without manual roof accents; instant tab switcher between Telex and VNI.
+- **Festivals & Grand Fireworks**: 18 Vietnamese and international festivals with grand fireworks, glowing golden text effects, and multilingual greetings.
+- **Per-festival typing style line**: Easily toggle the typing style indicator independently for each festival and season.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Happy New Year 2027 grand fireworks effect in TKey"><br><sub>Grand fireworks effect and festive greetings on TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Learn Vietnamese typing"><br><sub>Learn Vietnamese typing</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Try-out room (Telex)"><br><sub>Try-out room (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Try-out room (VNI)"><br><sub>Try-out room (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Typing style & VNI"><br><sub>Typing style & VNI</sub></td>
+</tr>
+</table>
 
 ## 🆕 What’s new in 1.0.41
 
@@ -72,6 +130,19 @@ Pick TKey’s language in its settings.
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
+
+## ⌨️ Typing style and language
+
+Picking a typing style (Telex, Simple Telex, VNI or Telex + VNI) means you want to type Vietnamese, so TKey switches the keyboard to **VI** at once. You do not have to tap the EN/VI key as well.
+
+<table>
+<tr><td align="center" width="25%"><img src="docs/images/style-1-en-telex.jpg" width="170" alt="Settings and keyboard both in English, typing style Telex"><br><sub>1. Both in EN, style Telex</sub></td><td align="center" width="25%"><img src="docs/images/style-2-menu.jpg" width="170" alt="The Typing style menu"><br><sub>2. Open Typing style</sub></td><td align="center" width="25%"><img src="docs/images/style-3-vni-switches-to-vi.jpg" width="170" alt="VNI picked and the keyboard shows VI"><br><sub>3. Pick VNI: the keyboard shows VI</sub></td><td align="center" width="25%"><img src="docs/images/style-4-typing-vietnamese.jpg" width="170" alt="Typing Việt Nam with the VNI style"><br><sub>4. Type Vietnamese at once</sub></td></tr>
+</table>
+
+- The keyboard follows the setting, even while it is on screen.
+- The typing style and the language stay two separate settings: you can go back to EN with one tap, and the style is kept for when you return to VI.
+- Switching the keyboard to VI always types with the chosen style (Telex or VNI), as with Vietnamese input on a PC.
+- Apps that hold a language (a language per app) are not affected.
 
 ## 🔄 Auto English/Vietnamese switching
 

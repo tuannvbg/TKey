@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">入力スタイルを表示</string>
+    <string name="typing_status_tip">キーボードの左上の小さな行に、使用中の入力スタイル（Telex、VNI、Telex + VNI）と記号の自動閉じのオン・オフが表示されます。選んだ設定を忘れないためです。オフにすると候補バーは通常の高さに戻ります。 ベトナム語で入力しているときだけ表示され。祝祭の日は、その祝祭ごとのスイッチに従います。</string>
+    <string name="kb_status">入力スタイル：%1$s</string>
+    <string name="kb_status_smart">%1$s + 記号の自動閉じ</string>
+    <string name="bn_status">キーボードに入力スタイルの行を表示（設定でオフにできます）</string>
+</resources>

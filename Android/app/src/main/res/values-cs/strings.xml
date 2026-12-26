@@ -54,7 +54,7 @@
     <string name="acknowledgements">Poděkování</string>
     <string name="send_feedback">Odeslat zpětnou vazbu</string>
     <string name="version">Verze</string>
-    <string name="footer">Založeno na Vikey od Tony Dinha, která vychází z open-source projektu OpenKey od Tuyen Mai. TKey je nezávislá větev od Tuấn Nguyễn (tuannvbg). Nové funkce (poznámky, historie schránky, zkratky, návrhy emoji, export/import, tlačítko nastavení na klávesnici a aplikace bez TKey) vznikly s pomocí Perplexity AI. Open source pod licencí GPL-3.0.</string>
+    <string name="footer">Založeno na Vikey od Tony Dinha, která vychází z open-source projektu OpenKey od Tuyen Mai. TKey je nezávislá větev od Tuấn Nguyễn (tuannvbg). Nové funkce (poznámky, historie schránky, zkratky, návrhy emoji, export/import, tlačítko nastavení na klávesnici a aplikace bez TKey) vznikly s pomocí Perplexity AI. Open source pod licencí GPL-3.0. Každá funkce je ručně testována a laděna na skutečném telefonu.</string>
     <string name="onb_start">Začít</string>
     <string name="onb_continue">Pokračovat</string>
     <string name="onb_later">Později</string>

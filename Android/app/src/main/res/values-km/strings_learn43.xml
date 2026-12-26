@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex និង Simple Telex 2៖ w តែម្នាក់ឯងវាយជា ư។ Simple Telex 1៖ w តែម្នាក់ឯងនៅតែជា w។ ក្នុងទាំងបី uw, ow និង aw វាយជា ư, ơ និង ă។ នៅលើក្តារចុចទូរសព្ទ [ និង ] តែងតែជាវង់ក្រចក។ VNI៖ គ្រាប់ចុចលេខវាយសញ្ញា (1–5 សម្លេង, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 លុបសម្លេង)។ Telex + VNI៖ ប្រើបានទាំងពីរក្នុងពាក្យតែមួយ។</string>
+    <string name="learn_title">រៀនវាយអក្សរវៀតណាម</string>
+    <string name="learn_intro">ជ្រើសរើសរបៀប ហើយវាយគ្រប់ជួរ។ គ្រាប់ចុចដែលត្រូវចុចបង្ហាញនៅខាងក្រោម។</string>
+    <string name="learn_marks">សញ្ញា</string>
+    <string name="learn_tones">សម្លេង</string>
+    <string name="learn_type_this">សូមវាយ</string>
+    <string name="learn_keys">គ្រាប់ចុច</string>
+    <string name="learn_field_hint">វាយនៅទីនេះ</string>
+    <string name="learn_good">ល្អណាស់!</string>
+    <string name="learn_next">បន្ទាប់</string>
+    <string name="learn_again">សម្អាត</string>
+    <string name="learn_finish">បានបញ្ចប់មេរៀនទាំងអស់។ វាយបានល្អ!</string>
+    <string name="learn_need_tkey">សូមជ្រើស TKey ជាក្តារចុចរបស់អ្នក ដើម្បីហាត់នៅទីនេះ។</string>
+    <string name="learn_switch_msg">មេរៀននេះត្រូវការរបៀប Telex + VNI ដែលទទួលបានទាំងពីរ។</string>
+    <string name="learn_switch_btn">ប្តូរ</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">របៀបវាយ Telex + VNI៖ គ្រាប់ចុចទាំងពីរប្រភេទប្រើបានក្នុងពាក្យតែមួយ</string>
+    <string name="bn_learn">រៀនវាយអក្សរវៀតណាម៖ ហាត់ Telex និង VNI នៅក្នុងការកំណត់</string>
+</resources>

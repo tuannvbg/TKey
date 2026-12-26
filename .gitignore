@@ -23,3 +23,7 @@ Windows/installer/mkinst.cmd
 Windows/Tests/livetest.out
 Tools/suggest/AppleRef/AppleRef.xcodeproj/
 __pycache__/
+patch_*.py
+*.bak
+docs_tmp/
+payload/

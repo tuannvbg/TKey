@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">显示输入方式</string>
+    <string name="typing_status_tip">键盘左上角的一行小字会显示当前的输入方式（Telex、VNI、Telex + VNI）以及是否开启自动闭合符号，免得忘记自己选了什么。关闭后，候选栏恢复正常高度。 仅在输入越南语时显示，节日期间则按该节日自己的开关决定。</string>
+    <string name="kb_status">输入方式：%1$s</string>
+    <string name="kb_status_smart">%1$s + 自动闭合符号</string>
+    <string name="bn_status">键盘上显示输入方式一行（可在设置中关闭）</string>
+</resources>

@@ -51,7 +51,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
     private var languageBeforeLock: Int? = null   // the language to go back to when the app in front is not one with a held language (AppLangLock)
     private var lockedApp = false   // the app in front holds a language: what is switched there is not saved as the user's own
     private var wordPrefix = StringBuilder()
-    private var vni = false   // Settings.TELEX_STYLE 3: the number keys type the marks (VNI)
+    private var vni = false   // Settings.TELEX_STYLE 3 (VNI) or 4 (Telex + VNI): the number keys type marks, so the strip reads the word on screen
     private val wordXs = ArrayList<Float>(); private val wordYs = ArrayList<Float>()
     private var wordCaps = 0
     private var candidates: List<Candidate> = emptyList()
@@ -172,8 +172,15 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
 
     private val visPrefsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == Settings.LANGUAGE && ::driver.isInitialized && !lockedApp) {   // the app switched the language (a typing style was picked)
+            val l = Settings.prefs(this).getInt(Settings.LANGUAGE, 1)
+            if (l != driver.language) { driver.language = l; driver.resetContext(); clearWord(); if (shown && ::keyboard.isInitialized) refresh() }
+        }
+        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS || key == Settings.SMART_TRIAL || key == Settings.SEASON_STATUS || key?.startsWith(Festivals.STATUS_PREFIX) == true) {
+            typingStatusWanted = Settings.prefs(this).getBoolean(Settings.TYPING_STATUS, true); statusLabel = typingStatusLabel(); updateStatus()
+        }
         if (!shown) return@OnSharedPreferenceChangeListener
-        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON) applyVisualizer()
+        if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key?.startsWith(Festivals.PREFIX) == true || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
     }
 
     private fun applyVisualizer() {
@@ -182,6 +189,38 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         v.style = VisualizerView.Style.values()[p.getInt(Settings.VISUALIZER, 0).coerceIn(0, 4)]
         v.mode = p.getInt(Settings.VISUALIZER_MODE, 0)
         v.themeIndex = p.getInt(Settings.VISUALIZER_THEME, 0)
+        Festivals.refresh(p)
+        if (::keyboard.isInitialized) { val bg = keyboard.background; v.onLight = (0.299 * android.graphics.Color.red(bg) + 0.587 * android.graphics.Color.green(bg) + 0.114 * android.graphics.Color.blue(bg)) / 255.0 > 0.55 }
+        val sv = p.getInt(Settings.VISUALIZER_SEASON, 0)
+        v.season = when (sv) {
+            0 -> {
+                val hk = SeasonalEffect.activeKey(java.util.Calendar.getInstance())
+                if (hk != null && !SeasonalEffect.dismissedToday(p, hk)) FireworksStyles.resolve(SeasonalEffect.seasonFor(hk), p, Festivals.byId(hk)?.shapesOK ?: true) else VisualizerView.Season.NONE
+            }
+            2 -> VisualizerView.Season.SNOW
+            3 -> VisualizerView.Season.CONFETTI
+            4 -> VisualizerView.Season.FIREWORKS
+            6 -> VisualizerView.Season.FIREWORKS_GRAND
+            7 -> VisualizerView.Season.FIREWORKS_TKEY
+            5 -> VisualizerView.Season.BLOSSOM
+            else -> VisualizerView.Season.NONE
+        }
+        val nowC = java.util.Calendar.getInstance()
+        val fk = if (sv == 0) SeasonalEffect.activeKey(nowC)?.takeIf { !SeasonalEffect.dismissedToday(p, it) } else null
+        festKeyShown = fk
+        v.greeting = fk?.let { SeasonalEffect.greeting(it, UiLocale.language(this)) }
+        v.bigText = fk?.let { SeasonalEffect.yearText(it, nowC) }
+        if (sv == 6 || sv == 7) {
+            v.greeting = SeasonalEffect.greetingDrawable("newyear", UiLocale.language(this))
+            v.bigText = SeasonalEffect.yearText("newyear", nowC)
+        }
+        v.greetingList = (if (sv == 6 || sv == 7) "newyear" else fk)?.let { SeasonalEffect.greetingList(it, UiLocale.language(this)) }
+        v.tone = Festivals.byId(fk)?.tone ?: 0
+        v.shapeTheme = Festivals.byId(fk)?.shapeTheme ?: 0
+        v.zodiac = if (Festivals.byId(fk)?.shapeTheme == 1) SeasonalEffect.yearText("tet", nowC)?.toIntOrNull()?.let { SeasonalEffect.zodiacEmoji(it) }?.takeIf { android.graphics.Paint().hasGlyph(it) } else null
+        val nyEnd = java.util.Calendar.getInstance().apply { set(nowC.get(java.util.Calendar.YEAR) + 1, 0, 1, 0, 0, 0); set(java.util.Calendar.MILLISECOND, 0) }
+        v.countdownTo = if (fk == "newyear" && nowC.get(java.util.Calendar.MONTH) == 11) nyEnd.timeInMillis else 0L
+        updateStatus()   // a festive effect fills the top: no line then
     }
 
     override fun onCreateInputView(): View {
@@ -209,11 +248,38 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         root.addView(keyboard, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, heightPx()))
         visualizer = VisualizerView(this)
         root.addView(visualizer, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (52 * resources.displayMetrics.density).toInt(), android.view.Gravity.TOP))
+        applyVisualizerLayout()
         handBar = OneHandBar(this, { setHand(if (oneHand == 1) 2 else 1) }, { setHand(0) })
         handBar.visibility = View.GONE
         root.addView(handBar, FrameLayout.LayoutParams(0, heightPx()))
         emojiView = null; notesView = null; notesTyping = false; notesFromKey = false
         return root
+    }
+
+    private fun applyVisualizerLayout() {
+        val v = visualizer ?: return
+        val k = keyboard ?: return
+        val d = resources.displayMetrics.density
+        val layerPref = Settings.prefs(this).getInt(Settings.VISUALIZER_LAYER, 0)
+        // a season effect (a festival day, or one the user picked) takes its own band above the keys; the strip layer is for the music bars
+        val layer = if (v.season != VisualizerView.Season.NONE && layerPref == 0) 2 else layerPref
+        v.showFestiveText = layer != 1
+        val band = (48 * d).toInt()
+        (k.layoutParams as? FrameLayout.LayoutParams)?.let {
+            it.topMargin = if (layer == 2 && (v.style != VisualizerView.Style.OFF || v.season != VisualizerView.Season.NONE)) band else 0   // no effect: no empty band
+            k.layoutParams = it
+        }
+        val lp = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            when (layer) {
+                1 -> heightPx()
+                2 -> band + ((52 + KeyboardView.statusH(compact)) * d).toInt()
+                else -> ((52 + KeyboardView.statusH(compact)) * d).toInt()
+            }
+        )
+        lp.gravity = android.view.Gravity.TOP
+        v.layoutParams = lp
+        v.bringToFront()
     }
 
     private var navInset = 0   // the system bar under the keys (px), kept for the next view
@@ -300,6 +366,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         shown = true
         if (!::keyboard.isInitialized) return
         applyVisualizer()
+        applyVisualizerLayout()
         visualizer?.resumeAnimation()
         keyboard.animatesLanguage = true
         SuggestLM.warmUp(vietnameseFirst = driver.language == 1) { scheduleSuggestions() }
@@ -347,7 +414,8 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.pauseAfterManual = if (b(Settings.PAUSE_AFTER_MANUAL)) 5.0 else 0.0
         driver.modernOrthography = b(Settings.MODERN_ORTHOGRAPHY)
         driver.telexStyle = p.getInt(Settings.TELEX_STYLE, 0)
-        vni = p.getInt(Settings.TELEX_STYLE, 0) == 3
+        driver.smartMarks = b(Settings.SMART_MARKS) || (b(Settings.SMART_TRIAL) && currentInputEditorInfo?.packageName == packageName)   // the try-out room: on only in TKey's own fields
+        vni = p.getInt(Settings.TELEX_STYLE, 0).let { it == 3 || it == 4 }
         driver.spelling = b(Settings.SPELLING)
         driver.restoreIfInvalid = b(Settings.RESTORE_IF_INVALID)
         driver.applySettings()
@@ -381,6 +449,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         KeyboardView.barOn = (suggestionsOn || autoCorrectOn) && !excludedApp   // no strip where TKey is off
         Diag.on = b(Settings.DIAGNOSTICS)
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null
+        typingStatusWanted = b(Settings.TYPING_STATUS)
+        statusLabel = typingStatusLabel()
+        updateStatus()
         keyboard.haptics = haptics
         keyboard.keySound = b(Settings.KEY_SOUND)
         keyboard.spaceFeedback = p.getInt(Settings.SPACE_FEEDBACK, 0).coerceIn(0, 3)
@@ -396,6 +467,38 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         oneHand = p.getInt(Settings.ONE_HAND, 0).coerceIn(0, 2)
         spaceBrand = p.getInt(Settings.SPACE_LABEL, 0) == 0
         applyHeight()
+        applyVisualizerLayout()   // the effect covers the strip: it is as much taller as the status line
+    }
+
+    private var typingStatusWanted = true
+    private var statusLabel: String? = null
+    private var festKeyShown: String? = null   // the festival whose effect is on the keyboard now (null: none, or an effect the user picked)
+
+    /** The typing-style line shows only while typing Vietnamese (English has no style to tell). Under a festive effect it follows that festival's own switch (on by default); under an effect the user picked it follows the switch under the season row (on by default). */
+    private fun updateStatus() {
+        if (!::keyboard.isInitialized) return
+        val festive = (visualizer?.season ?: VisualizerView.Season.NONE) != VisualizerView.Season.NONE
+        val sp = Settings.prefs(this)
+        val festOk = festive && (festKeyShown?.let { Festivals.statusOn(sp, it) }
+            ?: (sp.getInt(Settings.VISUALIZER_SEASON, 0) >= 2 && sp.getBoolean(Settings.SEASON_STATUS, true)))
+        val on = typingStatusWanted && (!festive || festOk)
+        val changed = KeyboardView.statusOn != on
+        KeyboardView.statusOn = on
+        keyboard.statusText = if (on && driver.language == 1) (statusLabel ?: typingStatusLabel().also { statusLabel = it }) else null
+        if (changed) { applyHeight(); applyVisualizerLayout() }
+    }
+
+    /** "Typing style: Telex + VNI + auto-close marks": what the user picked, in the app's language. */
+    private fun typingStatusLabel(): String {
+        val name = when (Settings.prefs(this).getInt(Settings.TELEX_STYLE, 0)) {
+            1 -> str(R.string.telex_simple1)
+            2 -> str(R.string.telex_simple2)
+            3 -> "VNI"
+            4 -> "Telex + VNI"
+            else -> "Telex"
+        }
+        val full = if (Settings.bool(this, Settings.SMART_MARKS)) String.format(str(R.string.kb_status_smart), name) else name
+        return String.format(str(R.string.kb_status), full)
     }
 
     private val isWebField: Boolean get() {
@@ -502,6 +605,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         emojiView?.let { it.setBackgroundColor(keyboard.background) }
         keyboard.languageTitle = if (spaceBrand) "TKey" else if (driver.language == 1) "Tiếng Việt" else "English"
         keyboard.languageShort = if (driver.language == 1) "VI" else "EN"
+        updateStatus()   // English: hide the label without resizing
         val (title, blue) = returnTitle()
         keyboard.returnTitle = title; keyboard.returnIsBlue = blue
         emojiView?.dark = keyboard.dark

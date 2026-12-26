@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vis_fireworks_basic">Простыя феерверкі</string>
+    <string name="vis_fireworks_grand">Пашыраны феерверк</string>
+    <string name="vis_fireworks_tkey">Феерверк TKey</string>
+</resources>

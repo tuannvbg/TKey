@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex と Simple Telex 2:w 単独で ư になります。Simple Telex 1:w 単独は w のままです。3 方式とも uw、ow、aw は ư、ơ、ă になります。スマホのキーボードでは [ と ] は常に括弧です。 VNI：数字キーで記号を入力します（1〜5 は声調、6 â ê ô、7 ơ ư、8 ă、9 đ、0 で声調を消去）。Telex + VNI：同じ単語内で両方を使えます。</string>
+    <string name="learn_title">ベトナム語入力を学ぶ</string>
+    <string name="learn_intro">スタイルを選んで、各行を入力します。押すキーは行の下に表示されます。</string>
+    <string name="learn_marks">記号</string>
+    <string name="learn_tones">声調</string>
+    <string name="learn_type_this">入力してください</string>
+    <string name="learn_keys">キー</string>
+    <string name="learn_field_hint">ここに入力</string>
+    <string name="learn_good">よくできました！</string>
+    <string name="learn_next">次へ</string>
+    <string name="learn_again">消去</string>
+    <string name="learn_finish">すべてのレッスンが完了しました。お見事です！</string>
+    <string name="learn_need_tkey">ここで練習するには、キーボードに TKey を選んでください。</string>
+    <string name="learn_switch_msg">このレッスンには、両方を受け付ける Telex + VNI スタイルが必要です。</string>
+    <string name="learn_switch_btn">切り替える</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">入力スタイル Telex + VNI：同じ単語内で両方のキーが使えます</string>
+    <string name="bn_learn">ベトナム語入力を学ぶ：設定で Telex と VNI を練習</string>
+</resources>

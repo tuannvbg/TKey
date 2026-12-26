@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ Telex அல்லது VNI இன்னும் தெரியாதா? இந்த அம்சத்தை முயல வேண்டாம்: இது நிலையான தட்டச்சு முறையைக் கெடுத்து குழப்பக்கூடும். முதலில் நிலையான முறையைக் கற்றுக்கொள்ளுங்கள்.</string>
+    <string name="smart_learn_btn">நிலையான தட்டச்சு கற்க</string>
+</resources>

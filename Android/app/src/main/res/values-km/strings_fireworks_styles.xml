@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vis_fireworks_basic">កាំជ្រួចធម្មតា</string>
+    <string name="vis_fireworks_grand">កាំជ្រួចកម្រិតខ្ពស់</string>
+    <string name="vis_fireworks_tkey">កាំជ្រួច TKey</string>
+</resources>

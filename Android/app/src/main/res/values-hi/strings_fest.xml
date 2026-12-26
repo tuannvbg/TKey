@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">त्योहार और आतिशबाजी</string>
+    <string name="fest_list">साल के त्योहार</string>
+    <string name="fest_hint">हर त्योहार को चालू या बंद करें। पूर्वावलोकन हमेशा अंग्रेज़ी में है।</string>
+</resources>

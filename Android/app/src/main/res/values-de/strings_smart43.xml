@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">Zeichen automatisch schließen (Beta)</string>
+    <string name="smart_marks_tip">ie, ye und uou werden von selbst zu iê, yê und ươu (tiếng, việc, rượu). Bei uo vor c, i, m, n, ng, p, t wählt die Wortliste uô oder ươ (cuộc, được, xuống, xương), und der getippte Ton kann die Wahl ändern. Selbst getippte Zeichen bleiben unberührt. Nicht für Text ohne Akzente.</string>
+    <string name="bn_smart">Zeichen automatisch schließen (Beta): iê, ươ und uô schließen sich selbst, z. B. tieng1, duocj, cuoc5</string>
+    <string name="smart_note">Das ist ein Experiment von TKey. Auch wenn du Telex oder VNI schon gut tippst: Probier es aus, dieselben Wörter mit weniger Tasten. Noch nicht zufrieden? Sag uns Bescheid 🤷</string>
+    <string name="smart_room_btn">Übungsraum</string>
+    <string name="room_title">Übungsraum</string>
+    <string name="room_intro">Tippe jede Zeile mit eingeschaltetem automatischem Schließen, in Telex, VNI oder beidem. Die Punktzahl ist der Anteil richtiger Zeilen.</string>
+    <string name="room_need_on">Der Übungsraum braucht das automatische Schließen der Zeichen.</string>
+    <string name="room_turn_on">Einschalten</string>
+    <string name="room_result">Punkte: %1$d / 100</string>
+    <string name="room_summary">%1$d von %2$d Zeilen richtig · %3$d s · %4$d Zeichen pro Minute</string>
+    <string name="room_skip">Überspringen</string>
+    <string name="room_again">Nochmal</string>
+</resources>

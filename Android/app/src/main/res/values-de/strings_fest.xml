@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">Feste &amp; Feuerwerk</string>
+    <string name="fest_list">Feste im Jahr</string>
+    <string name="fest_hint">Jedes Fest ein- oder ausschalten. Vorschauen sind immer auf Englisch.</string>
+</resources>

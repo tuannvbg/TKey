@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">Afficher le style de saisie</string>
+    <string name="typing_status_tip">Une petite ligne en haut à gauche du clavier indique le style de saisie actif (Telex, VNI, Telex + VNI) et si la fermeture auto des signes est activée, pour ne jamais oublier votre choix. Désactivée, la barre de suggestions retrouve sa hauteur normale. Elle n’apparaît qu’en mode vietnamien, et les jours de fête elle suit le réglage propre à chaque fête.</string>
+    <string name="kb_status">Style de saisie : %1$s</string>
+    <string name="kb_status_smart">%1$s + fermeture auto des signes</string>
+    <string name="bn_status">Ligne du style de saisie sur le clavier (désactivable dans les Réglages)</string>
+</resources>

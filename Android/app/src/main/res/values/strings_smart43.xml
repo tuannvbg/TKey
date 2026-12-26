@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">Auto-close marks (beta)</string>
+    <string name="smart_marks_tip">ie, ye and uou become iê, yê and ươu on their own (tiếng, việc, rượu). For uo before c, i, m, n, ng, p, t the word list picks uô or ươ (cuộc, được, xuống, xương), and the tone you type can change the pick. Marks you type yourself are never changed. Not for writing without accents.</string>
+    <string name="bn_smart">Auto-close marks (beta): iê, ươ and uô close by themselves, as in tieng1, duocj, cuoc5</string>
+    <string name="smart_note">This is an experiment from TKey. Even if you already type Telex or VNI well, come and try it: the same words with fewer keys. Not happy with something yet? Tell us what you think 🤷</string>
+    <string name="smart_room_btn">Try-out room</string>
+    <string name="room_title">Try-out room</string>
+    <string name="room_intro">Type each line with Auto-close marks on, in Telex, VNI or both. Your score is the share of lines you get right.</string>
+    <string name="room_need_on">The try-out room needs Auto-close marks turned on.</string>
+    <string name="room_turn_on">Turn on</string>
+    <string name="room_result">Score: %1$d / 100</string>
+    <string name="room_summary">%1$d of %2$d lines right · %3$d s · %4$d characters per minute</string>
+    <string name="room_skip">Skip</string>
+    <string name="room_again">Play again</string>
+</resources>

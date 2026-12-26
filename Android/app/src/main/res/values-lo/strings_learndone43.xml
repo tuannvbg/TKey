@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">ພິມຖືກທັນທີ ບໍ່ໄດ້ລຶບ: %1$d / %2$d ແຖວ</string>
+    <string name="learn_msg_top">ຮອບທີ່ສົມບູນແບບ ບໍ່ມີແຖວໃດຕ້ອງລຶບ! 🥳 ພ້ອມເຂົ້າຫ້ອງທົດລອງແລ້ວບໍ? ⏭️</string>
+    <string name="learn_msg_ok">ຮຽນຄົບທຸກບົດແລ້ວ ເກັ່ງຫຼາຍ! 🎉 ບາງແຖວຕ້ອງພະຍາຍາມຄັ້ງທີສອງ ນິ້ວມືກໍຮຽນຮູ້ແບບນີ້ແຫຼະ 💪 ເລີ່ມໃໝ່ເວລາໃດກໍໄດ້ ຫຼື ໄປຫ້ອງທົດລອງ ⏭️</string>
+    <string name="learn_restart">ເລີ່ມໃໝ່</string>
+</resources>

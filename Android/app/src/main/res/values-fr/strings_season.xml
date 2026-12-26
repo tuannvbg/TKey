@@ -14,5 +14,10 @@
     <string name="season_today">Aujourd\'hui, c\'est %1$s</string>
     <string name="season_off_today">Désactiver aujourd\'hui</string>
     <string name="visualizer_season">Effet saisonnier de frappe</string>
-    <string name="visualizer_season_tip">Choisissez un effet, ou Auto pour suivre le calendrier.</string>
+    <string name="visualizer_season_tip">Choisissez un effet, ou Auto pour suivre le calendrier. Le message suit la langue de l’appli. Si le téléphone ne peut pas afficher cette écriture, il s’affiche en anglais.</string>
+    <string name="visualizer_layer">Couche de particules</string>
+    <string name="visualizer_layer_strip">Bande de suggestions</string>
+    <string name="visualizer_layer_full">Clavier entier</string>
+    <string name="visualizer_layer_above">Au-dessus du clavier</string>
+    <string name="visualizer_layer_tip">Où apparaissent les particules.</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">बिना मिटाए सीधे सही: %2$d में से %1$d पंक्तियाँ</string>
+    <string name="learn_msg_top">बिल्कुल सही दौर, एक भी पंक्ति नहीं मिटानी पड़ी! 🥳 अभ्यास कक्ष के लिए तैयार? ⏭️</string>
+    <string name="learn_msg_ok">सभी पाठ पूरे हुए, शाबाश! 🎉 कुछ पंक्तियाँ दूसरी बार में बनीं, उँगलियाँ ऐसे ही सीखती हैं 💪 जब चाहें फिर से शुरू करें, या अभ्यास कक्ष चलें ⏭️</string>
+    <string name="learn_restart">फिर से शुरू</string>
+</resources>

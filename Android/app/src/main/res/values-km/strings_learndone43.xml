@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">វាយត្រូវភ្លាមៗ មិនបានលុប៖ %1$d / %2$d ជួរ</string>
+    <string name="learn_msg_top">ជុំល្អឥតខ្ចោះ គ្មានជួរណាត្រូវលុបទេ! 🥳 ត្រៀមខ្លួនចូលបន្ទប់សាកល្បងហើយឬនៅ? ⏭️</string>
+    <string name="learn_msg_ok">បានបញ្ចប់មេរៀនទាំងអស់ ពូកែណាស់! 🎉 ជួរខ្លះត្រូវព្យាយាមលើកទីពីរ ម្រាមដៃរៀនបែបនេះឯង 💪 ចាប់ផ្តើមឡើងវិញពេលណាក៏បាន ឬទៅបន្ទប់សាកល្បង ⏭️</string>
+    <string name="learn_restart">ចាប់ផ្តើមឡើងវិញ</string>
+</resources>

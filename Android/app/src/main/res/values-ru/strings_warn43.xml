@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ Ещё не умеете печатать в Telex или VNI? Не пробуйте эту функцию: она ломает стандартный набор и может запутать. Сначала освойте стандартный набор.</string>
+    <string name="smart_learn_btn">Освоить стандартный набор</string>
+</resources>

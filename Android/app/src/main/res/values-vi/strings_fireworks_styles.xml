@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vis_fireworks_basic">Pháo hoa cơ bản</string>
+    <string name="vis_fireworks_grand">Pháo hoa nâng cao</string>
+    <string name="vis_fireworks_tkey">Pháo hoa TKey</string>
+</resources>

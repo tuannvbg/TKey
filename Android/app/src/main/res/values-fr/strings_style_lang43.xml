@@ -1,0 +1,6 @@
+<resources>
+    <string name="style_lang_title">Au choix du style de saisie</string>
+    <string name="style_lang_vi">Passer au vietnamien</string>
+    <string name="style_lang_keep">Conserver EN/VI</string>
+    <string name="bn_style_lang_choice">Au choix du style de saisie: Passer au vietnamien / Conserver EN/VI</string>
+</resources>

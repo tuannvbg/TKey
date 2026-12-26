@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex a Simple Telex 2: samotné w napíše ư. Simple Telex 1: samotné w zůstane w. Ve všech třech uw, ow a aw napíší ư, ơ a ă. Na klávesnici telefonu jsou [ a ] vždy závorky. VNI: číslice zadávají značky (1–5 tóny, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 tón odstraní). Telex + VNI: oba způsoby fungují v jednom slově.</string>
+    <string name="learn_title">Naučte se psát vietnamsky</string>
+    <string name="learn_intro">Vyberte styl a opisujte řádky. Klávesy ke stisku jsou zobrazeny pod nimi.</string>
+    <string name="learn_marks">Značky</string>
+    <string name="learn_tones">Tóny</string>
+    <string name="learn_type_this">Napište</string>
+    <string name="learn_keys">Klávesy</string>
+    <string name="learn_field_hint">Pište sem</string>
+    <string name="learn_good">Výborně!</string>
+    <string name="learn_next">Další</string>
+    <string name="learn_again">Vymazat</string>
+    <string name="learn_finish">Všechny lekce hotovy. Pěkně napsáno!</string>
+    <string name="learn_need_tkey">Vyberte TKey jako klávesnici, abyste si zde mohli cvičit.</string>
+    <string name="learn_switch_msg">Tato lekce vyžaduje styl Telex + VNI, který přijímá oba.</string>
+    <string name="learn_switch_btn">Přepnout</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">Styl psaní Telex + VNI: oba druhy kláves fungují v jednom slově</string>
+    <string name="bn_learn">Naučte se psát vietnamsky: procvičování Telex a VNI v Nastavení</string>
+</resources>

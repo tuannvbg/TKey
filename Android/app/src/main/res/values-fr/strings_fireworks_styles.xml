@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vis_fireworks_basic">Feu d’artifice simple</string>
+    <string name="vis_fireworks_grand">Feu d’artifice avancé</string>
+    <string name="vis_fireworks_tkey">Feu d’artifice TKey</string>
+</resources>

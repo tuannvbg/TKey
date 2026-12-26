@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ Vous ne connaissez pas encore Telex ou VNI ? N’essayez pas ceci : cela perturbe la saisie standard et peut vous embrouiller. Apprenez d’abord la saisie standard.</string>
+    <string name="smart_learn_btn">Apprendre la saisie standard</string>
+</resources>

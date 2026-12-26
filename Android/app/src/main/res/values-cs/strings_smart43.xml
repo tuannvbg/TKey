@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">Automatické uzavření značek (beta)</string>
+    <string name="smart_marks_tip">ie, ye a uou se samy změní na iê, yê a ươu (tiếng, việc, rượu). U uo před c, i, m, n, ng, p, t vybere uô nebo ươ seznam slov (cuộc, được, xuống, xương) a zadaný tón může volbu změnit. Značky zadané ručně se nikdy nemění. Nehodí se pro psaní bez diakritiky.</string>
+    <string name="bn_smart">Automatické uzavření značek (beta): iê, ươ a uô se zavírají samy, např. tieng1, duocj, cuoc5</string>
+    <string name="smart_note">Toto je experiment TKey. I když už píšete Telex nebo VNI dobře, zkuste to: stejná slova s méně klávesami. Něco se vám nelíbí? Napište nám 🤷</string>
+    <string name="smart_room_btn">Zkušební místnost</string>
+    <string name="room_title">Zkušební místnost</string>
+    <string name="room_intro">Opisujte každý řádek se zapnutým automatickým uzavíráním značek v Telexu, VNI nebo obojím. Skóre je podíl správných řádků.</string>
+    <string name="room_need_on">Zkušební místnost potřebuje zapnuté automatické uzavírání značek.</string>
+    <string name="room_turn_on">Zapnout</string>
+    <string name="room_result">Skóre: %1$d / 100</string>
+    <string name="room_summary">Správně %1$d z %2$d řádků · %3$d s · %4$d znaků za minutu</string>
+    <string name="room_skip">Přeskočit</string>
+    <string name="room_again">Znovu</string>
+</resources>

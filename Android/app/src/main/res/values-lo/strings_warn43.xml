@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ ຍັງບໍ່ຮູ້ພິມ Telex ຫຼື VNI ບໍ? ກະລຸນາຢ່າລອງຄຸນສົມບັດນີ້: ມັນເຮັດໃຫ້ວິທີພິມມາດຕະຖານເສຍ ແລະ ອາດເຮັດໃຫ້ສັບສົນ. ຮຽນວິທີພິມມາດຕະຖານກ່ອນ.</string>
+    <string name="smart_learn_btn">ຮຽນພິມມາດຕະຖານ</string>
+</resources>

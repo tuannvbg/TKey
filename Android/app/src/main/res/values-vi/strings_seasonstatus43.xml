@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">Hiện dòng báo kiểu gõ dưới hiệu ứng bạn đã chọn ở trên. Chỉ áp dụng cho hiệu ứng do bạn tự chọn, không áp dụng khi để Tự động hoặc Tắt. Mỗi lễ hội có công tắc riêng.</string>
+    <string name="bn_season_status">Hiệu ứng tự chọn: công tắc hiện dòng báo kiểu gõ dưới hiệu ứng bạn chọn (mặc định bật)</string>
+</resources>

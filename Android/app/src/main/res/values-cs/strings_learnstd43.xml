@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_standard_note">Lekce používají standardní psaní: TKey nastaví styl psaní na Telex nebo VNI podle zvolené karty a vypne automatické uzavírání značek.</string>
+</resources>

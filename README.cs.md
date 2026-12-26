@@ -15,6 +15,32 @@
 - TKey není nijak spojen s autory Vikey a Vikey nenahrazuje. Obě aplikace lze nainstalovat vedle sebe (TKey má vlastní ID aplikace `io.github.tuannvbg.tkey`).
 - Pokud chcete původní aplikaci, použijte Vikey na [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Kdo co udělal
+
+Ověřit to můžete v historii gitu: poslední commit Vikey před začátkem TKey je `ccfce22`; vše po něm je TKey.
+
+**Zděděno z Vikey**
+
+- Vstupní jádro s Telex a Simple Telex
+- Automatické přepínání angličtina/vietnamština a „angličtina pro web a e-mail“
+- Kontrola pravopisu, vrácení klávesy při neplatném slovu, moderní umístění tónů (hoà/hòa)
+- Návrhy slov, automatické opravy, automatická velká písmena
+- Haptická odezva a tečka dvojitou mezerou
+- Zpracování teencode, kódu a slangu; panel emoji s dvojjazyčným hledáním
+
+**Přidáno v TKey**
+
+- Poznámky, historie schránky, textové zkratky
+- Emoji v liště návrhů, návrhy frází, naučená slova, kalkulačka, nástroj pro velikost písmen a diakritiku
+- Styly psaní VNI a smíšený, lekce psaní, zkušebna, automatická stříška (experimentální)
+- Motivy, číselná řada, řada pro vývojáře, velikost kláves, režim jedné ruky
+- Klávesa vedle mezerníku (Vikey měl jen „přepnout klávesnici“; TKey přidává tečku, nastavení TKey, poznámky), zvuky kláves a pocit z psaní
+- Efekty psaní, sezónní efekty, svátky a ohňostroje
+- Aplikace, kde je TKey vypnutý, jazyk pro každou aplikaci, export a import JSON
+- 15 jazyků rozhraní, žádné oprávnění k internetu
+
 ## 💡 Proč TKey
 
 Vikey používám každý den a chtěl jsem na klávesnici několik věcí navíc: rychlé poznámky, pohled na to, co jsem právě zkopíroval, zkratky pro často psané fráze a návrhy emoji. TKey vznikl přesně pro tyto potřeby.
@@ -22,6 +48,10 @@ Vikey používám každý den a chtěl jsem na klávesnici několik věcí naví
 ## 🤖 Vytvořeno metodou vibe-coding
 
 TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováček v Kotlinu, popsal nápady a logiku, testoval na skutečném zařízení a ladil, zatímco kód psala [Perplexity AI](https://www.perplexity.ai) na základě Vikey od Tony Dinh. Doporučuji každému vibe-coding vyzkoušet, protože ukazuje, jak se AI zlepšuje, ale ten, kdo aplikaci tvoří, ji musí testovat a odpovídat za výsledek.
+
+<!-- tested-on-real-phone -->
+
+Každou funkci TKey před vydáním testuje na skutečném telefonu a ladí Tuấn Nguyễn; Perplexity AI pomáhá psát kód a dokumentaci.
 
 ## ✨ Přidané funkce
 
@@ -39,6 +69,34 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 | 🔒 Žádné oprávnění k internetu | TKey si od Androidu nežádá oprávnění k internetu, takže nic z toho, co píšete, nemůže opustit zařízení. Poznámky, zkratky i naučená slova zůstávají jen v telefonu. Ověřit to můžete v Nastavení Androidu › Aplikace › TKey › Oprávnění. |
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění."><br><sub>Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění.</sub></p>
+
+<!-- tkey-news-1.0.42 -->
+## Novinky ve verzi 1.0.42
+
+Vyberte Telex, VNI nebo smíšený styl **Telex + VNI** (oba najednou). Řádek na klávesnici ukazuje aktivní metodu. Výběr metody v nastavení přepne na vietnamštinu, nebo můžete ponechat stávající režim EN/VI.
+
+Experimentální volba **automatické uzavírání značek** sama uzavře iê, ươ a uô (tieng1 dá tiếng). Vyzkoušejte ji ve zkušební místnosti, i když je vypnutá, a zapněte ji, jen pokud se vám bude líbit. Pokud Telex nebo VNI ještě neznáte, začněte lekcemi.
+
+## 🆕 Co je nového v 1.0.42
+
+🎬 **Ukázkové video**: [Přehrát kompletní představení TKey 1.0.42 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Přepínač stylu psaní a adaptivní stav**: Rychlé menu pro Telex, Simple Telex 1 a 2, VNI a Telex + VNI; adaptivní stavový řádek nad klávesnicí.
+- **Výuka psaní vietnamštiny**: 19 interaktivních lekcí s nápovědou kláves, automatickým otevřením klávesnice a obnovením původního stylu při odchodu.
+- **Zkušební místnost automatických diakritik**: Psaní složitých dvojhlásek (`tiếng`, `người`, `rượu`) bez ručních stříšek; okamžité přepínání mezi Telex a VNI.
+- **Svátky a velkolepý ohňostroj**: 18 svátků s ohňostrojem, zlatým písmem a přáními v 15 jazycích.
+- **Stavový řádek pro každý svátek**: Samostatné nastavení zobrazení stylu psaní pro každý svátek a roční období.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Novoroční ohňostroj 2027 v TKey"><br><sub>Efekty ohňostroje a sváteční přání v TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Výuka psaní"><br><sub>Výuka psaní</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Zkušební místnost (Telex)"><br><sub>Zkušební místnost (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Zkušební místnost (VNI)"><br><sub>Zkušební místnost (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Stavový řádek a VNI"><br><sub>Stavový řádek a VNI</sub></td>
+</tr>
+</table>
 
 ## 🆕 Novinky ve verzi 1.0.41
 

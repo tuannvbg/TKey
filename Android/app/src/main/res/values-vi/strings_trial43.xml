@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">Bạn đang thử riêng trong phòng này thôi, ngoài kia chưa bật nhé 😊 Gõ thử xem có ưng không!</string>
+    <string name="room_like_msg">Ưng chưa? 😄 Muốn dùng thật thì bật Tự đóng mũ nhé!</string>
+    <string name="bn_room_trial">Phòng gõ thử: thử Tự đóng mũ ngay cả khi chưa bật, ra ngoài vẫn như cũ; ưng thì bật để dùng thật</string>
+</resources>

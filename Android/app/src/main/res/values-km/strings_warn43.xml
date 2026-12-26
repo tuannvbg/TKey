@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ មិនទាន់ចេះ Telex ឬ VNI មែនទេ? សូមកុំសាកល្បងមុខងារនេះ៖ វាបំផ្លាញវិធីវាយស្តង់ដារ ហើយអាចធ្វើឱ្យច្រឡំ។ សូមរៀនវិធីវាយស្តង់ដារជាមុន។</string>
+    <string name="smart_learn_btn">រៀនវាយស្តង់ដារ</string>
+</resources>

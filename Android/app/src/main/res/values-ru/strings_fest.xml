@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">Праздники и фейерверк</string>
+    <string name="fest_list">Праздники года</string>
+    <string name="fest_hint">Включайте или отключайте каждый праздник. Предпросмотр всегда на английском.</string>
+</resources>

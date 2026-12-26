@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">टाइपिंग शैली चुनते ही कीबोर्ड तुरंत वियतनामी हो जाता है</string>
+    <string name="bn_learn_done">टाइपिंग सीखना शुद्ध Telex या VNI से होता है और सारांश पर खत्म होता है: बिना मिटाए लिखी पंक्तियाँ, फिर से शुरू करें या अभ्यास कक्ष जाएँ</string>
+    <string name="bn_practice_layout">अभ्यास स्क्रीन: इनपुट और अगला बटन एक ही पंक्ति में, छोटे फ़ोन पर स्क्रीन सीधी रहती है</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">បិទសញ្ញាស្វ័យប្រវត្តិ (បេតា)</string>
+    <string name="smart_marks_tip">ie, ye និង uou ក្លាយជា iê, yê និង ươu ដោយខ្លួនឯង (tiếng, việc, rượu)។ សម្រាប់ uo មុន c, i, m, n, ng, p, t បញ្ជីពាក្យជ្រើស uô ឬ ươ (cuộc, được, xuống, xương) ហើយសម្លេងដែលអ្នកវាយអាចប្តូរជម្រើសនោះ។ សញ្ញាដែលអ្នកវាយដោយដៃមិនដែលត្រូវបានផ្លាស់ប្តូរទេ។ មិនសមសម្រាប់ការសរសេរគ្មានសញ្ញា។</string>
+    <string name="bn_smart">បិទសញ្ញាស្វ័យប្រវត្តិ (បេតា)៖ iê, ươ, uô បិទដោយខ្លួនឯង ដូចជា tieng1, duocj, cuoc5</string>
+    <string name="smart_note">នេះជាការពិសោធន៍របស់ TKey។ ទោះបីអ្នកវាយ Telex ឬ VNI ពូកែរួចហើយក៏ដោយ សូមសាកល្បង៖ ពាក្យដដែល ប៉ុន្តែប្រើគ្រាប់ចុចតិចជាង។ មិនទាន់ពេញចិត្តមែនទេ? សូមប្រាប់យើង 🤷</string>
+    <string name="smart_room_btn">បន្ទប់សាកល្បង</string>
+    <string name="room_title">បន្ទប់សាកល្បង</string>
+    <string name="room_intro">វាយគ្រប់ជួរ ពេលបើការបិទសញ្ញាស្វ័យប្រវត្តិ ជា Telex, VNI ឬទាំងពីរ។ ពិន្ទុគឺសមាមាត្រជួរដែលត្រឹមត្រូវ។</string>
+    <string name="room_need_on">បន្ទប់សាកល្បងត្រូវការបើការបិទសញ្ញាស្វ័យប្រវត្តិ។</string>
+    <string name="room_turn_on">បើក</string>
+    <string name="room_result">ពិន្ទុ៖ %1$d / 100</string>
+    <string name="room_summary">ត្រូវ %1$d ក្នុងចំណោម %2$d ជួរ · %3$d វិនាទី · %4$d តួអក្សរក្នុងមួយនាទី</string>
+    <string name="room_skip">រំលង</string>
+    <string name="room_again">លេងម្តងទៀត</string>
+</resources>

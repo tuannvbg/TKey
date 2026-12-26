@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">这里只是试用，外面还没有开启 😊 看看你喜不喜欢！</string>
+    <string name="room_like_msg">喜欢吗？😄 打开“自动闭合符号”就能正式使用！</string>
+    <string name="bn_room_trial">试打室：即使功能关闭也能试用；在你打开之前，室外一切不变</string>
+</resources>

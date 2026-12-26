@@ -14,5 +14,10 @@
     <string name="season_today">आज %1$s है</string>
     <string name="season_off_today">आज बंद</string>
     <string name="visualizer_season">टाइप करते समय मौसमी प्रभाव</string>
-    <string name="visualizer_season_tip">कोई प्रभाव चुनें, या कैलेंडर के अनुसार चलने के लिए ऑटो चुनें।</string>
+    <string name="visualizer_season_tip">कोई प्रभाव चुनें, या कैलेंडर के अनुसार चलने के लिए ऑटो चुनें। शुभकामना ऐप की भाषा में दिखती है। अगर फ़ोन उस लिपि को नहीं दिखा सकता, तो वह अंग्रेज़ी में दिखेगी।</string>
+    <string name="visualizer_layer">कण परत</string>
+    <string name="visualizer_layer_strip">सुझाव पट्टी</string>
+    <string name="visualizer_layer_full">पूरा कीबोर्ड</string>
+    <string name="visualizer_layer_above">कीबोर्ड के ऊपर</string>
+    <string name="visualizer_layer_tip">जहाँ कण दिखाई देते हैं।</string>
 </resources>

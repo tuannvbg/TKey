@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_warn">⚠️ 还不会 Telex 或 VNI？请不要尝试此功能：它会破坏标准输入方式，容易造成混乱。请先学习标准输入。</string>
+    <string name="smart_learn_btn">去学标准输入</string>
+</resources>

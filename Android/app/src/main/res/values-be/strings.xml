@@ -54,7 +54,7 @@
     <string name="acknowledgements">Падзякі</string>
     <string name="send_feedback">Даслаць водгук</string>
     <string name="version">Версія</string>
-    <string name="footer">Заснавана на Vikey ад Tony Dinh, які заснаваны на праекце з адкрытым кодам OpenKey ад Tuyen Mai. TKey — незалежная галіна Tuấn Nguyễn (tuannvbg). Новыя функцыі (нататкі, гісторыя буфера абмену, ярлыкі, падказкі эмодзі, экспарт і імпарт, кнопка налад на клавіятуры і праграмы, дзе TKey выключаны) створаны метадам vibe-coding разам з Perplexity AI. Адкрыты код пад ліцэнзіяй GPL-3.0.</string>
+    <string name="footer">Заснавана на Vikey ад Tony Dinh, які заснаваны на праекце з адкрытым кодам OpenKey ад Tuyen Mai. TKey — незалежная галіна Tuấn Nguyễn (tuannvbg). Новыя функцыі (нататкі, гісторыя буфера абмену, ярлыкі, падказкі эмодзі, экспарт і імпарт, кнопка налад на клавіятуры і праграмы, дзе TKey выключаны) створаны метадам vibe-coding разам з Perplexity AI. Адкрыты код пад ліцэнзіяй GPL-3.0. Кожная функцыя правяраецца і адладжваецца ўручную на сапраўдным тэлефоне.</string>
     <string name="onb_start">Пачаць</string>
     <string name="onb_continue">Працягнуць</string>
     <string name="onb_later">Пазней</string>

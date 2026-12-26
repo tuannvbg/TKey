@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">Show the typing style line under the effect you picked above. It applies only to an effect you chose yourself, not when it is on Auto or Off. Each festival has its own switch.</string>
+    <string name="bn_season_status">Chosen effect: a switch for the typing style line under the effect you pick (on by default)</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vis_fireworks_basic">Základní ohňostroj</string>
+    <string name="vis_fireworks_grand">Pokročilý ohňostroj</string>
+    <string name="vis_fireworks_tkey">Ohňostroj TKey</string>
+</resources>

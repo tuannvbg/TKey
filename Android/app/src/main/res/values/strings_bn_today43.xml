@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">Picking a typing style switches the keyboard to Vietnamese at once</string>
+    <string name="bn_learn_done">Learn Vietnamese typing uses plain Telex or VNI and ends with a summary: lines typed without clearing, start over, or go to the try-out room</string>
+    <string name="bn_practice_layout">Practice screens: the field and Next on one line, and held upright on small phones</string>
+</resources>

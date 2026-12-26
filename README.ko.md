@@ -15,6 +15,32 @@
 - TKey는 Vikey 저자들과 관련이 없으며 Vikey를 대체하지 않습니다. 두 앱은 나란히 설치할 수 있습니다(TKey는 자체 앱 ID `io.github.tuannvbg.tkey`를 사용합니다).
 - 원본 앱을 원하시면 [vikey.app](https://vikey.app)의 Vikey를 사용하세요.
 
+<!-- who-did-what -->
+
+### 누가 무엇을 만들었나
+
+git 기록에서 직접 확인할 수 있습니다. TKey가 시작되기 전 Vikey의 마지막 커밋은 `ccfce22`이며, 그 이후는 모두 TKey의 것입니다.
+
+**Vikey에서 물려받은 것**
+
+- Telex와 Simple Telex를 지원하는 입력 엔진
+- 영어/베트남어 자동 전환과 “웹·이메일은 영어”
+- 맞춤법 검사, 잘못된 단어일 때 키 복원, 새 성조 위치(hoà/hòa)
+- 단어 추천, 자동 수정, 자동 대문자
+- 입력 진동과 스페이스 두 번으로 마침표
+- teencode·코드·속어 처리, 두 언어 검색을 지원하는 이모지 패널
+
+**TKey가 추가한 것**
+
+- 메모, 클립보드 기록, 텍스트 단축 입력
+- 추천 바의 이모지, 구절 추천, 학습한 단어, 계산기, 대소문자 및 성조 기호 도구
+- VNI 및 혼합 입력 방식, 입력 학습, 연습실, 자동 곡절 부호(실험적)
+- 테마, 숫자 줄, 개발자 키 줄, 키 크기, 한 손 모드
+- 스페이스 바 옆 키(Vikey는 “키보드 전환”만 있었고, TKey는 마침표, TKey 설정, 메모를 추가), 키 소리와 타자감
+- 입력 효과, 계절 효과, 축제와 불꽃놀이
+- TKey를 끄는 앱, 앱별 언어, JSON 내보내기와 가져오기
+- 15개 인터페이스 언어, 인터넷 권한 없음
+
 ## 💡 TKey를 만든 이유
 
 저는 매일 Vikey를 쓰면서 키보드에서 몇 가지가 더 있었으면 했습니다. 빠른 메모, 방금 복사한 내용 다시 보기, 자주 쓰는 문구의 단축 입력, 이모지 추천입니다. TKey는 바로 그 필요를 위해 만들었습니다.
@@ -22,6 +48,10 @@
 ## 🤖 vibe-coding으로 만들었습니다
 
 TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머이지만 Kotlin은 처음인 사람이 아이디어와 로직을 설명하고, 실제 기기에서 테스트하고 디버깅했으며, 코드는 [Perplexity AI](https://www.perplexity.ai)가 Tony Dinh의 Vikey를 바탕으로 작성했습니다. AI가 얼마나 좋아지고 있는지 보여 주므로 누구나 vibe-coding을 해 보기를 권하지만, 만드는 사람이 직접 테스트하고 결과에 책임을 져야 합니다.
+
+<!-- tested-on-real-phone -->
+
+TKey의 모든 기능은 출시 전에 Tuấn Nguyễn이 실제 휴대폰에서 테스트하고 직접 디버깅합니다. Perplexity AI는 코드와 문서 작성을 돕습니다.
 
 ## ✨ 추가된 기능
 
@@ -39,6 +69,34 @@ TKey는 vibe-coding으로 만들어졌습니다. 전직 프로 프로그래머�
 | 🔒 인터넷 권한 없음 | TKey는 Android에 인터넷 권한을 요청하지 않으므로 입력한 내용이 기기 밖으로 나갈 수 없습니다. 메모, 단축어, 학습한 단어는 휴대폰에만 저장됩니다. Android 설정 › 앱 › TKey › 권한에서 직접 확인할 수 있습니다. |
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android의 TKey 앱 권한 화면: 허용된 권한도, 거부된 권한도 없습니다."><br><sub>Android의 TKey 앱 권한 화면: 허용된 권한도, 거부된 권한도 없습니다.</sub></p>
+
+<!-- tkey-news-1.0.42 -->
+## 1.0.42의 새로운 기능
+
+Telex, VNI 또는 두 방식을 함께 쓰는 **Telex + VNI**를 선택할 수 있습니다. 키보드의 한 줄이 현재 입력 방식을 알려 줍니다. 설정에서 방식을 고르면 베트남어로 전환되며, 현재 EN/VI 모드를 유지할 수도 있습니다.
+
+실험 기능 **자동 부호 닫기**는 iê, ươ, uô를 자동으로 닫아 줍니다(tieng1 → tiếng). 꺼져 있어도 체험 방에서 써 보고, 마음에 들면 켜세요. Telex나 VNI를 아직 모른다면 먼저 타자 학습부터 시작하세요.
+
+## 🆕 1.0.42 새로운 기능
+
+🎬 **체험 영상**: [TKey 1.0.42 기능 및 사용 영상 시청 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **입력 방식 전환 및 상태 표시**: Telex, Simple Telex 1 & 2, VNI, Telex + VNI 빠른 선택 메뉴와 키보드 상단 상태 표시줄.
+- **베트남어 입력 연습**: 19개 대화형 연습 문장, 실시간 키 안내, 시작 시 자동 키보드 활성화 및 종료 시 이전 입력 방식 복원.
+- **자동 성조 시험실**: 복잡한 이중 모음(`tiếng`, `người`, `rượu`)을 성조 키 없이 간편하게 입력; Telex와 VNI 탭 즉시 전환.
+- **명절 및 화려한 불꽃놀이**: 18개 명절 불꽃놀이, 황금빛 텍스트 효과 및 15개 언어 축하 인사.
+- **명절별 상태 표시줄 설정**: 각 명절 및 계절별로 입력 방식 표시줄 표시 여부 개별 제어.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="TKey 2027 새해 불꽃놀이 효과"><br><sub>TKey 화려한 불꽃놀이와 축하 인사.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="입력 연습"><br><sub>입력 연습</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="시험실 (Telex)"><br><sub>시험실 (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="시험실 (VNI)"><br><sub>시험실 (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="상태 표시 및 VNI"><br><sub>상태 표시 및 VNI</sub></td>
+</tr>
+</table>
 
 ## 🆕 1.0.41 새 기능
 

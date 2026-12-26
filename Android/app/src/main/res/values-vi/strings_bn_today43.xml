@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">Chọn kiểu gõ thì bàn phím sang tiếng Việt ngay</string>
+    <string name="bn_learn_done">Học gõ dùng Telex hoặc VNI chuẩn và kết thúc bằng tổng kết: số dòng gõ không cần xóa, học lại hoặc sang Phòng gõ thử</string>
+    <string name="bn_practice_layout">Màn luyện tập: ô nhập và nút Tiếp cùng một hàng, giữ màn dọc trên điện thoại nhỏ</string>
+</resources>

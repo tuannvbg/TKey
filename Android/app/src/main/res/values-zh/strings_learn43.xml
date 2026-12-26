@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex 与 Simple Telex 2:单独的 w 输入 ư。Simple Telex 1:单独的 w 保持为 w。三种方式中,uw、ow、aw 都输入 ư、ơ、ă。在手机键盘上,[ 和 ] 始终是括号。 VNI：数字键输入符号（1–5 为声调，6 â ê ô，7 ơ ư，8 ă，9 đ，0 清除声调）。Telex + VNI：两种方式可在同一个词里混用。</string>
+    <string name="learn_title">学习越南语输入</string>
+    <string name="learn_intro">选择输入方式，然后输入每一行。要按的键显示在下方。</string>
+    <string name="learn_marks">符号</string>
+    <string name="learn_tones">声调</string>
+    <string name="learn_type_this">请输入</string>
+    <string name="learn_keys">按键</string>
+    <string name="learn_field_hint">在此输入</string>
+    <string name="learn_good">做得好！</string>
+    <string name="learn_next">下一个</string>
+    <string name="learn_again">清除</string>
+    <string name="learn_finish">所有课程已完成。输入得很棒！</string>
+    <string name="learn_need_tkey">请选择 TKey 作为键盘，以便在此练习。</string>
+    <string name="learn_switch_msg">本课需要同时接受两种方式的 Telex + VNI 输入方式。</string>
+    <string name="learn_switch_btn">切换</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">输入方式 Telex + VNI：同一个词里两种按键都能用</string>
+    <string name="bn_learn">学习越南语输入：在设置中练习 Telex 和 VNI</string>
+</resources>

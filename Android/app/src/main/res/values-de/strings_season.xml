@@ -14,5 +14,10 @@
     <string name="season_today">Heute ist %1$s</string>
     <string name="season_off_today">Heute aus</string>
     <string name="visualizer_season">Saisoneffekt beim Tippen</string>
-    <string name="visualizer_season_tip">Wähle einen Effekt oder Auto, um dem Kalender zu folgen.</string>
+    <string name="visualizer_season_tip">Wähle einen Effekt oder Auto, um dem Kalender zu folgen. Der Gruß folgt der App-Sprache. Kann das Telefon diese Schrift nicht anzeigen, erscheint er stattdessen auf Englisch.</string>
+    <string name="visualizer_layer">Partikelebene</string>
+    <string name="visualizer_layer_strip">Vorschlagsleiste</string>
+    <string name="visualizer_layer_full">Ganze Tastatur</string>
+    <string name="visualizer_layer_above">Über der Tastatur</string>
+    <string name="visualizer_layer_tip">Wo die Partikel erscheinen.</string>
 </resources>

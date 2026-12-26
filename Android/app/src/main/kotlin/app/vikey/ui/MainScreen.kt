@@ -1,5 +1,7 @@
 package app.vikey.ui
 import app.vikey.ime.SeasonalEffect
+import app.vikey.ime.FireworksStyles
+import app.vikey.ime.Festivals
 
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -63,6 +65,17 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var telexStyle by remember { mutableStateOf(prefs.getInt(Settings.TELEX_STYLE, 0)) }
     var spelling by remember { pref(Settings.SPELLING) }
     var restore by remember { pref(Settings.RESTORE_IF_INVALID) }
+    var smartMarks by remember { pref(Settings.SMART_MARKS) }
+    val trialCtx = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) {   // a trial left behind by a crash: switch it off and put the typing style back
+        val tp = Settings.prefs(trialCtx)
+        val backup = tp.getInt(Settings.TRIAL_STYLE, -1)
+        val e = tp.edit().putBoolean(Settings.SMART_TRIAL, false).remove(Settings.TRIAL_STYLE)
+        if (backup >= 0) { e.putInt(Settings.TELEX_STYLE, backup); telexStyle = backup }
+        e.apply()
+    }
+    var typingStatus by remember { pref(Settings.TYPING_STATUS) }
+    var styleSwitchVi by remember { mutableStateOf(prefs.getBoolean(Settings.STYLE_SWITCH_VI, true)) }
     var autoCap by remember { pref(Settings.AUTO_CAPITALIZE) }
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
@@ -191,21 +204,33 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
             SectionTitle(stringResource(R.string.sec_vietnamese))
             Card {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Tip(R.string.telex_style, R.string.telex_style_tip, Modifier.weight(1f))
+                    Tip(R.string.telex_style, R.string.telex_style_tip2, Modifier.weight(1f))
                     var open by remember { mutableStateOf(false) }
-                    val names = listOf("Telex", stringResource(R.string.telex_simple1), stringResource(R.string.telex_simple2), "VNI")
+                    val names = listOf("Telex", stringResource(R.string.telex_simple1), stringResource(R.string.telex_simple2), "VNI", "Telex + VNI")
                     Box {
                         Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(names[telexStyle.coerceIn(0, 3)], maxLines = 1)
+                            Text(names[telexStyle.coerceIn(0, 4)], maxLines = 1)
                             Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         DropdownMenu(open, { open = false }) {
                             names.forEachIndexed { i, n ->
-                                DropdownMenuItem({ Text(n) }, { telexStyle = i; prefs.edit().putInt(Settings.TELEX_STYLE, i).apply(); if (i == 3 && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }; open = false }, leadingIcon = { if (telexStyle == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                                DropdownMenuItem({ Text(n) }, { telexStyle = i; prefs.edit().putInt(Settings.TELEX_STYLE, i).also { e -> if (styleSwitchVi) { e.putInt(Settings.LANGUAGE, 1) } }.apply(); if ((i == 3 || i == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }; open = false }, leadingIcon = { if (telexStyle == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
                             }
                         }
                     }
                 }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                var lessonOpen by remember { mutableStateOf(false) }
+                var roomOpen by remember { mutableStateOf(false) }   // also opened from the end of the lessons
+                Row(Modifier.fillMaxWidth().clickable { lessonOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.learn_title), Modifier.weight(1f))
+                    Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (lessonOpen) TypingLessonScreen(telexStyle, { st ->
+                    telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).putInt(Settings.LANGUAGE, 1).apply()
+                    if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
+                    if (smartMarks) { smartMarks = false; save(Settings.SMART_MARKS, false) }   // the lessons are standard typing
+                }, { st -> telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply() }, { lessonOpen = false; roomOpen = true }) { lessonOpen = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.tone_placement, R.string.tone_placement_tip, Modifier.weight(1f))
@@ -224,7 +249,41 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.spelling, R.string.spelling_tip, spelling) { spelling = it; save(Settings.SPELLING, it) }
-                ToggleRow(R.string.restore, R.string.restore_tip, restore, enabled = spelling, last = true) { restore = it; save(Settings.RESTORE_IF_INVALID, it) }
+                ToggleRow(R.string.restore, R.string.restore_tip, restore, enabled = spelling) { restore = it; save(Settings.RESTORE_IF_INVALID, it) }
+                var styleLanguageMenu by remember { mutableStateOf(false) }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.style_lang_title), modifier = Modifier.weight(1f))
+                    Box(Modifier.weight(1f)) {
+                        TextButton(onClick = { styleLanguageMenu = true }) {
+                            Text(stringResource(if (styleSwitchVi) R.string.style_lang_vi else R.string.style_lang_keep))
+                        }
+                        DropdownMenu(expanded = styleLanguageMenu, onDismissRequest = { styleLanguageMenu = false }) {
+                            listOf(true to R.string.style_lang_vi, false to R.string.style_lang_keep).forEach { (switch, label) ->
+                                DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = {
+                                    styleSwitchVi = switch
+                                    save(Settings.STYLE_SWITCH_VI, switch)
+                                    styleLanguageMenu = false
+                                }, leadingIcon = { if (styleSwitchVi == switch) Icon(Icons.Outlined.Check, null) })
+                            }
+                        }
+                    }
+                }
+                ToggleRow(R.string.typing_status, R.string.typing_status_tip, typingStatus) { typingStatus = it; save(Settings.TYPING_STATUS, it) }
+                ToggleRow(R.string.smart_marks, R.string.smart_marks_tip, smartMarks) { smartMarks = it; save(Settings.SMART_MARKS, it) }
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.smart_warn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                    OutlinedButton({ smartMarks = false; save(Settings.SMART_MARKS, false); lessonOpen = true }) { Text(stringResource(R.string.smart_learn_btn)) }
+                    Text(stringResource(R.string.smart_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button({ roomOpen = true }) { Text(stringResource(R.string.smart_room_btn)) }
+                        OutlinedButton({ openFeedback(ctx) }) { Text(stringResource(R.string.send_feedback)) }
+                    }
+                    if (roomOpen) SmartRoomScreen(telexStyle, smartMarks, { st ->
+                        telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).putInt(Settings.LANGUAGE, 1).apply()
+                        if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
+                    }, { st -> telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply() }, { smartMarks = true; save(Settings.SMART_MARKS, true) }, { openFeedback(ctx) },
+                        { smartMarks = false; save(Settings.SMART_MARKS, false); roomOpen = false; lessonOpen = true }) { roomOpen = false }
+                }
             }
             Spacer(Modifier.height(16.dp))
         }
@@ -471,14 +530,14 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     }
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
+                var seas by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_SEASON, 0)) }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.visualizer_season, R.string.visualizer_season_tip, Modifier.weight(1f))
-                    var seas by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_SEASON, 0)) }
                     var seasOpen by remember { mutableStateOf(false) }
-                    val seasNames = listOf(stringResource(R.string.season_auto), stringResource(R.string.vis_off), stringResource(R.string.vis_snow), stringResource(R.string.vis_confetti), stringResource(R.string.vis_fireworks), stringResource(R.string.vis_blossom))
+                    val seasNames = listOf(stringResource(R.string.season_auto), stringResource(R.string.vis_off), stringResource(R.string.vis_snow), stringResource(R.string.vis_confetti), stringResource(R.string.vis_fireworks_basic), stringResource(R.string.vis_blossom), stringResource(R.string.vis_fireworks_grand), stringResource(R.string.vis_fireworks_tkey))
                     Box {
                         Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { seasOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(seasNames[seas.coerceIn(0, 5)], maxLines = 1)
+                            Text(seasNames[seas.coerceIn(0, 7)], maxLines = 1)
                             Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         DropdownMenu(seasOpen, { seasOpen = false }) {
@@ -488,12 +547,40 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                         }
                     }
                 }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                var seasStatus by remember { mutableStateOf(prefs.getBoolean(Settings.SEASON_STATUS, true)) }
+                ToggleRow(R.string.typing_status, R.string.season_status_tip, seasStatus, enabled = seas >= 2) { seasStatus = it; prefs.edit().putBoolean(Settings.SEASON_STATUS, it).apply() }
+                var fwOpen by remember { mutableStateOf(false) }
+                Row(Modifier.fillMaxWidth().clickable { fwOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.fest_title), Modifier.weight(1f))
+                    Text(stringResource(FireworksStyles.nameRes(FireworksStyles.get(prefs))), Modifier.widthIn(max = 170.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.End)
+                    Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (fwOpen) FestivalScreen(prefs) { fwOpen = false }
+                HorizontalDivider(Modifier.padding(start = 16.dp))
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Tip(R.string.visualizer_layer, R.string.visualizer_layer_tip, Modifier.weight(1f))
+                    var vl by remember { mutableStateOf(prefs.getInt(Settings.VISUALIZER_LAYER, 0)) }
+                    var vlOpen by remember { mutableStateOf(false) }
+                    val vlNames = listOf(stringResource(R.string.visualizer_layer_strip), stringResource(R.string.visualizer_layer_full), stringResource(R.string.visualizer_layer_above))
+                    Box {
+                        Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { vlOpen = true }.background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(vlNames[vl.coerceIn(0, 2)], maxLines = 1)
+                            Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        DropdownMenu(vlOpen, { vlOpen = false }) {
+                            vlNames.forEachIndexed { i, n ->
+                                DropdownMenuItem({ Text(n) }, { vl = i; prefs.edit().putInt(Settings.VISUALIZER_LAYER, i).apply(); vlOpen = false }, leadingIcon = { if (vl == i) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp)) })
+                            }
+                        }
+                    }
+                }
                 run {
                     val hk = SeasonalEffect.activeKey(java.util.Calendar.getInstance())
                     var dismissed by remember { mutableStateOf(hk != null && SeasonalEffect.dismissedToday(prefs, hk)) }
                     if (hk != null && prefs.getInt(Settings.VISUALIZER_SEASON, 0) == 0 && !dismissed) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.season_today, stringResource(SeasonalEffect.nameResForKey(hk))), Modifier.weight(1f))
+                            Text(stringResource(R.string.season_today, Festivals.title(LocalContext.current, hk)), Modifier.weight(1f))
                             Text(stringResource(R.string.season_off_today), Modifier.clickable { SeasonalEffect.dismissToday(prefs, hk); dismissed = true }.padding(8.dp), color = MaterialTheme.colorScheme.primary)
                         }
                     }

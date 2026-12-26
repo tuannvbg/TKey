@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_standard_note">이 레슨은 표준 입력을 사용합니다. 선택한 탭에 맞게 TKey가 입력 방식을 Telex 또는 VNI로 바꾸고 부호 자동 닫기를 끕니다.</string>
+</resources>

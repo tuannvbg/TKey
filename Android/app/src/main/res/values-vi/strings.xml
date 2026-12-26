@@ -55,7 +55,7 @@
     <string name="acknowledgements">Ghi nhận</string>
     <string name="send_feedback">Gửi góp ý</string>
     <string name="version">Phiên bản</string>
-    <string name="footer">Dựa trên Vikey của Tony Dinh, vốn dựa trên dự án mã nguồn mở OpenKey của Tuyen Mai. TKey là nhánh độc lập do Tuấn Nguyễn (tuannvbg) phát triển. Các tính năng mới (ghi chú, bảng nhớ tạm, gõ tắt, gợi ý emoji, xuất/nhập dữ liệu, nút cài đặt trên bàn phím, ứng dụng tạm tắt) được làm bằng vibe-coding cùng Perplexity AI. Mã nguồn mở theo giấy phép GPL-3.0.</string>
+    <string name="footer">Dựa trên Vikey của Tony Dinh, vốn dựa trên dự án mã nguồn mở OpenKey của Tuyen Mai. TKey là nhánh độc lập do Tuấn Nguyễn (tuannvbg) phát triển. Các tính năng mới (ghi chú, bảng nhớ tạm, gõ tắt, gợi ý emoji, xuất/nhập dữ liệu, nút cài đặt trên bàn phím, ứng dụng tạm tắt) được làm bằng vibe-coding cùng Perplexity AI. Mã nguồn mở theo giấy phép GPL-3.0. Mọi tính năng đều được kiểm tra và gỡ rối (debug) thủ công trên máy thật.</string>
 
     <string name="onb_start">Bắt đầu</string>
     <string name="onb_continue">Tiếp tục</string>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">Výběr stylu psaní okamžitě přepne klávesnici do vietnamštiny</string>
+    <string name="bn_learn_done">Výuka psaní používá čistý Telex nebo VNI a končí shrnutím: řádky napsané bez mazání, začít znovu nebo jít do zkušební místnosti</string>
+    <string name="bn_practice_layout">Cvičné obrazovky: pole a tlačítko Další na jednom řádku, na malých telefonech zůstávají na výšku</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">一次打对、没有清除的行数：%1$d / %2$d</string>
+    <string name="learn_msg_top">完美的一轮，一行都没清除！🥳 准备好去试打室了吗？⏭️</string>
+    <string name="learn_msg_ok">全部课程完成，真棒！🎉 有几行重打了一次，手指就是这样慢慢学会的 💪 随时可以重新开始，也可以去试打室 ⏭️</string>
+    <string name="learn_restart">重新开始</string>
+</resources>

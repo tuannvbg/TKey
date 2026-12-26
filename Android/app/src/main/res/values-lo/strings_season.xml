@@ -14,5 +14,10 @@
     <string name="season_today">ມື້ນີ້ແມ່ນ %1$s</string>
     <string name="season_off_today">ປິດມື້ນີ້</string>
     <string name="visualizer_season">ຜົນກະທົບຕາມລະດູການເມື່ອພິມ</string>
-    <string name="visualizer_season_tip">ເລືອກຜົນກະທົບ ຫຼື ອັດຕະໂນມັດ ເພື່ອຕາມປະຕິທິນ.</string>
+    <string name="visualizer_season_tip">ເລືອກຜົນກະທົບ ຫຼື ອັດຕະໂນມັດ ເພື່ອຕາມປະຕິທິນ. ຄຳອວຍພອນຕາມພາສາຂອງແອັບ. ຖ້າໂທລະສັບສະແດງຕົວອັກສອນນັ້ນບໍ່ໄດ້ ຈະສະແດງເປັນພາສາອັງກິດແທນ.</string>
+    <string name="visualizer_layer">ຊັ້ນອະນຸພາກ</string>
+    <string name="visualizer_layer_strip">ແຖບແນະນຳ</string>
+    <string name="visualizer_layer_full">ແປ້ນພິມທັງໝົດ</string>
+    <string name="visualizer_layer_above">ເໜືອແປ້ນພິມ</string>
+    <string name="visualizer_layer_tip">ບ່ອນທີ່ອະນຸພາກປາກົດ.</string>
 </resources>

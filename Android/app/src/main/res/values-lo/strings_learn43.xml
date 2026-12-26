@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex ແລະ Simple Telex 2: w ໂຕດຽວພິມເປັນ ư. Simple Telex 1: w ໂຕດຽວຍັງເປັນ w. ໃນທັງສາມແບບ uw, ow ແລະ aw ພິມເປັນ ư, ơ ແລະ ă. ໃນແປ້ນພິມໂທລະສັບ [ ແລະ ] ເປັນວົງເລັບສະເໝີ. VNI: ປຸ່ມຕົວເລກພິມເຄື່ອງໝາຍ (1–5 ວັນນະຍຸດ, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 ລຶບວັນນະຍຸດ). Telex + VNI: ໃຊ້ໄດ້ທັງສອງແບບໃນຄຳດຽວກັນ.</string>
+    <string name="learn_title">ຮຽນພິມພາສາຫວຽດນາມ</string>
+    <string name="learn_intro">ເລືອກຮູບແບບ ແລ້ວພິມແຕ່ລະແຖວ. ປຸ່ມທີ່ຕ້ອງກົດສະແດງຢູ່ລຸ່ມ.</string>
+    <string name="learn_marks">ເຄື່ອງໝາຍ</string>
+    <string name="learn_tones">ວັນນະຍຸດ</string>
+    <string name="learn_type_this">ພິມນີ້</string>
+    <string name="learn_keys">ປຸ່ມ</string>
+    <string name="learn_field_hint">ພິມບ່ອນນີ້</string>
+    <string name="learn_good">ເກັ່ງຫຼາຍ!</string>
+    <string name="learn_next">ຕໍ່ໄປ</string>
+    <string name="learn_again">ລຶບ</string>
+    <string name="learn_finish">ຮຽນຄົບທຸກບົດແລ້ວ. ພິມໄດ້ດີ!</string>
+    <string name="learn_need_tkey">ເລືອກ TKey ເປັນແປ້ນພິມເພື່ອຝຶກທີ່ນີ້.</string>
+    <string name="learn_switch_msg">ບົດນີ້ຕ້ອງການຮູບແບບ Telex + VNI ເຊິ່ງຮອງຮັບທັງສອງ.</string>
+    <string name="learn_switch_btn">ປ່ຽນ</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">ຮູບແບບພິມ Telex + VNI: ໃຊ້ປຸ່ມທັງສອງແບບໃນຄຳດຽວກັນໄດ້</string>
+    <string name="bn_learn">ຮຽນພິມພາສາຫວຽດນາມ: ຝຶກ Telex ແລະ VNI ໃນການຕັ້ງຄ່າ</string>
+</resources>

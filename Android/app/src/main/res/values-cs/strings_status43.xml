@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">Zobrazovat styl psaní</string>
+    <string name="typing_status_tip">Malý řádek vlevo nahoře na klávesnici ukazuje, jaký styl psaní je zapnutý (Telex, VNI, Telex + VNI) a zda je zapnuté automatické uzavírání značek, abyste nezapomněli, co jste zvolili. Po vypnutí se lišta návrhů vrátí na obvyklou výšku. Zobrazuje se jen při psaní vietnamsky, ve sváteční dny se řídí vlastním přepínačem daného svátku.</string>
+    <string name="kb_status">Styl psaní: %1$s</string>
+    <string name="kb_status_smart">%1$s + automatické uzavírání značek</string>
+    <string name="bn_status">Řádek se stylem psaní na klávesnici (lze vypnout v Nastavení)</string>
+</resources>

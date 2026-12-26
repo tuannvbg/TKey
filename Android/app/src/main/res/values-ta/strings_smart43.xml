@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">குறிகளை தானாக மூடு (பீட்டா)</string>
+    <string name="smart_marks_tip">ie, ye, uou தானாகவே iê, yê, ươu ஆகும் (tiếng, việc, rượu). c, i, m, n, ng, p, t க்கு முன் உள்ள uo க்கு சொற்பட்டியல் uô அல்லது ươ ஐத் தேர்ந்தெடுக்கும் (cuộc, được, xuống, xương); நீங்கள் தட்டச்சிடும் ஒலிக்குறி அந்தத் தேர்வை மாற்றலாம். கையால் தட்டச்சிட்ட குறிகள் ஒருபோதும் மாற்றப்படாது. குறிகளின்றி எழுதுவதற்கு ஏற்றதல்ல.</string>
+    <string name="bn_smart">குறிகளை தானாக மூடு (பீட்டா): iê, ươ, uô தானாக மூடும், எ.கா. tieng1, duocj, cuoc5</string>
+    <string name="smart_note">இது TKey-இன் ஒரு சோதனை. நீங்கள் Telex அல்லது VNI-ஐ ஏற்கனவே நன்றாகத் தட்டச்சிட்டாலும் முயன்று பாருங்கள்: அதே சொற்கள், குறைவான விசைகளில். இன்னும் திருப்தி இல்லையா? எங்களிடம் சொல்லுங்கள் 🤷</string>
+    <string name="smart_room_btn">சோதனை அறை</string>
+    <string name="room_title">சோதனை அறை</string>
+    <string name="room_intro">குறிகளை தானாக மூடுதல் இயக்கத்தில், Telex, VNI அல்லது இரண்டிலும் ஒவ்வொரு வரியையும் தட்டச்சிடுங்கள். மதிப்பெண் என்பது சரியான வரிகளின் விகிதம்.</string>
+    <string name="room_need_on">சோதனை அறைக்கு குறிகளை தானாக மூடுதல் இயக்கப்பட வேண்டும்.</string>
+    <string name="room_turn_on">இயக்கு</string>
+    <string name="room_result">மதிப்பெண்: %1$d / 100</string>
+    <string name="room_summary">%2$d வரிகளில் %1$d சரி · %3$d வினாடி · நிமிடத்திற்கு %4$d எழுத்துகள்</string>
+    <string name="room_skip">தவிர்</string>
+    <string name="room_again">மீண்டும்</string>
+</resources>

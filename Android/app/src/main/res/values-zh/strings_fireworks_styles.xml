@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vis_fireworks_basic">基础烟花</string>
+    <string name="vis_fireworks_grand">高级烟花</string>
+    <string name="vis_fireworks_tkey">TKey 烟花</string>
+</resources>

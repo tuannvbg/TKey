@@ -14,5 +14,10 @@
     <string name="season_today">Сёння %1$s</string>
     <string name="season_off_today">Выключыць сёння</string>
     <string name="visualizer_season">Сезонны эфект пры ўводзе</string>
-    <string name="visualizer_season_tip">Выберыце эфект або «Аўта», каб ісці за календаром.</string>
+    <string name="visualizer_season_tip">Выберыце эфект або «Аўта», каб ісці за календаром. Віншаванне ідзе на мове праграмы. Калі тэлефон не можа паказаць гэтае пісьмо, яно з’явіцца па-англійску.</string>
+    <string name="visualizer_layer">Слой часціц</string>
+    <string name="visualizer_layer_strip">Паласа падказак</string>
+    <string name="visualizer_layer_full">Уся клавіятура</string>
+    <string name="visualizer_layer_above">Над клавіятурай</string>
+    <string name="visualizer_layer_tip">Дзе з\'яўляюцца часціцы.</string>
 </resources>

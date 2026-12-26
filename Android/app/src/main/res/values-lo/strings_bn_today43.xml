@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">ເລືອກຮູບແບບພິມແລ້ວ ແປ້ນພິມປ່ຽນເປັນພາສາຫວຽດນາມທັນທີ</string>
+    <string name="bn_learn_done">ການຮຽນພິມໃຊ້ Telex ຫຼື VNI ມາດຕະຖານ ແລະ ຈົບດ້ວຍສະຫຼຸບ: ແຖວທີ່ພິມໂດຍບໍ່ລຶບ, ເລີ່ມໃໝ່ ຫຼື ໄປຫ້ອງທົດລອງ</string>
+    <string name="bn_practice_layout">ໜ້າຝຶກ: ຊ່ອງພິມ ແລະ ປຸ່ມຖັດໄປຢູ່ແຖວດຽວກັນ ແລະ ໜ້າຈໍຢູ່ແນວຕັ້ງໃນໂທລະສັບນ້ອຍ</string>
+</resources>

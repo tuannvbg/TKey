@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">ບຸນ ແລະ ດອກໄມ້ໄຟ</string>
+    <string name="fest_list">ບຸນຕະຫຼອດປີ</string>
+    <string name="fest_hint">ເປີດ ຫຼື ປິດແຕ່ລະບຸນ. ຕົວຢ່າງແມ່ນພາສາອັງກິດສະເໝີ.</string>
+</resources>

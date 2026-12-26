@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">节日与烟花</string>
+    <string name="fest_list">全年节日</string>
+    <string name="fest_hint">可单独开关每个节日。预览始终为英文。</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="season_status_tip">Zeigt die Zeile mit dem Eingabestil unter dem oben gewählten Effekt. Gilt nur für einen selbst gewählten Effekt, nicht bei Automatisch oder Aus. Jedes Fest hat einen eigenen Schalter.</string>
+    <string name="bn_season_status">Gewählter Effekt: Schalter für die Zeile mit dem Eingabestil unter dem selbst gewählten Effekt (standardmäßig an)</string>
+</resources>

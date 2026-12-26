@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">Nur in diesem Raum zum Ausprobieren; draußen ist es noch nicht aktiv 😊 Schauen Sie, ob es Ihnen gefällt!</string>
+    <string name="room_like_msg">Gefällt es Ihnen? 😄 Schalten Sie das automatische Schließen ein, um es richtig zu nutzen!</string>
+    <string name="bn_room_trial">Übungsraum: Ausprobieren auch bei ausgeschalteter Funktion; außerhalb ändert sich nichts, bis Sie sie einschalten</string>
+</resources>

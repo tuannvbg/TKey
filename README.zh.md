@@ -15,6 +15,32 @@
 - TKey 与 Vikey 的作者没有关联,也不会取代 Vikey。两个应用可以并排安装(TKey 使用独立的应用 ID `io.github.tuannvbg.tkey`)。
 - 如果你想使用原版应用,请前往 [vikey.app](https://vikey.app) 使用 Vikey。
 
+<!-- who-did-what -->
+
+### 分工说明
+
+可在 git 历史中自行验证：TKey 开始之前 Vikey 的最后一个提交是 `ccfce22`，其后的一切都是 TKey 的。
+
+**继承自 Vikey**
+
+- 支持 Telex 和 Simple Telex 的输入引擎
+- 英/越自动切换，以及“网页、邮箱使用英语”
+- 拼写检查、单词无效时恢复按键、新式声调位置（hoà/hòa）
+- 单词建议、自动纠错、自动大写
+- 按键震动，以及连按两次空格输入句号
+- 处理 teencode、代码和俚语；支持双语搜索的表情面板
+
+**TKey 新增**
+
+- 笔记、剪贴板历史、文本快捷输入
+- 建议栏上的表情、短语建议、已学单词、计算器、大小写与去声调工具
+- VNI 和混合输入方式、输入练习、试打室、自动加帽子符号（实验性）
+- 主题配色、数字行、开发者按键行、键盘大小、单手模式
+- 空格键旁的按键（Vikey 只有“切换键盘”；TKey 增加句号、TKey 设置、笔记）、按键音效和打字手感
+- 打字特效、季节特效、节日与烟花
+- 关闭 TKey 的应用、按应用设置语言、JSON 导出与导入
+- 15 种界面语言，无互联网权限
+
 ## 💡 为什么有 TKey
 
 我每天都在用 Vikey,希望键盘上多几个功能:快速记笔记、查看刚复制过的内容、为常用短语设置快捷输入,以及表情符号建议。TKey 就是为了满足这些需求而做的。
@@ -22,6 +48,10 @@
 ## 🤖 用 vibe-coding 制作
 
 TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kotlin 的开发者负责提出想法和逻辑、在真机上测试并调试,代码由 [Perplexity AI](https://www.perplexity.ai) 编写,基于 Tony Dinh 的 Vikey。我鼓励大家尝试 vibe-coding,因为它说明 AI 越来越成熟;但做的人仍然需要测试,并对结果负责。
+
+<!-- tested-on-real-phone -->
+
+TKey 的每个功能在发布前都由 Tuấn Nguyễn 在真机上测试并自行调试；Perplexity AI 协助编写代码和文档。
 
 ## ✨ 新增功能
 
@@ -39,6 +69,34 @@ TKey 是用 vibe-coding 做出来的:一位曾做过程序员、但不熟悉 Kot
 | 🔒 没有联网权限 | TKey 不向 Android 申请联网(Internet)权限,因此你输入的内容无法离开设备。笔记、快捷输入和已学习的词只保存在手机上。你可以在 Android 设置 › 应用 › TKey › 权限 中自行查看。 |
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android 系统的 TKey 应用权限页面:没有已允许的权限,也没有被拒绝的权限。"><br><sub>Android 系统的 TKey 应用权限页面:没有已允许的权限,也没有被拒绝的权限。</sub></p>
+
+<!-- tkey-news-1.0.42 -->
+## 1.0.42 版新功能
+
+可选择 Telex、VNI，或混合的 **Telex + VNI**（两种同时使用）。键盘上的一行文字会显示当前输入方式。在设置中选择输入方式时会切换到越南语，也可保留当前的 EN/VI 模式。
+
+实验性选项 **自动闭合符号** 会自动闭合 iê、ươ、uô（tieng1 得到 tiếng），减少按键。即使它处于关闭状态，也可在试打室中试用，喜欢再打开。若尚不熟悉 Telex 或 VNI，请先学习课程。
+
+## 🆕 1.0.42 版本更新
+
+🎬 **演示视频**：[观看 TKey 1.0.42 完整体验与功能演示 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **输入法切换与自适应状态**：快速切换 Telex、Simple Telex 1 & 2、VNI 和 Telex + VNI；键盘上方自适应状态栏。
+- **越南语打字学习**：19 行交互式练习与实时按键指引，进入自动唤起键盘，退出自动恢复原输入法。
+- **自动闭合声调测试室**：无需手动输入帽子声调即可练习复杂双元音（`tiếng`、`người`、`rượu`）；在 Telex 与 VNI 标签页间即时切换。
+- **节日与盛大烟花**：18 个越南及世界节日，绚丽烟花盛宴、金色流光文字及 15 种语言节日祝福。
+- **分节日状态栏控制**：为每个节日和季节独立开启或关闭输入法状态栏。
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="TKey 2027 新年盛大烟花效果"><br><sub>TKey 节日烟花特效与多语言祝福。</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="越南语打字学习"><br><sub>越南语打字学习</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="测试室 (Telex)"><br><sub>测试室 (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="测试室 (VNI)"><br><sub>测试室 (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="输入法状态与 VNI"><br><sub>输入法状态与 VNI</sub></td>
+</tr>
+</table>
 
 ## 🆕 1.0.41 新功能
 

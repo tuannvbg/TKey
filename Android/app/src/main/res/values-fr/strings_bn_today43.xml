@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">Choisir un style de saisie passe aussitôt le clavier en vietnamien</string>
+    <string name="bn_learn_done">L’apprentissage utilise du Telex ou du VNI pur et se termine par un bilan : lignes tapées sans effacer, recommencer ou aller à la salle d’essai</string>
+    <string name="bn_practice_layout">Écrans d’entraînement : le champ et Suivant sur une même ligne, et en portrait sur les petits téléphones</string>
+</resources>

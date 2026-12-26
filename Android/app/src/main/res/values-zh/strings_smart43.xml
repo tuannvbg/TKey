@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">自动闭合符号（测试版）</string>
+    <string name="smart_marks_tip">ie、ye、uou 会自动变成 iê、yê、ươu（tiếng、việc、rượu）。c、i、m、n、ng、p、t 之前的 uo 由词表选择 uô 或 ươ（cuộc、được、xuống、xương），你输入的声调可能改变选择。手动输入的符号不会被改动。不适合不带符号的书写。</string>
+    <string name="bn_smart">自动闭合符号（测试版）：iê、ươ、uô 自动闭合，如 tieng1、duocj、cuoc5</string>
+    <string name="smart_note">这是 TKey 的实验功能。即使你已经很会打 Telex 或 VNI，也欢迎来试试：同样的词，少按几个键。还有不满意的地方吗？请告诉我们 🤷</string>
+    <string name="smart_room_btn">试打室</string>
+    <string name="room_title">试打室</string>
+    <string name="room_intro">开启自动闭合符号后，用 Telex、VNI 或两者混用输入每一行。得分是答对行数的比例。</string>
+    <string name="room_need_on">试打室需要开启自动闭合符号。</string>
+    <string name="room_turn_on">开启</string>
+    <string name="room_result">得分：%1$d / 100</string>
+    <string name="room_summary">%2$d 行中答对 %1$d 行 · %3$d 秒 · 每分钟 %4$d 个字符</string>
+    <string name="room_skip">跳过</string>
+    <string name="room_again">再来一次</string>
+</resources>

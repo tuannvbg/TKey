@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="telex_style_tip2">Telex and Simple Telex 2: a lone w types ư. Simple Telex 1: a lone w stays w. In all three, uw, ow and aw type ư, ơ and ă. On the phone keyboard, [ and ] are always brackets. VNI: the number keys type the marks (1–5 tones, 6 â ê ô, 7 ơ ư, 8 ă, 9 đ, 0 clears the tone). Telex + VNI: both work in the same word.</string>
+    <string name="learn_title">Learn Vietnamese typing</string>
+    <string name="learn_intro">Pick a style, then type each line. The keys to press are shown under it.</string>
+    <string name="learn_marks">Marks</string>
+    <string name="learn_tones">Tones</string>
+    <string name="learn_type_this">Type this</string>
+    <string name="learn_keys">Keys</string>
+    <string name="learn_field_hint">Type here</string>
+    <string name="learn_good">Well done!</string>
+    <string name="learn_next">Next</string>
+    <string name="learn_again">Clear</string>
+    <string name="learn_finish">All lessons done. Well typed!</string>
+    <string name="learn_need_tkey">Choose TKey as your keyboard to practice here.</string>
+    <string name="learn_switch_msg">This lesson needs the Telex + VNI style, which takes both.</string>
+    <string name="learn_switch_btn">Switch</string>
+    <string name="learn_progress">%1$d / %2$d</string>
+    <string name="bn_hybrid">Typing style Telex + VNI: both kinds of keys work in the same word</string>
+    <string name="bn_learn">Learn Vietnamese typing: practice Telex and VNI in Settings</string>
+</resources>

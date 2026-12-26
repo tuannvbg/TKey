@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fest_title">祝祭と花火</string>
+    <string name="fest_list">一年の祝祭</string>
+    <string name="fest_hint">祝祭ごとにオン／オフできます。プレビューは常に英語です。</string>
+</resources>

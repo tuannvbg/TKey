@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smart_marks">부호 자동 닫기 (베타)</string>
+    <string name="smart_marks_tip">ie, ye, uou는 저절로 iê, yê, ươu가 됩니다(tiếng, việc, rượu). c, i, m, n, ng, p, t 앞의 uo는 단어 목록이 uô 또는 ươ를 고르며(cuộc, được, xuống, xương), 입력한 성조가 선택을 바꿀 수 있습니다. 직접 입력한 부호는 바뀌지 않습니다. 부호 없이 쓰는 글에는 맞지 않습니다.</string>
+    <string name="bn_smart">부호 자동 닫기(베타): iê, ươ, uô가 저절로 닫힘, 예: tieng1, duocj, cuoc5</string>
+    <string name="smart_note">TKey의 실험 기능입니다. 이미 Telex나 VNI를 잘 입력하시더라도 꼭 써 보세요. 같은 단어를 더 적은 키로 입력합니다. 아직 마음에 들지 않는 점이 있나요? 알려 주세요 🤷</string>
+    <string name="smart_room_btn">체험실</string>
+    <string name="room_title">체험실</string>
+    <string name="room_intro">부호 자동 닫기를 켜고 Telex, VNI 또는 둘 다로 각 줄을 입력하세요. 점수는 맞힌 줄의 비율입니다.</string>
+    <string name="room_need_on">체험실을 쓰려면 부호 자동 닫기를 켜야 합니다.</string>
+    <string name="room_turn_on">켜기</string>
+    <string name="room_result">점수: %1$d / 100</string>
+    <string name="room_summary">%2$d줄 중 %1$d줄 정답 · %3$d초 · 분당 %4$d자</string>
+    <string name="room_skip">건너뛰기</string>
+    <string name="room_again">다시 하기</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">Sofort richtig, ohne Löschen: %1$d / %2$d Zeilen</string>
+    <string name="learn_msg_top">Eine perfekte Runde, keine Zeile gelöscht! 🥳 Bereit für den Übungsraum? ⏭️</string>
+    <string name="learn_msg_ok">Alle Lektionen geschafft, gut gemacht! 🎉 Manche Zeilen brauchten einen zweiten Anlauf, so lernen die Finger 💪 Fang jederzeit neu an oder geh in den Übungsraum ⏭️</string>
+    <string name="learn_restart">Von vorn</string>
+</resources>

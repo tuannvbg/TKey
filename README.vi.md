@@ -15,6 +15,32 @@
 - TKey không liên kết với tác giả Vikey và không thay thế Vikey. Hai ứng dụng cài được song song (TKey dùng mã ứng dụng riêng `io.github.tuannvbg.tkey`).
 - Nếu bạn muốn dùng ứng dụng gốc, hãy dùng Vikey tại [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Ai làm gì
+
+Có thể tự kiểm chứng trong lịch sử git: commit cuối của Vikey trước khi TKey bắt đầu là `ccfce22`; mọi thứ sau đó là của TKey.
+
+**Kế thừa từ Vikey**
+
+- Bộ máy gõ với Telex và Simple Telex
+- Tự chuyển Anh/Việt và “Tiếng Anh cho web, email”
+- Kiểm tra chính tả, trả lại phím khi từ sai, đặt dấu kiểu mới (hoà/hòa)
+- Gợi ý từ, tự sửa lỗi gõ, tự viết hoa
+- Rung khi gõ và nhấn đúp dấu cách ra dấu chấm
+- Xử lý teencode, mã lập trình, từ lóng; bảng emoji tìm kiếm song ngữ
+
+**TKey tự phát triển**
+
+- Ghi chú, bảng nhớ tạm, gõ tắt
+- Emoji trên dải gợi ý, gợi ý cụm từ, từ đã học, máy tính nhẩm, công cụ đổi hoa/thường và bỏ dấu
+- Kiểu gõ VNI và hỗn hợp, Học gõ, Phòng gõ thử, Tự đóng mũ (thử nghiệm)
+- Giao diện màu, hàng số, hàng phím lập trình viên, cỡ bàn phím, chế độ một tay
+- Phím cạnh dấu cách (Vikey chỉ có nút chuyển bàn phím; TKey thêm dấu chấm, cài đặt TKey, ghi chú), âm thanh phím và cảm giác gõ
+- Hiệu ứng gõ phím, hiệu ứng mùa, lễ hội và pháo hoa
+- Ứng dụng tắt TKey, ngôn ngữ theo từng ứng dụng, xuất và nhập JSON
+- 15 ngôn ngữ giao diện, không có quyền Internet
+
 ## 💡 Vì sao có TKey
 
 Mình dùng Vikey hằng ngày và muốn có thêm vài thứ ngay trên bàn phím: lưu ghi chú nhanh, xem lại những gì vừa sao chép, gõ tắt các cụm hay dùng và gợi ý emoji. TKey được làm để giải quyết đúng những nhu cầu đó.
@@ -22,6 +48,10 @@ Mình dùng Vikey hằng ngày và muốn có thêm vài thứ ngay trên bàn p
 ## 🤖 Làm bằng vibe-coding
 
 TKey được làm bằng vibe-coding: một người từng làm lập trình viên nhưng chưa quen Kotlin mô tả ý tưởng và logic, thử trên máy thật, tự gỡ lỗi, còn [Perplexity AI](https://www.perplexity.ai) viết code, trên nền Vikey của Tony Dinh. Mình khuyến khích mọi người thử vibe-coding, vì nó cho thấy AI ngày càng hoàn thiện, nhưng người làm vẫn cần thử và chịu trách nhiệm về kết quả.
+
+<!-- tested-on-real-phone -->
+
+Mọi tính năng của TKey đều được Tuấn Nguyễn thử trên máy thật và tự gỡ lỗi trước khi phát hành; Perplexity AI hỗ trợ viết mã và tài liệu.
 
 ## ✨ Tính năng thêm vào
 
@@ -39,6 +69,34 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 | 🔒 Không có quyền Internet | TKey không xin quyền Internet của Android, nên những gì bạn gõ không thể rời khỏi máy. Ghi chú, gõ tắt và từ đã học chỉ nằm trên điện thoại. Bạn tự kiểm tra được trong Cài đặt Android › Ứng dụng › TKey › Quyền. |
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối."><br><sub>Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối.</sub></p>
+
+<!-- tkey-news-1.0.42 -->
+## Có gì mới trong 1.0.42
+
+Chọn một trong ba kiểu gõ: Telex, VNI, hoặc kiểu hỗn hợp **Telex + VNI** (gõ lẫn cả hai kiểu trong cùng một lúc). Dòng "Kiểu gõ" trên bàn phím cho biết đang dùng kiểu nào, nên không còn phải đoán. Khi chọn kiểu gõ trong Cài đặt, bàn phím tự sang tiếng Việt, hoặc bạn đặt giữ nguyên EN/VI.
+
+Tùy chọn thử nghiệm **Tự đóng mũ**: iê, ươ, uô tự đóng (tieng1 ra tiếng), bớt phím phải bấm. Vào Phòng gõ thử để trải nghiệm ngay cả khi chưa bật, ưng thì mới bật để dùng thật. Chưa biết gõ Telex hoặc VNI thì nên Học gõ chuẩn trước nhé.
+
+## 🆕 Có gì mới ở 1.0.42
+
+🎬 **Video trải nghiệm**: [Xem video trải nghiệm cài mới và tính năng TKey 1.0.42 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Chuyển kiểu gõ nhanh & Báo kiểu gõ**: Menu chuyển đổi tức thì giữa Telex, Simple Telex 1 & 2, VNI, và Telex + VNI; kèm dòng thông báo kiểu gõ thích ứng theme.
+- **Phòng học gõ tiếng Việt**: 19 bài luyện gõ trực quan có phím mẫu hướng dẫn, tự động bật bàn phím khi vào và hoàn trả kiểu gõ cũ khi thoát.
+- **Phòng gõ thử Tự đóng mũ thử nghiệm**: Thử gõ các vần phức tạp (`tiếng`, `người`, `rượu`) không cần gõ dấu mũ; chuyển đổi nhanh giữa tab Telex và VNI ngay trong phòng.
+- **Lễ hội & Pháo hoa rực rỡ**: 18 lễ hội Việt Nam và quốc tế với pháo hoa đại cảnh, chữ vàng ánh kim và lời chúc 15 ngôn ngữ.
+- **Bật/tắt dòng báo kiểu gõ theo từng lễ hội**: Tùy chỉnh hiển thị dòng trạng thái độc lập cho từng lễ hội và hiệu ứng mùa.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Hiệu ứng pháo hoa Chúc mừng năm mới 2027 trong TKey"><br><sub>Hiệu ứng pháo hoa rực rỡ và lời chúc lễ hội trên TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Học gõ tiếng Việt"><br><sub>Học gõ tiếng Việt</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Phòng gõ thử (Telex)"><br><sub>Phòng gõ thử (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Phòng gõ thử (VNI)"><br><sub>Phòng gõ thử (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Báo kiểu gõ & VNI"><br><sub>Báo kiểu gõ & VNI</sub></td>
+</tr>
+</table>
 
 ## 🆕 Có gì mới ở 1.0.41
 
@@ -72,6 +130,19 @@ Chọn ngôn ngữ của TKey trong cài đặt.
 <tr><td align="center" width="33%"><a href="README.ko.md"><img src="docs/images/lang-ko.jpg" width="200" alt="한국어"></a><br><sub>🇰🇷 <a href="README.ko.md">한국어</a></sub></td><td align="center" width="33%"><a href="README.km.md"><img src="docs/images/lang-km.jpg" width="200" alt="ខ្មែរ"></a><br><sub>🇰🇭 <a href="README.km.md">ខ្មែរ</a></sub></td><td align="center" width="33%"><a href="README.lo.md"><img src="docs/images/lang-lo.jpg" width="200" alt="ລາວ"></a><br><sub>🇱🇦 <a href="README.lo.md">ລາວ</a></sub></td></tr>
 <tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
+
+## ⌨️ Kiểu gõ và ngôn ngữ bàn phím
+
+Chọn kiểu gõ (Telex, Telex đơn giản, VNI hoặc Telex + VNI) nghĩa là bạn muốn gõ tiếng Việt, nên TKey chuyển bàn phím sang **VI** ngay. Bạn không cần bấm thêm nút EN/VI.
+
+<table>
+<tr><td align="center" width="25%"><img src="docs/images/style-1-en-telex.jpg" width="170" alt="Cài đặt và bàn phím đều ở EN, kiểu gõ Telex"><br><sub>1. Cả hai ở EN, kiểu gõ Telex</sub></td><td align="center" width="25%"><img src="docs/images/style-2-menu.jpg" width="170" alt="Menu Kiểu gõ (Typing style)"><br><sub>2. Mở Kiểu gõ (Typing style)</sub></td><td align="center" width="25%"><img src="docs/images/style-3-vni-switches-to-vi.jpg" width="170" alt="Chọn VNI, bàn phím sang VI"><br><sub>3. Chọn VNI: bàn phím sang VI</sub></td><td align="center" width="25%"><img src="docs/images/style-4-typing-vietnamese.jpg" width="170" alt="Gõ Việt Nam bằng kiểu gõ VNI"><br><sub>4. Gõ tiếng Việt ngay</sub></td></tr>
+</table>
+
+- Bàn phím theo thiết lập ngay cả khi đang hiện trên màn hình.
+- Kiểu gõ và ngôn ngữ vẫn là hai thiết lập riêng: bạn về EN bằng một lần chạm, và kiểu gõ được giữ để dùng khi quay lại VI.
+- Chuyển bàn phím sang VI thì luôn gõ theo kiểu gõ đã chọn (Telex hay VNI), giống bộ gõ tiếng Việt trên máy tính.
+- Ứng dụng giữ một ngôn ngữ riêng (ngôn ngữ theo ứng dụng) không bị ảnh hưởng.
 
 ## 🔄 Tự chuyển Anh/Việt
 

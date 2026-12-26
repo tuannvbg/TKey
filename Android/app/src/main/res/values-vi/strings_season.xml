@@ -14,5 +14,10 @@
     <string name="season_today">Hôm nay là %1$s</string>
     <string name="season_off_today">Tắt hôm nay</string>
     <string name="visualizer_season">Hiệu ứng mùa khi gõ</string>
-    <string name="visualizer_season_tip">Chọn một hiệu ứng, hoặc Tự động để theo lịch.</string>
+    <string name="visualizer_season_tip">Chọn một hiệu ứng, hoặc Tự động để theo lịch. Lời chúc theo ngôn ngữ ứng dụng. Nếu máy không hiển thị được chữ của ngôn ngữ đó, lời chúc sẽ hiện bằng tiếng Anh.</string>
+    <string name="visualizer_layer">Vùng hiệu ứng</string>
+    <string name="visualizer_layer_strip">Dải gợi ý</string>
+    <string name="visualizer_layer_full">Toàn bàn phím</string>
+    <string name="visualizer_layer_above">Tràn lên trên</string>
+    <string name="visualizer_layer_tip">Nơi hiệu ứng hạt xuất hiện.</string>
 </resources>
