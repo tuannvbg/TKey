@@ -176,7 +176,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val l = Settings.prefs(this).getInt(Settings.LANGUAGE, 1)
             if (l != driver.language) { driver.language = l; driver.resetContext(); clearWord(); if (shown && ::keyboard.isInitialized) refresh() }
         }
-        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS) {
+        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS || key == Settings.SMART_TRIAL) {
             typingStatusWanted = Settings.prefs(this).getBoolean(Settings.TYPING_STATUS, true); statusLabel = typingStatusLabel(); updateStatus()
         }
         if (!shown) return@OnSharedPreferenceChangeListener
@@ -413,7 +413,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         driver.pauseAfterManual = if (b(Settings.PAUSE_AFTER_MANUAL)) 5.0 else 0.0
         driver.modernOrthography = b(Settings.MODERN_ORTHOGRAPHY)
         driver.telexStyle = p.getInt(Settings.TELEX_STYLE, 0)
-        driver.smartMarks = b(Settings.SMART_MARKS)
+        driver.smartMarks = b(Settings.SMART_MARKS) || (b(Settings.SMART_TRIAL) && currentInputEditorInfo?.packageName == packageName)   // the try-out room: on only in TKey's own fields
         vni = p.getInt(Settings.TELEX_STYLE, 0).let { it == 3 || it == 4 }
         driver.spelling = b(Settings.SPELLING)
         driver.restoreIfInvalid = b(Settings.RESTORE_IF_INVALID)

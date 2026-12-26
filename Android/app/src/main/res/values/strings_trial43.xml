@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">You’re trying this inside the room only; it isn’t on outside yet 😊 See if you like it!</string>
+    <string name="room_like_msg">Like it? 😄 Turn on Auto-close marks to use it for real!</string>
+    <string name="bn_room_trial">Try-out room: try Auto-close marks even while it is off; outside the room nothing changes until you turn it on</string>
+</resources>

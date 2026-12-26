@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">이 방 안에서만 체험 중이에요. 밖에서는 아직 켜지지 않았어요 😊 마음에 드는지 써 보세요!</string>
+    <string name="room_like_msg">마음에 드세요? 😄 ‘자동 부호 닫기’를 켜고 실제로 사용해 보세요!</string>
+    <string name="bn_room_trial">체험 방: 꺼져 있어도 자동 부호 닫기를 체험할 수 있어요. 켜기 전까지 방 밖은 달라지지 않아요</string>
+</resources>

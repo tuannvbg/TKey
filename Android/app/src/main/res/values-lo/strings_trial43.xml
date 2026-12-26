@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">ທ່ານກຳລັງທົດລອງສະເພາະໃນຫ້ອງນີ້ ຂ້າງນອກຍັງບໍ່ໄດ້ເປີດ 😊 ລອງເບິ່ງວ່າມັກບໍ!</string>
+    <string name="room_like_msg">ມັກບໍ? 😄 ເປີດການປິດເຄື່ອງໝາຍອັດຕະໂນມັດ ເພື່ອໃຊ້ຈິງ!</string>
+    <string name="bn_room_trial">ຫ້ອງທົດລອງ: ທົດລອງການປິດເຄື່ອງໝາຍອັດຕະໂນມັດໄດ້ ເຖິງວ່າຈະປິດຢູ່ ຂ້າງນອກຫ້ອງບໍ່ປ່ຽນຫຍັງຈົນກວ່າທ່ານຈະເປີດ</string>
+</resources>

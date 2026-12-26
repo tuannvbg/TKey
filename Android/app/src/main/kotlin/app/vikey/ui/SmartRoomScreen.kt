@@ -47,6 +47,11 @@ private val roomLines = listOf(
 fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmart: () -> Unit, onFeedback: () -> Unit, onLearn: () -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
     PortraitOnSmallScreens()   // a small phone is held upright here: sideways there is no room for the card above the keyboard
+    DisposableEffect(Unit) {   // the room turns Auto-close marks on for itself only
+        val trialPrefs = app.vikey.ime.Settings.prefs(ctx)
+        trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, true).apply()
+        onDispose { trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, false).apply() }
+    }
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
     var index by remember { mutableIntStateOf(0) }
     var typed by remember { mutableStateOf("") }
@@ -108,7 +113,7 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                     }
                     if (!smartOn) item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(stringResource(R.string.room_need_on), color = MaterialTheme.colorScheme.error)
+                            Text(stringResource(R.string.room_trial_note), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Button({
                                 onSmart()
                                 field?.let { it.clearFocus(); imm().hideSoftInputFromWindow(it.windowToken, 0) }
@@ -141,6 +146,10 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                                     Text(stringResource(R.string.room_result, score), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                     Text(stringResource(R.string.room_summary, right, roomLines.size, seconds, perMinute),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    if (!smartOn) {
+                                        Text(stringResource(R.string.room_like_msg), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                                        Button({ onSmart() }) { Text(stringResource(R.string.room_turn_on)) }
+                                    }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Button({ restart() }) { Text(stringResource(R.string.room_again)) }
                                         OutlinedButton({ onFeedback() }) { Text(stringResource(R.string.send_feedback)) }

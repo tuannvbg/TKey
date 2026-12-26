@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">आप सिर्फ़ इस कमरे में आज़मा रहे हैं; बाहर यह अभी चालू नहीं है 😊 देखिए पसंद आता है या नहीं!</string>
+    <string name="room_like_msg">पसंद आया? 😄 असली इस्तेमाल के लिए ‘अपने-आप चिह्न बंद’ चालू करें!</string>
+    <string name="bn_room_trial">आज़माने का कमरा: बंद होने पर भी स्वतः चिह्न बंद करना आज़माएँ; आप चालू करें तब तक कमरे के बाहर कुछ नहीं बदलता</string>
+</resources>

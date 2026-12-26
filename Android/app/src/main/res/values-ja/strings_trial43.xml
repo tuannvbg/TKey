@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_trial_note">この部屋の中だけのお試しです。外ではまだオンになっていません 😊 気に入るか試してみてください！</string>
+    <string name="room_like_msg">気に入りましたか？😄 「自動で記号を閉じる」をオンにして本番で使いましょう！</string>
+    <string name="bn_room_trial">お試し部屋：オフのままでも自動で記号を閉じる機能を試せます。オンにするまで、部屋の外は何も変わりません</string>
+</resources>

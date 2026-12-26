@@ -66,6 +66,8 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var spelling by remember { pref(Settings.SPELLING) }
     var restore by remember { pref(Settings.RESTORE_IF_INVALID) }
     var smartMarks by remember { pref(Settings.SMART_MARKS) }
+    val trialCtx = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { Settings.prefs(trialCtx).edit().putBoolean(Settings.SMART_TRIAL, false).apply() }   // a trial left behind by a crash
     var typingStatus by remember { pref(Settings.TYPING_STATUS) }
     var styleSwitchVi by remember { mutableStateOf(prefs.getBoolean(Settings.STYLE_SWITCH_VI, true)) }
     var autoCap by remember { pref(Settings.AUTO_CAPITALIZE) }
