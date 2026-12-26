@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">Hned a bez mazání: %1$d / %2$d řádků</string>
+    <string name="learn_msg_top">Perfektní kolo, ani jeden řádek se nemazal! 🥳 Jste připraveni na zkušební místnost? ⏭️</string>
+    <string name="learn_msg_ok">Všechny lekce hotovy, výborně! 🎉 Některé řádky chtěly druhý pokus, tak se prsty učí 💪 Začněte znovu, kdykoli chcete, nebo zamiřte do zkušební místnosti ⏭️</string>
+    <string name="learn_restart">Znovu</string>
+</resources>

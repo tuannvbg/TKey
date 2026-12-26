@@ -140,6 +140,7 @@ Dùng bộ 366 câu tục ngữ, ca dao và danh ngôn (`quotes_vi`) để hiệ
 - [x] Cảnh báo ⚠️ dưới công tắc và trong Phòng gõ thử: ai chưa biết Telex hoặc VNI đừng thử; nút **Vào học gõ chuẩn** tắt Tự đóng mũ rồi mở bài học. Câu "kiểm tra và gỡ rối thủ công trên máy thật" thêm vào phần giới thiệu, 15 ngôn ngữ
 - [x] Học gõ là gõ chuẩn: vào màn học (hay đổi tab) thì Kiểu gõ tự về Telex thuần hoặc VNI thuần theo tab, dù bên ngoài đang chọn Telex + VNI, và Tự đóng mũ tắt; tab Telex không gõ được bằng phím VNI và ngược lại
 - [x] Màn học và Phòng gõ thử: ô gõ và nút Tiếp/Bỏ qua cùng một dòng (nút không còn bị bàn phím che), điện thoại nhỏ hơn 600 dp thì giữ máy dọc khi mở hai màn này
+- [x] Cuối màn học: không báo tốc độ (tốc độ để Phòng gõ thử, người mới khỏi áp lực), chỉ báo số dòng gõ ngay không cần xóa và lời nhắn nhiều emoji; nút Học lại và nút sang Phòng gõ thử
 - [ ] Thử trên máy thật, nhất là khi bật Tự chuyển Anh/Việt; ca nào sai thì thêm vào `cases.tsv`
 - [ ] Gõ không dấu thanh vẫn ra `viêt`, `nươc`; cân nhắc hoàn lại khi hết từ nếu từ không có trong bảng
 - [ ] Luật tiếp theo trong đặc tả Smart (lớp 3 trở đi): tốc ký phụ âm cuối `g`, `h`, `k`, phụ âm đầu `f`, `j`, `w`, phím `z` đa năng

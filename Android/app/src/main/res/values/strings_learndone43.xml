@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">Typed right away, no clearing: %1$d / %2$d lines</string>
+    <string name="learn_msg_top">A perfect round, not one line cleared! 🥳 Ready for the try-out room? ⏭️</string>
+    <string name="learn_msg_ok">All lessons done, well done! 🎉 Some lines needed a second go, and that is how fingers learn 💪 Start over any time, or head to the try-out room ⏭️</string>
+    <string name="learn_restart">Start over</string>
+</resources>

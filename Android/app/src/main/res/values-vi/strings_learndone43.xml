@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">Gõ ngay không cần xóa: %1$d / %2$d dòng</string>
+    <string name="learn_msg_top">Một lượt hoàn hảo, không dòng nào phải xóa! 🥳 Sẵn sàng thử tốc độ ở Phòng gõ thử chưa? ⏭️</string>
+    <string name="learn_msg_ok">Hoàn thành hết rồi, giỏi lắm! 🎉 Có dòng phải gõ lại lần hai, tay đang quen dần thôi 💪 Học lại lúc nào cũng được, hoặc qua Phòng gõ thử nhé ⏭️</string>
+    <string name="learn_restart">Học lại</string>
+</resources>

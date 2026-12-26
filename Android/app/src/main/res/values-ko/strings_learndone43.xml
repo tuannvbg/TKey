@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">지우지 않고 바로 맞힌 줄: %1$d / %2$d</string>
+    <string name="learn_msg_top">완벽한 한 판, 지운 줄이 하나도 없어요! 🥳 체험실로 갈 준비 되셨나요? ⏭️</string>
+    <string name="learn_msg_ok">모든 레슨 완료, 잘했어요! 🎉 두 번째에 맞힌 줄도 있었지만 손가락은 그렇게 익혀 갑니다 💪 언제든 처음부터 다시 하거나 체험실로 가 보세요 ⏭️</string>
+    <string name="learn_restart">처음부터</string>
+</resources>

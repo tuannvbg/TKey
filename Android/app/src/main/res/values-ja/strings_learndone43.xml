@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">消さずに一発で入力できた行：%1$d / %2$d</string>
+    <string name="learn_msg_top">完璧なラウンド、消した行はゼロです！🥳 お試しルームに進みますか？⏭️</string>
+    <string name="learn_msg_ok">すべてのレッスンが完了、お見事です！🎉 2回目で入力できた行もありますが、指はそうやって覚えていきます 💪 いつでもやり直せますし、お試しルームに進むこともできます ⏭️</string>
+    <string name="learn_restart">最初から</string>
+</resources>

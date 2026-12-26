@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">Без выдалення: %1$d / %2$d радкоў</string>
+    <string name="learn_msg_top">Ідэальны праход, ніводнага радка не сціралі! 🥳 Гатовы да пакоя для спроб? ⏭️</string>
+    <string name="learn_msg_ok">Усе ўрокі пройдзены, малайчына! 🎉 Некаторыя радкі ўдалося з другой спробы, так пальцы і вучацца 💪 Пачніце зноў у любы момант або зайдзіце ў пакой для спроб ⏭️</string>
+    <string name="learn_restart">Спачатку</string>
+</resources>

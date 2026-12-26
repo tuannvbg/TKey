@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_result">Сразу и без стирания: %1$d / %2$d строк</string>
+    <string name="learn_msg_top">Идеальный заход, ни одной стёртой строки! 🥳 Готовы к комнате проб? ⏭️</string>
+    <string name="learn_msg_ok">Все уроки пройдены, молодец! 🎉 Некоторые строки удались со второго раза, так пальцы и учатся 💪 Начните заново в любой момент или зайдите в комнату проб ⏭️</string>
+    <string name="learn_restart">Заново</string>
+</resources>

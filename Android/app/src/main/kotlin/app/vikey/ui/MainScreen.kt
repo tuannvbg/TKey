@@ -211,6 +211,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 var lessonOpen by remember { mutableStateOf(false) }
+                var roomOpen by remember { mutableStateOf(false) }   // also opened from the end of the lessons
                 Row(Modifier.fillMaxWidth().clickable { lessonOpen = true }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.learn_title), Modifier.weight(1f))
                     Icon(Icons.Outlined.UnfoldMore, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -219,7 +220,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     telexStyle = st; prefs.edit().putInt(Settings.TELEX_STYLE, st).apply()
                     if ((st == 3 || st == 4) && !numberRow) { numberRow = true; save(Settings.NUMBER_ROW, true) }
                     if (smartMarks) { smartMarks = false; save(Settings.SMART_MARKS, false) }   // the lessons are standard typing
-                }) { lessonOpen = false }
+                }, { lessonOpen = false; roomOpen = true }) { lessonOpen = false }
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Tip(R.string.tone_placement, R.string.tone_placement_tip, Modifier.weight(1f))
@@ -244,7 +245,6 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                     Text(stringResource(R.string.smart_warn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                     OutlinedButton({ smartMarks = false; save(Settings.SMART_MARKS, false); lessonOpen = true }) { Text(stringResource(R.string.smart_learn_btn)) }
                     Text(stringResource(R.string.smart_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    var roomOpen by remember { mutableStateOf(false) }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button({ roomOpen = true }) { Text(stringResource(R.string.smart_room_btn)) }
                         OutlinedButton({ openFeedback(ctx) }) { Text(stringResource(R.string.send_feedback)) }

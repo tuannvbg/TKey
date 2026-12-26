@@ -46,12 +46,14 @@ private val lessons = listOf(
 /** Learn Vietnamese typing: pick Telex or VNI and type each line; the keys to press show under it. Practising needs a
  *  style that takes those keys: Telex + VNI takes both, so one tap can switch to it ([onStyle] saves it). */
 @Composable
-fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
+fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onRoom: () -> Unit, onBack: () -> Unit) {
     val ctx = LocalContext.current
     PortraitOnSmallScreens()   // a small phone is held upright here: sideways there is no room for the card above the keyboard
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
     var index by remember { mutableIntStateOf(0) }
     var typed by remember { mutableStateOf("") }
+    var cleared by remember { mutableIntStateOf(0) }   // lines where Clear was pressed
+    var usedClear by remember { mutableStateOf(false) }
     var field by remember { mutableStateOf<EditText?>(null) }
     val tkeyOn = remember {
         android.provider.Settings.Secure.getString(ctx.contentResolver, android.provider.Settings.Secure.DEFAULT_INPUT_METHOD)
@@ -64,6 +66,7 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
     val hintText = stringResource(R.string.learn_field_hint)
     fun imm() = ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
     fun focusField() { field?.let { it.requestFocus(); imm().showSoftInput(it, 0) } }
+    fun restart() { index = 0; cleared = 0; usedClear = false; field?.setText("") }
     // the keyboard reads the typing style when an input starts: hide it and bring it back so the new style is the one it types with
     fun restartInput() { field?.let { f -> f.clearFocus(); imm().hideSoftInputFromWindow(f.windowToken, 0); f.postDelayed({ f.requestFocus(); imm().showSoftInput(f, 0) }, 250) } }
     LaunchedEffect(Unit) { onStyle(if (tab == 1) 3 else 0) }   // standard typing from the first line: plain Telex, or plain VNI if VNI was on
@@ -106,12 +109,19 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
                             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (lesson == null) {
                                     Text(stringResource(R.string.learn_finish), style = MaterialTheme.typography.titleMedium)
+                                    Text(stringResource(R.string.learn_result, lessons.size - cleared, lessons.size), color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Bold)
+                                    Text(stringResource(if (cleared == 0) R.string.learn_msg_top else R.string.learn_msg_ok))
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Button({ restart() }) { Text(stringResource(R.string.learn_restart)) }
+                                        OutlinedButton({ onRoom() }) { Text(stringResource(R.string.smart_room_btn)) }
+                                    }
                                 } else {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(stringResource(R.string.learn_progress, index + 1, lessons.size), style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                                         if (done) Text(stringResource(R.string.learn_good), color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
-                                        else TextButton({ field?.setText(""); focusField() }) { Text(stringResource(R.string.learn_again)) }
+                                        else TextButton({ usedClear = true; field?.setText(""); focusField() }) { Text(stringResource(R.string.learn_again)) }
                                     }
                                     Text(stringResource(R.string.learn_type_this), style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -145,6 +155,8 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onBack: () -> Unit) {
                                         if (done) {
                                             Spacer(Modifier.width(8.dp))
                                             Button({
+                                                if (usedClear) cleared += 1
+                                                usedClear = false
                                                 index += 1
                                                 field?.setText("")
                                                 focusField()
