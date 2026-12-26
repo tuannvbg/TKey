@@ -102,7 +102,7 @@ function render(){
 <div class="hero"><div class="wrap">
 <img class="logo" src="assets/logo.png" alt="TKey">
 <h1>${t.tag}</h1><p class="lead">${t.lead}</p>
-<div class="btns"><a class="btn p" href="#download">${t.btn_dl}</a><a class="btn s" href="${G}">${t.btn_src}</a><a class="btn s" href="${VID}" target="_blank" rel="noopener">🎬 Video (04:43)</a></div>
+<div class="btns"><a class="btn p" href="#download">${t.btn_dl}</a><a class="btn s" href="${G}">${t.btn_src}</a><a class="btn s" id="vlink" href="${VID}" target="_blank" rel="noopener">🎬 Video (04:43)</a></div>
 <span class="badge">v${VER} · ${t.badge}</span>
 <img class="phone" src="images/02-strip-emoji.jpg" alt="TKey" onerror="this.style.display='none'">
 </div></div>
@@ -150,4 +150,25 @@ function flagsBroken(){
 if(flagsBroken()&&!sessionStorage.getItem("ffx"))$("#flagfix").hidden=false;
 $("#ffx").addEventListener("click",()=>{$("#flagfix").hidden=true;try{sessionStorage.setItem("ffx","1")}catch(e){}});
 render();
-</script></body></html>
+</script><dialog id="vdlg" style="max-width:min(920px,94vw);width:100%;padding:0;border:0;border-radius:16px;background:#0f1117;color:#e7e9ee;box-shadow:0 24px 70px rgba(0,0,0,.6)">
+<video id="vplayer" controls playsinline preload="metadata" style="width:100%;display:block;border-radius:16px 16px 0 0;background:#000"></video>
+<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;font:14px system-ui,sans-serif">
+<span>🎬 TKey 1.0.42 · 04:43</span>
+<span style="display:flex;gap:8px"><a id="vdl" href="#" style="color:#a78bfa">Download</a><button id="vclose" style="background:#22252e;color:#e7e9ee;border:1px solid #333746;border-radius:8px;padding:6px 12px;cursor:pointer">Close</button></span>
+</div></dialog>
+<style>#vdlg::backdrop{background:rgba(0,0,0,.72)}</style>
+<script>
+(function(){
+  const l=document.getElementById("vlink"),d=document.getElementById("vdlg"),v=document.getElementById("vplayer"),dl=document.getElementById("vdl");
+  if(!l||!d||!v)return;
+  l.addEventListener("click",function(e){
+    e.preventDefault();
+    if(!v.src){v.src=l.href;dl.href=l.href;}
+    if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
+    v.play().catch(function(){});
+  });
+  document.getElementById("vclose").addEventListener("click",function(){v.pause();d.close()});
+  d.addEventListener("click",function(e){if(e.target===d){v.pause();d.close()}});
+})();
+</script>
+</body></html>
