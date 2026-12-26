@@ -77,6 +77,27 @@ Choisissez Telex, VNI ou le style mixte **Telex + VNI** (les deux à la fois). U
 
 L’option expérimentale **fermeture automatique** ferme iê, ươ et uô toute seule (tieng1 donne tiếng). Essayez-la dans la salle d’essai même désactivée, puis activez-la si elle vous plaît. Si vous ne connaissez pas encore Telex ou VNI, commencez par les leçons.
 
+## 🆕 Nouveautés de la version 1.0.42
+
+🎬 **Vidéo de démonstration** : [Regarder la présentation complète de TKey 1.0.42 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Sélecteur de style et statut adaptatif** : Menu rapide pour Telex, Simple Telex 1 & 2, VNI, et Telex + VNI ; ligne d'état adaptative au-dessus du clavier.
+- **Apprendre la frappe vietnamienne** : 19 lignes de pratique interactive avec guide des touches, activation automatique du clavier et restauration du style à la sortie.
+- **Salle d'essai des accents automatiques** : Saisissez des diphtongues complexes (`tiếng`, `người`, `rượu`) sans touches d'accent manuel ; basculement instantané Telex/VNI.
+- **Fêtes et feux d'artifice** : 18 fêtes vietnamiennes et internationales avec feux d'artifice spectaculaires, texte doré scintillant et vœux en 15 langues.
+- **Affichage du style par fête** : Activez ou désactivez la ligne de style indépendamment pour chaque fête et saison.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Feu d'artifice du Nouvel An 2027 dans TKey"><br><sub>Feux d'artifice spectaculaires et vœux festifs sur TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Apprendre la frappe"><br><sub>Apprendre la frappe</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Salle d'essai (Telex)"><br><sub>Salle d'essai (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Salle d'essai (VNI)"><br><sub>Salle d'essai (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Indicateur de style & VNI"><br><sub>Indicateur de style & VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 Nouveautés de la 1.0.41
 
 - Calculatrice rapide sur la barre de suggestions, avec des messages d’erreur clairs.

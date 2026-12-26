@@ -77,6 +77,27 @@ Wählen Sie Telex, VNI oder den gemischten Stil **Telex + VNI** (beides gleichze
 
 Die experimentelle Option **automatisches Schließen** schließt iê, ươ und uô von selbst (tieng1 ergibt tiếng). Probieren Sie sie im Übungsraum auch im ausgeschalteten Zustand und schalten Sie sie nur ein, wenn sie Ihnen gefällt. Wer Telex oder VNI noch nicht kennt, beginnt mit den Lektionen.
 
+## 🆕 Was ist neu in 1.0.42
+
+🎬 **Demovideo**: [Komplettes Walkthrough-Video zu TKey 1.0.42 ansehen (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Tippstil-Umschalter & adaptive Statuszeile**: Schnellmenü für Telex, Simple Telex 1 & 2, VNI und Telex + VNI; adaptive Statusanzeige über der Tastatur.
+- **Vietnamesisch-Tippen lernen**: 19 interaktive Übungen mit Tastenhinweisen, automatischem Fokus und Wiederherstellung des Stils beim Verlassen.
+- **Probierstube für automatische Akzente**: Komplexe Diphthonge (`tiếng`, `người`, `rượu`) ohne manuelle Dachzeichen üben; schneller Wechsel zwischen Telex und VNI.
+- **Feste & Großes Feuerwerk**: 18 Feste mit funkelndem Feuerwerk, goldenem Glanztext und Festtagsgrüßen in 15 Sprachen.
+- **Statuszeile je Fest umschaltbar**: Steuern Sie die Tippstilanzeige individuell für jedes Fest und jede Jahreszeit.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Neujahrsfeuerwerk 2027 in TKey"><br><sub>Feuerwerkseffekte und Festtagsgrüße in TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Tippen lernen"><br><sub>Tippen lernen</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Probierstube (Telex)"><br><sub>Probierstube (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Probierstube (VNI)"><br><sub>Probierstube (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Statusanzeige & VNI"><br><sub>Statusanzeige & VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 Neu in 1.0.41
 
 - Schneller Taschenrechner in der Vorschlagsleiste mit verständlichen Fehlermeldungen.

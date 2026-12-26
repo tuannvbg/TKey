@@ -77,6 +77,27 @@ Telex, VNI 또는 두 방식을 함께 쓰는 **Telex + VNI**를 선택할 수 �
 
 실험 기능 **자동 부호 닫기**는 iê, ươ, uô를 자동으로 닫아 줍니다(tieng1 → tiếng). 꺼져 있어도 체험 방에서 써 보고, 마음에 들면 켜세요. Telex나 VNI를 아직 모른다면 먼저 타자 학습부터 시작하세요.
 
+## 🆕 1.0.42 새로운 기능
+
+🎬 **체험 영상**: [TKey 1.0.42 기능 및 사용 영상 시청 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **입력 방식 전환 및 상태 표시**: Telex, Simple Telex 1 & 2, VNI, Telex + VNI 빠른 선택 메뉴와 키보드 상단 상태 표시줄.
+- **베트남어 입력 연습**: 19개 대화형 연습 문장, 실시간 키 안내, 시작 시 자동 키보드 활성화 및 종료 시 이전 입력 방식 복원.
+- **자동 성조 시험실**: 복잡한 이중 모음(`tiếng`, `người`, `rượu`)을 성조 키 없이 간편하게 입력; Telex와 VNI 탭 즉시 전환.
+- **명절 및 화려한 불꽃놀이**: 18개 명절 불꽃놀이, 황금빛 텍스트 효과 및 15개 언어 축하 인사.
+- **명절별 상태 표시줄 설정**: 각 명절 및 계절별로 입력 방식 표시줄 표시 여부 개별 제어.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="TKey 2027 새해 불꽃놀이 효과"><br><sub>TKey 화려한 불꽃놀이와 축하 인사.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="입력 연습"><br><sub>입력 연습</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="시험실 (Telex)"><br><sub>시험실 (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="시험실 (VNI)"><br><sub>시험실 (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="상태 표시 및 VNI"><br><sub>상태 표시 및 VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 1.0.41 새 기능
 
 - 제안 바의 빠른 계산기. 알기 쉬운 오류 메시지 제공.

@@ -77,6 +77,27 @@ Telex、VNI、または両方を同時に使える **Telex + VNI** を選べま�
 
 試験的な **自動で記号を閉じる** は iê、ươ、uô を自動で閉じます（tieng1 で tiếng）。オフのままでもお試し部屋で試せて、気に入ったらオンにします。Telex や VNI がまだ分からない場合は、まず学習レッスンから始めてください。
 
+## 🆕 1.0.42 の新機能
+
+🎬 **紹介動画**: [TKey 1.0.42 の機能と使い方の全編動画を見る (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **入力方式スイッチャーと適応型ステータス**: Telex、Simple Telex 1 & 2、VNI、Telex + VNI のクイックメニュー；キーボード上部の適応型ステータス表示。
+- **ベトナム語入力の練習**: 19 行のインタラクティブな練習とキーガイド、自動キーボード起動、終了時の入力方式自動復元。
+- **自動アクセント試用ルーム**: 複雑な二重母音（`tiếng`、`người`、`rượu`）を自動で入力；Telex と VNI タブを即座に切り替え。
+- **祝祭と豪華な花火**: ベトナムおよび世界の18の祝祭、きらめく花火と黄金の光、15言語の祝辞。
+- **祝祭ごとのステータス表示設定**: 各祝祭や季節ごとにステータス行の表示を個別に切り替え可能。
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="TKey 2027年新年花火エフェクト"><br><sub>TKey の花火エフェクトとお祝いメッセージ。</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="入力練習"><br><sub>入力練習</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="試用ルーム (Telex)"><br><sub>試用ルーム (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="試用ルーム (VNI)"><br><sub>試用ルーム (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="ステータスと VNI"><br><sub>ステータスと VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 1.0.41 の新機能
 
 - 候補バーのクイック電卓。分かりやすいエラーメッセージ付き。

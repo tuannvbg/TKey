@@ -77,6 +77,27 @@ Pick one of three typing styles: Telex, VNI, or the mixed **Telex + VNI** style 
 
 The experimental **Auto-close marks** option closes iê, ươ and uô by itself (tieng1 gives tiếng), saving key presses. Try it in the try-out room even while it is off, and turn it on only if you like it. If you don’t know Telex or VNI yet, start with the typing lessons.
 
+## 🆕 What’s new in 1.0.42
+
+🎬 **Video walkthrough**: [Watch the full onboarding and feature walkthrough of TKey 1.0.42 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Typing style switcher & Adaptive status**: Quick menu for Telex, Simple Telex 1 & 2, VNI, and Telex + VNI; adaptive status line above the keyboard.
+- **Learn Vietnamese typing (`TypingLessonScreen`)**: 19 interactive practice lines with live key guides, auto-focus on enter, and automatic typing style restoration on exit.
+- **Auto-close marks try-out room (`SmartRoomScreen`)**: Practice typing complex diphthongs (`tiếng`, `người`, `rượu`) without manual roof accents; instant tab switcher between Telex and VNI.
+- **Festivals & Grand Fireworks**: 18 Vietnamese and international festivals with grand fireworks, glowing golden text effects, and multilingual greetings.
+- **Per-festival typing style line**: Easily toggle the typing style indicator independently for each festival and season.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Happy New Year 2027 grand fireworks effect in TKey"><br><sub>Grand fireworks effect and festive greetings on TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Learn Vietnamese typing"><br><sub>Learn Vietnamese typing</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Try-out room (Telex)"><br><sub>Try-out room (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Try-out room (VNI)"><br><sub>Try-out room (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Typing style & VNI"><br><sub>Typing style & VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 What’s new in 1.0.41
 
 - A quick calculator on the strip, with friendly error messages.

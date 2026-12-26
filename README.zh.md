@@ -77,6 +77,27 @@ TKey 的每个功能在发布前都由 Tuấn Nguyễn 在真机上测试并自�
 
 实验性选项 **自动闭合符号** 会自动闭合 iê、ươ、uô（tieng1 得到 tiếng），减少按键。即使它处于关闭状态，也可在试打室中试用，喜欢再打开。若尚不熟悉 Telex 或 VNI，请先学习课程。
 
+## 🆕 1.0.42 版本更新
+
+🎬 **演示视频**：[观看 TKey 1.0.42 完整体验与功能演示 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **输入法切换与自适应状态**：快速切换 Telex、Simple Telex 1 & 2、VNI 和 Telex + VNI；键盘上方自适应状态栏。
+- **越南语打字学习**：19 行交互式练习与实时按键指引，进入自动唤起键盘，退出自动恢复原输入法。
+- **自动闭合声调测试室**：无需手动输入帽子声调即可练习复杂双元音（`tiếng`、`người`、`rượu`）；在 Telex 与 VNI 标签页间即时切换。
+- **节日与盛大烟花**：18 个越南及世界节日，绚丽烟花盛宴、金色流光文字及 15 种语言节日祝福。
+- **分节日状态栏控制**：为每个节日和季节独立开启或关闭输入法状态栏。
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="TKey 2027 新年盛大烟花效果"><br><sub>TKey 节日烟花特效与多语言祝福。</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="越南语打字学习"><br><sub>越南语打字学习</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="测试室 (Telex)"><br><sub>测试室 (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="测试室 (VNI)"><br><sub>测试室 (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="输入法状态与 VNI"><br><sub>输入法状态与 VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 1.0.41 新功能
 
 - 建议栏上的快速计算器，错误提示通俗易懂。

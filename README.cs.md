@@ -77,6 +77,27 @@ Vyberte Telex, VNI nebo smíšený styl **Telex + VNI** (oba najednou). Řádek 
 
 Experimentální volba **automatické uzavírání značek** sama uzavře iê, ươ a uô (tieng1 dá tiếng). Vyzkoušejte ji ve zkušební místnosti, i když je vypnutá, a zapněte ji, jen pokud se vám bude líbit. Pokud Telex nebo VNI ještě neznáte, začněte lekcemi.
 
+## 🆕 Co je nového v 1.0.42
+
+🎬 **Ukázkové video**: [Přehrát kompletní představení TKey 1.0.42 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Přepínač stylu psaní a adaptivní stav**: Rychlé menu pro Telex, Simple Telex 1 a 2, VNI a Telex + VNI; adaptivní stavový řádek nad klávesnicí.
+- **Výuka psaní vietnamštiny**: 19 interaktivních lekcí s nápovědou kláves, automatickým otevřením klávesnice a obnovením původního stylu při odchodu.
+- **Zkušební místnost automatických diakritik**: Psaní složitých dvojhlásek (`tiếng`, `người`, `rượu`) bez ručních stříšek; okamžité přepínání mezi Telex a VNI.
+- **Svátky a velkolepý ohňostroj**: 18 svátků s ohňostrojem, zlatým písmem a přáními v 15 jazycích.
+- **Stavový řádek pro každý svátek**: Samostatné nastavení zobrazení stylu psaní pro každý svátek a roční období.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Novoroční ohňostroj 2027 v TKey"><br><sub>Efekty ohňostroje a sváteční přání v TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Výuka psaní"><br><sub>Výuka psaní</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Zkušební místnost (Telex)"><br><sub>Zkušební místnost (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Zkušební místnost (VNI)"><br><sub>Zkušební místnost (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Stavový řádek a VNI"><br><sub>Stavový řádek a VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 Novinky ve verzi 1.0.41
 
 - Rychlá kalkulačka na liště návrhů s srozumitelnými chybovými hláškami.

@@ -77,6 +77,27 @@ Chọn một trong ba kiểu gõ: Telex, VNI, hoặc kiểu hỗn hợp **Telex 
 
 Tùy chọn thử nghiệm **Tự đóng mũ**: iê, ươ, uô tự đóng (tieng1 ra tiếng), bớt phím phải bấm. Vào Phòng gõ thử để trải nghiệm ngay cả khi chưa bật, ưng thì mới bật để dùng thật. Chưa biết gõ Telex hoặc VNI thì nên Học gõ chuẩn trước nhé.
 
+## 🆕 Có gì mới ở 1.0.42
+
+🎬 **Video trải nghiệm**: [Xem video trải nghiệm cài mới và tính năng TKey 1.0.42 (MP4, 04:43)](https://github.com/tuannvbg/TKey/releases/download/v1.0.42/G1REC_2026_1227_015903.mp4)
+
+- **Chuyển kiểu gõ nhanh & Báo kiểu gõ**: Menu chuyển đổi tức thì giữa Telex, Simple Telex 1 & 2, VNI, và Telex + VNI; kèm dòng thông báo kiểu gõ thích ứng theme.
+- **Phòng học gõ tiếng Việt**: 19 bài luyện gõ trực quan có phím mẫu hướng dẫn, tự động bật bàn phím khi vào và hoàn trả kiểu gõ cũ khi thoát.
+- **Phòng gõ thử Tự đóng mũ thử nghiệm**: Thử gõ các vần phức tạp (`tiếng`, `người`, `rượu`) không cần gõ dấu mũ; chuyển đổi nhanh giữa tab Telex và VNI ngay trong phòng.
+- **Lễ hội & Pháo hoa rực rỡ**: 18 lễ hội Việt Nam và quốc tế với pháo hoa đại cảnh, chữ vàng ánh kim và lời chúc 15 ngôn ngữ.
+- **Bật/tắt dòng báo kiểu gõ theo từng lễ hội**: Tùy chỉnh hiển thị dòng trạng thái độc lập cho từng lễ hội và hiệu ứng mùa.
+
+<p align="center"><img src="docs/images/16-festive-fireworks-2027.jpg" width="260" alt="Hiệu ứng pháo hoa Chúc mừng năm mới 2027 trong TKey"><br><sub>Hiệu ứng pháo hoa rực rỡ và lời chúc lễ hội trên TKey.</sub></p>
+
+<table>
+<tr>
+  <td align="center" width="25%"><img src="docs/images/17-learn-typing.jpg" width="180" alt="Học gõ tiếng Việt"><br><sub>Học gõ tiếng Việt</sub></td>
+  <td align="center" width="25%"><img src="docs/images/18-room-trial-telex.jpg" width="180" alt="Phòng gõ thử (Telex)"><br><sub>Phòng gõ thử (Telex)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/19-room-trial-vni.jpg" width="180" alt="Phòng gõ thử (VNI)"><br><sub>Phòng gõ thử (VNI)</sub></td>
+  <td align="center" width="25%"><img src="docs/images/20-typing-status-vni.jpg" width="180" alt="Báo kiểu gõ & VNI"><br><sub>Báo kiểu gõ & VNI</sub></td>
+</tr>
+</table>
+
 ## 🆕 Có gì mới ở 1.0.41
 
 - Máy tính nhẩm trên thanh gợi ý, có thông báo lỗi dễ hiểu.
