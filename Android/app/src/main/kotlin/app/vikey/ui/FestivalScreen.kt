@@ -26,6 +26,7 @@ import app.vikey.ime.Festival
 import app.vikey.ime.Festivals
 import app.vikey.ime.FireworksStyles
 import app.vikey.ime.SeasonalEffect
+import app.vikey.ime.Settings
 import app.vikey.ime.VisualizerView
 
 /** A live preview of an effect on the keyboard's strip (the greeting and the year are always in English here). */
@@ -88,6 +89,13 @@ fun FestivalScreen(prefs: SharedPreferences, onBack: () -> Unit) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(Festivals.title(ctx, f.id), Modifier.weight(1f).padding(start = 4.dp))
                                 Switch(checked = on, onCheckedChange = { on = it; Festivals.setOn(prefs, f.id, it) })
+                            }
+                            var st by remember(f.id) { mutableStateOf(Festivals.statusOn(prefs, f.id)) }
+                            val canShow = on && prefs.getBoolean(Settings.TYPING_STATUS, true)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(stringResource(R.string.typing_status), Modifier.weight(1f).padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium,
+                                    color = if (canShow) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                                Switch(checked = st, enabled = canShow, onCheckedChange = { st = it; Festivals.setStatusOn(prefs, f.id, it) })
                             }
                         }
                     }

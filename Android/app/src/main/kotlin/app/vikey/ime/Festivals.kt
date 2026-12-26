@@ -21,6 +21,7 @@ class Festival(
  *  matches today (and is turned on in the festival screen) wins, so a specific day goes before a whole month. */
 object Festivals {
     const val PREFIX = "Fest_"
+    const val STATUS_PREFIX = "FestStatus_"   // per festival: does the typing-style line show on that festive day (on by default)
     private var off: Set<String> = emptySet()
 
     val all: List<Festival> = listOf(
@@ -48,6 +49,8 @@ object Festivals {
 
     fun refresh(p: SharedPreferences) { off = all.filter { !p.getBoolean(PREFIX + it.id, true) }.map { it.id }.toSet() }
     fun isOn(p: SharedPreferences, id: String): Boolean = p.getBoolean(PREFIX + id, true)
+    fun statusOn(p: SharedPreferences, id: String): Boolean = p.getBoolean(STATUS_PREFIX + id, true)
+    fun setStatusOn(p: SharedPreferences, id: String, on: Boolean) { p.edit().putBoolean(STATUS_PREFIX + id, on).apply() }
     fun setOn(p: SharedPreferences, id: String, on: Boolean) {
         p.edit().putBoolean(PREFIX + id, on).apply()
         off = if (on) off - id else off + id

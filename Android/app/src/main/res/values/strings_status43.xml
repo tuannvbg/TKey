@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="typing_status">Show typing style</string>
-    <string name="typing_status_tip">A small line at the top left of the keyboard says which typing style is on (Telex, VNI, Telex + VNI) and whether Auto-close marks is on, so you never forget what you picked. Turn it off and the strip goes back to its normal height. It appears only in Vietnamese mode, and not on festive days.</string>
+    <string name="typing_status_tip">A small line at the top left of the keyboard says which typing style is on (Telex, VNI, Telex + VNI) and whether Auto-close marks is on, so you never forget what you picked. Turn it off and the strip goes back to its normal height. It appears only in Vietnamese mode; on a festive day it follows that festival’s own switch.</string>
     <string name="kb_status">Typing style: %1$s</string>
     <string name="kb_status_smart">%1$s + auto-close marks</string>
     <string name="bn_status">Typing style line on the keyboard (can be turned off in Settings)</string>

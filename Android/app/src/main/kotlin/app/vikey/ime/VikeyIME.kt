@@ -176,7 +176,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val l = Settings.prefs(this).getInt(Settings.LANGUAGE, 1)
             if (l != driver.language) { driver.language = l; driver.resetContext(); clearWord(); if (shown && ::keyboard.isInitialized) refresh() }
         }
-        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS || key == Settings.SMART_TRIAL) {
+        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS || key == Settings.SMART_TRIAL || key?.startsWith(Festivals.STATUS_PREFIX) == true) {
             typingStatusWanted = Settings.prefs(this).getBoolean(Settings.TYPING_STATUS, true); statusLabel = typingStatusLabel(); updateStatus()
         }
         if (!shown) return@OnSharedPreferenceChangeListener
@@ -207,6 +207,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         }
         val nowC = java.util.Calendar.getInstance()
         val fk = if (sv == 0) SeasonalEffect.activeKey(nowC)?.takeIf { !SeasonalEffect.dismissedToday(p, it) } else null
+        festKeyShown = fk
         v.greeting = fk?.let { SeasonalEffect.greeting(it, UiLocale.language(this)) }
         v.bigText = fk?.let { SeasonalEffect.yearText(it, nowC) }
         if (sv == 6 || sv == 7) {
@@ -272,7 +273,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             FrameLayout.LayoutParams.MATCH_PARENT,
             when (layer) {
                 1 -> heightPx()
-                2 -> band + (52 * d).toInt()
+                2 -> band + ((52 + KeyboardView.statusH(compact)) * d).toInt()
                 else -> ((52 + KeyboardView.statusH(compact)) * d).toInt()
             }
         )
@@ -471,12 +472,14 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
 
     private var typingStatusWanted = true
     private var statusLabel: String? = null
+    private var festKeyShown: String? = null   // the festival whose effect is on the keyboard now (null: none, or an effect the user picked)
 
-    /** The typing-style line shows only while typing Vietnamese (English has no style to tell) and not under a festive effect (it fills the top). */
+    /** The typing-style line shows only while typing Vietnamese (English has no style to tell). Under a festive effect it follows that festival's own switch (on by default); under an effect the user picked it stays off. */
     private fun updateStatus() {
         if (!::keyboard.isInitialized) return
         val festive = (visualizer?.season ?: VisualizerView.Season.NONE) != VisualizerView.Season.NONE
-        val on = typingStatusWanted && !festive
+        val festOk = festive && festKeyShown?.let { Festivals.statusOn(Settings.prefs(this), it) } == true
+        val on = typingStatusWanted && (!festive || festOk)
         val changed = KeyboardView.statusOn != on
         KeyboardView.statusOn = on
         keyboard.statusText = if (on && driver.language == 1) (statusLabel ?: typingStatusLabel().also { statusLabel = it }) else null

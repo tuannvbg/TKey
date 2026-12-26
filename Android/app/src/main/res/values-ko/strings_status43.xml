@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="typing_status">입력 방식 표시</string>
-    <string name="typing_status_tip">키보드 왼쪽 위의 작은 줄에 현재 입력 방식(Telex, VNI, Telex + VNI)과 부호 자동 닫기 사용 여부가 표시되어, 무엇을 골랐는지 잊지 않게 해 줍니다. 끄면 추천 바가 원래 높이로 돌아갑니다. 베트남어로 입력할 때만 표시되며 명절 기간에는 표시되지 않습니다.</string>
+    <string name="typing_status_tip">키보드 왼쪽 위의 작은 줄에 현재 입력 방식(Telex, VNI, Telex + VNI)과 부호 자동 닫기 사용 여부가 표시되어, 무엇을 골랐는지 잊지 않게 해 줍니다. 끄면 추천 바가 원래 높이로 돌아갑니다. 베트남어로 입력할 때만 표시되며 명절 기간에는 해당 명절의 스위치를 따릅니다.</string>
     <string name="kb_status">입력 방식: %1$s</string>
     <string name="kb_status_smart">%1$s + 부호 자동 닫기</string>
     <string name="bn_status">키보드에 입력 방식 줄 표시(설정에서 끌 수 있음)</string>
