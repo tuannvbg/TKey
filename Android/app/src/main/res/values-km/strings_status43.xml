@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">បង្ហាញរចនាប័ទ្មវាយ</string>
+    <string name="typing_status_tip">បន្ទាត់តូចមួយនៅជ្រុងខាងលើឆ្វេងនៃក្តារចុចបង្ហាញថាកំពុងប្រើរចនាប័ទ្មវាយអ្វី (Telex, VNI, Telex + VNI) និងថាតើបិទសញ្ញាស្វ័យប្រវត្តិបើកឬអត់ ដើម្បីកុំឲ្យអ្នកភ្លេចអ្វីដែលបានជ្រើស។ ពេលបិទ របារសំណើនឹងត្រឡប់ទៅកម្ពស់ធម្មតា។ វាបង្ហាញតែពេលវាយជាភាសាវៀតណាម ហើយមិនបង្ហាញនៅថ្ងៃបុណ្យទេ។</string>
+    <string name="kb_status">រចនាប័ទ្មវាយ៖ %1$s</string>
+    <string name="kb_status_smart">%1$s + បិទសញ្ញាស្វ័យប្រវត្តិ</string>
+    <string name="bn_status">បន្ទាត់រចនាប័ទ្មវាយលើក្តារចុច (អាចបិទក្នុងការកំណត់)</string>
+</resources>

@@ -142,6 +142,7 @@ Dùng bộ 366 câu tục ngữ, ca dao và danh ngôn (`quotes_vi`) để hiệ
 - [x] Màn học và Phòng gõ thử: ô gõ và nút Tiếp/Bỏ qua cùng một dòng (nút không còn bị bàn phím che), điện thoại nhỏ hơn 600 dp thì giữ máy dọc khi mở hai màn này
 - [x] Cuối màn học: không báo tốc độ (tốc độ để Phòng gõ thử, người mới khỏi áp lực), chỉ báo số dòng gõ ngay không cần xóa và lời nhắn nhiều emoji; nút Học lại và nút sang Phòng gõ thử
 - [x] Chọn kiểu gõ thì bàn phím sang tiếng Việt ngay (trước đó vẫn EN)
+- [x] Dòng báo kiểu gõ ở góc trên bên trái bàn phím ("Kiểu gõ: Telex + VNI + tự đóng mũ"), mặc định bật, tắt được trong Cài đặt; thanh gợi ý cao thêm 14 dp khi bật. Chỉ hiện khi đang ở tiếng Việt (chọn EN thì chỉ ẩn chữ, giữ nguyên chiều cao thanh gợi ý) và không hiện khi có hiệu ứng mùa lễ hội
 - [ ] Thử trên máy thật, nhất là khi bật Tự chuyển Anh/Việt; ca nào sai thì thêm vào `cases.tsv`
 - [ ] Gõ không dấu thanh vẫn ra `viêt`, `nươc`; cân nhắc hoàn lại khi hết từ nếu từ không có trong bảng
 - [ ] Luật tiếp theo trong đặc tả Smart (lớp 3 trở đi): tốc ký phụ âm cuối `g`, `h`, `k`, phụ âm đầu `f`, `j`, `w`, phím `z` đa năng

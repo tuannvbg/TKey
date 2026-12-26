@@ -66,6 +66,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
     var spelling by remember { pref(Settings.SPELLING) }
     var restore by remember { pref(Settings.RESTORE_IF_INVALID) }
     var smartMarks by remember { pref(Settings.SMART_MARKS) }
+    var typingStatus by remember { pref(Settings.TYPING_STATUS) }
     var autoCap by remember { pref(Settings.AUTO_CAPITALIZE) }
     var doubleSpace by remember { pref(Settings.DOUBLE_SPACE_PERIOD) }
     var haptics by remember { pref(Settings.HAPTICS) }
@@ -240,6 +241,7 @@ fun MainScreen(onReviewOnboarding: () -> Unit, onAcknowledgements: () -> Unit, o
                 HorizontalDivider(Modifier.padding(start = 16.dp))
                 ToggleRow(R.string.spelling, R.string.spelling_tip, spelling) { spelling = it; save(Settings.SPELLING, it) }
                 ToggleRow(R.string.restore, R.string.restore_tip, restore, enabled = spelling) { restore = it; save(Settings.RESTORE_IF_INVALID, it) }
+                ToggleRow(R.string.typing_status, R.string.typing_status_tip, typingStatus) { typingStatus = it; save(Settings.TYPING_STATUS, it) }
                 ToggleRow(R.string.smart_marks, R.string.smart_marks_tip, smartMarks) { smartMarks = it; save(Settings.SMART_MARKS, it) }
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(stringResource(R.string.smart_warn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">Паказваць стыль набору</string>
+    <string name="typing_status_tip">Малы радок у левым верхнім куце клавіятуры паказвае, які стыль набору ўключаны (Telex, VNI, Telex + VNI) і ці ўключана аўтазакрыццё знакаў, каб вы не забыліся, што выбралі. Калі выключыць, панэль падказак вяртаецца да звычайнай вышыні. Радок бачны толькі пры наборы па-вьетнамску і не з’яўляецца ў святочныя дні.</string>
+    <string name="kb_status">Стыль набору: %1$s</string>
+    <string name="kb_status_smart">%1$s + аўтазакрыццё знакаў</string>
+    <string name="bn_status">Радок са стылем набору на клавіятуры (можна выключыць у Наладах)</string>
+</resources>

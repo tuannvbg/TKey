@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">Eingabestil anzeigen</string>
+    <string name="typing_status_tip">Eine kleine Zeile oben links auf der Tastatur zeigt, welcher Eingabestil aktiv ist (Telex, VNI, Telex + VNI) und ob das automatische Schließen der Zeichen an ist, damit du nicht vergisst, was du gewählt hast. Ausgeschaltet hat die Vorschlagsleiste wieder ihre normale Höhe. Sie erscheint nur beim Tippen auf Vietnamesisch und nicht an Festtagen.</string>
+    <string name="kb_status">Eingabestil: %1$s</string>
+    <string name="kb_status_smart">%1$s + automatisches Schließen</string>
+    <string name="bn_status">Zeile mit dem Eingabestil auf der Tastatur (in den Einstellungen abschaltbar)</string>
+</resources>

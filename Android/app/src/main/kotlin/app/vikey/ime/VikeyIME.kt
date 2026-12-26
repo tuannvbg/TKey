@@ -176,6 +176,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             val l = Settings.prefs(this).getInt(Settings.LANGUAGE, 1)
             if (l != driver.language) { driver.language = l; driver.resetContext(); clearWord(); if (shown && ::keyboard.isInitialized) refresh() }
         }
+        if (key == Settings.TYPING_STATUS || key == Settings.TELEX_STYLE || key == Settings.SMART_MARKS) {
+            typingStatusWanted = Settings.prefs(this).getBoolean(Settings.TYPING_STATUS, true); statusLabel = typingStatusLabel(); updateStatus()
+        }
         if (!shown) return@OnSharedPreferenceChangeListener
         if (key == Settings.VISUALIZER || key == Settings.VISUALIZER_MODE || key == Settings.VISUALIZER_THEME || key == Settings.VISUALIZER_SEASON || key == FireworksStyles.KEY || key?.startsWith(Festivals.PREFIX) == true || key == Settings.VISUALIZER_LAYER) { applyVisualizer(); applyVisualizerLayout() }
     }
@@ -216,6 +219,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         v.zodiac = if (Festivals.byId(fk)?.shapeTheme == 1) SeasonalEffect.yearText("tet", nowC)?.toIntOrNull()?.let { SeasonalEffect.zodiacEmoji(it) }?.takeIf { android.graphics.Paint().hasGlyph(it) } else null
         val nyEnd = java.util.Calendar.getInstance().apply { set(nowC.get(java.util.Calendar.YEAR) + 1, 0, 1, 0, 0, 0); set(java.util.Calendar.MILLISECOND, 0) }
         v.countdownTo = if (fk == "newyear" && nowC.get(java.util.Calendar.MONTH) == 11) nyEnd.timeInMillis else 0L
+        updateStatus()   // a festive effect fills the top: no line then
     }
 
     override fun onCreateInputView(): View {
@@ -269,7 +273,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
             when (layer) {
                 1 -> heightPx()
                 2 -> band + (52 * d).toInt()
-                else -> (52 * d).toInt()
+                else -> ((52 + KeyboardView.statusH(compact)) * d).toInt()
             }
         )
         lp.gravity = android.view.Gravity.TOP
@@ -444,6 +448,9 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         KeyboardView.barOn = (suggestionsOn || autoCorrectOn) && !excludedApp   // no strip where TKey is off
         Diag.on = b(Settings.DIAGNOSTICS)
         keyboard.diagnostics = if (Diag.on) str(R.string.diag_hint) else null
+        typingStatusWanted = b(Settings.TYPING_STATUS)
+        statusLabel = typingStatusLabel()
+        updateStatus()
         keyboard.haptics = haptics
         keyboard.keySound = b(Settings.KEY_SOUND)
         keyboard.spaceFeedback = p.getInt(Settings.SPACE_FEEDBACK, 0).coerceIn(0, 3)
@@ -459,6 +466,34 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         oneHand = p.getInt(Settings.ONE_HAND, 0).coerceIn(0, 2)
         spaceBrand = p.getInt(Settings.SPACE_LABEL, 0) == 0
         applyHeight()
+        applyVisualizerLayout()   // the effect covers the strip: it is as much taller as the status line
+    }
+
+    private var typingStatusWanted = true
+    private var statusLabel: String? = null
+
+    /** The typing-style line shows only while typing Vietnamese (English has no style to tell) and not under a festive effect (it fills the top). */
+    private fun updateStatus() {
+        if (!::keyboard.isInitialized) return
+        val festive = (visualizer?.season ?: VisualizerView.Season.NONE) != VisualizerView.Season.NONE
+        val on = typingStatusWanted && !festive
+        val changed = KeyboardView.statusOn != on
+        KeyboardView.statusOn = on
+        keyboard.statusText = if (on && driver.language == 1) (statusLabel ?: typingStatusLabel().also { statusLabel = it }) else null
+        if (changed) { applyHeight(); applyVisualizerLayout() }
+    }
+
+    /** "Typing style: Telex + VNI + auto-close marks": what the user picked, in the app's language. */
+    private fun typingStatusLabel(): String {
+        val name = when (Settings.prefs(this).getInt(Settings.TELEX_STYLE, 0)) {
+            1 -> str(R.string.telex_simple1)
+            2 -> str(R.string.telex_simple2)
+            3 -> "VNI"
+            4 -> "Telex + VNI"
+            else -> "Telex"
+        }
+        val full = if (Settings.bool(this, Settings.SMART_MARKS)) String.format(str(R.string.kb_status_smart), name) else name
+        return String.format(str(R.string.kb_status), full)
     }
 
     private val isWebField: Boolean get() {
@@ -565,6 +600,7 @@ class VikeyIME : InputMethodService(), KeyboardView.Listener, EmojiKeyboardView.
         emojiView?.let { it.setBackgroundColor(keyboard.background) }
         keyboard.languageTitle = if (spaceBrand) "TKey" else if (driver.language == 1) "Tiếng Việt" else "English"
         keyboard.languageShort = if (driver.language == 1) "VI" else "EN"
+        updateStatus()   // English: hide the label without resizing
         val (title, blue) = returnTitle()
         keyboard.returnTitle = title; keyboard.returnIsBlue = blue
         emojiView?.dark = keyboard.dark

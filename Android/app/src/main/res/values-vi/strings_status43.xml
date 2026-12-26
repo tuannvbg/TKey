@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_status">Báo kiểu gõ trên bàn phím</string>
+    <string name="typing_status_tip">Một dòng nhỏ ở góc trên bên trái bàn phím cho biết đang dùng kiểu gõ nào (Telex, VNI, Telex + VNI) và Tự đóng mũ có bật không, để bạn không quên mình đã chọn gì. Tắt đi thì thanh gợi ý trở về độ cao bình thường. Dòng này chỉ hiện khi đang gõ tiếng Việt và không hiện vào mùa lễ hội.</string>
+    <string name="kb_status">Kiểu gõ: %1$s</string>
+    <string name="kb_status_smart">%1$s + tự đóng mũ</string>
+    <string name="bn_status">Dòng báo kiểu gõ trên bàn phím (tắt được trong Cài đặt)</string>
+</resources>
