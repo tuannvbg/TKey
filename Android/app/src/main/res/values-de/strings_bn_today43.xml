@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">Die Wahl eines Eingabestils schaltet die Tastatur sofort auf Vietnamesisch</string>
+    <string name="bn_learn_done">Das Tipptraining nutzt reines Telex oder VNI und endet mit einer Auswertung: Zeilen ohne Löschen, von vorn beginnen oder in den Übungsraum gehen</string>
+    <string name="bn_practice_layout">Übungsbildschirme: Eingabefeld und Weiter in einer Zeile, auf kleinen Handys im Hochformat</string>
+</resources>

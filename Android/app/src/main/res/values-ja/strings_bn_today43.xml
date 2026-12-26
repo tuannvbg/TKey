@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">入力スタイルを選ぶと、キーボードがすぐにベトナム語に切り替わります</string>
+    <string name="bn_learn_done">入力の練習は標準のTelexまたはVNIを使い、消さずに入力できた行数のまとめで終わります。やり直しもお試しルームへの移動もできます</string>
+    <string name="bn_practice_layout">練習画面：入力欄と「次へ」を同じ行に配置し、小さいスマートフォンでは縦向きに固定</string>
+</resources>

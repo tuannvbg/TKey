@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bn_style_vi">입력 방식을 고르면 키보드가 바로 베트남어로 바뀝니다</string>
+    <string name="bn_learn_done">타자 연습은 표준 Telex 또는 VNI를 쓰고, 지우지 않고 맞힌 줄 요약으로 끝납니다. 처음부터 다시 하거나 체험실로 갈 수 있습니다</string>
+    <string name="bn_practice_layout">연습 화면: 입력란과 다음 버튼을 한 줄에 두고, 작은 휴대폰에서는 세로로 고정합니다</string>
+</resources>
