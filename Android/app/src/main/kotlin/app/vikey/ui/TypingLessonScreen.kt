@@ -117,7 +117,7 @@ fun TypingLessonScreen(style: Int, onStyle: (Int) -> Unit, onRoom: () -> Unit, o
                                         OutlinedButton({ onRoom() }) { Text(stringResource(R.string.smart_room_btn)) }
                                     }
                                 } else {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                                         Text(stringResource(R.string.learn_progress, index + 1, lessons.size), style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                                         if (done) Text(stringResource(R.string.learn_good), color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)

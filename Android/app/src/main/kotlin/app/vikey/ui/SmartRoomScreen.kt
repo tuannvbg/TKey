@@ -52,6 +52,7 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
         trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, true).apply()
         onDispose { trialPrefs.edit().putBoolean(app.vikey.ime.Settings.SMART_TRIAL, false).apply() }
     }
+    val turnOnLabel = stringResource(R.string.room_turn_on_named, stringResource(R.string.smart_marks).replace(Regex("\\s*[（(].*$"), ""))
     var tab by remember { mutableIntStateOf(if (style == 3) 1 else 0) }   // 0 Telex, 1 VNI
     var index by remember { mutableIntStateOf(0) }
     var typed by remember { mutableStateOf("") }
@@ -117,7 +118,7 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                             Button({
                                 onSmart()
                                 field?.let { it.clearFocus(); imm().hideSoftInputFromWindow(it.windowToken, 0) }
-                            }) { Text(stringResource(R.string.room_turn_on)) }
+                            }) { Text(turnOnLabel) }
                         }
                     }
                     if (!usable) item {
@@ -148,14 +149,14 @@ fun SmartRoomScreen(style: Int, smartOn: Boolean, onStyle: (Int) -> Unit, onSmar
                                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     if (!smartOn) {
                                         Text(stringResource(R.string.room_like_msg), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-                                        Button({ onSmart() }) { Text(stringResource(R.string.room_turn_on)) }
+                                        Button({ onSmart() }) { Text(turnOnLabel) }
                                     }
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Button({ restart() }) { Text(stringResource(R.string.room_again)) }
                                         OutlinedButton({ onFeedback() }) { Text(stringResource(R.string.send_feedback)) }
                                     }
                                 } else {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                                         Text(stringResource(R.string.learn_progress, index + 1, roomLines.size), style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                                         if (done) Text(stringResource(R.string.learn_good), color = Color(0xFF2E7D32), fontWeight = FontWeight.Bold)
