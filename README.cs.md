@@ -15,6 +15,32 @@
 - TKey není nijak spojen s autory Vikey a Vikey nenahrazuje. Obě aplikace lze nainstalovat vedle sebe (TKey má vlastní ID aplikace `io.github.tuannvbg.tkey`).
 - Pokud chcete původní aplikaci, použijte Vikey na [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Kdo co udělal
+
+Ověřit to můžete v historii gitu: poslední commit Vikey před začátkem TKey je `ccfce22`; vše po něm je TKey.
+
+**Zděděno z Vikey**
+
+- Vstupní jádro s Telex a Simple Telex
+- Automatické přepínání angličtina/vietnamština a „angličtina pro web a e-mail“
+- Kontrola pravopisu, vrácení klávesy při neplatném slovu, moderní umístění tónů (hoà/hòa)
+- Návrhy slov, automatické opravy, automatická velká písmena
+- Haptická odezva a tečka dvojitou mezerou
+- Zpracování teencode, kódu a slangu; panel emoji s dvojjazyčným hledáním
+
+**Přidáno v TKey**
+
+- Poznámky, historie schránky, textové zkratky
+- Emoji v liště návrhů, návrhy frází, naučená slova, kalkulačka, nástroj pro velikost písmen a diakritiku
+- Styly psaní VNI a smíšený, lekce psaní, zkušebna, automatická stříška (experimentální)
+- Motivy, číselná řada, řada pro vývojáře, velikost kláves, režim jedné ruky
+- Klávesa vedle mezerníku (Vikey měl jen „přepnout klávesnici“; TKey přidává tečku, nastavení TKey, poznámky), zvuky kláves a pocit z psaní
+- Efekty psaní, sezónní efekty, svátky a ohňostroje
+- Aplikace, kde je TKey vypnutý, jazyk pro každou aplikaci, export a import JSON
+- 15 jazyků rozhraní, žádné oprávnění k internetu
+
 ## 💡 Proč TKey
 
 Vikey používám každý den a chtěl jsem na klávesnici několik věcí navíc: rychlé poznámky, pohled na to, co jsem právě zkopíroval, zkratky pro často psané fráze a návrhy emoji. TKey vznikl přesně pro tyto potřeby.
@@ -22,6 +48,10 @@ Vikey používám každý den a chtěl jsem na klávesnici několik věcí naví
 ## 🤖 Vytvořeno metodou vibe-coding
 
 TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováček v Kotlinu, popsal nápady a logiku, testoval na skutečném zařízení a ladil, zatímco kód psala [Perplexity AI](https://www.perplexity.ai) na základě Vikey od Tony Dinh. Doporučuji každému vibe-coding vyzkoušet, protože ukazuje, jak se AI zlepšuje, ale ten, kdo aplikaci tvoří, ji musí testovat a odpovídat za výsledek.
+
+<!-- tested-on-real-phone -->
+
+Každou funkci TKey před vydáním testuje na skutečném telefonu a ladí Tuấn Nguyễn; Perplexity AI pomáhá psát kód a dokumentaci.
 
 ## ✨ Přidané funkce
 

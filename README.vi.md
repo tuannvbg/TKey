@@ -15,6 +15,32 @@
 - TKey không liên kết với tác giả Vikey và không thay thế Vikey. Hai ứng dụng cài được song song (TKey dùng mã ứng dụng riêng `io.github.tuannvbg.tkey`).
 - Nếu bạn muốn dùng ứng dụng gốc, hãy dùng Vikey tại [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Ai làm gì
+
+Có thể tự kiểm chứng trong lịch sử git: commit cuối của Vikey trước khi TKey bắt đầu là `ccfce22`; mọi thứ sau đó là của TKey.
+
+**Kế thừa từ Vikey**
+
+- Bộ máy gõ với Telex và Simple Telex
+- Tự chuyển Anh/Việt và “Tiếng Anh cho web, email”
+- Kiểm tra chính tả, trả lại phím khi từ sai, đặt dấu kiểu mới (hoà/hòa)
+- Gợi ý từ, tự sửa lỗi gõ, tự viết hoa
+- Rung khi gõ và nhấn đúp dấu cách ra dấu chấm
+- Xử lý teencode, mã lập trình, từ lóng; bảng emoji tìm kiếm song ngữ
+
+**TKey tự phát triển**
+
+- Ghi chú, bảng nhớ tạm, gõ tắt
+- Emoji trên dải gợi ý, gợi ý cụm từ, từ đã học, máy tính nhẩm, công cụ đổi hoa/thường và bỏ dấu
+- Kiểu gõ VNI và hỗn hợp, Học gõ, Phòng gõ thử, Tự đóng mũ (thử nghiệm)
+- Giao diện màu, hàng số, hàng phím lập trình viên, cỡ bàn phím, chế độ một tay
+- Phím cạnh dấu cách (Vikey chỉ có nút chuyển bàn phím; TKey thêm dấu chấm, cài đặt TKey, ghi chú), âm thanh phím và cảm giác gõ
+- Hiệu ứng gõ phím, hiệu ứng mùa, lễ hội và pháo hoa
+- Ứng dụng tắt TKey, ngôn ngữ theo từng ứng dụng, xuất và nhập JSON
+- 15 ngôn ngữ giao diện, không có quyền Internet
+
 ## 💡 Vì sao có TKey
 
 Mình dùng Vikey hằng ngày và muốn có thêm vài thứ ngay trên bàn phím: lưu ghi chú nhanh, xem lại những gì vừa sao chép, gõ tắt các cụm hay dùng và gợi ý emoji. TKey được làm để giải quyết đúng những nhu cầu đó.
@@ -22,6 +48,10 @@ Mình dùng Vikey hằng ngày và muốn có thêm vài thứ ngay trên bàn p
 ## 🤖 Làm bằng vibe-coding
 
 TKey được làm bằng vibe-coding: một người từng làm lập trình viên nhưng chưa quen Kotlin mô tả ý tưởng và logic, thử trên máy thật, tự gỡ lỗi, còn [Perplexity AI](https://www.perplexity.ai) viết code, trên nền Vikey của Tony Dinh. Mình khuyến khích mọi người thử vibe-coding, vì nó cho thấy AI ngày càng hoàn thiện, nhưng người làm vẫn cần thử và chịu trách nhiệm về kết quả.
+
+<!-- tested-on-real-phone -->
+
+Mọi tính năng của TKey đều được Tuấn Nguyễn thử trên máy thật và tự gỡ lỗi trước khi phát hành; Perplexity AI hỗ trợ viết mã và tài liệu.
 
 ## ✨ Tính năng thêm vào
 

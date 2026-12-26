@@ -15,6 +15,32 @@
 - TKey ist nicht mit den Vikey-Autoren verbunden und ersetzt Vikey nicht. Beide Apps lassen sich nebeneinander installieren (TKey nutzt eine eigene App-ID, `io.github.tuannvbg.tkey`).
 - Wenn du die Original-App möchtest, nutze Vikey auf [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Wer was gemacht hat
+
+Das lässt sich im Git-Verlauf prüfen: Der letzte Vikey-Commit vor dem Start von TKey ist `ccfce22`; alles danach stammt von TKey.
+
+**Von Vikey übernommen**
+
+- Eingabe-Engine mit Telex und Simple Telex
+- Automatischer Wechsel Englisch/Vietnamesisch und „Englisch für Web und E-Mail“
+- Rechtschreibprüfung, Taste zurückgeben bei ungültigem Wort, moderne Tonsetzung (hoà/hòa)
+- Wortvorschläge, Autokorrektur, automatische Großschreibung
+- Haptisches Feedback und Punkt durch doppeltes Leerzeichen
+- Umgang mit Teencode, Code und Slang; Emoji-Panel mit zweisprachiger Suche
+
+**Von TKey hinzugefügt**
+
+- Notizen, Zwischenablage-Verlauf, Textkürzel
+- Emojis in der Vorschlagsleiste, Phrasenvorschläge, gelernte Wörter, Taschenrechner, Werkzeug für Groß-/Kleinschreibung und Diakritika
+- Eingabearten VNI und gemischt, Tipp-Lektionen, Übungsraum, automatischer Zirkumflex (experimentell)
+- Designs, Zahlenreihe, Entwicklerreihe, Tastengröße, Einhandmodus
+- Taste neben der Leertaste (bei Vikey nur „Tastatur wechseln“; TKey ergänzt Punkt, TKey-Einstellungen, Notizen), Tastentöne und Tippgefühl
+- Tippeffekte, Saisoneffekte, Feste und Feuerwerk
+- Apps, in denen TKey aus ist, Sprache pro App, JSON-Export und -Import
+- 15 Oberflächensprachen, keine Internet-Berechtigung
+
 ## 💡 Warum TKey
 
 Ich nutze Vikey jeden Tag und wollte noch ein paar Dinge direkt auf der Tastatur: schnelle Notizen, einen Blick auf das gerade Kopierte, Kürzel für häufige Phrasen und Emoji-Vorschläge. TKey wurde genau dafür gemacht.
@@ -22,6 +48,10 @@ Ich nutze Vikey jeden Tag und wollte noch ein paar Dinge direkt auf der Tastatur
 ## 🤖 Per Vibe-Coding gebaut
 
 TKey ist per Vibe-Coding entstanden: Ein ehemaliger Berufsprogrammierer, neu bei Kotlin, beschrieb Ideen und Logik, testete auf einem echten Gerät und suchte Fehler, während [Perplexity AI](https://www.perplexity.ai) den Code schrieb, auf Basis von Vikey von Tony Dinh. Ich empfehle allen, Vibe-Coding auszuprobieren, weil es zeigt, wie sehr sich KI verbessert, aber wer baut, muss weiterhin testen und für das Ergebnis geradestehen.
+
+<!-- tested-on-real-phone -->
+
+Jede TKey-Funktion wird vor der Veröffentlichung von Tuấn Nguyễn auf einem echten Telefon getestet und selbst debuggt; Perplexity AI hilft beim Schreiben von Code und Dokumentation.
 
 ## ✨ Neue Funktionen
 

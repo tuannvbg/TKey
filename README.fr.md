@@ -15,6 +15,32 @@
 - TKey n’est pas affilié aux auteurs de Vikey et ne remplace pas Vikey. Les deux applications s’installent côte à côte (TKey a son propre identifiant d’application, `io.github.tuannvbg.tkey`).
 - Si vous voulez l’application d’origine, utilisez Vikey sur [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Qui a fait quoi
+
+Vous pouvez le vérifier dans l’historique git : le dernier commit de Vikey avant le début de TKey est `ccfce22` ; tout ce qui suit est TKey.
+
+**Hérité de Vikey**
+
+- Moteur de saisie avec Telex et Simple Telex
+- Bascule automatique anglais/vietnamien et « anglais pour le web et l’e-mail »
+- Vérification orthographique, restitution de la touche si le mot est invalide, placement moderne des tons (hoà/hòa)
+- Suggestions de mots, correction automatique, majuscules automatiques
+- Retour haptique et point par double espace
+- Gestion du teencode, du code et de l’argot ; panneau d’emojis avec recherche bilingue
+
+**Ajouté par TKey**
+
+- Notes, historique du presse-papiers, raccourcis de texte
+- Emojis dans la barre de suggestions, suggestions d’expressions, mots appris, calculatrice, outil majuscules/minuscules et diacritiques
+- Modes de saisie VNI et mixte, leçons de saisie, salle d’essai, accent circonflexe automatique (expérimental)
+- Thèmes, rangée de chiffres, rangée développeur, taille des touches, mode une main
+- Touche à côté de la barre d’espace (Vikey n’avait que « changer de clavier » ; TKey ajoute le point, les réglages de TKey, les notes), sons des touches et ressenti de frappe
+- Effets de frappe, effets saisonniers, fêtes et feux d’artifice
+- Applications où TKey est désactivé, langue par application, export et import JSON
+- 15 langues d’interface, aucune permission Internet
+
 ## 💡 Pourquoi TKey
 
 J’utilise Vikey tous les jours et je voulais quelques fonctions de plus directement sur le clavier : des notes rapides, un retour sur ce que je viens de copier, des raccourcis pour les phrases que j’emploie souvent, et des suggestions d’emoji. TKey a été créé pour répondre à ces besoins.
@@ -22,6 +48,10 @@ J’utilise Vikey tous les jours et je voulais quelques fonctions de plus direct
 ## 🤖 Créé par vibe-coding
 
 TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en Kotlin, a décrit les idées et la logique, testé sur un vrai appareil et corrigé les bugs, tandis que [Perplexity AI](https://www.perplexity.ai) a écrit le code, sur la base de Vikey de Tony Dinh. J’encourage chacun à essayer le vibe-coding, car il montre à quel point l’IA progresse, mais la personne qui construit doit tester et assumer le résultat.
+
+<!-- tested-on-real-phone -->
+
+Chaque fonction de TKey est testée sur un vrai téléphone et déboguée par Tuấn Nguyễn avant la publication ; Perplexity AI aide à écrire le code et la documentation.
 
 ## ✨ Fonctions ajoutées
 

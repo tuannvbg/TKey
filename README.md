@@ -15,6 +15,32 @@
 - TKey is not affiliated with the Vikey authors and does not replace Vikey. The two apps install side by side (TKey uses its own application ID, `io.github.tuannvbg.tkey`).
 - If you want the original app, use Vikey at [vikey.app](https://vikey.app).
 
+<!-- who-did-what -->
+
+### Who built what
+
+You can verify this in the git history: the last Vikey commit before TKey started is `ccfce22`; everything after it is TKey.
+
+**From Vikey (inherited)**
+
+- Typing engine with Telex and Simple Telex
+- Auto English/Vietnamese switching and “English for web, email”
+- Spell check, restore the key when the word is invalid, modern tone placement (hoà/hòa)
+- Word suggestions, auto-correct, auto-capitalise
+- Haptic feedback and the double-space period
+- Teencode, code and slang handling; emoji panel with bilingual search
+
+**Added by TKey**
+
+- Notes, clipboard history and text shortcuts
+- Emoji on the suggestion strip, phrase suggestions, learned words, calculator, case and diacritics tool
+- VNI and mixed typing styles, Typing lessons, Practice room, automatic circumflex (experimental)
+- Themes, number row, developer row, key size, one-handed mode
+- The key beside the space bar (Vikey only had “switch keyboard”; TKey adds period, TKey settings, notes), key sounds and typing feel
+- Typing effects, seasonal effects, festivals and fireworks
+- Apps that turn TKey off, per-app language, JSON export and import
+- 15 interface languages, no Internet permission
+
 ## 💡 Why TKey
 
 I use Vikey every day and wanted a few more things right on the keyboard: quick notes, a look back at what I just copied, text shortcuts for phrases I use often, and emoji suggestions. TKey was made to meet exactly those needs.
@@ -22,6 +48,10 @@ I use Vikey every day and wanted a few more things right on the keyboard: quick 
 ## 🤖 Made by vibe-coding
 
 TKey is vibe-coded: a former professional programmer who is new to Kotlin described the ideas and logic, tested on a real device and debugged, while [Perplexity AI](https://www.perplexity.ai) wrote the code, on top of Vikey by Tony Dinh. I encourage everyone to try vibe-coding, because it shows how much AI is improving, but the person building still has to test and take responsibility for the result.
+
+<!-- tested-on-real-phone -->
+
+Every TKey feature is tested on a real phone and debugged by Tuấn Nguyễn before release; Perplexity AI helps write the code and documentation.
 
 ## ✨ Added features
 
