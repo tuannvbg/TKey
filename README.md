@@ -40,6 +40,13 @@ TKey is vibe-coded: a former professional programmer who is new to Kotlin descri
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Android’s App permissions screen for TKey: no permissions allowed, none denied."><br><sub>Android’s App permissions screen for TKey: no permissions allowed, none denied.</sub></p>
 
+<!-- tkey-news-1.0.42 -->
+## What’s new in 1.0.42
+
+Pick one of three typing styles: Telex, VNI, or the mixed **Telex + VNI** style (use both at once). A "Typing style" line on the keyboard shows which one is active, so you no longer have to guess. Choosing a style in Settings switches to Vietnamese, or you can keep the current EN/VI mode.
+
+The experimental **Auto-close marks** option closes iê, ươ and uô by itself (tieng1 gives tiếng), saving key presses. Try it in the try-out room even while it is off, and turn it on only if you like it. If you don’t know Telex or VNI yet, start with the typing lessons.
+
 ## 🆕 What’s new in 1.0.41
 
 - A quick calculator on the strip, with friendly error messages.

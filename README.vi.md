@@ -40,6 +40,13 @@ TKey được làm bằng vibe-coding: một người từng làm lập trình v
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối."><br><sub>Màn hình Quyền ứng dụng của Android cho TKey: không có quyền nào được cấp, cũng không có quyền nào bị từ chối.</sub></p>
 
+<!-- tkey-news-1.0.42 -->
+## Có gì mới trong 1.0.42
+
+Chọn một trong ba kiểu gõ: Telex, VNI, hoặc kiểu hỗn hợp **Telex + VNI** (gõ lẫn cả hai kiểu trong cùng một lúc). Dòng "Kiểu gõ" trên bàn phím cho biết đang dùng kiểu nào, nên không còn phải đoán. Khi chọn kiểu gõ trong Cài đặt, bàn phím tự sang tiếng Việt, hoặc bạn đặt giữ nguyên EN/VI.
+
+Tùy chọn thử nghiệm **Tự đóng mũ**: iê, ươ, uô tự đóng (tieng1 ra tiếng), bớt phím phải bấm. Vào Phòng gõ thử để trải nghiệm ngay cả khi chưa bật, ưng thì mới bật để dùng thật. Chưa biết gõ Telex hoặc VNI thì nên Học gõ chuẩn trước nhé.
+
 ## 🆕 Có gì mới ở 1.0.41
 
 - Máy tính nhẩm trên thanh gợi ý, có thông báo lỗi dễ hiểu.

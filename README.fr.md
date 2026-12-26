@@ -40,6 +40,13 @@ TKey est créé en vibe-coding : un ancien programmeur professionnel, nouveau en
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée."><br><sub>Écran « Autorisations de l’application » d’Android pour TKey : aucune autorisation accordée, aucune refusée.</sub></p>
 
+<!-- tkey-news-1.0.42 -->
+## Nouveautés de la version 1.0.42
+
+Choisissez Telex, VNI ou le style mixte **Telex + VNI** (les deux à la fois). Une ligne sur le clavier indique la méthode active. Choisir une méthode dans les paramètres passe en vietnamien, ou vous gardez le mode EN/VI actuel.
+
+L’option expérimentale **fermeture automatique** ferme iê, ươ et uô toute seule (tieng1 donne tiếng). Essayez-la dans la salle d’essai même désactivée, puis activez-la si elle vous plaît. Si vous ne connaissez pas encore Telex ou VNI, commencez par les leçons.
+
 ## 🆕 Nouveautés de la 1.0.41
 
 - Calculatrice rapide sur la barre de suggestions, avec des messages d’erreur clairs.

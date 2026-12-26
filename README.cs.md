@@ -40,6 +40,13 @@ TKey vznikl metodou vibe-coding: bývalý profesionální programátor, nováče
 
 <p align="center"><img src="docs/images/no-permissions.jpg" width="260" alt="Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění."><br><sub>Obrazovka Android „Oprávnění aplikace“ pro TKey: žádné povolené ani zamítnuté oprávnění.</sub></p>
 
+<!-- tkey-news-1.0.42 -->
+## Novinky ve verzi 1.0.42
+
+Vyberte Telex, VNI nebo smíšený styl **Telex + VNI** (oba najednou). Řádek na klávesnici ukazuje aktivní metodu. Výběr metody v nastavení přepne na vietnamštinu, nebo můžete ponechat stávající režim EN/VI.
+
+Experimentální volba **automatické uzavírání značek** sama uzavře iê, ươ a uô (tieng1 dá tiếng). Vyzkoušejte ji ve zkušební místnosti, i když je vypnutá, a zapněte ji, jen pokud se vám bude líbit. Pokud Telex nebo VNI ještě neznáte, začněte lekcemi.
+
 ## 🆕 Novinky ve verzi 1.0.41
 
 - Rychlá kalkulačka na liště návrhů s srozumitelnými chybovými hláškami.
