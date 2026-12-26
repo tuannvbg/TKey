@@ -73,6 +73,19 @@ Chọn ngôn ngữ của TKey trong cài đặt.
 <tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
+## ⌨️ Kiểu gõ và ngôn ngữ bàn phím
+
+Chọn kiểu gõ (Telex, Telex đơn giản, VNI hoặc Telex + VNI) nghĩa là bạn muốn gõ tiếng Việt, nên TKey chuyển bàn phím sang **VI** ngay. Bạn không cần bấm thêm nút EN/VI.
+
+<table>
+<tr><td align="center" width="25%"><img src="docs/images/style-1-en-telex.jpg" width="170" alt="Cài đặt và bàn phím đều ở EN, kiểu gõ Telex"><br><sub>1. Cả hai ở EN, kiểu gõ Telex</sub></td><td align="center" width="25%"><img src="docs/images/style-2-menu.jpg" width="170" alt="Menu Kiểu gõ (Typing style)"><br><sub>2. Mở Kiểu gõ (Typing style)</sub></td><td align="center" width="25%"><img src="docs/images/style-3-vni-switches-to-vi.jpg" width="170" alt="Chọn VNI, bàn phím sang VI"><br><sub>3. Chọn VNI: bàn phím sang VI</sub></td><td align="center" width="25%"><img src="docs/images/style-4-typing-vietnamese.jpg" width="170" alt="Gõ Việt Nam bằng kiểu gõ VNI"><br><sub>4. Gõ tiếng Việt ngay</sub></td></tr>
+</table>
+
+- Bàn phím theo thiết lập ngay cả khi đang hiện trên màn hình.
+- Kiểu gõ và ngôn ngữ vẫn là hai thiết lập riêng: bạn về EN bằng một lần chạm, và kiểu gõ được giữ để dùng khi quay lại VI.
+- Chuyển bàn phím sang VI thì luôn gõ theo kiểu gõ đã chọn (Telex hay VNI), giống bộ gõ tiếng Việt trên máy tính.
+- Ứng dụng giữ một ngôn ngữ riêng (ngôn ngữ theo ứng dụng) không bị ảnh hưởng.
+
 ## 🔄 Tự chuyển Anh/Việt
 
 Công tắc **Tự chuyển Anh/Việt** trong cài đặt điều khiển toàn bộ việc tự đổi ngôn ngữ khi gõ:

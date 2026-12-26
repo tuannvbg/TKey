@@ -73,6 +73,19 @@ Pick TKey’s language in its settings.
 <tr><td align="center" width="33%"><a href="README.hi.md"><img src="docs/images/lang-hi.jpg" width="200" alt="हिन्दी"></a><br><sub>🇮🇳 <a href="README.hi.md">हिन्दी</a></sub></td><td align="center" width="33%"><a href="README.ta.md"><img src="docs/images/lang-ta.jpg" width="200" alt="தமிழ்"></a><br><sub>🇮🇳 <a href="README.ta.md">தமிழ்</a></sub></td><td align="center" width="33%"><a href="README.be.md"><img src="docs/images/lang-be.jpg" width="200" alt="Беларуская"></a><br><sub>🇧🇾 <a href="README.be.md">Беларуская</a></sub></td></tr>
 </table>
 
+## ⌨️ Typing style and language
+
+Picking a typing style (Telex, Simple Telex, VNI or Telex + VNI) means you want to type Vietnamese, so TKey switches the keyboard to **VI** at once. You do not have to tap the EN/VI key as well.
+
+<table>
+<tr><td align="center" width="25%"><img src="docs/images/style-1-en-telex.jpg" width="170" alt="Settings and keyboard both in English, typing style Telex"><br><sub>1. Both in EN, style Telex</sub></td><td align="center" width="25%"><img src="docs/images/style-2-menu.jpg" width="170" alt="The Typing style menu"><br><sub>2. Open Typing style</sub></td><td align="center" width="25%"><img src="docs/images/style-3-vni-switches-to-vi.jpg" width="170" alt="VNI picked and the keyboard shows VI"><br><sub>3. Pick VNI: the keyboard shows VI</sub></td><td align="center" width="25%"><img src="docs/images/style-4-typing-vietnamese.jpg" width="170" alt="Typing Việt Nam with the VNI style"><br><sub>4. Type Vietnamese at once</sub></td></tr>
+</table>
+
+- The keyboard follows the setting, even while it is on screen.
+- The typing style and the language stay two separate settings: you can go back to EN with one tap, and the style is kept for when you return to VI.
+- Switching the keyboard to VI always types with the chosen style (Telex or VNI), as with Vietnamese input on a PC.
+- Apps that hold a language (a language per app) are not affected.
+
 ## 🔄 Auto English/Vietnamese switching
 
 The **Auto English/Vietnamese** switch in settings controls all automatic language switching while typing:
