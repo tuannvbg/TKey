@@ -8,7 +8,7 @@
 
 Nền tảng do nhóm Vikey và OpenKey xây dựng: bộ máy gõ, gợi ý từ, mô hình ngôn ngữ, bàn phím emoji, bố cục theo ô nhập và góc VI/EN. Tháng 12/2026, nhóm hoàn tất đợt đồng bộ với bản iOS, mang về mô hình gợi ý, hình học và màu bàn phím, lưới emoji và kiểm tra chính tả tiếng Việt.
 
-TKey bắt đầu từ ngày 20/12/2026. Bản vá hành vi đầu tiên chặn việc tự chuyển sang tiếng Việt khi công tắc đang tắt; từ đó TKey thêm ghi chú, gõ tắt, học từ, giao diện màu, VNI bên cạnh Telex, phòng học gõ, hiệu ứng lễ hội và giao diện 15 ngôn ngữ, vẫn giữ bộ máy gõ nhanh và nhẹ của Vikey.
+TKey bắt đầu từ ngày 20/12/2026. Bản vá hành vi đầu tiên chặn việc tự chuyển sang tiếng Anh khi công tắc đang tắt; từ đó TKey thêm ghi chú, gõ tắt, học từ, giao diện màu, VNI bên cạnh Telex, phòng học gõ, hiệu ứng lễ hội và giao diện 15 ngôn ngữ, vẫn giữ bộ máy gõ nhanh và nhẹ của Vikey.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 

@@ -8,7 +8,7 @@
 
 La base vient de l'équipe Vikey et OpenKey : moteur de frappe, suggestions de mots, modèles de langue, clavier emoji, dispositions adaptées au champ de saisie et coin VI/EN. En décembre 2026, cette équipe a terminé la mise à niveau vers iOS : modèles de suggestion, géométrie et couleurs du clavier, grille d'emoji et vérification orthographique du vietnamien.
 
-TKey commence le 20 décembre 2026. Son premier correctif de comportement empêche le passage au vietnamien lorsque l'interrupteur est désactivé ; depuis, il ajoute notes, raccourcis, apprentissage des mots, thèmes de couleurs, VNI en plus de Telex, leçons de frappe, effets de fêtes et une interface en 15 langues, tout en gardant le moteur rapide et léger de Vikey.
+TKey commence le 20 décembre 2026. Son premier correctif de comportement empêche le passage à l'anglais lorsque l'interrupteur est désactivé ; depuis, il ajoute notes, raccourcis, apprentissage des mots, thèmes de couleurs, VNI en plus de Telex, leçons de frappe, effets de fêtes et une interface en 15 langues, tout en gardant le moteur rapide et léger de Vikey.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 

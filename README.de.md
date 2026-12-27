@@ -8,7 +8,7 @@
 
 Das Fundament stammt vom Vikey- und OpenKey-Team: Tipp-Engine, Wortvorschläge, Sprachmodelle, Emoji-Tastatur, feldabhängige Layouts und die VI/EN-Ecke. Im Dezember 2026 schloss dieses Team den iOS-Abgleich ab: Vorschlagsmodelle, Tastaturgeometrie und Farben, das Emoji-Raster und die vietnamesische Rechtschreibprüfung.
 
-TKey beginnt am 20. Dezember 2026. Der erste Verhaltens-Patch verhindert den Wechsel zu Vietnamesisch bei ausgeschaltetem Schalter; seither kamen Notizen, Kürzel, Wortlernen, Farbdesigns, VNI neben Telex, Tippkurse, Festeffekte und eine Oberfläche in 15 Sprachen hinzu – bei Vikeys schneller und leichter Engine.
+TKey beginnt am 20. Dezember 2026. Der erste Verhaltens-Patch verhindert den Wechsel zu Englisch bei ausgeschaltetem Schalter; seither kamen Notizen, Kürzel, Wortlernen, Farbdesigns, VNI neben Telex, Tippkurse, Festeffekte und eine Oberfläche in 15 Sprachen hinzu – bei Vikeys schneller und leichter Engine.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 

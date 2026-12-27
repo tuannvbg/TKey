@@ -8,7 +8,7 @@
 
 The foundation comes from the Vikey and OpenKey team: the typing engine, word suggestions, language models, emoji keyboard, field-aware layouts and the VI/EN corner. In December 2026 that group completed the iOS parity pass, bringing over the suggestion models, keyboard geometry and colours, the emoji grid and Vietnamese spelling checks.
 
-TKey starts on 20 December 2026. Its first behavioural patch stopped the keyboard from switching to Vietnamese while the toggle was off, and since then it has added notes, shortcuts, learned words, colour themes, VNI alongside Telex, typing lessons, festival effects and a 15-language interface, while keeping Vikey's fast and light engine.
+TKey starts on 20 December 2026. Its first behavioural patch stopped the keyboard from switching to English while the toggle was off, and since then it has added notes, shortcuts, learned words, colour themes, VNI alongside Telex, typing lessons, festival effects and a 15-language interface, while keeping Vikey's fast and light engine.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 

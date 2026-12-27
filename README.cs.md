@@ -8,7 +8,7 @@
 
 Základ dal tým Vikey a OpenKey: psací engine, návrhy slov, jazykové modely, klávesnice emoji, rozvržení podle pole a roh VI/EN. V prosinci 2026 tým dokončil srovnání s iOS: modely návrhů, geometrii a barvy klávesnice, mřížku emoji a kontrolu vietnamského pravopisu.
 
-TKey začíná 20. prosince 2026. První oprava chování zabránila přepnutí do vietnamštiny při vypnutém přepínači; od té doby přibyly poznámky, zkratky, učení slov, barevná schémata, VNI vedle Telexu, kurzy psaní, efekty svátků a rozhraní v 15 jazycích, se zachováním rychlého a lehkého enginu Vikey.
+TKey začíná 20. prosince 2026. První oprava chování zabránila přepnutí do angličtiny při vypnutém přepínači; od té doby přibyly poznámky, zkratky, učení slov, barevná schémata, VNI vedle Telexu, kurzy psaní, efekty svátků a rozhraní v 15 jazycích, se zachováním rychlého a lehkého enginu Vikey.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 
