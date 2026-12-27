@@ -4,9 +4,23 @@
 
 > 🪟 On Windows the flags may show as letters (VN, GB). Fix it with [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
-**TKey** is a Vietnamese keyboard for Android, an independent branch by Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) based on [Vikey](https://vikey.app) by Tony Dinh, which is itself based on OpenKey by Tuyen Mai. TKey adds everyday features Vikey does not have yet, while keeping Vikey’s fast and light typing engine.
+**TKey** is a Vietnamese keyboard for Android, an independent branch by Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) based on [Vikey](https://vikey.app) by Tony Dinh, which is itself based on OpenKey by Tuyen Mai.
+
+The foundation comes from the Vikey and OpenKey team: the typing engine, word suggestions, language models, emoji keyboard, field-aware layouts and the VI/EN corner. In December 2026 that group completed the iOS parity pass, bringing over the suggestion models, keyboard geometry and colours, the emoji grid and Vietnamese spelling checks.
+
+TKey starts on 20 December 2026. Its first behavioural patch stopped the keyboard from switching to Vietnamese while the toggle was off, and since then it has added notes, shortcuts, learned words, colour themes, VNI alongside Telex, typing lessons, festival effects and a 15-language interface, while keeping Vikey's fast and light engine.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+
+✨ What TKey adds
+
+- Telex, VNI and Telex + VNI, plus optional auto-accent
+- Word, phrase and idiom suggestions; learns the words you type
+- 10 colour themes, number row, one-handed mode, 5 keyboard sizes
+- Notes, clipboard history and shortcuts with {date} {time} {clip}
+- Emoji keyboard, typing visualizer and lunar-calendar festival effects
+- Vietnamese typing lessons and a 15-language interface
 
 ## 🤝 TKey and Vikey
 

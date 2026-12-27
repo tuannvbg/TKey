@@ -4,9 +4,23 @@
 
 > 🪟 Windows에서는 국기가 글자(VN, GB)로 보일 수 있습니다. [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro)로 해결하세요.
 
-**TKey**는 Android용 베트남어 키보드로, Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))의 독립 분기입니다. Tony Dinh의 [Vikey](https://vikey.app)를 기반으로 하며, Vikey는 Tuyen Mai의 OpenKey를 기반으로 합니다. TKey는 Vikey에 아직 없는 일상 기능을 더하면서 Vikey의 빠르고 가벼운 입력 엔진을 유지합니다.
+**TKey**는 Android용 베트남어 키보드로, Tony Dinh의 [Vikey](https://vikey.app)(이는 다시 Tuyen Mai의 OpenKey 기반)를 바탕으로 Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))이 만든 독립 브랜치입니다.
+
+기반은 Vikey와 OpenKey 팀이 만들었습니다. 입력 엔진, 단어 추천, 언어 모델, 이모지 키보드, 입력란에 맞춘 배치, VI/EN 전환. 2026년 12월 이 팀은 iOS 버전과의 정합을 마치며 추천 모델, 키보드 구조와 색상, 이모지 격자, 베트남어 맞춤법 검사를 가져왔습니다.
+
+TKey는 2026년 12월 20일에 시작되었습니다. 첫 동작 수정은 스위치가 꺼져 있을 때 베트남어로 자동 전환되지 않게 하는 것이었고, 이후 메모, 약어, 단어 학습, 색상 테마, Telex에 더한 VNI, 타자 연습, 명절 효과, 15개 언어 화면을 더하면서 Vikey의 빠르고 가벼운 엔진은 그대로 유지했습니다.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+
+✨ TKey가 더한 기능
+
+- Telex, VNI, Telex + VNI 및 선택적 자동 성조
+- 단어·구·관용구 추천, 입력한 단어 학습
+- 10가지 색상 테마, 숫자 줄, 한손 모드, 5단계 키보드 크기
+- 메모, 클립보드 기록, {date} {time} {clip} 약어
+- 이모지 키보드, 타이핑 효과, 음력 명절 효과
+- 베트남어 타자 연습과 15개 언어 인터페이스
 
 ## 🤝 TKey와 Vikey
 

@@ -4,9 +4,23 @@
 
 > 🪟 Trên Windows, cờ có thể hiện thành chữ cái (VN, GB). Sửa bằng [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
-**TKey** là bộ gõ tiếng Việt cho Android, một nhánh độc lập do Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) thực hiện, dựa trên [Vikey](https://vikey.app) của Tony Dinh, vốn dựa trên OpenKey của Tuyen Mai. TKey ra đời để thêm những tính năng hằng ngày mà Vikey chưa có, mà vẫn giữ nguyên bộ máy gõ nhanh và nhẹ của Vikey.
+**TKey** là bàn phím tiếng Việt cho Android, một nhánh độc lập của Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) dựa trên [Vikey](https://vikey.app) của Tony Dinh, mà Vikey lại dựa trên OpenKey của Tuyen Mai.
+
+Nền tảng do nhóm Vikey và OpenKey xây dựng: bộ máy gõ, gợi ý từ, mô hình ngôn ngữ, bàn phím emoji, bố cục theo ô nhập và góc VI/EN. Tháng 12/2026, nhóm hoàn tất đợt đồng bộ với bản iOS, mang về mô hình gợi ý, hình học và màu bàn phím, lưới emoji và kiểm tra chính tả tiếng Việt.
+
+TKey bắt đầu từ ngày 20/12/2026. Bản vá hành vi đầu tiên chặn việc tự chuyển sang tiếng Việt khi công tắc đang tắt; từ đó TKey thêm ghi chú, gõ tắt, học từ, giao diện màu, VNI bên cạnh Telex, phòng học gõ, hiệu ứng lễ hội và giao diện 15 ngôn ngữ, vẫn giữ bộ máy gõ nhanh và nhẹ của Vikey.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+
+✨ TKey có gì thêm
+
+- Telex, VNI và Telex + VNI, tự đóng dấu tùy chọn
+- Gợi ý từ, cụm từ và thành ngữ; học từ bạn gõ
+- 10 giao diện màu, hàng số, chế độ một tay, 5 cỡ bàn phím
+- Ghi chú, lịch sử bảng nhớ tạm và gõ tắt có {date} {time} {clip}
+- Bàn phím emoji, hiệu ứng gõ phím và hiệu ứng lễ hội theo lịch âm
+- Phòng học gõ tiếng Việt và giao diện 15 ngôn ngữ
 
 ## 🤝 TKey và Vikey
 

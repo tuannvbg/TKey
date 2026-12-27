@@ -4,9 +4,23 @@
 
 > 🪟 Ve Windows se vlajky mohou zobrazit jako písmena (VN, GB). Opravte to pomocí [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
-**TKey** je vietnamská klávesnice pro Android, nezávislá větev autora Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) postavená na [Vikey](https://vikey.app) od Tony Dinh, který vychází z OpenKey od Tuyen Mai. TKey přidává každodenní funkce, které Vikey zatím nemá, a přitom zachovává rychlý a lehký psací engine Vikey.
+**TKey** je vietnamská klávesnice pro Android, nezávislá větev Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) postavená na [Vikey](https://vikey.app) od Tony Dinh, která sama vychází z OpenKey od Tuyen Mai.
+
+Základ dal tým Vikey a OpenKey: psací engine, návrhy slov, jazykové modely, klávesnice emoji, rozvržení podle pole a roh VI/EN. V prosinci 2026 tým dokončil srovnání s iOS: modely návrhů, geometrii a barvy klávesnice, mřížku emoji a kontrolu vietnamského pravopisu.
+
+TKey začíná 20. prosince 2026. První oprava chování zabránila přepnutí do vietnamštiny při vypnutém přepínači; od té doby přibyly poznámky, zkratky, učení slov, barevná schémata, VNI vedle Telexu, kurzy psaní, efekty svátků a rozhraní v 15 jazycích, se zachováním rychlého a lehkého enginu Vikey.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+
+✨ Co TKey přidává
+
+- Telex, VNI a Telex + VNI, volitelně automatické diakritiky
+- Návrhy slov, frází a idiomů; učí se vaše slova
+- 10 barevných motivů, řada číslic, režim jedné ruky, 5 velikostí klávesnice
+- Poznámky, historie schránky a zkratky s {date} {time} {clip}
+- Klávesnice emoji, vizualizace psaní a efekty svátků podle lunárního kalendáře
+- Kurzy psaní vietnamštiny a rozhraní v 15 jazycích
 
 ## 🤝 TKey a Vikey
 

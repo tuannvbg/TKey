@@ -4,9 +4,23 @@
 
 > 🪟 Sous Windows, les drapeaux peuvent s’afficher sous forme de lettres (VN, GB). Corrigez cela avec [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro).
 
-**TKey** est un clavier vietnamien pour Android, une branche indépendante de Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) basée sur [Vikey](https://vikey.app) de Tony Dinh, lui-même basé sur OpenKey de Tuyen Mai. TKey ajoute des fonctions du quotidien que Vikey n’a pas encore, tout en gardant le moteur de saisie rapide et léger de Vikey.
+**TKey** est un clavier vietnamien pour Android, une branche indépendante de Tuấn Nguyễn ([@tuannvbg](https://github.com/tuannvbg)) fondée sur [Vikey](https://vikey.app) de Tony Dinh, lui-même basé sur OpenKey de Tuyen Mai.
+
+La base vient de l'équipe Vikey et OpenKey : moteur de frappe, suggestions de mots, modèles de langue, clavier emoji, dispositions adaptées au champ de saisie et coin VI/EN. En décembre 2026, cette équipe a terminé la mise à niveau vers iOS : modèles de suggestion, géométrie et couleurs du clavier, grille d'emoji et vérification orthographique du vietnamien.
+
+TKey commence le 20 décembre 2026. Son premier correctif de comportement empêche le passage au vietnamien lorsque l'interrupteur est désactivé ; depuis, il ajoute notes, raccourcis, apprentissage des mots, thèmes de couleurs, VNI en plus de Telex, leçons de frappe, effets de fêtes et une interface en 15 langues, tout en gardant le moteur rapide et léger de Vikey.
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+
+✨ Ce que TKey ajoute
+
+- Telex, VNI et Telex + VNI, avec accent automatique en option
+- Suggestions de mots, de phrases et d'expressions ; apprentissage de vos mots
+- 10 thèmes de couleurs, rangée de chiffres, mode une main, 5 tailles de clavier
+- Notes, historique du presse-papiers et raccourcis avec {date} {time} {clip}
+- Clavier emoji, visualisation de frappe et effets de fêtes du calendrier lunaire
+- Leçons de frappe vietnamienne et interface en 15 langues
 
 ## 🤝 TKey et Vikey
 

@@ -4,9 +4,23 @@
 
 > 🪟 Windows では国旗が文字(VN、GB)で表示されることがあります。[Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro) で修正できます。
 
-**TKey** は Android 用のベトナム語キーボードで、Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))による独立したブランチです。Tony Dinh の [Vikey](https://vikey.app) をベースにしており、Vikey は Tuyen Mai の OpenKey をベースにしています。TKey は Vikey にまだない日常的な機能を追加しつつ、Vikey の高速で軽い入力エンジンを保っています。
+**TKey** は Android 向けベトナム語キーボードで、Tony Dinh の [Vikey](https://vikey.app)（さらに Tuyen Mai の OpenKey を基にする）を土台にした Tuấn Nguyễn（[@tuannvbg](https://github.com/tuannvbg)）の独立ブランチです。
+
+土台は Vikey と OpenKey のチームによるものです。入力エンジン、単語候補、言語モデル、絵文字キーボード、入力欄に応じたレイアウト、VI/EN の切り替え。2026 年 12 月、同チームは iOS 版との整合を完了し、候補モデル、キーボードの寸法と配色、絵文字グリッド、ベトナム語の綴り検査を取り込みました。
+
+TKey は 2026 年 12 月 20 日に始まりました。最初の動作修正はスイッチが切れているときのベトナム語への自動切り替えを止めるもので、その後メモ、定型入力、単語学習、配色テーマ、Telex に加えて VNI、タイピング練習、祭事エフェクト、15 言語の画面を追加し、Vikey の高速で軽いエンジンはそのまま保っています。
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+
+✨ TKey が加える機能
+
+- Telex、VNI、Telex + VNI、任意の自動声調
+- 単語・フレーズ・慣用句の候補、入力した単語の学習
+- 10 種類のカラーテーマ、数字列、片手モード、5 段階のキーボードサイズ
+- メモ、クリップボード履歴、{date} {time} {clip} 付きの定型入力
+- 絵文字キーボード、入力エフェクト、旧暦の祭事エフェクト
+- ベトナム語タイピング練習と 15 言語のインターフェース
 
 ## 🤝 TKey と Vikey
 

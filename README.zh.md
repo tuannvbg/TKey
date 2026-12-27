@@ -4,9 +4,23 @@
 
 > 🪟 在 Windows 上,国旗可能显示为字母(VN、GB)。用 [Flag Emoji for Windows Pro](https://github.com/tuannvbg/flag-emoji-for-windows-pro) 修复。
 
-**TKey** 是一款 Android 越南语输入法,由 Tuấn Nguyễn([@tuannvbg](https://github.com/tuannvbg))独立维护的分支,基于 Tony Dinh 的 [Vikey](https://vikey.app),而 Vikey 又基于 Tuyen Mai 的 OpenKey。TKey 添加了 Vikey 目前还没有的日常功能,同时保留 Vikey 快速轻量的输入引擎。
+**TKey** 是一款 Android 越南语键盘，由 Tuấn Nguyễn（[@tuannvbg](https://github.com/tuannvbg)）基于 Tony Dinh 的 [Vikey](https://vikey.app) 开发独立分支，而 Vikey 又基于 Tuyen Mai 的 OpenKey。
+
+基础来自 Vikey 与 OpenKey 团队：输入引擎、词语建议、语言模型、表情键盘、按输入框调整的布局以及 VI/EN 角标。2026 年 12 月，该团队完成了与 iOS 版的对齐，带来建议模型、键盘几何与配色、表情网格和越南语拼写检查。
+
+TKey 始于 2026 年 12 月 20 日。首个行为补丁阻止了在开关关闭时自动切换到越南语；此后陆续加入笔记、快捷输入、词语学习、配色主题、Telex 之外的 VNI、打字课程、节日特效和 15 种界面语言，同时保留 Vikey 快速轻量的引擎。
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
+
+
+✨ TKey 新增功能
+
+- Telex、VNI 与 Telex + VNI，可选自动加声调
+- 词语、短语和成语建议；学习你输入的词
+- 10 种配色主题、数字行、单手模式、5 档键盘大小
+- 笔记、剪贴板历史，以及支持 {date} {time} {clip} 的快捷输入
+- 表情键盘、打字可视化与农历节日特效
+- 越南语打字课程与 15 种界面语言
 
 ## 🤝 TKey 与 Vikey
 
