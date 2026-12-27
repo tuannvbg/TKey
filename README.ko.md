@@ -12,6 +12,13 @@ TKey는 2026년 12월 20일에 시작되었습니다. 첫 동작 수정은 스�
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 
+<p align="center">
+  <img src="readme_images/style-1-en-telex.jpg" width="180" alt="English Telex">
+  <img src="readme_images/style-2-menu.jpg" width="180" alt="Menu">
+  <img src="readme_images/style-3-vni-switches-to-vi.jpg" width="180" alt="VNI switches to Vietnamese">
+  <img src="readme_images/style-4-typing-vietnamese.jpg" width="180" alt="Typing Vietnamese">
+</p>
+
 
 ✨ TKey가 더한 기능
 

@@ -12,6 +12,13 @@ TKey beginnt am 20. Dezember 2026. Der erste Verhaltens-Patch verhindert den Wec
 
 <p align="center"><img src="docs/images/02-strip-emoji.jpg" width="300" alt="TKey"></p>
 
+<p align="center">
+  <img src="readme_images/style-1-en-telex.jpg" width="180" alt="English Telex">
+  <img src="readme_images/style-2-menu.jpg" width="180" alt="Menu">
+  <img src="readme_images/style-3-vni-switches-to-vi.jpg" width="180" alt="VNI switches to Vietnamese">
+  <img src="readme_images/style-4-typing-vietnamese.jpg" width="180" alt="Typing Vietnamese">
+</p>
+
 
 ✨ Was TKey hinzufügt
 
